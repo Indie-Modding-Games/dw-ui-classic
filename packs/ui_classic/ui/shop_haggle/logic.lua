@@ -1,10 +1,10 @@
--- The improved shop job's counter (game/shop_job; docs/reference/shop-job.md): the game
--- publishes the customer at the counter (shop_haggle.*, docs/reference/shop-job.md, Interface) and
--- shows this document once per turn. A row's button sends shop_haggle_offer with its level (0 the
--- dearest, 8 the cheapest); Chat sends shop_haggle_talk and Dismiss shop_haggle_dismiss. The game
--- hides the document as soon as a turn is played; the story plays its lines and opens it again for
--- the next turn. The menu button opens the rules panel (shop_job_rules); cancel does nothing, as a
--- customer must be answered.
+-- The improved shop job's counter (game/shop_job; apps/docs/reference/shop-job.md): the game
+-- publishes the customer at the counter (shop_haggle.*, apps/docs/reference/shop-job.md, Interface)
+-- and shows this document once per turn. A row's button sends shop_haggle_offer with its level (0
+-- the dearest, 8 the cheapest); Chat sends shop_haggle_talk and Dismiss shop_haggle_dismiss. The
+-- game hides the document as soon as a turn is played; the story plays its lines and opens it again
+-- for the next turn. The menu button opens the rules panel (shop_job_rules); cancel does nothing,
+-- as a customer must be answered.
 --
 -- Classes for the skins: each row takes "offered" (refused before), "regular" (the regular price),
 -- "likely" (a chance of 50 % or more), "sure" (100 %), "never" (0 %), "chance-<0..10>" (the chance
@@ -211,17 +211,17 @@ local function focus_row(document)
 end
 
 function offer(_document, level)
-  ui.send("shop_haggle_offer", level)
+  ui.send(commands.ShopHaggleOffer, level)
 end
 
 function talk(_document)
   if setting("can_talk", false) == true then
-    ui.send("shop_haggle_talk")
+    ui.send(commands.ShopHaggleTalk)
   end
 end
 
 function dismiss(_document)
-  ui.send("shop_haggle_dismiss")
+  ui.send(commands.ShopHaggleDismiss)
 end
 
 function on_show(document)
@@ -249,7 +249,7 @@ end
 -- menu opens the rules; cancel does nothing.
 function on_action(_document, action)
   if action == "menu" then
-    ui.send("shop_job_rules")
+    ui.send(commands.ShopJobRules)
     return true
   end
   return action == "cancel"

@@ -6,7 +6,7 @@
 	<link type="text/rcss" href="structure.rcss"/>
 	<script src="logic.lua"></script>
 </head>
-<!-- The shop job's rules (docs/reference/shop-job.md, Interface): the pay tiers, how the haggle works and each customer's character.
+<!-- The shop job's rules (apps/docs/reference/shop-job.md, Interface): the pay tiers, how the haggle works and each customer's character.
      It opens from the HUD bar's "?", the counter's rules button and by itself at each job's first customer. -->
 <body>
 	<div id="scrim">
@@ -47,7 +47,7 @@
 				</div>
 			</div>
 			<div id="rules-foot">
-				<button id="rules-close" onclick="ui.send('shop_job_rules_close')"><span class="key" id="prompt-close"></span><span text-key="shop_job.rules.close"></span></button>
+				<button id="rules-close" onclick="ui.send(commands.ShopJobRulesClose)"><span class="key" id="prompt-close"></span><span text-key="shop_job.rules.close"></span></button>
 			</div>
 		</div>
 	</div>

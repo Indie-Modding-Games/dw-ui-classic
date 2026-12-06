@@ -1,9 +1,9 @@
--- The UI skin, asked on the boots before the player has chosen one (docs/architecture/ui.md, the
--- title's «Skins» row): right after the language box, before the "Press Start" screen, the title
--- screen shows this box once a run, the cursor on the skin shown (the packs' default). One row per
--- skin the packs offer (ui.skins(), the options page's list and order), its name and a one-line
--- hint (the name's key plus ".hint", none when the texts lack it) in the language just chosen.
--- Moving the cursor puts the skin on at once (ui_skin_preview, not saved); confirming sends
+-- The UI skin, asked on the boots before the player has chosen one (apps/docs/architecture/ui.md,
+-- the title's «Skins» row): right after the language box, before the "Press Start" screen, the
+-- title screen shows this box once a run, the cursor on the skin shown (the packs' default). One
+-- row per skin the packs offer (ui.skins(), the options page's list and order), its name and a
+-- one-line hint (the name's key plus ".hint", none when the texts lack it) in the language just
+-- chosen. Moving the cursor puts the skin on at once (ui_skin_preview, not saved); confirming sends
 -- ui_skin, which saves it like the options page's row, and skin_picker_done, and the title goes on
 -- to "Press Start". There is no cancel: the language is already chosen, and the options page
 -- changes both later.
@@ -56,15 +56,15 @@ end
 function skin_focus(row)
   local skin = skins()[tonumber(row)]
   if skin ~= nil and skin ~= ui.setting("ui_skin") then
-    ui.send("ui_skin_preview", skin)
+    ui.send(commands.UiSkinPreview, skin)
   end
 end
 
 function choose(row)
   local skin = skins()[tonumber(row)]
   if skin ~= nil then
-    ui.send("ui_skin", skin)
-    ui.send("skin_picker_done")
+    ui.send(option_ids.UiSkin, skin)
+    ui.send(commands.SkinPickerDone)
   end
 end
 

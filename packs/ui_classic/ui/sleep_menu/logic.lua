@@ -1,7 +1,8 @@
--- The sleep menu, once the partner slept (docs/architecture/save-and-load.md, 3.6): sleep on, or
--- save to the playthrough's slot first. It sends sleep_only or sleep_and_save. Like the original,
--- it cannot be cancelled: the night has already passed. A co-op guest asleep ahead of the world
--- waits for its morning instead (sleep_menu.waiting), which menu or cancel end with sleep_wake.
+-- The sleep menu, once the partner slept (apps/docs/architecture/save-and-load.md, 3.6): sleep on,
+-- or save to the playthrough's slot first. It sends sleep_only or sleep_and_save. Like the
+-- original, it cannot be cancelled: the night has already passed. A co-op guest asleep ahead of the
+-- world waits for its morning instead (sleep_menu.waiting), which menu or cancel end with
+-- sleep_wake.
 
 local function waiting()
   return ui.setting("sleep_menu.waiting") == true
@@ -54,7 +55,7 @@ end
 function on_action(_document, action)
   if waiting() then
     if action == "cancel" or action == "menu" then
-      ui.send("sleep_wake")
+      ui.send(commands.SleepWake)
     end
     return true
   end

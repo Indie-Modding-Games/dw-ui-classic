@@ -1,9 +1,9 @@
--- The game mode of a new game (docs/modules/game/modes.md): the packs' modes, the original's story
--- and those mods add. The title screen shows this document before the new game's rules only when
--- the packs have more than one mode; it publishes new_game_mode.count and new_game_mode.<n>.id,
--- name and description (localization keys) from 0, at most six, and this document sends
--- new_game_mode with the chosen mode's id, or new_game_mode_back. The focused mode's description
--- shows under the list.
+-- The game mode of a new game (apps/docs/modules/game/modes.md): the packs' modes, the original's
+-- story and those mods add. The title screen shows this document before the new game's rules only
+-- when the packs have more than one mode; it publishes new_game_mode.count and
+-- new_game_mode.<n>.id, name and description (localization keys) from 0, at most six, and this
+-- document sends new_game_mode with the chosen mode's id, or new_game_mode_back. The focused mode's
+-- description shows under the list.
 
 local Rows = 6
 local focused = 1
@@ -42,12 +42,12 @@ end
 
 function choose(row)
   if row <= count() then
-    ui.send("new_game_mode", field(row - 1, "id"))
+    ui.send(commands.NewGameMode, field(row - 1, "id"))
   end
 end
 
 function back()
-  ui.send("new_game_mode_back", true)
+  ui.send(commands.NewGameModeBack, true)
 end
 
 local function prompts(document)

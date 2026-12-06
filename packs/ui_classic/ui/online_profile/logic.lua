@@ -1,13 +1,13 @@
 -- The online profile (ui/online_profile), read and asked through the UI API's online namespace
--- (docs/modding/ui-api.md): the name the other players see, the icon and the online versus record,
--- kept in the game's settings, and how rooms connect (directly, or through the server's relay
--- only). Up and down go through the name, the icons, the connection and Back; left and right pick
--- an icon at once, and confirm, left or right switch the connection. Confirm on the name gives the
--- keyboard's letters to it (the game types them, online.edit): Enter keeps the name, cancel erases
--- the last letter or, with none left, leaves the field keeping the old name. A gamepad's confirm
--- keeps what is typed, and so does leaving the field with the mouse (another row, Back). While the
--- field takes letters the prompts name Enter and Backspace on the keyboard, and the highlight stays
--- on the field.
+-- (apps/docs/modding/ui-api.md): the name the other players see, the icon and the online versus
+-- record, kept in the game's settings, and how rooms connect (directly, or through the server's
+-- relay only). Up and down go through the name, the icons, the connection and Back; left and right
+-- pick an icon at once, and confirm, left or right switch the connection. Confirm on the name gives
+-- the keyboard's letters to it (the game types them, online.edit): Enter keeps the name, cancel
+-- erases the last letter or, with none left, leaves the field keeping the old name. A gamepad's
+-- confirm keeps what is typed, and so does leaving the field with the mouse (another row, Back).
+-- While the field takes letters the prompts name Enter and Backspace on the keyboard, and the
+-- highlight stays on the field.
 
 local Rows = { "name", "icon", "relay", "back" }
 local EditSettleSeconds = 0.25
@@ -24,9 +24,7 @@ local function refresh_prompts(document)
   text_field_prompts.show(document, editing, PromptTexts)
 end
 
-local function show(document, id, visible)
-  document:get(id):set_class("hidden", not visible)
-end
+local show = online_screen.show
 
 -- The text without its last letter (a letter may take several bytes).
 local function drop_last_letter(text)
@@ -230,11 +228,7 @@ function on_show(document)
   fit_row_labels(document)
 end
 
-hooks.on("online.changed", function(_, document)
-  if ui.is_visible(document_name) then
-    refresh(document)
-  end
-end)
+online_screen.refresh_on_change(refresh)
 
 function on_language(document)
   refresh_prompts(document)
@@ -248,8 +242,7 @@ end
 
 function on_tick(document, seconds)
   settle = math.max(0, settle - (seconds or 0))
-  fit_text.tick()
-  screen_fit.apply(document, document:get("panel"))
+  online_screen.tick(document, "panel")
 end
 
 -- While the name takes the letters the keyboard's letters also make steps (F is confirm, W and S

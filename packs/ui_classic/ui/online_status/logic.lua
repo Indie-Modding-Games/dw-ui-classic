@@ -1,5 +1,5 @@
 -- Getting into a room and why it failed (ui/online_status), read and asked through the UI API's
--- online namespace (docs/modding/ui-api.md):
+-- online namespace (apps/docs/modding/ui-api.md):
 -- - While the room connects (creating it, or joining it from the list or by its code): what is
 --   happening, dots that come and go, and Cancel, which leaves the attempt.
 -- - Once it closed (the code was wrong, the server did not answer, the other player left): why,
@@ -15,9 +15,7 @@ local function refresh_prompts(document)
   document:get("prompt-cancel"):set_prompt("cancel")
 end
 
-local function show(document, id, visible)
-  document:get(id):set_class("hidden", not visible)
-end
+local show = online_screen.show
 
 local function place_focus(document)
   document:get(focus):focus()
@@ -101,11 +99,7 @@ function on_show(document)
   refresh(document)
 end
 
-hooks.on("online.changed", function(_, document)
-  if ui.is_visible(document_name) then
-    refresh(document)
-  end
-end)
+online_screen.refresh_on_change(refresh)
 
 function on_language(document)
   refresh_prompts(document)

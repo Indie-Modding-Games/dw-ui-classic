@@ -9,27 +9,8 @@
 -- confirm presses one and cancel closes the menu, calls the challenge off or refuses it. The
 -- banner takes no input.
 
-local function number(name)
-  local value = ui.setting(name)
-  return type(value) == "number" and math.floor(value) or 0
-end
-
-local function text(name)
-  local value = ui.setting(name)
-  return type(value) == "string" and value or ""
-end
-
-local function player_name(prefix)
-  local name = text(prefix .. ".name")
-  if name ~= "" then
-    return name
-  end
-  local key = text(prefix .. ".name_key")
-  if key == "" then
-    return ""
-  end
-  return (string.gsub(t(key), "{number}", tostring(number(prefix .. ".number"))))
-end
+local number, text = coop_screen.number, coop_screen.text
+local player_name = coop_screen.player_name
 
 local choice = 0
 
@@ -105,22 +86,22 @@ end
 
 function challenge()
   if phase() == "menu" then
-    ui.send("coop_duel_challenge")
+    ui.send(commands.CoopDuelChallenge)
   end
 end
 
 function answer(accept)
   if phase() == "invited" then
-    ui.send("coop_duel_answer", accept)
+    ui.send(commands.CoopDuelAnswer, accept)
   end
 end
 
 function cancel_duel()
   local current = phase()
   if current == "invited" then
-    ui.send("coop_duel_answer", false)
+    ui.send(commands.CoopDuelAnswer, false)
   elseif current == "menu" or current == "asking" then
-    ui.send("coop_duel_cancel")
+    ui.send(commands.CoopDuelCancel)
   end
 end
 

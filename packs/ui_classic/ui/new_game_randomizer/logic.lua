@@ -1,7 +1,7 @@
--- The randomizer's setup (docs/modules/game/randomizer.md): after a new game's mode and rules, for
--- a mode that offers it. The game publishes new_game_randomizer.evolutions, learn (original, 25,
--- 50, 75 or 100), starter, enemies, items, drops, seed, code, active, editing, draft and invalid,
--- and counts up new_game_randomizer.revision on each change; this document sends
+-- The randomizer's setup (apps/docs/modules/game/randomizer.md): after a new game's mode and rules,
+-- for a mode that offers it. The game publishes new_game_randomizer.evolutions, learn (original,
+-- 25, 50, 75 or 100), starter, enemies, items, drops, seed, code, active, editing, draft and
+-- invalid, and counts up new_game_randomizer.revision on each change; this document sends
 -- new_game_randomizer with what the player did: toggle:<option>, learn, preset:off, preset:chaos,
 -- edit, erase, commit, paste, reseed, start or back. While the seed takes letters the keyboard
 -- types them, cancel erases the last one or, with none left, keeps the seed as it was.
@@ -18,7 +18,7 @@ local function editing()
 end
 
 function act(action)
-  ui.send("new_game_randomizer", action)
+  ui.send(commands.NewGameRandomizer, action)
 end
 
 -- A preset chosen with the mouse takes the focus too, so its line shows what it turned on.
@@ -32,20 +32,7 @@ function edit_seed()
   act(editing() and "commit" or "edit")
 end
 
--- A row's line: the text before the value, the value in a span a skin may colour (.rule-value)
--- and the text after it.
-local value_mark = "\1"
-local function set_row(document, id, key, value)
-  local line = t(key, { value = value_mark })
-  local at = string.find(line, value_mark, 1, true)
-  local before, after = line, ""
-  if at ~= nil then
-    before, after = string.sub(line, 1, at - 1), string.sub(line, at + #value_mark)
-  end
-  document:get(id .. "-label"):set_text(before)
-  document:get(id .. "-value"):set_text(at ~= nil and value or "")
-  document:get(id .. "-after"):set_text(after)
-end
+local set_row = value_line.set
 
 local chaos
 

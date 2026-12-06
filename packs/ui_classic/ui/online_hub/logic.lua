@@ -1,27 +1,18 @@
 -- The «Multiplayer» hub (ui/online_hub), read and asked through the UI API's online namespace
--- (docs/modding/ui-api.md): the online versus, the co-op rooms and the online profile, with the
--- profile's icon, name and versus record on top. Up and down pick an entry; cancel goes back to the
--- title menu (online_close, which shows it again on its multiplayer entry).
+-- (apps/docs/modding/ui-api.md): the online versus, the co-op rooms and the online profile, with
+-- the profile's icon, name and versus record on top. Up and down pick an entry; cancel goes back to
+-- the title menu (online_close, which shows it again on its multiplayer entry).
 
 local Entries = { "versus", "rooms", "profile", "back" }
 
 local current = 1
 
-local function say(key, values)
-  return (
-    string.gsub(t(key), "{([%w_]+)}", function(name)
-      local value = values and values[name]
-      return value ~= nil and tostring(value) or ""
-    end)
-  )
-end
-
-local function refresh_prompts(document)
-  document:get("prompt-confirm"):set_prompt("confirm")
-  document:get("prompt-cancel"):set_prompt("cancel")
-end
+local say = online_screen.say
 
 local function refresh(document)
+  -- The prompts name the keys of the device in use.
+  document:get("prompt-confirm"):set_prompt("confirm")
+  document:get("prompt-cancel"):set_prompt("cancel")
   local profile = online.profile()
   local icon = document:get("player-icon")
   for _, choice in ipairs(online.icons()) do
@@ -71,7 +62,7 @@ function pick(_document, entry)
   if entry == "versus" then
     -- The versus screen takes over; leaving it shows the title menu again.
     ui.hide(document_name)
-    ui.send("versus")
+    ui.send(commands.Versus)
   elseif entry == "rooms" then
     ui.hide(document_name)
     ui.show("online_rooms", true)
@@ -84,28 +75,21 @@ function pick(_document, entry)
 end
 
 function on_show(document)
-  refresh_prompts(document)
   refresh(document)
 end
 
-hooks.on("online.changed", function(_, document)
-  if ui.is_visible(document_name) then
-    refresh(document)
-  end
-end)
+online_screen.refresh_on_change(refresh)
 
 function on_language(document)
-  refresh_prompts(document)
   refresh(document)
 end
 
 function on_device(document)
-  refresh_prompts(document)
+  refresh(document)
 end
 
 function on_tick(document, _seconds)
-  fit_text.tick()
-  screen_fit.apply(document, document:get("panel"))
+  online_screen.tick(document, "panel")
 end
 
 function on_action(document, action)

@@ -1,8 +1,8 @@
 -- The registration at the arena's counter (dget/dget.c: initTournamentSchedule,
 -- tickTournamentSchedule, initTournamentInfo). The game drives it
--- (apps/game/src/tournament_schedule_screen.cpp) and publishes it as settings, bumping
--- tournament_schedule.revision once per change: .phase (schedule, peek, question, choice), .title,
--- .column and .row of the cursor, .day.<c> (the day of the cycle over each column),
+-- (apps/game/src/tournament/bracket/TournamentScheduleScreen.cpp) and publishes it as settings,
+-- bumping tournament_schedule.revision once per change: .phase (schedule, peek, question, choice),
+-- .title, .column and .row of the cursor, .day.<c> (the day of the cycle over each column),
 -- .cell.<c>.<r>.grade and .state (closed, open, overlevel or empty), and two boxes of coloured
 -- runs, info (the cup's text) and talk (the question or the choice): .<box>.rows, .<box>.<r>.runs
 -- and .<box>.<r>.run.<k>.text/.color, with .talk_cursor the choice's row. Every button goes to the
@@ -16,21 +16,7 @@ local ColumnDp = 153
 local RowDp = 48
 local Boxes = { info = { rows = 8, runs = 4 }, talk = { rows = 4, runs = 6 } }
 
-local function number(name, fallback)
-  local value = ui.setting(name)
-  if type(value) ~= "number" then
-    return fallback
-  end
-  return value
-end
-
-local function text(name)
-  local value = ui.setting(name)
-  if type(value) ~= "string" then
-    return ""
-  end
-  return value
-end
+local number, text = tournament_screen.number, tournament_screen.text
 
 local function draw_grid(document)
   for column = 0, Days - 1 do
@@ -106,6 +92,6 @@ end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
 function on_action(_document, action)
-  ui.send("tournament_schedule_action", action)
+  ui.send(commands.TournamentScheduleAction, action)
   return true
 end

@@ -16,15 +16,7 @@
 local BagRows = 10
 local OfferRows = 8
 
-local function number(name)
-  local value = ui.setting(name)
-  return type(value) == "number" and math.floor(value) or 0
-end
-
-local function text(name)
-  local value = ui.setting(name)
-  return type(value) == "string" and value or ""
-end
+local number, text = coop_screen.number, coop_screen.text
 
 local function named(key)
   if key == "" then
@@ -34,15 +26,7 @@ local function named(key)
 end
 
 local function other_name()
-  local name = text("coop_trade.other.name")
-  if name ~= "" then
-    return name
-  end
-  local key = text("coop_trade.other.name_key")
-  if key == "" then
-    return ""
-  end
-  return (string.gsub(t(key), "{number}", tostring(number("coop_trade.other.number"))))
+  return coop_screen.player_name("coop_trade.other")
 end
 
 -- Where the keys are: the column (bag, own, actions), its row and the bag's first row shown.
@@ -183,14 +167,14 @@ function pick_bag(row)
   local prefix = "coop_trade.bag." .. slot .. "."
   local id = text(prefix .. "id")
   if phase() == "open" and id ~= "" and ui.setting(prefix .. "tradeable") == true then
-    ui.send("coop_trade_add", id)
+    ui.send(commands.CoopTradeAdd, id)
   end
 end
 
 function pick_own(row)
   local id = text("coop_trade.own." .. row .. ".id")
   if phase() == "open" and id ~= "" then
-    ui.send("coop_trade_take", id)
+    ui.send(commands.CoopTradeTake, id)
   end
 end
 
@@ -200,22 +184,22 @@ function toggle_confirm()
   end
   local ready = ui.setting("coop_trade.own_confirmed") == true
   if ready or ui.setting("coop_trade.can_confirm") == true then
-    ui.send("coop_trade_confirm", not ready)
+    ui.send(commands.CoopTradeConfirm, not ready)
   end
 end
 
 function answer(accept)
   if phase() == "invited" then
-    ui.send("coop_trade_answer", accept)
+    ui.send(commands.CoopTradeAnswer, accept)
   end
 end
 
 function cancel_trade()
   local current = phase()
   if current == "invited" then
-    ui.send("coop_trade_answer", false)
+    ui.send(commands.CoopTradeAnswer, false)
   elseif current == "asking" or current == "open" then
-    ui.send("coop_trade_cancel")
+    ui.send(commands.CoopTradeCancel)
   end
 end
 

@@ -1,10 +1,10 @@
--- The rules of a new game (docs/modules/game/evolution.md, «Hidden content»): the original's, or
--- the original's with its hidden content (Panjyamon, Gigadramon, MetalEtemon and Myotismon by
+-- The rules of a new game (apps/docs/modules/game/evolution.md, «Hidden content»): the original's,
+-- or the original's with its hidden content (Panjyamon, Gigadramon, MetalEtemon and Myotismon by
 -- evolution), and with it the Ultimate to Mega step. Both start off. Every species as a partner
--- (docs/modules/game/extra-evolutions.md) starts on and goes with any of them. The title screen
--- shows this document before the new game starts; it sends new_game_rules with the ruleset id the
--- choice names (original, oculto, oculto_mega, or todas, todas_oculto, todas_oculto_mega), or
--- new_game_rules_back. The save records the ruleset.
+-- (apps/docs/modules/game/extra-evolutions.md) starts on and goes with any of them. The title
+-- screen shows this document before the new game starts; it sends new_game_rules with the ruleset
+-- id the choice names (original, oculto, oculto_mega, or todas, todas_oculto, todas_oculto_mega),
+-- or new_game_rules_back. The save records the ruleset.
 -- A test route reaches it only when it asks (new_game_rules: true); the others start with the
 -- original's rules.
 
@@ -16,19 +16,9 @@ local function yes_no(on)
   return t(on and "common.yes" or "common.no")
 end
 
--- A rule's line in its button: the text before the value, the value (yes or no, in a span of its
--- own that a skin may colour, .rule-value) and the text after it.
-local value_mark = "\1"
+-- A rule's line in its button, its value yes or no (common/value_line.lua).
 local function set_rule(document, id, key, on)
-  local line = t(key, { value = value_mark })
-  local at = string.find(line, value_mark, 1, true)
-  local before, after = line, ""
-  if at ~= nil then
-    before, after = string.sub(line, 1, at - 1), string.sub(line, at + #value_mark)
-  end
-  document:get(id .. "-label"):set_text(before)
-  document:get(id .. "-value"):set_text(at ~= nil and yes_no(on) or "")
-  document:get(id .. "-after"):set_text(after)
+  value_line.set(document, id, key, yes_no(on))
 end
 
 -- Every species as a partner, when the packs have its rulesets (new_game_rules.all, published by
@@ -82,11 +72,11 @@ function toggle(document, which)
 end
 
 function start()
-  ui.send("new_game_rules", ruleset())
+  ui.send(commands.NewGameRules, ruleset())
 end
 
 function back()
-  ui.send("new_game_rules_back", true)
+  ui.send(commands.NewGameRulesBack, true)
 end
 
 local function prompts(document)

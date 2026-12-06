@@ -1,4 +1,4 @@
--- The title screen's slot list (docs/architecture/save-and-load.md, 3.4 and 3.5): the empty
+-- The title screen's slot list (apps/docs/architecture/save-and-load.md, 3.4 and 3.5): the empty
 -- slots for a new game, or the saves to continue. The game publishes the slots as settings
 -- (save.slots.mode, "new" or "continue"; save.slots, the count; save.slot.<n>.kind, number, state,
 -- nickname, species, species_key, map, map_key, mode, mode_key, randomizer (a randomized run's
@@ -21,7 +21,6 @@
 -- original shows a save's details only after its card is chosen.
 
 local PageSize = 6
-local page = 1
 local chosen = nil
 
 local Visible = 8
@@ -38,18 +37,7 @@ local function new_game()
   return ui.setting("save.slots.mode") == "new"
 end
 
-local function pages()
-  return math.max(1, math.ceil(count() / PageSize))
-end
-
--- The entry of a row of the current page, from 0, or nil when the row is empty.
-local function entry_of(row)
-  local entry = (page - 1) * PageSize + row - 1
-  if entry < count() then
-    return entry
-  end
-  return nil
-end
+local entries = paged_list.new(PageSize, count)
 
 local function field(entry, name)
   return ui.setting("save.slot." .. entry .. "." .. name) or ""
@@ -258,6 +246,33 @@ local function first_item()
   return 1
 end
 
+-- The detail lines of a row with a save: its partner, mode and place, or what the slot is.
+local function entry_lines(row)
+  local state = field(row.entry, "state")
+  if state == "empty" then
+    return { t("save.slots.empty"), "" }
+  elseif state ~= "saved" then
+    return { t("save.slots." .. state), "" }
+  end
+  local parts = {}
+  local place = { named(row.entry, "map"), played(row.entry), field(row.entry, "updated") }
+  for _, part in ipairs(place) do
+    if part ~= "" then
+      table.insert(parts, part)
+    end
+  end
+  local lines = { partner_of(row.entry), table.concat(parts, "  ") }
+  local variant = mode_name(row.entry)
+  if variant ~= "" then
+    lines[1] = lines[1] .. "  -  " .. variant
+  end
+  -- An old autosave's short row label ("CONTINUE OLD 1") is named in full here.
+  if row.kind == "autosave" then
+    lines[1] = t("save.slots.autosave", { number = row.number }) .. "  " .. lines[1]
+  end
+  return lines
+end
+
 -- The box below the rows: what the focused row holds.
 local function refresh_detail(document)
   local item = current_item(document)
@@ -269,29 +284,7 @@ local function refresh_detail(document)
   local row = item ~= nil and rows[item] or nil
   local lines = { "", "" }
   if row ~= nil and row.entry ~= nil then
-    local state = field(row.entry, "state")
-    if state == "saved" then
-      local place = { named(row.entry, "map"), played(row.entry), field(row.entry, "updated") }
-      local parts = {}
-      for _, part in ipairs(place) do
-        if part ~= "" then
-          table.insert(parts, part)
-        end
-      end
-      lines = { partner_of(row.entry), table.concat(parts, "  ") }
-      local variant = mode_name(row.entry)
-      if variant ~= "" then
-        lines[1] = lines[1] .. "  -  " .. variant
-      end
-      -- An old autosave's short row label ("CONTINUE OLD 1") is named in full here.
-      if row.kind == "autosave" then
-        lines[1] = t("save.slots.autosave", { number = row.number }) .. "  " .. lines[1]
-      end
-    elseif state == "empty" then
-      lines[1] = t("save.slots.empty")
-    else
-      lines[1] = t("save.slots." .. state)
-    end
+    lines = entry_lines(row)
   elseif row ~= nil then
     lines[1] = t(mode() == "new" and "save.slots.original.in_use" or "save.slots.empty")
   end
@@ -312,25 +305,16 @@ local function refresh(document)
     document:get(id):set_class("hidden", id ~= "title" and id ~= "back")
   end
   document:get("no-save"):set_text(t("save.slots.no_save"))
-  page = math.min(page, pages())
+  entries.page = math.min(entries.page, entries:pages())
   document
     :get("title")
     :set_text(t(new_game() and "save.slots.title_new" or "save.slots.title_continue"))
   document:get("full"):set_class("hidden", not (new_game() and count() == 0))
   document:get("no-save"):set_class("hidden", not new_game())
-  for row = 1, PageSize do
-    local entry = entry_of(row)
-    local button = document:get("slot-" .. row)
-    button:set_class("hidden", entry == nil)
-    if entry ~= nil then
-      button:set_text(label_of(entry))
-    end
-  end
-  local several = pages() > 1
-  document:get("previous"):set_class("hidden", not several)
-  document:get("next"):set_class("hidden", not several)
-  document:get("page"):set_class("hidden", not several)
-  document:get("page"):set_text(t("exploration.page", { page = page, pages = pages() }))
+  entries:draw_rows(document, "slot", function(button, entry)
+    button:set_text(label_of(entry))
+  end)
+  entries:draw_turns(document)
 end
 
 local function refresh_prompts(document)
@@ -342,7 +326,7 @@ end
 local function focus_first(document)
   local newest = newest_entry()
   if newest ~= nil then
-    page = (newest // PageSize) + 1
+    entries.page = (newest // PageSize) + 1
     refresh(document)
     document:get("slot-" .. ((newest % PageSize) + 1)):focus()
     return
@@ -355,7 +339,7 @@ local function focus_chosen(document)
     focus_item(document, chosen_item or first_item())
     return
   end
-  if chosen ~= nil and entry_of(chosen) ~= nil then
+  if chosen ~= nil and entries:item_of(chosen) ~= nil then
     document:get("slot-" .. chosen):focus()
   else
     focus_first(document)
@@ -367,25 +351,25 @@ function choose(_document, row)
     local item = rows[top + row]
     if item ~= nil and not dimmed(item) then
       chosen_item = top + row
-      ui.send("choose_slot", item.entry)
+      ui.send(commands.ChooseSlot, item.entry)
     end
     return
   end
-  local entry = entry_of(row)
+  local entry = entries:item_of(row)
   if entry ~= nil then
     chosen = row
-    ui.send("choose_slot", entry)
+    ui.send(commands.ChooseSlot, entry)
   end
 end
 
 function play_without_saving()
   chosen = nil
-  ui.send("play_without_saving", true)
+  ui.send(commands.PlayWithoutSaving, true)
 end
 
 -- The list starts over: the first page, no row chosen.
 local function start_over()
-  page = 1
+  entries.page = 1
   chosen = nil
   top = 0
   chosen_item = nil
@@ -393,11 +377,11 @@ end
 
 function back()
   start_over()
-  ui.send("slots_back", true)
+  ui.send(commands.SlotsBack, true)
 end
 
 function turn(document, step)
-  page = ((page - 1 + step) % pages()) + 1
+  entries:turn(step)
   refresh(document)
   document:get("slot-1"):focus()
 end
@@ -469,9 +453,9 @@ function on_action(document, action)
     focus_first(document)
     return true
   end
-  if (action == "left" or action == "right") and pages() > 1 then
-    turn(document, action == "left" and -1 or 1)
-    return true
+  local step = entries:turn_step(action)
+  if step ~= 0 then
+    turn(document, step)
   end
-  return false
+  return step ~= 0
 end
