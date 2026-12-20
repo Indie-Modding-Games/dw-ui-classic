@@ -80,6 +80,11 @@ The CI (`.github/workflows/ci.yml`) runs on every push and pull request:
 - **Skins**: `checks/skin_coverage.py`, `checks/skin_look.py` and their tests
   (`python3 -m unittest discover -s checks/tests`).
 - **Screens**: dw-engine's screen tests on this checkout (`checks/screen_tests.sh`): every screen against the UI
-  contract, the labels that must fit and the type scale, for every skin and language. They run dw-engine's test
-  programs from the release named in `engine.ref`, with that release's `game` pack and translations, and
-  `DWE_UI_PACKS` pointing here.
+  contract, the labels that must fit and the type scale, for every skin and language. The `engine` submodule pins
+  the dw-engine they run against; the job builds its test programs (`PRESET=ci packages/tooling/dev.sh build --target
+  dwe_ui_tests dwe_game_tests dwe_ui_contract_tests` in `engine/`) and runs them with `DWE_UI_PACKS` pointing at a
+  copy of `packs/`. Clone with `git submodule update --init engine` (not `--recursive`: dw-engine pins this
+  repository in turn) to run them locally.
+
+When dw-engine changes the UI contract, bump the `engine` submodule here and dw-engine's `packages/ui_classic` pin
+there.

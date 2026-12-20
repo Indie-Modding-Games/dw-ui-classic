@@ -58,37 +58,49 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 -B checks/skin_look.py
 
-  # dw-engine's screen tests on this checkout, with the test programs, game pack and translations
-  # of the release in engine.ref. On once dw-engine publishes the test programs with its releases
-  # (the repository variable SCREEN_TESTS set to on).
+  # dw-engine's screen tests on this checkout, built from the engine submodule (checks/screen_tests.sh).
   screens:
     name: screens
-    if: ${{ vars.SCREEN_TESTS == 'on' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 150
     env:
+      PRESET: ci
       GH_TOKEN: ${{ github.token }}
+      # The development image's name follows the engine's repository.
+      GITHUB_REPOSITORY: Indie-Modding-Games/dw-engine
     steps:
       - uses: actions/checkout@v4
-
-      - name: Engine release
-        run: echo "ENGINE_REF=$(head -1 engine.ref)" >> "$GITHUB_ENV"
-
-      - uses: actions/checkout@v4
         with:
-          repository: Indie-Modding-Games/dw-engine
-          ref: ${{ env.ENGINE_REF }}
-          path: engine
-          sparse-checkout: |
-            packages/content/packs
-            packages/testing
+          submodules: true
 
-      - name: Test programs
+      - name: Cache folders
         run: |
-          gh release download "$ENGINE_REF" -R Indie-Modding-Games/dw-engine \
-            -p 'dwe-screen-tests-linux-x86_64.tar.gz' -D "$RUNNER_TEMP"
-          mkdir -p runner
-          tar -xzf "$RUNNER_TEMP/dwe-screen-tests-linux-x86_64.tar.gz" -C runner
+          echo "DWE_CACHE_DIR=$RUNNER_TEMP/vcpkg-cache" >> "$GITHUB_ENV"
+          echo "DWE_CCACHE_DIR=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
+
+      - name: Development image
+        run: engine/packages/tooling/ci/image.sh dev
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-cache
+          key: vcpkg-${{ hashFiles('engine/vcpkg.json', 'engine/vendors/vcpkg-ports/**', 'engine/packages/tooling/triplets/**') }}
+          restore-keys: vcpkg-
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ github.sha }}
+          restore-keys: ccache-
+
+      - name: Build the test programs
+        working-directory: engine
+        run: |
+          packages/tooling/dev.sh configure \
+            -DVCPKG_TARGET_TRIPLET=x64-linux-libcxx-release \
+            -DVCPKG_HOST_TRIPLET=x64-linux-libcxx-release \
+            -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DDWE_UNITY=ON
+          packages/tooling/dev.sh build --target dwe_ui_tests dwe_game_tests dwe_ui_contract_tests
 
       - name: Screens
-        run: checks/screen_tests.sh runner engine
+        run: checks/screen_tests.sh
