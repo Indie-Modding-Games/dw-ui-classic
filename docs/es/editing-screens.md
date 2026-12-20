@@ -1,0 +1,87 @@
+# Editar pantallas
+
+La interfaz clásica es un paquete, `packs/ui_classic`. El juego lee sus archivos por id de asset (la ruta dentro del
+paquete sin la extensión), así que un archivo sigue funcionando donde sea que se monte el paquete, y un mod puede
+reemplazar cualquiera con un archivo del mismo id en su propio paquete.
+
+## Dónde está cada cosa
+
+```
+packs/ui_classic/
+  pack.yaml                    el paquete: id ui_classic, capa base, los esquemas de sus yaml
+  ui/addon.yaml                la interfaz por defecto: el rango de la API para el que está escrita (ui_api) y pantalla -> documento
+  ui/common/                   lo que comparten las pantallas: base.rcss, game_options.lua, screen_fit.lua...
+  ui/<pantalla>/document.rml   una pantalla, la misma en todos los aspectos
+  ui/<pantalla>/structure.rcss su comportamiento en todos los aspectos (una lista que da la vuelta), nunca su look
+  ui/<pantalla>/*.lua          su lógica
+  ui/skins/<aspecto>/skin.yaml un aspecto: qué hojas pone en cada pantalla, sus sprite sheets, document_classes
+  ui/skins/<aspecto>/theme.rcss su estilo común
+  ui/skins/<aspecto>/<pantalla>/style.rcss
+  ui/ui_skin.yaml              el aspecto por defecto y su respaldo
+  ui/ui_sounds.yaml            el sonido de cada acción de menú
+```
+
+El Lua de la API de la interfaz (`ui/api/`) y las fuentes (`ui/fonts/`) son del motor: se quedan en el paquete `game`
+de dw-engine. Los comandos, eventos y campos que una pantalla puede usar son el contrato de la interfaz de dw-engine
+(`packages/content/packs/ui/contract.yaml`); su referencia es `apps/docs/es/modding/ui-api.md` de dw-engine.
+
+Cada documento va en su propia carpeta, porque `menu.rml` y `menu.rcss` en una misma carpeta tendrían el mismo id.
+El estilo va en los aspectos, no en el documento: un documento solo enlaza `../common/base.rcss` y su
+`structure.rcss`.
+
+## Ver un cambio en el juego
+
+Un build de desarrollo de dw-engine monta la interfaz desde su submódulo, `packages/ui_classic/packs`. Para probar un
+checkout de este repositorio, apunta el juego a él:
+
+```sh
+DWE_UI_PACKS=$PWD/packs <dw-engine>/packages/tooling/dev.sh run -- --ui-demo --content <contenido extraído>
+```
+
+`DWE_UI_PACKS` nombra una carpeta de paquetes de interfaz; su `ui_classic` reemplaza al incluido. Un build de
+desarrollo recarga un `.rml`, `.rcss` o `.lua` en cuanto se guarda, y el log nombra el archivo y la línea de cada
+error. Un juego empaquetado solo lee paquetes cocinados: cocina este con el `dwx` de dw-engine en `ui_classic.pak`
+dentro de la carpeta `packs/` del juego.
+
+Cuando un cambio está listo, sube el submódulo en dw-engine (`git -C packages/ui_classic checkout <commit>` y haz
+commit del nuevo pin), para que el juego, sus paquetes y sus tests lo usen.
+
+## Cada pantalla en cada aspecto
+
+Una pantalla se ve igual en todos los aspectos salvo que cada aspecto le dé estilo, así que con el aspecto original o
+el pixel mostraría un panel que no le corresponde. Una pantalla nueva lleva una hoja en cada aspecto:
+
+1. En cada aspecto, `ui/skins/<aspecto>/<pantalla>/style.rcss`, listada en el `skin.yaml` de ese aspecto:
+   `screens: {<pantalla>: {styles: [<pantalla>/style]}}`. Copia las medidas, colores y marcos de una pantalla
+   parecida de ese aspecto.
+2. Corre `python3 checks/skin_coverage.py` (menos de un segundo).
+
+Los aspectos de `base_skins` (`checks/skin_coverage.yaml`, el moderno) no cuentan para los que los extienden: sus hojas
+son la capa sobre la que se construye cada look. El pixel puede tomar una hoja del original, que extiende, pero ningún
+aspecto la toma del moderno. La lista `inherit` de ese archivo guarda los pocos pares donde el look genérico es el
+correcto, cada uno con su razón; no es un lugar para deuda.
+
+`packages/tooling/skin_sheet.py` de dw-engine muestra una pantalla en todos los aspectos lado a lado, desde un build
+del juego.
+
+## La comprobación del look de los aspectos
+
+`python3 checks/skin_look.py` comprueba que las hojas de cada aspecto le den de verdad su look a cada elemento: para
+cada elemento de cada pantalla y cada aspecto salvo los base, cada regla genérica que pone un color, un relleno, un
+marco o una fuente tiene que estar sobrescrita por el aspecto con una regla igual o más específica. Un fallo nombra la
+hoja, el selector, los aspectos y algunos elementos. `checks/skin_look.yaml` lista las reglas genéricas que están bien
+en algunos aspectos (un icono, el mapa); las entradas con razón `baseline` son deuda vieja por reestilizar. `--all`
+imprime también los hallazgos listados.
+
+## Comprobaciones
+
+El CI (`.github/workflows/ci.yml`) corre en cada push y pull request:
+
+- **Lua**: `luacheck packs` (`.luacheckrc`, los mismos globales que el de dw-engine) y `stylua --check packs`
+  (`stylua.toml`). `checks/lua_tools.sh <carpeta>` instala las versiones fijadas.
+- **Aspectos**: `checks/skin_coverage.py`, `checks/skin_look.py` y sus tests
+  (`python3 -m unittest discover -s checks/tests`).
+- **Pantallas**: los tests de pantallas de dw-engine sobre este checkout (`checks/screen_tests.sh`): cada pantalla
+  contra el contrato de la interfaz, los textos que tienen que caber y la escala tipográfica, para cada aspecto e
+  idioma. Corren los programas de tests de dw-engine de la versión que nombra `engine.ref`, con el paquete `game` y las
+  traducciones de esa versión, y `DWE_UI_PACKS` apuntando aquí.

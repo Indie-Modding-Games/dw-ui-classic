@@ -1,0 +1,94 @@
+# The checks of the classic UI (docs/en/editing-screens.md#checks): its Lua, its skins and, with
+# dw-engine's test programs, its screens.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lua:
+    name: lua
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lua tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends lua5.4 lua-argparse lua-filesystem
+          checks/lua_tools.sh "$RUNNER_TEMP/lua-tools"
+          echo "$RUNNER_TEMP/lua-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Lint
+        run: luacheck packs
+
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: stylua --check packs
+
+  skins:
+    name: skins
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PyYAML
+        run: python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
+
+      - name: Tests of the checks
+        run: python3 -B -m unittest discover -s checks/tests
+
+      - name: Every screen in every skin
+        if: ${{ !cancelled() }}
+        run: python3 -B checks/skin_coverage.py
+
+      - name: The skins' look
+        if: ${{ !cancelled() }}
+        run: python3 -B checks/skin_look.py
+
+  # dw-engine's screen tests on this checkout, with the test programs, game pack and translations
+  # of the release in engine.ref. On once dw-engine publishes the test programs with its releases
+  # (the repository variable SCREEN_TESTS set to on).
+  screens:
+    name: screens
+    if: ${{ vars.SCREEN_TESTS == 'on' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Engine release
+        run: echo "ENGINE_REF=$(head -1 engine.ref)" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Indie-Modding-Games/dw-engine
+          ref: ${{ env.ENGINE_REF }}
+          path: engine
+          sparse-checkout: |
+            packages/content/packs
+            packages/testing
+
+      - name: Test programs
+        run: |
+          gh release download "$ENGINE_REF" -R Indie-Modding-Games/dw-engine \
+            -p 'dwe-screen-tests-linux-x86_64.tar.gz' -D "$RUNNER_TEMP"
+          mkdir -p runner
+          tar -xzf "$RUNNER_TEMP/dwe-screen-tests-linux-x86_64.tar.gz" -C runner
+
+      - name: Screens
+        run: checks/screen_tests.sh runner engine

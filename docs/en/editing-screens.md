@@ -1,0 +1,85 @@
+# Editing screens
+
+The classic UI is one pack, `packs/ui_classic`. The game reads its files by asset id (the path under the pack
+without the extension), so a file keeps working wherever the pack is mounted, and a mod can replace any of them with
+a file of the same id in its own pack.
+
+## Where things are
+
+```
+packs/ui_classic/
+  pack.yaml                    the pack: id ui_classic, layer base, the schemas of its yaml files
+  ui/addon.yaml                the default UI: the UI API range it is written for (ui_api) and screen -> document
+  ui/common/                   what every screen shares: base.rcss, game_options.lua, screen_fit.lua...
+  ui/<screen>/document.rml     a screen, the same in every skin
+  ui/<screen>/structure.rcss   its behaviour in every skin (a list that wraps around), never its look
+  ui/<screen>/*.lua            its logic
+  ui/skins/<skin>/skin.yaml    a skin: which sheets it puts on each screen, its sprite sheets, document_classes
+  ui/skins/<skin>/theme.rcss   its common style
+  ui/skins/<skin>/<screen>/style.rcss
+  ui/ui_skin.yaml              the default skin and its fallback
+  ui/ui_sounds.yaml            the sound of each menu prompt
+```
+
+The UI API's Lua (`ui/api/`) and the fonts (`ui/fonts/`) are the engine's: they stay in dw-engine's `game` pack.
+The commands, events and fields a screen may use are dw-engine's UI contract
+(`packages/content/packs/ui/contract.yaml`); its reference is dw-engine's `apps/docs/modding/ui-api.md`.
+
+Each document goes in its own folder, because `menu.rml` and `menu.rcss` in one folder would have the same id.
+Style goes in the skins, not in the document: a document only links `../common/base.rcss` and its
+`structure.rcss`.
+
+## Previewing a change in the game
+
+A development build of dw-engine mounts the UI from its submodule, `packages/ui_classic/packs`. To try a checkout of
+this repository instead, point the game at it:
+
+```sh
+DWE_UI_PACKS=$PWD/packs <dw-engine>/packages/tooling/dev.sh run -- --ui-demo --content <extracted content>
+```
+
+`DWE_UI_PACKS` names a folder of UI packs; its `ui_classic` replaces the built-in one. A development build reloads
+an `.rml`, `.rcss` or `.lua` as soon as it is saved, and the log names the file and line of any error. A packaged
+game only reads cooked packs: cook this one with dw-engine's `dwx` into `ui_classic.pak` in the game's `packs/`
+folder.
+
+When a change is ready, bump the submodule in dw-engine (`git -C packages/ui_classic checkout <commit>` and commit
+the new pin), so the game, its packages and its tests use it.
+
+## Every screen in every skin
+
+A screen looks the same in every skin unless each skin styles it, so under the original or the pixel skin it would
+show a panel that does not belong there. A new screen gets a sheet in every skin:
+
+1. In each skin, `ui/skins/<skin>/<screen>/style.rcss`, listed in that skin's `skin.yaml`:
+   `screens: {<screen>: {styles: [<screen>/style]}}`. Copy the measures, colours and frames of a similar screen of
+   that skin.
+2. Run `python3 checks/skin_coverage.py` (under a second).
+
+The skins named in `base_skins` (`checks/skin_coverage.yaml`, the modern one) do not count for the skins that extend
+them: their sheets are the layer every look builds on. The pixel skin may take a sheet from the original, which it
+extends, but no skin takes it from the modern one. The `inherit` list of that file holds the few pairs where the
+generic look is right, each with a reason; it is not a place for debt.
+
+dw-engine's `packages/tooling/skin_sheet.py` shows a screen in every skin side by side, from a game build.
+
+## The skin look check
+
+`python3 checks/skin_look.py` asks whether each skin's sheets really give every element its look: for every element
+of every screen and every skin but the base ones, each generic rule that sets a colour, a fill, a frame or a font
+must be overridden by the skin with a rule as specific or more. A failure names the sheet, the selector, the skins
+and some of the elements. `checks/skin_look.yaml` lists the generic rules that are right under some skins (an icon,
+the map); entries whose reason is `baseline` are old debt to restyle. `--all` prints the listed findings too.
+
+## Checks
+
+The CI (`.github/workflows/ci.yml`) runs on every push and pull request:
+
+- **Lua**: `luacheck packs` (`.luacheckrc`, the same globals as dw-engine's) and `stylua --check packs`
+  (`stylua.toml`). `checks/lua_tools.sh <folder>` installs the pinned versions.
+- **Skins**: `checks/skin_coverage.py`, `checks/skin_look.py` and their tests
+  (`python3 -m unittest discover -s checks/tests`).
+- **Screens**: dw-engine's screen tests on this checkout (`checks/screen_tests.sh`): every screen against the UI
+  contract, the labels that must fit and the type scale, for every skin and language. They run dw-engine's test
+  programs from the release named in `engine.ref`, with that release's `game` pack and translations, and
+  `DWE_UI_PACKS` pointing here.
