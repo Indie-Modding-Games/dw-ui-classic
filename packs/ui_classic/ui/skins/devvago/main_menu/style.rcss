@@ -252,7 +252,8 @@
 
 #battle-box {
 	left: 50%;
-	margin-left: -300dp;
+	top: 318dp;
+	margin-left: -345dp;
 }
 
 /* This skin's self-contained digital field background replaces the extracted TITLE2/TITLE256 art. */
@@ -270,40 +271,15 @@
 	display: none;
 }
 
-#press-start {
-	background-color: #061321;
-	decorator: image(/ui/skins/devvago/assets/main_menu_background fill);
-}
-
-#scrim.wide.boot #picture {
-	display: none;
-}
-
-/* Brand composition: the hero artwork is a framed title panel beside the menu, never behind its labels. */
-#scrim #picture {
-	display: block;
-	position: absolute;
-	left: auto;
-	right: 32dp;
-	top: 50%;
-	width: 640dp;
-	height: 426dp;
-	margin-top: -213dp;
-	box-sizing: border-box;
-	border: 2dp #72c7ff;
-	background-color: #071a2d;
-	decorator: image(/ui/skins/devvago/assets/hero_title fill);
-}
-
 #panel.title-original {
 	position: absolute;
-	left: 32dp;
+	left: 50%;
 	right: auto;
-	top: 50%;
+	top: 306dp;
 	width: 520dp;
 	min-width: 0dp;
-	margin: -145dp 0 0 0;
-	padding: 18dp;
+	margin: 0 0 0 -260dp;
+	padding: 14dp 18dp;
 	box-sizing: border-box;
 	border: 2dp #72c7ff;
 	border-radius: 0;
@@ -318,13 +294,13 @@
 #panel.title-original button {
 	width: 100%;
 	box-sizing: border-box;
-	height: 46dp;
-	margin: 4dp 0;
+	height: 44dp;
+	margin: 3dp 0;
 	padding: 0 12dp;
 	border: 1dp #345875;
 	border-radius: 0;
 	font-family: "Pixel Body"; font-size: 30dp;
-	line-height: 44dp;
+	line-height: 42dp;
 	text-align: left;
 	color: #d8f1ff;
 	background-color: #0a2035;
@@ -361,15 +337,69 @@
 	color: #718595;
 }
 
+/* The menu and its boxes: the same view out of focus, with the logo over the menu. */
+#scrim.scene-dawn {
+	decorator: image(/ui/main_menu/scenery/dawn_menu.png cover center center);
+}
+
+#scrim.scene-day {
+	decorator: image(/ui/main_menu/scenery/day_menu.png cover center center);
+}
+
+#scrim.scene-sunset {
+	decorator: image(/ui/main_menu/scenery/sunset_menu.png cover center center);
+}
+
+#scrim.scene-night {
+	decorator: image(/ui/main_menu/scenery/night_menu.png cover center center);
+}
+
+#scrim #picture {
+	display: block;
+	position: absolute;
+	left: 50%;
+	right: auto;
+	top: 44dp;
+	width: 520dp;
+	height: 248dp;
+	margin: 0 0 0 -260dp;
+	border: 0;
+	background-color: transparent;
+	decorator: image(/ui/main_menu/scenery/logo.png contain center center);
+}
+
+#scrim.boot #picture,
+#scrim.language #picture,
+#scrim.options #picture {
+	display: none;
+}
+
+/* The screen before the menu: the island with the logo, by the hour of the day (main_menu/scenery.lua). */
+#scrim.boot.scene-dawn {
+	decorator: image(/ui/main_menu/scenery/dawn.png cover center center);
+}
+
+#scrim.boot.scene-day {
+	decorator: image(/ui/main_menu/scenery/day.png cover center center);
+}
+
+#scrim.boot.scene-sunset {
+	decorator: image(/ui/main_menu/scenery/sunset.png cover center center);
+}
+
+#scrim.boot.scene-night {
+	decorator: image(/ui/main_menu/scenery/night.png cover center center);
+}
+
 #scrim.boot #press-start {
-	background-color: #061321;
-	decorator: image(/ui/skins/devvago/assets/hero_title contain center center);
+	background-color: transparent;
+	decorator: none;
 }
 
 #scrim.boot #press-start-text {
 	left: 50%;
 	top: auto;
-	bottom: 42dp;
+	bottom: 12dp;
 	width: 360dp;
 	height: 54dp;
 	margin: 0 0 0 -180dp;
@@ -383,25 +413,6 @@
 	color: #ffe64a;
 }
 
-@media (max-width: 1050dp) {
-	#scrim #picture {
-		left: 50%;
-		width: 480dp;
-		height: 320dp;
-		margin-left: -240dp;
-		margin-top: 0;
-		top: 24dp;
-	}
-	#panel.title-original {
-		left: 50%;
-		right: auto;
-		width: 480dp;
-		margin: 0 0 0 -240dp;
-		top: 360dp;
-	}
-}
-
-/* Language selection sits beside the hero panel instead of obscuring the brand artwork. */
 #language-box {
 	left: 50%;
 	right: auto;
@@ -498,21 +509,6 @@
 	color: #071321;
 }
 
-/* When the language picker is open, soften the hero into a centered backdrop behind the card. */
-#scrim.language #picture {
-	left: 50%;
-	right: auto;
-	top: 50%;
-	width: 1080dp;
-	height: 720dp;
-	margin: -360dp 0 0 -540dp;
-	border: 0;
-	background-color: transparent;
-	decorator: image(/ui/skins/devvago/assets/hero_title contain center center);
-	image-color: #a4c0d8;
-	opacity: 0.28;
-}
-
 #scrim.language #language-box {
 	left: 50%;
 	right: auto;
@@ -530,12 +526,6 @@
 	#scrim.language #language-box {
 		width: 480dp;
 		margin-left: -240dp;
-	}
-	#scrim.language #picture {
-		width: 840dp;
-		height: 560dp;
-		margin: -280dp 0 0 -420dp;
-		opacity: 0.22;
 	}
 }
 

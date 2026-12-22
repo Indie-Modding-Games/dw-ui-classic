@@ -156,6 +156,6 @@ files["packs/*/ui/collections/*.lua"] = {
 }
 
 files["packs/*/ui/main_menu/*.lua"] = {
-  globals = { "main_menu_language", "main_menu_press" },
+  globals = { "main_menu_language", "main_menu_press", "main_menu_scenery" },
 }
 

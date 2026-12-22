@@ -1,30 +1,80 @@
 /* The title in the new look (concept area A, main_menu: 001-007): the boot screen, the menu box, the language box
    and the battle mode question. The backdrop and the logo are title/style.rcss. */
 
-/* The screen before the menu (002-003): dark, the logo large at the top, the green «PULSA» line with its key. */
+/* The menu and its boxes: the same view out of focus, with the logo over the menu. */
+#scrim.scene-dawn {
+	decorator: image(/ui/main_menu/scenery/dawn_menu.png cover center center);
+}
+
+#scrim.scene-day {
+	decorator: image(/ui/main_menu/scenery/day_menu.png cover center center);
+}
+
+#scrim.scene-sunset {
+	decorator: image(/ui/main_menu/scenery/sunset_menu.png cover center center);
+}
+
+#scrim.scene-night {
+	decorator: image(/ui/main_menu/scenery/night_menu.png cover center center);
+}
+
+#scrim #picture {
+	display: block;
+	left: 50%;
+	right: auto;
+	top: 44dp;
+	width: 520dp;
+	height: 248dp;
+	margin: 0 0 0 -260dp;
+	border: 0;
+	background-color: transparent;
+	decorator: image(/ui/main_menu/scenery/logo.png contain center center);
+}
+
+#scrim.boot #picture,
+#scrim.language #picture,
+#scrim.options #picture {
+	display: none;
+}
+
+/* The screen before the menu: the island with the logo, by the hour of the day (main_menu/scenery.lua), and the
+   «PULSA» line on the water under it. */
+#scrim.boot.scene-dawn {
+	decorator: image(/ui/main_menu/scenery/dawn.png cover center center);
+}
+
+#scrim.boot.scene-day {
+	decorator: image(/ui/main_menu/scenery/day.png cover center center);
+}
+
+#scrim.boot.scene-sunset {
+	decorator: image(/ui/main_menu/scenery/sunset.png cover center center);
+}
+
+#scrim.boot.scene-night {
+	decorator: image(/ui/main_menu/scenery/night.png cover center center);
+}
+
 #scrim.boot {
-	decorator: image(/ui/skins/pixel/assets/boot.png cover center center);
 	padding: 0;
 }
 
-#press-start {
-	box-sizing: border-box;
-	padding: 70dp 32% 459dp 32%;
-	background-color: transparent;
-	decorator: image(/ui/skins/pixel/assets/hero_title.png contain center center) content-box;
-}
-
+#press-start,
 #press-start:focus {
-	decorator: image(/ui/skins/pixel/assets/hero_title.png contain center center) content-box;
+	background-color: transparent;
+	decorator: none;
 }
 
 #press-start-text {
-	color: #3cf060;
+	top: auto;
+	bottom: 14dp;
+	color: #fff27a;
+	font-effect: outline(2dp #061230);
 	letter-spacing: 6dp;
 }
 
 #press-start-text .key {
-	color: #3cf060;
+	color: #fff27a;
 }
 
 /* The menu box (004-005): the window with its brackets, capitals 6dp apart, the ▶ in its left padding. */
@@ -36,7 +86,14 @@
 }
 
 #panel {
+	top: 318dp;
+	margin-left: -300dp;
 	padding: 11dp 30dp 11dp 40dp;
+}
+
+#battle-box {
+	top: 318dp;
+	margin-left: -345dp;
 }
 
 #panel button,
@@ -102,7 +159,6 @@ button.dimmed:focus {
 #language-box.compact .language-row { margin: 0 18dp 0 -8dp; padding: 3dp 12dp; font-size: 1em; }
 #language-box.compact .flag { width: 54dp; height: 36dp; margin-right: 30dp; }
 
-/* The box 48dp higher, so the title logo is either whole below it or hidden (P-14). */
 #language-box { margin-top: -48dp; }
 
 /* More than eleven languages (two columns, structure.rcss): the box, rows and flags of this look rather than the

@@ -7,6 +7,7 @@
 	<script src="../common/touch_input.lua"></script>
 	<script src="language.lua"></script>
 	<script src="press.lua"></script>
+	<script src="scenery.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <body>
