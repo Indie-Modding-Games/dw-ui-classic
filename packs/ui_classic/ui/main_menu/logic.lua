@@ -142,6 +142,7 @@ local function lay_out(document)
   show("battle-box", shown == "battle")
   document:get("scrim"):set_class("boot", shown == "boot")
   document:get("scrim"):set_class("language", shown == "language")
+  document:get("scrim"):set_class("options", shown == "options")
   title_picture.apply(document, PictureBoxes)
   document:get("press-start-text"):set_class("blink-off", false)
   refresh(document)
@@ -324,6 +325,7 @@ function on_show(document)
   -- The game forgets the screen whenever it shows or hides the title (TitleScreen::showMenu).
   landing = false
   title_picture.apply(document, PictureBoxes)
+  main_menu_scenery.apply(document)
   refresh_prompts(document)
   was_original = original()
   local boot = ui.setting("title.boot") == true
@@ -355,6 +357,7 @@ end
 
 function on_setting(document, _name)
   title_picture.apply(document, PictureBoxes)
+  main_menu_scenery.apply(document)
   refresh(document)
 end
 

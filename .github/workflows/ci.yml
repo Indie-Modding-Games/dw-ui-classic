@@ -100,7 +100,7 @@ jobs:
             -DVCPKG_TARGET_TRIPLET=x64-linux-libcxx-release \
             -DVCPKG_HOST_TRIPLET=x64-linux-libcxx-release \
             -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DDWE_UNITY=ON
-          packages/tooling/dev.sh build --target dwe_ui_tests dwe_game_tests dwe_ui_contract_tests
+          packages/tooling/dev.sh build --target dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests
 
       - name: Screens
         run: checks/screen_tests.sh
