@@ -1,0 +1,52 @@
+/* The duel's cards: a face with its picture under the frame, or a back. A card is ten of its em wide, so whoever holds
+   it sets its size with the font's. */
+
+.card { position: absolute; width: 10em; height: 13.6em; }
+.card.none { display: none; }
+.card > div { position: absolute; }
+.card .glow, .back .glow { display: none; position: absolute; left: -22dp; right: -22dp; top: -22dp; bottom: -22dp; }
+.card:not(.none) .glow { display: block; decorator: ninepatch(cd-glow-shadow, cd-glow-shadow-inner, 1); }
+.card.playable:not(.none) .glow, .back.playable .glow { display: block; decorator: ninepatch(cd-glow-play, cd-glow-play-inner, 1); }
+.card.focused:not(.none) .glow, .card.striking:not(.none) .glow, .back.focused .glow { display: block; decorator: ninepatch(cd-glow-chosen, cd-glow-chosen-inner, 1); }
+.card .art { left: 0.2em; right: 0.2em; top: 0.2em; bottom: 0.2em; background-color: #0b0c11; }
+.card .blank { left: 0; right: 0; top: 0; bottom: 0; }
+.card .frame { left: 0; right: 0; top: 0; bottom: 0; decorator: image(cd-frame-other); }
+.spec-0 .frame { decorator: image(cd-frame-0); }
+.spec-1 .frame { decorator: image(cd-frame-1); }
+.spec-2 .frame { decorator: image(cd-frame-2); }
+.spec-3 .frame { decorator: image(cd-frame-3); }
+.spec-4 .frame { decorator: image(cd-frame-4); }
+.dim .art, .dim .frame { image-color: #a6a6a6; }
+
+.card .blank { padding-top: 2.6em; color: #ffffff80; font-size: 2em; font-weight: bold; text-align: center; }
+.card .card-name { left: 1.35em; top: 0.5em; height: 2.8em; width: 11.8em; font-size: 0.62em; font-weight: bold; line-height: 2.6em; white-space: nowrap; overflow: hidden; }
+.card .card-name.tight { font-size: 0.5em; left: 1.65em; top: 0.5em; line-height: 3.2em; height: 3.4em; width: 14.6em; }
+.card .card-name.long { font-size: 0.44em; left: 1.9em; top: 0.7em; width: 16.6em; height: 3.4em; line-height: 1.6em; white-space: pre; }
+.card .card-level { right: 1.3em; top: 0.5em; font-size: 0.62em; font-weight: bold; line-height: 2.6em; }
+.card .values { left: 0.3em; bottom: 0.46em; width: 4.9em; height: 1.2em; }
+.value { display: inline-block; width: 2.9em; font-size: 0.56em; font-weight: bold; line-height: 2em; text-align: center; white-space: nowrap; }
+.card .plate { right: 0.85em; bottom: 0.4em; width: 3.7em; height: 1.9em; color: #17130a; text-align: right; white-space: nowrap; }
+.plate .word { color: #6b6350; font-size: 0.5em; line-height: 1.9em; }
+.plate .hp { margin-left: 0.2em; font-size: 1.02em; font-weight: bold; line-height: 1.86em; }
+.card .kind { display: none; right: 0.4em; bottom: 0.55em; width: 6.9em; color: #17130a; font-size: 0.62em; font-weight: bold; line-height: 2.7em; text-align: center; white-space: nowrap; }
+.kind-option .kind, .kind-evolve .kind { display: block; }
+.kind-option .plate, .kind-evolve .plate, .kind-option .values, .kind-evolve .values { display: none; }
+
+.back { position: absolute; width: 10em; height: 13.6em; }
+.face-down { position: absolute; left: 0; right: 0; top: 0; bottom: 0; decorator: image(cd-back-book); }
+.back-book .face-down { decorator: image(cd-back-book); }
+.back-snowflake .face-down { decorator: image(cd-back-snowflake); }
+.back-flame .face-down { decorator: image(cd-back-flame); }
+.back-leaf .face-down { decorator: image(cd-back-leaf); }
+.back-moon .face-down { decorator: image(cd-back-moon); }
+.back-gear .face-down { decorator: image(cd-back-gear); }
+.back-sun .face-down { decorator: image(cd-back-sun); }
+.back-infinity .face-down { decorator: image(cd-back-infinity); }
+.portrait.back-book { decorator: image(cd-badge-book); }
+.portrait.back-snowflake { decorator: image(cd-badge-snowflake); }
+.portrait.back-flame { decorator: image(cd-badge-flame); }
+.portrait.back-leaf { decorator: image(cd-badge-leaf); }
+.portrait.back-moon { decorator: image(cd-badge-moon); }
+.portrait.back-gear { decorator: image(cd-badge-gear); }
+.portrait.back-sun { decorator: image(cd-badge-sun); }
+.portrait.back-infinity { decorator: image(cd-badge-infinity); }

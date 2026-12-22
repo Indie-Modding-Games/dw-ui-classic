@@ -29,6 +29,9 @@ Cada documento va en su propia carpeta, porque `menu.rml` y `menu.rcss` en una m
 El estilo va en los aspectos, no en el documento: un documento solo enlaza `../common/base.rcss` y su
 `structure.rcss`.
 
+`tools/art/make_card_table.py` dibuja los sprites del duelo de cartas de cada aspecto (`card_duel/art.png`) y escribe
+sus líneas para `skin.yaml`; necesita Pillow y Chrome o Chromium.
+
 ## Ver un cambio en el juego
 
 Un build de desarrollo de dw-engine monta la interfaz desde su submódulo, `packages/ui_classic/packs`. Para probar un
@@ -72,8 +75,13 @@ El aspecto original muestra las imágenes pequeñas del disco del jugador. Los d
 píxeles reales por lado, contorno oscuro, tres o cuatro tonos y la luz desde arriba a la izquierda; revisa cada uno
 nuevo al tamaño que tiene en la pantalla, no solo ampliado.
 
-Los sprites del disco que nombra una hoja (`image(stat-hp)`) se cambian en cambio en el `skin.yaml` del aspecto: un
-sprite con el mismo nombre en `devvago` o `pixel` (sus hojas `disc-glyphs` y `disc-marks`) gana al del aspecto original.
+Un aspecto dice qué dibujos muestra cada pantalla con la opción de disposición `icons` de su `skin.yaml`: suaves (sin la
+opción), pixel art (`pixel`) o las imágenes del disco (`original`). Los scripts nunca preguntan qué aspecto está puesto.
+Una pantalla nueva que use `disc_art` necesita su línea en los aspectos original y pixel.
+
+Los sprites del disco que nombra una hoja (`image(stat-hp)`) se cambian en cambio en el `skin.yaml` del aspecto: pon
+los dibujos en una hoja de sprites con el nombre de la que sustituyen (`ow-need`). Sustituye entera a la del aspecto
+base, así que repite lo que conserva; un sprite repetido en una hoja con otro nombre también vale, pero deja un aviso.
 
 El aspecto pixel tiene su propio pixel art de cada icono, en `ui/skins/pixel/assets` (`icons`, `items`, `glyphs`,
 `marks`, `pictures`): un píxel real por píxel dibujado, tres por cada píxel de la imagen del disco, sin bordes

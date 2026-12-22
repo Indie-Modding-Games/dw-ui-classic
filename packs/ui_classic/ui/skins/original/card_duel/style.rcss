@@ -1,0 +1,69 @@
+/* The card duel in the original look: the table's art as square pixel art, each panel as the original's grey window, the
+   titles in the heading yellow and the focus as the selector's outline (#A0A000). */
+
+#scrim { color: #d0d0d0; font-size: 22dp; }
+.panel { border: 3dp #5a6a78; border-radius: 0; background-color: #1d262ef5; }
+.tag, .who, .stage-name, .next-line, .note, #hint, .prompts, .mark, .fact { border-radius: 0; background-color: #0e1318e0; }
+.answer, .entry { border: 3dp #3a4652; border-radius: 0; background-color: #1d262e; font-size: 22dp; }
+.answer.focused, .entry.focused { border-color: #a0a000; background-color: #1d262e; color: #fff371; }
+.life-left, .life-lost { border-radius: 0; }
+.tag, .cross, .stage-name, .fact-label, #deck-count, #end-hint, #next.off #next-text { color: #d0d0d0; }
+.count, .deck-name, .empty { color: #ffffff; }
+.attack .cross { left: 10dp; width: 180dp; border-radius: 0; background-color: #0e1318f0; }
+.support .tag { background-color: #0e1318f0; }
+.first { border-radius: 0; }
+.life { border: 2dp #0e1318f0; border-radius: 0; background-color: #3a4652; }
+.info-attack { border-bottom: 1dp #3a4652; }
+#shade { background-color: #0e1318c0; }
+#table .key { border: 0; border-radius: 0; background-color: #d0d0d0; color: #0e1318; line-height: 20dp; }
+#band { border-color: #a0a000; background-color: #0e1318f0; }
+.name, #info-name, #menu-title, #deck-title, #band-title, #end-title, #band-text, #info-support { color: #fff371; }
+#info-text { font-size: 22dp; line-height: 26dp; }
+.points .word, .stage.current .stage-name { color: #fff371; }
+
+/* Letters: the original's font only grows by whole steps of its 11 pixels, so at 1080 lines whatever is under 22dp
+   would shrink to a third of its box. Those texts, and the printed cards, take the small pixel font instead. */
+#band-title { font-size: 55dp; font-weight: normal; }
+#end-title { font-size: 44dp; font-weight: normal; }
+#info-name { font-size: 33dp; font-weight: normal; }
+.name, .answer, .entry, #next-text, #menu-title, #deck-title, #ask-text, #band-text, .attack-value, .fact-value, .points .number { font-size: 22dp; font-weight: normal; }
+.damage { width: 164dp; margin-left: 48dp; background-color: #7a1008e6; font-size: 55dp; line-height: 66dp; font-weight: normal; }
+.card { font-family: "Pixel Small"; }
+#scrim .deck-name,
+#scrim .hint-row,
+#scrim .note,
+#scrim #hint-title,
+#scrim .empty,
+#scrim .count,
+#scrim #next-hint,
+#scrim #info-kind,
+#scrim .prompts,
+#scrim #deck-count,
+#scrim .tag,
+#scrim .key,
+#scrim .first,
+#scrim .mark,
+#scrim .cross,
+#scrim .points .word,
+#scrim .stage-name,
+#scrim .fact-label,
+#scrim #end-hint,
+#scrim #info-support,
+#scrim .attack-name { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+
+/* A long stage name shows only while its stage is on: two of them do not fit side by side in these letters. */
+#scrim .stage:not(.current) .stage-name.long { display: none; }
+
+/* This font takes no outline: the empty ring's words go on a dark ground. */
+.empty { background-color: #0e131880; }
+
+/* The longest answers of the languages need larger boxes in these letters. */
+#ask { left: 340dp; width: 600dp; }
+#ask-text { width: 548dp; }
+.answer { width: 264dp; }
+
+/* The creatures on the field, whose numbers must read at 1280x720: whole steps of the pixel letters. */
+#scrim .fighter .values { margin-left: 3.6dp; }
+#scrim .fighter .value { width: 24.2dp; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 18dp; }
+#scrim .fighter .value.wide { font-size: 11dp; }
+#scrim .fighter .hp { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 31dp; }

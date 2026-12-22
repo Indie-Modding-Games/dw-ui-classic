@@ -91,6 +91,10 @@ screens:
     styles: [online_profile/style]
   online_room:
     styles: [online_room/style]
+  card_duel_hub:
+    styles: [card_duel_hub/style]
+  card_duel:
+    styles: [card_duel/style]
   online_rooms:
     styles: [online_rooms/style]
   coop_hud:
@@ -169,12 +173,92 @@ layout:
   # partner's care numbers keep their percent signs the enemies' bars their 55 pixels
   # and the end boxes their skip prompt over the corner; the opening's choices keep the outline round the words; the
   # slot list keeps a row per slot. Its own fonts leave out the original's font choice.
-  hud: {bubbles: capsule}
-  pause_menu: {vitals: box, font: own}
-  partner_menu: {values: plain}
+  hud: {bubbles: capsule, icons: pixel}
+  pause_menu: {vitals: box, font: own, icons: pixel}
+  partner_menu: {values: plain, icons: pixel}
   battle: {hp_bar: long, end_skip: corner}
   story_textbox: {choice_bar: text}
+  bird_transport: {icons: pixel}
+  card_shop: {icons: pixel}
+  care_achievements: {icons: pixel}
+  collections: {icons: pixel}
+  coop_trade: {icons: pixel}
+  curling_hud: {icons: pixel}
+  discard_menu: {icons: pixel}
+  egg_box: {icons: pixel}
+  gym_slots: {icons: pixel}
+  item_keeper: {icons: pixel}
+  jukebox: {icons: pixel}
+  lives_box: {icons: pixel}
+  merit_shop: {icons: pixel}
+  money_box: {icons: pixel}
+  shop_haggle: {icons: pixel}
+  shop_job_rules: {icons: pixel}
+  trade_menu: {icons: pixel}
 sprite_sheets:
+  # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
+  # same layout.
+  - name: card-duel-art
+    image: ui/skins/pixel/card_duel/art
+    dp_per_pixel: 0.6666666666666666
+    downscale: smooth
+    sprites:
+      cd-frame-0: [12, 12, 330, 450]
+      cd-frame-1: [354, 12, 330, 450]
+      cd-frame-2: [696, 12, 330, 450]
+      cd-frame-3: [1038, 12, 330, 450]
+      cd-frame-4: [1380, 12, 330, 450]
+      cd-frame-other: [12, 474, 330, 450]
+      cd-back-book: [354, 474, 201, 273]
+      cd-back-snowflake: [567, 474, 201, 273]
+      cd-back-flame: [780, 474, 201, 273]
+      cd-back-leaf: [993, 474, 201, 273]
+      cd-back-moon: [1206, 474, 201, 273]
+      cd-back-gear: [1419, 474, 201, 273]
+      cd-back-sun: [1632, 474, 201, 273]
+      cd-back-infinity: [12, 936, 201, 273]
+      cd-badge-book: [225, 936, 144, 144]
+      cd-badge-snowflake: [381, 936, 144, 144]
+      cd-badge-flame: [537, 936, 144, 144]
+      cd-badge-leaf: [693, 936, 144, 144]
+      cd-badge-moon: [849, 936, 144, 144]
+      cd-badge-gear: [1005, 936, 144, 144]
+      cd-badge-sun: [1161, 936, 144, 144]
+      cd-badge-infinity: [1317, 936, 144, 144]
+      cd-slot: [1473, 936, 246, 336]
+      cd-back-edge: [1731, 936, 201, 273]
+      cd-halo-you: [12, 1284, 381, 381]
+      cd-halo-rival: [405, 1284, 381, 381]
+      cd-ring: [798, 1284, 171, 171]
+      cd-points: [981, 1284, 105, 72]
+      cd-gem-you: [1098, 1284, 60, 60]
+      cd-gem-rival: [1170, 1284, 60, 60]
+      cd-gem-none: [1242, 1284, 60, 60]
+      cd-pill-0: [1314, 1284, 336, 99]
+      cd-pill-1: [1662, 1284, 336, 99]
+      cd-pill-2: [12, 1677, 336, 99]
+      cd-pill-on-0: [360, 1677, 336, 99]
+      cd-pill-on-1: [708, 1677, 336, 99]
+      cd-pill-on-2: [1056, 1677, 336, 99]
+      cd-sign-0: [1404, 1677, 51, 51]
+      cd-sign-1: [1467, 1677, 51, 51]
+      cd-sign-2: [1530, 1677, 51, 51]
+      cd-phase-prepare: [1593, 1677, 129, 129]
+      cd-phase-evolve: [1734, 1677, 129, 129]
+      cd-phase-battle: [1875, 1677, 129, 129]
+      cd-phase-on-prepare: [12, 1818, 129, 129]
+      cd-phase-on-evolve: [153, 1818, 129, 129]
+      cd-phase-on-battle: [294, 1818, 129, 129]
+      cd-phase-done: [435, 1818, 129, 129]
+      cd-button: [576, 1818, 378, 126]
+      cd-button-lit: [966, 1818, 378, 126]
+      cd-button-off: [1356, 1818, 378, 126]
+      cd-glow-play: [1746, 1818, 126, 126]
+      cd-glow-play-inner: [1803, 1875, 12, 12]
+      cd-glow-chosen: [1884, 1818, 126, 126]
+      cd-glow-chosen-inner: [1941, 1875, 12, 12]
+      cd-glow-shadow: [12, 1959, 126, 126]
+      cd-glow-shadow-inner: [69, 2016, 12, 12]
   # Frames, cursor, key caps, tabs and bar fills of the design system, 2 pixels per dp (made from the
   # concept's theme.css values; see the skin's page in apps/docs/architecture/ui.md).
   - name: nb-frames
@@ -268,11 +352,6 @@ sprite_sheets:
       nb-gauge-toilet: [96, 192, 32, 32]
       nb-gauge-tired: [128, 192, 32, 32]
       nb-danger-devil: [160, 192, 32, 32]
-      online-egg: [4, 0, 40, 48]
-      online-crown: [48, 3, 48, 42]
-      online-swords: [96, 1, 48, 46]
-      online-dumbbell: [144, 2, 48, 44]
-      online-tree: [192, 1, 48, 46]
       online-avatar: [241, 0, 46, 48]
       online-search: [288, 0, 48, 48]
       online-info: [336, 0, 48, 48]
@@ -293,8 +372,6 @@ sprite_sheets:
       touch-fish: [288, 96, 48, 48]
       touch-map: [336, 96, 48, 48]
       touch-talk: [0, 144, 48, 48]
-      mark-up: [192, 192, 24, 24]
-      mark-down: [216, 192, 24, 24]
       px-medal: [57, 144, 30, 48]
       px-medal-locked: [105, 144, 30, 48]
       px-heart-48: [0, 256, 48, 48]
@@ -303,6 +380,23 @@ sprite_sheets:
       px-heart-36-empty: [132, 256, 36, 36]
       px-heart-24: [168, 256, 24, 24]
       px-heart-24-empty: [192, 256, 24, 24]
+  - name: online-icons
+    image: ui/skins/pixel/assets/icons
+    palette: 0
+    dp_per_pixel: 1
+    sprites:
+      online-egg: [4, 0, 40, 48]
+      online-crown: [48, 3, 48, 42]
+      online-swords: [96, 1, 48, 46]
+      online-dumbbell: [144, 2, 48, 44]
+      online-tree: [192, 1, 48, 46]
+  - name: marks
+    image: ui/skins/pixel/assets/icons
+    palette: 0
+    dp_per_pixel: 1
+    sprites:
+      mark-up: [192, 192, 24, 24]
+      mark-down: [216, 192, 24, 24]
   # The online rooms' art, from the UI concept.
   - name: nb-online
     image: ui/skins/pixel/assets/online_art
@@ -312,7 +406,7 @@ sprite_sheets:
       nb-on-island: [119, 0, 258, 84]
       nb-on-forest: [377, 0, 196, 160]
   # The pictograms of the disc's SYSTEM_W and BI_IN pages, redrawn: conditions, faces, techniques, stats.
-  - name: disc-glyphs
+  - name: status-types-conditions
     image: ui/skins/pixel/assets/glyphs
     palette: 0
     original_size: [576, 153]
@@ -325,68 +419,172 @@ sprite_sheets:
       status-condition-hungry: [480, 0, 36, 36]
       status-condition-sleepy: [516, 0, 36, 36]
       status-condition-toilet: [0, 48, 36, 36]
+  - name: status-condition-mood
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       status-condition-sick: [36, 48, 36, 36]
       status-condition-sulking: [72, 48, 36, 36]
+  - name: status-condition-fatigue
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       status-condition-tired: [108, 48, 36, 36]
+  - name: status-lives
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       status-life-full: [396, 84, 36, 33]
       status-life-outline: [432, 84, 36, 33]
+  - name: status-meter-icons
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       status-happy: [468, 84, 33, 33]
       status-sad: [501, 84, 33, 33]
       status-virus: [426, 120, 27, 33]
+  - name: ow-face
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       face-happy: [468, 84, 33, 33]
       face-sad: [501, 84, 33, 33]
       face-happy-liked: [534, 84, 33, 33]
       face-happy-disliked: [0, 120, 33, 33]
       face-sad-liked: [33, 120, 33, 33]
       face-sad-disliked: [66, 120, 33, 33]
+  - name: ow-discipline
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       discipline-high: [99, 120, 33, 33]
       discipline-low: [132, 120, 33, 33]
+  - name: tech-grid-glyphs-0
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       tech-glyph-0-0: [144, 48, 36, 36]
       tech-glyph-0-1: [180, 48, 36, 36]
       tech-glyph-1-0: [216, 48, 36, 36]
       tech-glyph-1-1: [252, 48, 36, 36]
+      tech-glyph-6-0: [0, 48, 36, 36]
+      tech-glyph-6-1: [0, 84, 36, 36]
+  - name: tech-grid-glyphs-1
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       tech-glyph-2-0: [288, 48, 36, 36]
       tech-glyph-2-1: [324, 48, 36, 36]
       tech-glyph-3-0: [360, 48, 36, 36]
       tech-glyph-3-1: [396, 48, 36, 36]
       tech-glyph-4-0: [432, 48, 36, 36]
       tech-glyph-4-1: [468, 48, 36, 36]
+  - name: tech-grid-glyphs-2
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       tech-glyph-5-0: [504, 48, 36, 36]
       tech-glyph-5-1: [540, 48, 36, 36]
-      tech-glyph-6-0: [0, 48, 36, 36]
-      tech-glyph-6-1: [0, 84, 36, 36]
+  - name: tech-effects
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       tech-poison: [36, 84, 36, 36]
       tech-confusion: [72, 84, 36, 36]
       tech-stun: [108, 84, 36, 36]
       tech-flatten: [144, 84, 36, 36]
+  - name: ow-stat
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       stat-hp: [165, 120, 33, 33]
       stat-mp: [198, 120, 33, 33]
       stat-off: [231, 120, 33, 33]
       stat-def: [264, 120, 33, 33]
       stat-speed: [297, 120, 33, 33]
       stat-brains: [396, 120, 30, 33]
+  - name: ow-battle-icons
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       battle-hp: [330, 120, 33, 33]
       battle-mp: [363, 120, 33, 33]
       battle-up-arrow: [180, 84, 36, 36]
+  - name: ow-battle-number-icons
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       number-icon-hp: [453, 120, 24, 24]
       number-icon-offense: [477, 120, 24, 24]
       number-icon-defense: [501, 120, 24, 24]
       number-icon-mp: [525, 120, 24, 24]
       number-icon-speed: [549, 120, 24, 24]
+  - name: confirm-icon
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       confirm-icon-0: [192, 0, 48, 36]
       confirm-icon-1: [240, 0, 48, 36]
       confirm-icon-2: [288, 0, 48, 36]
+  - name: card-rarity
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       card-rarity-0: [216, 84, 36, 36]
       card-rarity-1: [252, 84, 36, 36]
       card-rarity-2: [288, 84, 36, 36]
       card-rarity-3: [324, 84, 36, 36]
       card-rarity-4: [360, 84, 36, 36]
+  - name: player-items
+    image: ui/skins/pixel/assets/glyphs
+    palette: 0
+    original_size: [576, 153]
+    dp_per_pixel: 1
+    sprites:
       player-item-0: [0, 0, 48, 48]
       player-item-1: [48, 0, 48, 48]
       player-item-2: [96, 0, 48, 48]
       player-item-3: [144, 0, 48, 48]
   # The disc's battle commands, needs and marks, redrawn (the BTLCOMND, BI_IN, FEEL_EF and TAISEN2 pages).
+  # The sheets after it replace the base skin's of the same names.
   - name: disc-marks
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
+      tech-help-current: [240, 213, 36, 36]
+  - name: ow-command-icons
     image: ui/skins/pixel/assets/marks
     palette: 0
     original_size: [960, 258]
@@ -420,10 +618,42 @@ sprite_sheets:
       special-5-blink: [96, 213, 48, 45]
       special-6: [144, 213, 48, 45]
       special-6-blink: [192, 213, 48, 45]
+  - name: ow-vs-title
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       vs-pip-won: [600, 0, 48, 48]
       vs-pip-lost: [648, 0, 48, 48]
+  - name: ow-vs-title-disc
+    image: texture/stddat/taisen2
+    palette: 1
+    original_size: [128, 144]
+    dp_per_pixel: 3
+    sprites:
+      vs-mode: [48, 0, 77, 14]
+      vs-flash: [48, 16, 78, 24]
+  - name: ow-bubble
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       need-bubble: [360, 0, 96, 96]
       need-bubble-burst: [696, 0, 48, 48]
+      need-bubble-left: [360, 0, 39, 96]
+      need-bubble-fill-left: [396, 0, 3, 96]
+      need-bubble-middle-left: [399, 0, 9, 96]
+      need-bubble-middle-right: [408, 0, 9, 96]
+      need-bubble-fill-right: [417, 0, 3, 96]
+      need-bubble-right: [417, 0, 39, 96]
+  - name: ow-need
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       need-hunger: [744, 0, 48, 48]
       need-hunger-1: [792, 0, 48, 48]
       need-hunger-2: [840, 0, 48, 48]
@@ -434,30 +664,76 @@ sprite_sheets:
       need-injured: [144, 120, 48, 48]
       need-injured-1: [192, 120, 48, 48]
       need-injured-2: [240, 120, 48, 48]
+  - name: ow-sleep
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       need-sleep: [324, 213, 24, 24]
       need-sleep-1: [324, 213, 24, 24]
       need-sleep-2: [324, 213, 24, 24]
+  - name: ow-tired
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       need-tired: [288, 120, 48, 48]
       need-tired-1: [336, 120, 48, 48]
       need-tired-2: [384, 120, 48, 48]
       need-tired-3: [432, 120, 48, 48]
       need-sick: [480, 120, 48, 48]
       need-sick-1: [528, 120, 48, 48]
+  - name: ow-evolving
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       need-evolving: [276, 213, 48, 24]
       need-evolving-1: [576, 120, 48, 48]
       need-evolving-2: [624, 120, 48, 48]
       need-evolving-3: [672, 120, 48, 48]
+  - name: ow-battle-death-badge-0
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       death-badge-0: [0, 0, 120, 120]
+  - name: ow-battle-death-badge-0-disc
+    image: texture/etcdat/bi_in
+    palette: 13
+    original_size: [256, 64]
+    dp_per_pixel: 3
+    sprites:
+      death-digit-5: [80, 40, 16, 16]
+      death-digit-4: [104, 16, 16, 16]
+      death-digit-3: [88, 16, 16, 16]
+      death-digit-2: [104, 0, 16, 16]
+      death-digit-1: [88, 0, 16, 16]
+  - name: ow-battle-death-badge-1
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       death-badge-1: [120, 0, 120, 120]
+  - name: ow-battle-death-badge-2
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       death-badge-2: [240, 0, 120, 120]
+  - name: ow-battle-anger
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 1
+    sprites:
       anger-bubble: [456, 0, 72, 72]
       flee-bubble: [528, 0, 72, 72]
       anger-mark: [720, 120, 48, 48]
       flee-mark: [768, 120, 48, 48]
-      tech-help-current: [240, 213, 36, 36]
-      need-bubble-left: [360, 0, 39, 96]
-      need-bubble-fill-left: [396, 0, 3, 96]
-      need-bubble-middle-left: [399, 0, 9, 96]
-      need-bubble-middle-right: [408, 0, 9, 96]
-      need-bubble-fill-right: [417, 0, 3, 96]
-      need-bubble-right: [417, 0, 39, 96]

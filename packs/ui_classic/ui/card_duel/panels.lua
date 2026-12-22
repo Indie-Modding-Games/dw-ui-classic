@@ -1,0 +1,168 @@
+-- What covers the card duel's table: the deck's thirty cards, a closer look at a card, the yes or
+-- no question, the duel's menu and its end.
+
+panels = {}
+
+local number = card_face.number
+local DeckCards, DeckColumns = 30, 10
+local DeckGrid = { left = 60, top = 76, width = 117.5, height = 170 }
+local MenuEntries = 3
+local Questions = {
+  leave = {
+    text = "card_duel.leave.question",
+    yes = "card_duel.leave.yes",
+    no = "card_duel.leave.no",
+  },
+  ["end"] = {
+    text = "card_duel.question.end",
+    yes = "card_duel.question.end_yes",
+    no = "card_duel.leave.no",
+  },
+  redraw = {
+    text = "card_duel.ask.redraw",
+    yes = "card_duel.option.redraw",
+    no = "card_duel.option.keep",
+  },
+}
+
+local function show(document, id, shown)
+  local element = document:get(id)
+  element:set_class("hidden", not shown)
+  return element
+end
+
+local function draw_deck(document)
+  local cursor = number("card_duel.cursor")
+  local count = 0
+  for index = 0, DeckCards - 1 do
+    local card, id = card_face.draw(document, "deck-" .. index, "card_duel.deck." .. index)
+    card:set_property("left", (DeckGrid.left + index % DeckColumns * DeckGrid.width) .. "dp")
+    card:set_property("top", (DeckGrid.top + index // DeckColumns * DeckGrid.height) .. "dp")
+    card:set_class("focused", index == cursor)
+    count = count + (id >= 0 and 1 or 0)
+  end
+  document:get("deck-count"):set_text(t("card_duel.deck.count", { value = count }))
+end
+
+local function draw_facts(document, detail, creature)
+  local values = {
+    hp = tostring(number(detail .. ".hp")),
+    cost = t("card_duel.points", { value = number(detail .. ".cost") }),
+    worth = t("card_duel.points", { value = number(detail .. ".points") }),
+  }
+  for name, value in pairs(values) do
+    show(document, "fact-" .. name, creature)
+    document:get("fact-" .. name .. "-value"):set_text(value)
+  end
+end
+
+local function draw_info_attacks(document, detail, id, creature)
+  show(document, "info-attacks", creature)
+  document:get("info-panel"):set_class("no-attacks", not creature)
+  if not creature then
+    return
+  end
+  for slot = 0, 2 do
+    local row = "info-attack-" .. slot
+    local cross = slot == 2 and number(detail .. ".cross") or 0
+    card_face.fit(
+      document:get(row .. "-name"),
+      card_face.attack_name(id, slot),
+      cross > 0 and 14 or 40,
+      cross > 0 and 17 or 40
+    )
+    document:get(row .. "-value"):set_text(tostring(number(detail .. ".attack." .. slot)))
+    document:get(row .. "-cross"):set_text(card_face.cross(cross))
+  end
+end
+
+local function draw_info(document)
+  local detail = "card_duel.detail"
+  local id = card_face.id(detail)
+  local open = number("card_duel.details") == 1 and id >= 0
+  show(document, "info", open)
+  if not open then
+    return false
+  end
+  local kind = ui.setting(detail .. ".kind") or ""
+  local creature = kind == "creature"
+  card_face.draw(document, "info-card", detail)
+  card_face.fit(document:get("info-name"), card_face.name(id), 16, 21)
+  local described = document:get("info-kind")
+  card_face.mark_specialty(described, creature and number(detail .. ".specialty") or -1)
+  described:set_text(
+    creature
+        and t("card_duel.specialty." .. number(detail .. ".specialty")) .. " · " .. t(
+          "card_duel.level." .. number(detail .. ".level")
+        )
+      or t("card_duel.kind." .. kind)
+  )
+  draw_facts(document, detail, creature)
+  draw_info_attacks(document, detail, id, creature)
+  local text = card_face.text(id)
+  if text == "" and kind == "evolve" then
+    text = t("card_duel.effect." .. number(detail .. ".effect"))
+  end
+  show(document, "info-support", creature and text ~= "")
+  document:get("info-text"):set_text(text)
+  local count = number("card_duel.detail.count")
+  show(document, "info-turn", count > 1)
+  document:get("info-left-key"):set_prompt("nav_left")
+  document:get("info-right-key"):set_prompt("nav_right")
+  document:get("info-count"):set_text(number("card_duel.detail.index") + 1 .. "/" .. count)
+  document:get("info-close-key"):set_prompt("card_menu")
+  return true
+end
+
+local function draw_question(document)
+  local question = ui.setting("card_duel.ask") or ""
+  show(document, "ask", question ~= "")
+  if question == "" then
+    return false
+  end
+  local yes = number("card_duel.ask.yes") == 1
+  local words = Questions[question]
+  document:get("ask-text"):set_text(t(words.text))
+  document:get("ask-yes"):set_text(t(words.yes))
+  document:get("ask-no"):set_text(t(words.no))
+  document:get("ask-yes"):set_class("focused", yes)
+  document:get("ask-no"):set_class("focused", not yes)
+  return true
+end
+
+local function draw_menu(document)
+  local cursor = number("card_duel.menu")
+  show(document, "menu", cursor >= 0)
+  for entry = 0, MenuEntries - 1 do
+    document:get("menu-" .. entry):set_class("focused", entry == cursor)
+  end
+  return cursor >= 0
+end
+
+local function draw_end(document)
+  local result = ui.setting("card_duel.result") or "playing"
+  local ended = result ~= "playing" and number("card_duel.notes") == 0
+  show(document, "end", ended)
+  if ended then
+    document:get("end-title"):set_text(t("card_duel.result." .. result))
+  end
+  return ended
+end
+
+function panels.draw(document, view)
+  local deck = view == "deck"
+  local info = draw_info(document)
+  local asked = not deck and draw_question(document)
+  local menu = not deck and draw_menu(document)
+  local ended = not deck and draw_end(document)
+  show(document, "deck-view", deck)
+  show(document, "shade", deck or info or asked or menu or ended)
+  document:get("scrim"):set_class("view-deck", deck)
+  if deck then
+    table_view.draw_cloth(document)
+    draw_deck(document)
+    for _, name in ipairs({ "ask", "menu", "end" }) do
+      show(document, name, false)
+    end
+  end
+end

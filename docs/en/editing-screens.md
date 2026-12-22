@@ -29,6 +29,9 @@ Each document goes in its own folder, because `menu.rml` and `menu.rcss` in one 
 Style goes in the skins, not in the document: a document only links `../common/base.rcss` and its
 `structure.rcss`.
 
+`tools/art/make_card_table.py` draws the card duel's sprites for every skin (`card_duel/art.png`) and prints their
+lines for `skin.yaml`; it needs Pillow and Chrome or Chromium.
+
 ## Previewing a change in the game
 
 A development build of dw-engine mounts the UI from its submodule, `packages/ui_classic/packs`. To try a checkout of
@@ -71,8 +74,13 @@ which swaps it for the drawing that stands in for it when there is one. The draw
 side, a dark outline, three or four tones and the light from the upper left; check a new one at its size on the
 screen, not only enlarged.
 
-The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: a sprite with the same
-name in `devvago` or `pixel` (their sheets `disc-glyphs` and `disc-marks`) wins over the original skin's.
+A skin says which drawings each screen shows with the layout option `icons` in its `skin.yaml`: smooth ones (without
+the option), `pixel` art, or the disc's pictures (`original`). Scripts never ask which skin is on. A new screen that
+uses `disc_art` needs its line in the original and the pixel skins.
+
+The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: give the drawings a
+sprite sheet with the name of the one they replace (`ow-need`). It replaces the base skin's whole, so it repeats what it
+keeps; a sprite named again in a sheet of another name works too, but logs a warning.
 
 The pixel skin has its own pixel art of every icon, in `ui/skins/pixel/assets` (`icons`, `items`, `glyphs`, `marks`,
 `pictures`): one real pixel per drawn pixel, three for each pixel of the disc's picture, no half-transparent edges.

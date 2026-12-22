@@ -1,0 +1,51 @@
+/* What covers the card duel's table: the deck, a closer look at a card, a question, the duel's menu and its end. */
+
+#shade { position: absolute; left: -640dp; top: -360dp; width: 2560dp; height: 1440dp; background-color: #040812b8; }
+.panel { position: absolute; box-sizing: border-box; border: 2dp #d8a94e; border-radius: 13dp; background-color: #0c111cf5; }
+
+#deck-view { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
+#deck-title { position: absolute; left: 60dp; top: 22dp; font-size: 26dp; font-weight: bold; line-height: 40dp; }
+#deck-count { margin-left: 16dp; color: #b9c6da; font-size: 17dp; font-weight: normal; }
+.deck-card { font-size: 10.4dp; }
+
+#info { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
+#info-card { left: 220dp; top: 153dp; font-size: 29.33dp; }
+#info-panel { left: 553dp; top: 153dp; width: 507dp; }
+#info-name { position: absolute; left: 24dp; top: 20dp; width: 290dp; font-size: 30dp; font-weight: bold; line-height: 40dp; white-space: nowrap; }
+#info-name.tight { font-size: 23dp; }
+#info-name.long { top: 14dp; font-size: 20dp; line-height: 25dp; white-space: pre; }
+#info-kind { position: absolute; right: 24dp; top: 28dp; font-size: 16dp; font-weight: bold; line-height: 24dp; white-space: nowrap; }
+.fact { position: absolute; top: 72dp; width: 147dp; height: 58dp; border-radius: 6dp; background-color: #1b2233; }
+.fact-0 { left: 24dp; }
+.fact-1 { left: 180dp; }
+.fact-2 { left: 336dp; }
+.fact-label { margin: 7dp 0 0 10dp; color: #aebbd0; font-size: 12dp; line-height: 16dp; }
+.fact-value { margin-left: 10dp; font-size: 19dp; font-weight: bold; line-height: 26dp; }
+#info-attacks { position: absolute; left: 24dp; top: 145dp; width: 459dp; height: 117dp; }
+.info-attack { position: relative; height: 38dp; border-bottom: 1dp #ffffff1a; }
+.sign { position: absolute; left: 0; top: 5dp; width: 28dp; height: 28dp; }
+.info-attack .attack-name { left: 39dp; width: 180dp; height: 38dp; font-size: 17dp; line-height: 38dp; }
+.info-attack .attack-value { right: 0; height: 38dp; line-height: 38dp; }
+.info-attack .cross { left: 205dp; top: 0; width: 200dp; height: 38dp; font-size: 12dp; line-height: 38dp; }
+#info-support { position: absolute; left: 24dp; top: 272dp; color: #ffd685; font-size: 13dp; font-weight: bold; line-height: 18dp; }
+#info-text { width: 459dp; margin: 292dp 24dp 24dp 24dp; font-size: 16dp; line-height: 22dp; }
+.no-attacks #info-text { margin-top: 74dp; }
+.prompts { position: absolute; padding: 5dp 11dp; border-radius: 6dp; background-color: #080b12d9; font-size: 14dp; line-height: 24dp; white-space: nowrap; }
+#info-hint { left: 553dp; top: 566dp; }
+#info-turn { margin-right: 14dp; }
+
+#ask { left: 410dp; top: 254dp; width: 460dp; height: 190dp; }
+#ask-text { position: absolute; left: 24dp; top: 26dp; width: 408dp; font-size: 20dp; font-weight: bold; line-height: 28dp; text-align: center; }
+.answer, .entry { box-sizing: border-box; border: 2dp #57627a; border-radius: 9dp; background-color: #141a28; font-weight: bold; text-align: center; }
+.answer { position: absolute; top: 122dp; width: 196dp; height: 44dp; font-size: 18dp; line-height: 40dp; }
+#ask-yes { left: 24dp; }
+#ask-no { right: 24dp; }
+.answer.focused, .entry.focused { border-color: #ffe27a; background-color: #5a3d0c; }
+
+#menu { left: 480dp; top: 226dp; width: 320dp; height: 252dp; }
+#menu-title { margin-top: 16dp; font-size: 22dp; font-weight: bold; line-height: 34dp; text-align: center; }
+.entry { margin: 12dp 24dp 0 24dp; height: 46dp; font-size: 18dp; line-height: 42dp; }
+
+#end { left: 390dp; top: 268dp; width: 500dp; height: 130dp; }
+#end-title { margin-top: 18dp; font-size: 40dp; font-weight: bold; line-height: 52dp; text-align: center; }
+#end-hint { color: #b9c6da; font-size: 15dp; line-height: 24dp; text-align: center; }

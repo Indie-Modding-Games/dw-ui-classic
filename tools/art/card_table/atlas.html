@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8">
+<!-- The card duel's art (make_card_table.py): every sprite is drawn in its own box of the atlas, in pixels of a
+     1920x1080 table. The theme's colours come in the address: ?theme=<json>&sprites=<json>. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;overflow:hidden}
+.s{position:absolute;display:grid;place-items:center}
+.s>*{grid-area:1/1}
+.frame{width:330px;height:449px;border-radius:var(--round);border:9px solid var(--edge);position:relative}
+.frame:before{content:'';position:absolute;inset:0;border-radius:calc(var(--round)*.6);box-shadow:inset 0 0 0 3px var(--k),inset 0 0 calc(30px*var(--soft)) #0009}
+.bar{position:absolute;left:1.8%;right:1.8%;top:1.2%;height:12.4%;border-radius:calc(var(--round)*.55);background:linear-gradient(var(--k1),var(--k2));box-shadow:0 0 0 2px var(--edge),inset 0 2px 0 #fff6}
+.plate{position:absolute;right:2%;bottom:1.6%;width:44%;height:14.6%;border-radius:calc(var(--round)*.8) calc(var(--round)*.4);background:linear-gradient(var(--plate1),var(--plate2));box-shadow:0 0 0 4px var(--edge),0 0 0 6px var(--k)}
+.signs{position:absolute;left:1.6%;bottom:1.6%;width:49%;height:14.6%;border-radius:calc(var(--round)*.55);background:#0b0c11e6;display:flex;justify-content:space-around;padding:5px 4px}
+.signs svg{width:22px;height:22px}
+.back{width:200px;height:272px;border-radius:calc(var(--round)*.62);background:var(--edge);overflow:hidden}
+.back svg{width:100%;height:100%;display:block}
+.layer{width:200px;height:272px;border-radius:calc(var(--round)*.62);background:#1a1c24;box-shadow:inset 0 -2px 0 #cdd6e6,inset 0 -4px 0 #30343f,inset 0 -6px 0 #aab3c4,inset 0 0 0 1px #0009}
+.glow{width:60px;height:60px;border-radius:var(--round)}
+.halo{width:380px;height:380px;border-radius:50%}
+.ring{width:144px;height:144px;border-radius:50%;box-shadow:0 0 0 5px #161108,0 0 0 9px var(--gold),0 0 0 12px #3b2708}
+.gem{width:30px;height:30px;transform:rotate(45deg);border-radius:var(--gemround)}
+.dp{width:92px;height:58px;border-radius:var(--dpround);background:linear-gradient(#20242f,#090b10);box-shadow:0 0 0 3px var(--gold),0 0 0 6px #241806}
+.pill{width:300px;height:62px;border-radius:var(--pillround);display:flex;align-items:center;padding-left:6px;background:linear-gradient(90deg,#0a0d15f2,#141a28e8);box-shadow:0 0 0 2px var(--p)}
+.pill.on{background:linear-gradient(90deg,#3a2606f5,#5a3d0cf0);box-shadow:0 0 0 3px var(--sel1),0 0 calc(20px*var(--soft)) calc(6px*var(--soft)) var(--sel2)}
+.sign{width:50px;height:50px;border-radius:var(--signround);background:radial-gradient(circle at 35% 28%,var(--shine),transparent 45%),var(--p);display:grid;place-items:center}
+.sign svg{width:32px;height:32px}
+.phase{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:#0b0f18;box-shadow:0 0 0 5px #57627a}
+.phase svg{width:72px;height:72px;fill:none;stroke:#aeb7c8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.phase.on{background:radial-gradient(var(--go1),var(--go3));box-shadow:0 0 0 5px var(--golight),0 0 0 8px #2a1204}
+.phase.on svg{stroke:#fff}
+.phase.done{box-shadow:0 0 0 5px #3f9468}.phase.done svg{stroke:#7fe0a8}
+.go{width:330px;height:78px;border-radius:var(--goround);background:linear-gradient(var(--go1),var(--go2) 50%,var(--go3));box-shadow:0 0 0 3px var(--golight),0 0 0 7px var(--godark),0 0 calc(18px*var(--soft)) calc(3px*var(--soft)) var(--goglow),inset 0 2px 0 #fff8}
+</style><body><script>
+const q=new URLSearchParams(location.search),T=JSON.parse(q.get('theme')),S=JSON.parse(q.get('sprites'));
+for(const[k,v]of Object.entries(T))document.body.style.setProperty('--'+k,v);
+const svg=s=>`<svg viewBox="0 0 24 24">${s}</svg>`;
+const SIGN=['<circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" stroke-width="3.2"/>','<path d="M12 4 21 19.5H3Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>','<path d="M5 5 19 19M19 5 5 19" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>'].map(svg);
+const SIGNC=['#e2483c','#2fa556','#4a78f0'];
+const SUIT={red:['#ff7a4d','#b5311b','#5a120c'],blue:['#7db8ff','#2c62bd','#122b61'],green:['#8ee07a','#2f8a3a','#113f1a'],dark:['#b79be0','#5b4286','#241737'],yellow:['#ffd968','#a67a12','#4c3503'],plain:['#dfe6f2','#5d6a80','#252c3a']};
+const PHASE={prepare:'<path d="M7 4h9v14H7zM4 7v13h9"/>',evolve:'<path d="M12 20V5M6 11l6-6 6 6M6 20h12"/>',battle:'<path d="M5 4l13 14M19 4 6 18M4 15l5 5M20 15l-5 5"/>',done:'<path d="M5 12.5 10 17.5 19 7"/>'};
+const spin=(n,f)=>[...Array(n)].map((_,i)=>f(i,i*360/n)).join('');
+const EMBLEM={
+sun:'<circle cx="50" cy="68" r="11"/>'+spin(12,(i,a)=>`<path d="M50 49 53 40 50 33 47 40Z" transform="rotate(${a} 50 68)"/>`),
+flame:'<path d="M50 40C60 54 68 60 66 74A16 16 0 0 1 34 74C33 64 41 62 42 52 46 56 48 58 48 62 52 56 52 48 50 40Z"/>',
+snowflake:[0,60,120].map(a=>`<g transform="rotate(${a} 50 68)"><path d="M48.6 44h2.8v48h-2.8z"/><path d="M50 52 58 45 60 47 50 57 40 47 42 45ZM50 84 58 91 60 89 50 79 40 89 42 91Z"/></g>`).join(''),
+leaf:'<path d="M50 40C70 54 70 78 50 96 30 78 30 54 50 40Z"/><path d="M50 50V92M50 64 60 56M50 74 62 65M50 64 40 56M50 74 38 65" stroke="var(--b)" stroke-width="2.2" fill="none"/>',
+moon:'<path d="M60 46A24 24 0 1 0 72 80 20 20 0 0 1 60 46Z"/><path d="M66 56l2 5 5 1-4 3 1 5-4-3-5 3 2-5-4-4 5 0Z"/>',
+gear:spin(10,(i,a)=>`<path d="M46.5 42h7v10h-7z" transform="rotate(${a} 50 68)"/>`)+'<path fill-rule="evenodd" d="M50 49a19 19 0 1 0 .1 0ZM50 60a8 8 0 1 1-.1 0Z"/>',
+infinity:'<path d="M50 68C42 54 26 54 26 68S42 82 50 68 74 54 74 68 58 82 50 68Z" fill="none" stroke="var(--e)" stroke-width="7"/>',
+book:'<path d="M48 54C42 48 32 48 27 50V84C33 82 42 82 48 88ZM52 54C58 48 68 48 73 50V84C67 82 58 82 52 88Z"/><path d="M50 40l3 5-3 5-3-5Z"/>'};
+const BACK={book:['#123a63','#0a1c36','#ffd685'],flame:['#7a1d12','#2b0806','#ffb14a'],snowflake:['#2f7fb0','#0d2f52','#e6fbff'],leaf:['#23683a','#0a2a19','#cff59a'],moon:['#4a2a78','#170b2e','#ecc8ff'],gear:['#5d5648','#23201b','#ffcf7a'],sun:['#c4661e','#4a1d10','#fff0b0'],infinity:['#0e4d5c','#04161f','#7ff6ff']};
+const back=n=>{const[a,b,e]=BACK[n];return `<div class="back"><svg viewBox="0 0 100 136" style="--e:${e};--b:${b}"><defs><radialGradient id="${n}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect x="2.6" y="2.6" width="94.8" height="130.8" rx="4" fill="url(#${n})"/><g fill="none" stroke="${e}" stroke-width=".5" opacity=".32">${[...Array(9)].map((_,i)=>`<ellipse cx="50" cy="68" rx="${8+i*7}" ry="${11+i*9.5}" transform="rotate(${i*9} 50 68)"/>`).join('')}</g><rect x="6" y="6" width="88" height="124" rx="3" fill="none" stroke="${e}" stroke-width="1.3"/><rect x="8.6" y="8.6" width="82.8" height="118.8" rx="2" fill="none" stroke="${e}" stroke-width=".5" opacity=".7"/><path d="M6 24 24 6M94 24 76 6M6 112 24 130M94 112 76 130" stroke="${e}" stroke-width="1.1"/><circle cx="50" cy="68" r="31" fill="${b}" stroke="${e}" stroke-width="1.4"/><circle cx="50" cy="68" r="28.4" fill="none" stroke="${e}" stroke-width=".5"/><g fill="${e}">${EMBLEM[n]}<path d="M50 14l5 8-5 8-5-8ZM50 106l5 8-5 8-5-8Z"/></g></svg></div>`};
+const badge=n=>{const[a,b,e]=BACK[n];return `<svg width="144" height="144" viewBox="19 37 62 62" style="--e:${e};--b:${b}"><defs><radialGradient id="b${n}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="50" cy="68" r="31" fill="url(#b${n})"/><g fill="${e}">${EMBLEM[n]}</g></svg>`};
+const halo=(c,s)=>`<div class="halo" style="background:radial-gradient(circle,${c}ee 26%,${c}66 42%,transparent 66%)"></div><svg width="340" height="340" viewBox="-170 -170 340 340">${spin(28,(i,a)=>{const w=104+((i*37)%5)*9,t=120+((i*53)%7)*7;return `<path d="M0 -84 4 -${w} 0 -${t} -4 -${w}Z" fill="${s}" opacity=".55" transform="rotate(${a})"/>`})}</svg><div style="width:144px;height:144px;border-radius:50%;background:radial-gradient(circle at 50% 30%,${s},${c} 60%,#0a0f1c)"></div>`;
+const gem=(c,s)=>`<div class="gem" style="background:${c?`radial-gradient(circle at 35% 30%,#fff,${s} 40%,${c})`:'#12151d'};box-shadow:0 0 0 3px var(--gold),0 0 0 5px #241806"></div>`;
+const glow=(a,b,w)=>`<div class="glow" style="background:transparent;box-shadow:0 0 0 ${w}px ${a},0 0 calc(18px*var(--soft)) calc(6px*var(--soft)) ${b}"></div>`;
+const suit=(n,creature)=>{const[k,a,b]=SUIT[n];return `<div class="frame" style="--k:${k};--k1:${a};--k2:${b}"><div class="bar"></div>${creature?`<div class="signs">${SIGN.join('')}</div>`:''}<div class="plate"></div></div>`};
+const DRAW={
+suit:n=>suit(n,true),other:()=>suit('plain',false),back,
+badge,slot:()=>'<svg width="246" height="335"><rect x="3" y="3" width="240" height="329" rx="12" fill="#04080e33" stroke="#000a" stroke-width="5" stroke-dasharray="14 10"/><rect x="3" y="3" width="240" height="329" rx="12" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="14 10"/></svg>',
+layer:()=>'<div class="layer"></div>',
+glow:n=>({play:glow('var(--play1)','var(--play2)',4),chosen:glow('var(--sel1)','var(--sel2)',5),shadow:'<div class="glow" style="box-shadow:0 6px 16px 2px #000b"></div>'})[n],
+halo:n=>n=='you'?halo('#1b62d6','#9fdcff'):halo('#d2570f','#ffc27a'),
+ring:()=>'<div class="ring"></div>',
+gem:n=>({you:gem('#1b62d6','#9fdcff'),rival:gem('#d2570f','#ffc27a'),none:gem()})[n],
+points:()=>'<div class="dp"></div>',
+pill:n=>`<div class="pill" style="--p:${SIGNC[n]}"><div class="sign">${SIGN[n]}</div></div>`,
+pillon:n=>`<div class="pill on" style="--p:${SIGNC[n]}"><div class="sign">${SIGN[n]}</div></div>`,
+sign:n=>`<div class="sign" style="--p:${SIGNC[n]}">${SIGN[n]}</div>`,
+phase:n=>`<div class="phase">${svg(PHASE[n])}</div>`,
+phaseon:n=>`<div class="phase on">${svg(PHASE[n])}</div>`,
+phasedone:()=>`<div class="phase done">${svg(PHASE.done)}</div>`,
+button:n=>`<div class="go" style="${n=='off'?'--go1:#4c566b;--go2:#3b4457;--go3:#2a3142;--golight:#7d889f;--godark:#10141d;--goglow:transparent':n=='lit'?'filter:brightness(1.14)':''}"></div>`};
+for(const[,[draw,arg,x,y,w,h]]of Object.entries(S)){const d=document.createElement('div');d.className='s';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;d.innerHTML=DRAW[draw](arg);document.body.append(d)}
+</script>

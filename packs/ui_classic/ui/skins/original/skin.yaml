@@ -172,6 +172,10 @@ screens:
     styles: [ui/skins/original/online/style, ui/skins/original/online_rooms/style]
   online_room:
     styles: [ui/skins/original/online/style, ui/skins/original/online_room/style]
+  card_duel_hub:
+    styles: [ui/skins/original/online/style, ui/skins/original/card_duel_hub/style]
+  card_duel:
+    styles: [ui/skins/original/online/style, ui/skins/original/card_duel/style]
   # The care menu (key C): the pause menu's box and rows.
   care_menu:
     styles: [ui/skins/original/care_menu/style]
@@ -205,8 +209,8 @@ screens:
 # The original's layout in the screens that share a document and script with the modern look (ui.layout,
 # apps/docs/architecture/ui.md#skins): each screen's arrangement and its boxes that grow from a gray outline.
 layout:
-  pause_menu: {menu: original, box: original, vitals: bars, font: original}
-  partner_menu: {menu: original, box: original, pages: original, values: boxes}
+  pause_menu: {menu: original, box: original, vitals: bars, font: original, icons: original}
+  partner_menu: {menu: original, box: original, pages: original, values: boxes, icons: original}
   battle: {menu: original, strip: cards, hp_bar: short, end_skip: row}
   main_menu: {menu: original, picture: original}
   # The slot list as a box per slot with its save inside, five at a time (save_slots/style.rcss).
@@ -214,13 +218,29 @@ layout:
   new_game_rules: {menu: original, picture: original}
   new_game_mode: {picture: original}
   new_game_randomizer: {picture: original}
-  egg_box: {box: original}
+  egg_box: {box: original, icons: original}
   field_item_notice: {box: original}
   # The field status bars fill in little squares (the pips class below is only their style); several needs at once
   # show each in a round balloon of its own (hud/style.rcss).
-  hud: {bars: pips, bubbles: rings}
+  hud: {bars: pips, bubbles: rings, icons: original}
   # The opening's questions mark the choice with a bar as wide as the widest option (story_textbox/style.rcss).
   story_textbox: {choice_bar: wide}
+  bird_transport: {icons: original}
+  card_shop: {icons: original}
+  care_achievements: {icons: original}
+  collections: {icons: original}
+  coop_trade: {icons: original}
+  curling_hud: {icons: original}
+  discard_menu: {icons: original}
+  gym_slots: {icons: original}
+  item_keeper: {icons: original}
+  jukebox: {icons: original}
+  lives_box: {icons: original}
+  merit_shop: {icons: original}
+  money_box: {icons: original}
+  shop_haggle: {icons: original}
+  shop_job_rules: {icons: original}
+  trade_menu: {icons: original}
 # The field status bars fill in little squares, 25 per bar (partner_impl.c: renderStatusBars).
 document_classes:
   # Style only: title-original and slots-original are read by the cover's and the slot list's sheets (the
@@ -305,6 +325,10 @@ document_classes:
     scrim: [skin-original]
   online_room:
     scrim: [skin-original]
+  card_duel_hub:
+    scrim: [skin-original]
+  card_duel:
+    scrim: [skin-original]
   # The screens the modern look styles under #<root>:not(.skin-original): these keep their own sheets.
   award_notice:
     box: [skin-original]
@@ -361,6 +385,69 @@ sprite_sheets:
     sprites:
       mark-up: [0, 0, 11, 12]
       mark-down: [16, 0, 11, 12]
+  # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
+  # same layout.
+  - name: card-duel-art
+    image: ui/skins/original/card_duel/art
+    dp_per_pixel: 0.6666666666666666
+    downscale: smooth
+    sprites:
+      cd-frame-0: [12, 12, 330, 450]
+      cd-frame-1: [354, 12, 330, 450]
+      cd-frame-2: [696, 12, 330, 450]
+      cd-frame-3: [1038, 12, 330, 450]
+      cd-frame-4: [1380, 12, 330, 450]
+      cd-frame-other: [12, 474, 330, 450]
+      cd-back-book: [354, 474, 201, 273]
+      cd-back-snowflake: [567, 474, 201, 273]
+      cd-back-flame: [780, 474, 201, 273]
+      cd-back-leaf: [993, 474, 201, 273]
+      cd-back-moon: [1206, 474, 201, 273]
+      cd-back-gear: [1419, 474, 201, 273]
+      cd-back-sun: [1632, 474, 201, 273]
+      cd-back-infinity: [12, 936, 201, 273]
+      cd-badge-book: [225, 936, 144, 144]
+      cd-badge-snowflake: [381, 936, 144, 144]
+      cd-badge-flame: [537, 936, 144, 144]
+      cd-badge-leaf: [693, 936, 144, 144]
+      cd-badge-moon: [849, 936, 144, 144]
+      cd-badge-gear: [1005, 936, 144, 144]
+      cd-badge-sun: [1161, 936, 144, 144]
+      cd-badge-infinity: [1317, 936, 144, 144]
+      cd-slot: [1473, 936, 246, 336]
+      cd-back-edge: [1731, 936, 201, 273]
+      cd-halo-you: [12, 1284, 381, 381]
+      cd-halo-rival: [405, 1284, 381, 381]
+      cd-ring: [798, 1284, 171, 171]
+      cd-points: [981, 1284, 105, 72]
+      cd-gem-you: [1098, 1284, 60, 60]
+      cd-gem-rival: [1170, 1284, 60, 60]
+      cd-gem-none: [1242, 1284, 60, 60]
+      cd-pill-0: [1314, 1284, 336, 99]
+      cd-pill-1: [1662, 1284, 336, 99]
+      cd-pill-2: [12, 1677, 336, 99]
+      cd-pill-on-0: [360, 1677, 336, 99]
+      cd-pill-on-1: [708, 1677, 336, 99]
+      cd-pill-on-2: [1056, 1677, 336, 99]
+      cd-sign-0: [1404, 1677, 51, 51]
+      cd-sign-1: [1467, 1677, 51, 51]
+      cd-sign-2: [1530, 1677, 51, 51]
+      cd-phase-prepare: [1593, 1677, 129, 129]
+      cd-phase-evolve: [1734, 1677, 129, 129]
+      cd-phase-battle: [1875, 1677, 129, 129]
+      cd-phase-on-prepare: [12, 1818, 129, 129]
+      cd-phase-on-evolve: [153, 1818, 129, 129]
+      cd-phase-on-battle: [294, 1818, 129, 129]
+      cd-phase-done: [435, 1818, 129, 129]
+      cd-button: [576, 1818, 378, 126]
+      cd-button-lit: [966, 1818, 378, 126]
+      cd-button-off: [1356, 1818, 378, 126]
+      cd-glow-play: [1746, 1818, 126, 126]
+      cd-glow-play-inner: [1803, 1875, 12, 12]
+      cd-glow-chosen: [1884, 1818, 126, 126]
+      cd-glow-chosen-inner: [1941, 1875, 12, 12]
+      cd-glow-shadow: [12, 1959, 126, 126]
+      cd-glow-shadow-inner: [69, 2016, 12, 12]
   # The six icons of the field menu, measured in FI_INFO of the user's disc.
   - name: ow-field-menu
     image: texture/etcdat/fi_info

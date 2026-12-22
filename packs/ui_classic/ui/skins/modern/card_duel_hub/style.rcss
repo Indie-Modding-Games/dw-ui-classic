@@ -1,0 +1,57 @@
+/* The card mode's first screen in the modern look: the pause menu's slate panel with the bold title over a hairline
+   divider, the note in the body size and the secondary grey, an outlined button that the focus fills amber, and the
+   prompts at the foot. Scoped to #scrim:not(.skin-original): the skins that extend this one mark the scrim
+   skin-original in their skin.yaml (document_classes) and keep none of it. */
+
+#scrim:not(.skin-original) { background-color: #06090de8; }
+
+#scrim:not(.skin-original) #panel {
+	height: 360dp;
+	margin-top: -180dp;
+	padding: 20dp 28dp;
+	border: 1dp #263243;
+	border-radius: 12dp;
+	background-color: #121922f2;
+	color: #e9eef5;
+}
+
+#scrim:not(.skin-original) #title {
+	margin: 0 0 14dp 0;
+	padding: 0 4dp 10dp 4dp;
+	font-size: 30dp;
+	font-weight: bold;
+	line-height: 40dp;
+	border-bottom: 1dp #243042;
+}
+
+#scrim:not(.skin-original) #coming { padding: 0 4dp; font-size: 22dp; line-height: 30dp; color: #e9eef5; }
+#scrim:not(.skin-original) #detail { padding: 0 4dp; font-size: 18dp; line-height: 24dp; color: #9aa8ba; opacity: 1; }
+#scrim:not(.skin-original) #buttons { left: 28dp; right: 28dp; bottom: 66dp; }
+
+#scrim:not(.skin-original) .hub-button {
+	min-width: 172dp;
+	height: 44dp;
+	padding: 0 14dp;
+	border: 1dp #3a4a5e;
+	border-radius: 8dp;
+	font-size: 22dp;
+	line-height: 42dp;
+	color: #c9d3de;
+}
+
+#scrim:not(.skin-original) .hub-button:focus { border-color: #f2a93b; background-color: #f2a93b; color: #1a1f27; }
+
+#scrim:not(.skin-original) #prompts {
+	left: 28dp;
+	right: 28dp;
+	bottom: 14dp;
+	padding-top: 10dp;
+	border-top: 1dp #243042;
+	font-size: 18dp;
+	line-height: 28dp;
+	color: #9aa8ba;
+	text-align: right;
+}
+
+#scrim:not(.skin-original) .prompt { margin: 0 0 0 18dp; white-space: nowrap; }
+#scrim:not(.skin-original) .key { font-size: 18dp; line-height: 22dp; }
