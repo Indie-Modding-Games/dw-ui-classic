@@ -205,8 +205,8 @@ screens:
 # The original's layout in the screens that share a document and script with the modern look (ui.layout,
 # apps/docs/architecture/ui.md#skins): each screen's arrangement and its boxes that grow from a gray outline.
 layout:
-  pause_menu: {menu: original, box: original, vitals: bars, font: original}
-  partner_menu: {menu: original, box: original, pages: original, values: boxes}
+  pause_menu: {menu: original, box: original, vitals: bars, font: original, icons: original}
+  partner_menu: {menu: original, box: original, pages: original, values: boxes, icons: original}
   battle: {menu: original, strip: cards, hp_bar: short, end_skip: row}
   main_menu: {menu: original, picture: original}
   # The slot list as a box per slot with its save inside, five at a time (save_slots/style.rcss).
@@ -214,13 +214,29 @@ layout:
   new_game_rules: {menu: original, picture: original}
   new_game_mode: {picture: original}
   new_game_randomizer: {picture: original}
-  egg_box: {box: original}
+  egg_box: {box: original, icons: original}
   field_item_notice: {box: original}
   # The field status bars fill in little squares (the pips class below is only their style); several needs at once
   # show each in a round balloon of its own (hud/style.rcss).
-  hud: {bars: pips, bubbles: rings}
+  hud: {bars: pips, bubbles: rings, icons: original}
   # The opening's questions mark the choice with a bar as wide as the widest option (story_textbox/style.rcss).
   story_textbox: {choice_bar: wide}
+  bird_transport: {icons: original}
+  card_shop: {icons: original}
+  care_achievements: {icons: original}
+  collections: {icons: original}
+  coop_trade: {icons: original}
+  curling_hud: {icons: original}
+  discard_menu: {icons: original}
+  gym_slots: {icons: original}
+  item_keeper: {icons: original}
+  jukebox: {icons: original}
+  lives_box: {icons: original}
+  merit_shop: {icons: original}
+  money_box: {icons: original}
+  shop_haggle: {icons: original}
+  shop_job_rules: {icons: original}
+  trade_menu: {icons: original}
 # The field status bars fill in little squares, 25 per bar (partner_impl.c: renderStatusBars).
 document_classes:
   # Style only: title-original and slots-original are read by the cover's and the slot list's sheets (the

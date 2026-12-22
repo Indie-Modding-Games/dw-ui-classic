@@ -1,6 +1,6 @@
--- The drawings that stand in for the disc's small pictures in every skin but the original, which
--- keeps the disc's (docs/en/editing-screens.md, "Icons"). The pixel skin has its own, in
--- pixel art. A picture is named by its source and its rectangle.
+-- The drawings that stand in for the disc's small pictures (docs/en/editing-screens.md, "Icons").
+-- A skin chooses them per screen with the layout option `icons`: smooth ones (without the option),
+-- `pixel` art, or the disc's own (`original`). A picture is named by its source and its rectangle.
 
 disc_art = {}
 
@@ -58,16 +58,21 @@ local function scaled(x, y, side, scale)
   return string.format("%d %d %d %d", x * scale, y * scale, side * scale, side * scale)
 end
 
-function disc_art.on()
-  return ui.setting("ui_skin") ~= "original"
+-- The drawings the skin asks for (`icons` in its layout), or nil when it keeps the disc's.
+local function drawings()
+  local icons = ui.layout("icons")
+  if icons == "original" then
+    return nil
+  end
+  return icons == "pixel" and pixel or smooth
 end
 
 -- The image and the rectangle to draw for a picture of the disc.
 function disc_art.of(source, rect)
-  if not disc_art.on() then
+  local set = drawings()
+  if set == nil then
     return source, rect
   end
-  local set = ui.setting("ui_skin") == "pixel" and pixel or smooth
   if source:sub(1, #Items) == Items then
     local x, y = rect:match("^(%d+) (%d+)")
     if x ~= nil then

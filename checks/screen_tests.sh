@@ -17,9 +17,10 @@ cp -r "$repo/packs/." "$packs/"
 
 rmlui_files="*ScreenLabelFitTests.cpp,*MenuLabelFitTests.cpp,*HudLabelFitTests.cpp,*hud_fit_tests.cpp"
 rmlui_files+=",*long_names_tests.cpp,*type_scale_tests.cpp,*literal_text_tests.cpp"
-rmlui_files+=",*ShippedSkinFilesTests.cpp"
+rmlui_files+=",*ShippedSkinFilesTests.cpp,*SkinCatalogTests.cpp"
 ui_files="*ui_addon_tests.cpp,*ui_contract_tests.cpp"
 game_files="*game_documents_tests.cpp,*ui_contract_tests.cpp,*world_map_tests.cpp"
+game_files+=",*UiInterfaceRulesTests.cpp,*ScreenContractTests.cpp"
 contract_files="*CommandConstantsTests.cpp"
 
 # The label tests take the longest: they run in four parts, next to the others.
