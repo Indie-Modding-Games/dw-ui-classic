@@ -168,8 +168,8 @@
 	color: #f2f0e1;
 }
 
-.life-fill { decorator: image(nb-heart contain center); }
-.life-outline { decorator: image(nb-heart-empty contain center); }
+.life-fill { decorator: image(px-heart-36 scale-none center center); }
+.life-outline { decorator: image(px-heart-36-empty scale-none center center); }
 
 /* The care bars (.cbar): a navy track with the rim's blue, pink fills (both halves), the virus yellow, the tiredness
    blue. */
@@ -338,7 +338,7 @@
 .slot.dimmed .slot-name { color: #828282; }
 
 .slot.favorite .fav-mark {
-	decorator: image(nb-heart contain center);
+	decorator: image(px-heart-24 scale-none center center);
 }
 
 #bag-description,
@@ -483,8 +483,8 @@
 
 /* The liked and disliked weather, right of the tabs, in a navy box with the window's rim. */
 #status-weather { border: 2dp #7cb6e2; background-color: #0a101ceb; }
-#status-weather .sw-mark.up { decorator: image(/ui/battle/arrow_up.png contain center center); image-color: #7cf0a0; }
-#status-weather .sw-mark.down { decorator: image(/ui/battle/arrow_down.png contain center center); image-color: #ff7a7a; }
+#status-weather .sw-mark.up { decorator: image(mark-up contain center center); image-color: #7cf0a0; }
+#status-weather .sw-mark.down { decorator: image(mark-down contain center center); image-color: #ff7a7a; }
 
 
 /* The partner's stage: a square tag in Pixel Small at the portrait area's top left, in the stage's colours

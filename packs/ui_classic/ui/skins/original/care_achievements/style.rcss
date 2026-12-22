@@ -1,7 +1,7 @@
 /* The carer's achievements in the original look, over the collections screen's style (../collections/style.rcss):
    the level's name in the heading yellow, its bar as the status page's (an inset with the dark outline, the #32C8C8
    fill), the rows as the cup list's with its grey selection bar, a held one in yellow with the chart's ribbon and a
-   locked one in the descriptions' grey under the ribbon's shadow, the counts in cyan. */
+   locked one in the descriptions' grey with its medal empty, the counts in cyan. */
 
 body #scrim #title .collection-tab {
 	font-size: 30dp;
@@ -87,9 +87,14 @@ body #scrim .ach-shadow {
 	height: 24dp;
 }
 
-body #scrim .ach-shadow,
-body #scrim #detail-shadow {
-	image-color: #ffffff50;
+/* A medal still to earn as the collections screen's: its ribbon with the empty disc over it. */
+body #scrim .ach-ribbon.hidden,
+body #scrim #detail-ribbon.hidden {
+	display: block;
+}
+
+body #scrim .ach-shadow {
+	margin-left: -25dp;
 }
 
 body #scrim .ach-count {
@@ -103,6 +108,3 @@ body #scrim #ach-empty {
 	opacity: 1;
 	color: #8c8c8c;
 }
-
-/* The status page under the panel stays dark, so its headings and bars don't read through (O-123). */
-body { background-color: #000000a0; }

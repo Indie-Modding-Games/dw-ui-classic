@@ -49,15 +49,15 @@
 	padding: 12dp;
 	border-radius: 8dp;
 	background-color: #1a2330;
-	decorator: image(/ui/online_profile/icons/tree.png contain center center) content-box;
+	decorator: image(online-tree contain center center) content-box;
 }
 
-#scrim:not(.skin-original) .scene.mode-versus { decorator: image(/ui/online_profile/icons/swords.png contain center center) content-box; }
-#scrim:not(.skin-original) .scene.mode-training { decorator: image(/ui/online_profile/icons/dumbbell.png contain center center) content-box; }
+#scrim:not(.skin-original) .scene.mode-versus { decorator: image(online-swords contain center center) content-box; }
+#scrim:not(.skin-original) .scene.mode-training { decorator: image(online-dumbbell contain center center) content-box; }
 #scrim:not(.skin-original) .scene.mode-free { decorator: image(/ui/online_profile/icons/device.png contain center center) content-box; }
 /* The guest's card carries the mode's class itself. */
-#scrim:not(.skin-original) #mode-card.mode-versus .scene { decorator: image(/ui/online_profile/icons/swords.png contain center center) content-box; }
-#scrim:not(.skin-original) #mode-card.mode-training .scene { decorator: image(/ui/online_profile/icons/dumbbell.png contain center center) content-box; }
+#scrim:not(.skin-original) #mode-card.mode-versus .scene { decorator: image(online-swords contain center center) content-box; }
+#scrim:not(.skin-original) #mode-card.mode-training .scene { decorator: image(online-dumbbell contain center center) content-box; }
 #scrim:not(.skin-original) #mode-card.mode-free .scene { decorator: image(/ui/online_profile/icons/device.png contain center center) content-box; }
 
 #scrim:not(.skin-original) .info-row {
@@ -129,11 +129,11 @@
 	width: 42dp;
 	height: 42dp;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/tree.png contain center center);
+	decorator: image(online-tree contain center center);
 }
 
-#scrim:not(.skin-original) .mode-versus .mode-icon { decorator: image(/ui/online_profile/icons/swords.png contain center center); }
-#scrim:not(.skin-original) .mode-training .mode-icon { decorator: image(/ui/online_profile/icons/dumbbell.png contain center center); }
+#scrim:not(.skin-original) .mode-versus .mode-icon { decorator: image(online-swords contain center center); }
+#scrim:not(.skin-original) .mode-training .mode-icon { decorator: image(online-dumbbell contain center center); }
 #scrim:not(.skin-original) .mode-free .mode-icon { decorator: image(/ui/online_profile/icons/device.png contain center center); }
 
 #scrim:not(.skin-original) .mode-name {
@@ -222,7 +222,7 @@
 	width: 28dp;
 	height: 22dp;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/crown.png contain center center);
+	decorator: image(online-crown contain center center);
 }
 
 #scrim:not(.skin-original) .ready-mark {

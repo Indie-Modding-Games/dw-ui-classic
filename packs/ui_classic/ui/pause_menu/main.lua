@@ -370,6 +370,7 @@ function on_hide(document)
 end
 
 function on_tick(document, seconds)
+  covered.tick(document)
   player_page.send_portraits(document)
   tabs.align_values()
   fit_text.tick()

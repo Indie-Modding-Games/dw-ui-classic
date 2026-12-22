@@ -205,19 +205,43 @@ layout:
   egg_box: {box: modern}
   field_item_notice: {box: modern}
 sprite_sheets:
+  # The online screens' icons and the plain arrows the styles tint: one drawing for every look but the original's.
+  - name: online-icons
+    image: ui/icons/online
+    dp_per_pixel: 0.5
+    sprites:
+      online-egg: [0, 0, 128, 128]
+      online-crown: [128, 0, 128, 128]
+      online-swords: [256, 0, 128, 128]
+      online-dumbbell: [384, 0, 128, 128]
+      online-tree: [512, 0, 128, 128]
+      online-avatar: [640, 0, 128, 128]
+      online-search: [768, 0, 128, 128]
+      online-info: [896, 0, 128, 128]
+      online-copy: [1024, 0, 128, 128]
+      online-check: [1152, 0, 128, 128]
+      online-play: [1280, 0, 128, 128]
+  - name: marks
+    image: ui/icons/arrows
+    dp_per_pixel: 0.5
+    sprites:
+      mark-up: [0, 0, 128, 128]
+      mark-down: [128, 0, 128, 128]
   # The boosted technique's marks (apps/docs/modules/game/battle.md, «Boosted techniques»): the red arrow up over its
-  # power and its cell, the light blue one down over its MP. Pixel art, 2 pixels per dp; every look extends this one.
+  # power and its cell, the light blue one down over its MP. 14 x 16 dp; every look extends this one.
   - name: boost-arrows
     image: ui/skins/modern/assets/boost_arrows
+    original_size: [64, 32]
     dp_per_pixel: 0.5
     sprites:
       boost-up: [0, 0, 28, 32]
       boost-down: [36, 0, 28, 32]
-  # The need icons of the shared need bubble styles (ui/hud/need_bubble.rcss; packages/tooling/art/make_need_icons.py),
-  # 4 dp per art pixel. The sheets carry the names of the original look's sheets that hold those sprites, so the looks
-  # with the original's pictures replace them whole and draw their own.
+  # The need icons of the shared need bubble styles (ui/hud/need_bubble.rcss). The sheets
+  # carry the names of the original look's sheets that hold those sprites, so the looks with the original's
+  # pictures replace them whole and draw their own.
   - name: ow-need
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-hunger: [8, 4, 48, 52]
@@ -225,12 +249,14 @@ sprite_sheets:
       need-injured: [200, 8, 48, 44]
   - name: ow-tired
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-tired-1: [140, 8, 36, 48]
       need-sick: [264, 8, 48, 44]
   - name: ow-sleep
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-sleep: [576, 0, 32, 32]
@@ -238,17 +264,20 @@ sprite_sheets:
       need-sleep-2: [608, 0, 32, 32]
   - name: ow-evolving
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-evolving: [512, 16, 64, 32]
   - name: ow-battle-icons
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       battle-hp: [328, 8, 44, 44]
       battle-mp: [392, 8, 44, 44]
   - name: ow-field-menu-neutral
     image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       menu-scold: [460, 12, 40, 40]

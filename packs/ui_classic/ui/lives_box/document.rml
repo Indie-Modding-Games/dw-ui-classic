@@ -3,6 +3,7 @@
 	<title>Lives box</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <body>

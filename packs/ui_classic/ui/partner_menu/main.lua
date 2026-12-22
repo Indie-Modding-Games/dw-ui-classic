@@ -294,7 +294,8 @@ end
 -- Tells the game whether to draw the partner's 3D portrait over the status page
 -- (partner_menu.portrait).
 local function send_portrait(document)
-  ui.report("partner_menu.portrait", not document:get("page-status"):has_class("hidden"))
+  local shown = not document:get("page-status"):has_class("hidden") and not covered.on()
+  ui.report("partner_menu.portrait", shown)
 end
 
 function on_hide(document)
@@ -347,6 +348,7 @@ function on_setting(document, name)
 end
 
 function on_tick(document, seconds)
+  covered.tick(document)
   send_portrait(document)
   fit_text.tick()
   original_box.tick(document, seconds)

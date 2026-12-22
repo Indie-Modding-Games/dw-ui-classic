@@ -80,12 +80,12 @@
 	height: 36dp;
 	border-radius: 0;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/tree.png contain);
+	decorator: image(online-tree contain);
 }
 
 .room-icon-versus .room-icon {
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/swords.png contain);
+	decorator: image(online-swords contain);
 }
 
 /* The ping: four bars of whole pixels. */

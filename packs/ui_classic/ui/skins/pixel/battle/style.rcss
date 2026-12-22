@@ -656,12 +656,12 @@
 }
 
 .bw-mark.up {
-	decorator: image(/ui/battle/arrow_up.png contain center center);
+	decorator: image(mark-up contain center center);
 	image-color: #7cf0a0;
 }
 
 .bw-mark.down {
-	decorator: image(/ui/battle/arrow_down.png contain center center);
+	decorator: image(mark-down contain center center);
 	image-color: #ff7a7a;
 }
 

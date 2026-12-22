@@ -69,8 +69,7 @@ function game_menu.draw_icon(icon, prefix, shown)
   local source = shown and (ui.setting(prefix .. "icon") or "") or ""
   icon:set_class("hidden", source == "")
   if source ~= "" then
-    icon:set_attribute("src", source)
-    icon:set_attribute("rect", ui.setting(prefix .. "icon_rect") or "")
+    disc_art.set(icon, source, ui.setting(prefix .. "icon_rect") or "")
   end
 end
 

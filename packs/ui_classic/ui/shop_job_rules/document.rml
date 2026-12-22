@@ -4,6 +4,7 @@
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="../shop_haggle/structure.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <!-- The shop job's rules (apps/docs/reference/shop-job.md, Interface): the pay tiers, how the haggle works and each customer's character.
@@ -35,11 +36,11 @@
 				<div id="rules-haggle">
 					<p id="rules-prices" text-key="shop_job.rules.prices"></p>
 					<div id="rules-faces">
-						<div class="rules-face face-delighted"><img src="/map/gcan11/texture4/000?palette=0" rect="0 0 32 32"/><span text-key="shop_job.reaction.delighted"></span></div>
-						<div class="rules-face face-pleased"><img src="/map/gcan11/texture4/000?palette=0" rect="32 0 32 32"/><span text-key="shop_job.reaction.pleased"></span></div>
-						<div class="rules-face face-doubtful"><img src="/map/gcan11/texture4/000?palette=0" rect="64 0 32 32"/><span text-key="shop_job.reaction.doubtful"></span></div>
-						<div class="rules-face face-annoyed"><img src="/map/gcan11/texture4/000?palette=0" rect="96 0 32 32"/><span text-key="shop_job.reaction.annoyed"></span></div>
-						<div class="rules-face face-furious"><img src="/map/gcan11/texture4/000?palette=0" rect="128 0 32 32"/><span text-key="shop_job.reaction.furious"></span></div>
+						<div class="rules-face face-delighted"><img id="rules-face-0" src="/map/gcan11/texture4/000?palette=0" rect="0 0 32 32"/><span text-key="shop_job.reaction.delighted"></span></div>
+						<div class="rules-face face-pleased"><img id="rules-face-1" src="/map/gcan11/texture4/000?palette=0" rect="32 0 32 32"/><span text-key="shop_job.reaction.pleased"></span></div>
+						<div class="rules-face face-doubtful"><img id="rules-face-2" src="/map/gcan11/texture4/000?palette=0" rect="64 0 32 32"/><span text-key="shop_job.reaction.doubtful"></span></div>
+						<div class="rules-face face-annoyed"><img id="rules-face-3" src="/map/gcan11/texture4/000?palette=0" rect="96 0 32 32"/><span text-key="shop_job.reaction.annoyed"></span></div>
+						<div class="rules-face face-furious"><img id="rules-face-4" src="/map/gcan11/texture4/000?palette=0" rect="128 0 32 32"/><span text-key="shop_job.reaction.furious"></span></div>
 					</div>
 					<p id="rules-faces-text" text-key="shop_job.rules.faces"></p>
 					<p id="rules-talk"></p>

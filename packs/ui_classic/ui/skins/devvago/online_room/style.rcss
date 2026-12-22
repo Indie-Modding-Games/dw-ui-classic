@@ -78,9 +78,9 @@
 	decorator: image(menu-partner-icon contain center center);
 }
 
-.mode-versus .mode-icon { decorator: image(/ui/online_profile/icons/swords.png contain center center); }
-.mode-training .mode-icon { decorator: image(/ui/online_profile/icons/dumbbell.png contain center center); }
-.mode-free .mode-icon { decorator: image(/ui/online_profile/icons/tree.png contain center center); }
+.mode-versus .mode-icon { decorator: image(online-swords contain center center); }
+.mode-training .mode-icon { decorator: image(online-dumbbell contain center center); }
+.mode-free .mode-icon { decorator: image(online-tree contain center center); }
 .mode-row.unavailable .mode-icon { opacity: 0.4; }
 
 .mode-name { width: 380dp; padding-top: 6dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; overflow: hidden; white-space: nowrap; }
@@ -151,7 +151,7 @@
 	width: 30dp;
 	height: 26dp;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/crown.png contain center center);
+	decorator: image(online-crown contain center center);
 }
 
 .ready-mark { left: 66dp; right: auto; top: 40dp; bottom: auto; font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #6fe07a; }

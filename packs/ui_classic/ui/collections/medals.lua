@@ -8,6 +8,7 @@ collection_medals = { index = 0, top = 0 }
 local Columns = 6
 local Rows = 4
 local Cells = Columns * Rows
+collection_medals.cells = Cells
 local CellWidth = 74
 local CellHeight = 98
 

@@ -558,12 +558,12 @@
 }
 
 .da.way-up {
-	decorator: image(/ui/battle/arrow_up.png contain center center);
+	decorator: image(mark-up contain center center);
 	image-color: #50ff50;
 }
 
 .da.way-down {
-	decorator: image(/ui/battle/arrow_down.png contain center center);
+	decorator: image(mark-down contain center center);
 	image-color: #ff5050;
 }
 
@@ -1213,12 +1213,12 @@
 }
 
 .bw-mark.up {
-	decorator: image(/ui/battle/arrow_up.png contain center center);
+	decorator: image(mark-up contain center center);
 	image-color: #50ff50;
 }
 
 .bw-mark.down {
-	decorator: image(/ui/battle/arrow_down.png contain center center);
+	decorator: image(mark-down contain center center);
 	image-color: #ff5050;
 }
 

@@ -88,6 +88,17 @@ local function set_bar(document, bar, fill, entry, shown)
   end
 end
 
+local Medals = "/texture/etcdat/sboy?palette=15"
+
+local function draw_medals(document)
+  for row = 0, Rows - 1 do
+    disc_art.set(document:get("ach-ribbon-" .. row), Medals, "240 176 15 24")
+    disc_art.set(document:get("ach-shadow-" .. row), Medals, "240 200 15 24")
+  end
+  disc_art.set(document:get("detail-ribbon"), Medals, "240 176 15 24")
+  disc_art.set(document:get("detail-shadow"), Medals, "240 200 15 24")
+end
+
 local function set_mark(document, ribbon, shadow, held)
   document:get(ribbon):set_class("hidden", not held)
   document:get(shadow):set_class("hidden", held)
@@ -222,6 +233,7 @@ local function move(document, step)
 end
 
 function on_show(document)
+  draw_medals(document)
   show_section(document, "carer")
 end
 

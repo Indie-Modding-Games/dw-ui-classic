@@ -48,8 +48,7 @@ local function refresh_icon(document, slot)
     icon:set_attribute("src", own)
     icon:set_attribute("rect", OwnIconRect)
   elseif shell then
-    icon:set_attribute("src", "/texture/etcdat/tama?palette=" .. shell.palette)
-    icon:set_attribute("rect", shell.rect)
+    disc_art.set(icon, "/texture/etcdat/tama?palette=" .. shell.palette, shell.rect)
   end
 end
 

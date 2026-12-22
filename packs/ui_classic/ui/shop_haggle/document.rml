@@ -3,6 +3,7 @@
 	<title>Shop haggle</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <!-- The improved shop job's counter (apps/docs/reference/shop-job.md, Interface): one customer, one turn per opening. The faces are the

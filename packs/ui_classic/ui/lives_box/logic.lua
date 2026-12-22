@@ -54,7 +54,11 @@ local function fill(document)
     slot:set_class("hidden", index >= slots)
     local full = index < lives or (index == lives and lost_full)
     slot:set_class("empty", not full)
-    document:get("life-" .. index):set_attribute("rect", full and full_rect or empty_rect)
+    disc_art.set(
+      document:get("life-" .. index),
+      "/texture/etchi/life",
+      full and full_rect or empty_rect
+    )
   end
 end
 

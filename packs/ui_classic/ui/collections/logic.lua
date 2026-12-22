@@ -50,6 +50,8 @@ function cup_pick(document, row)
 end
 
 function on_show(document, args)
+  disc_art.medals(document, collection_medals.cells)
+  disc_art.medal(document:get("medal-detail-ribbon"))
   collection_medals.index = 0
   collection_medals.top = 0
   collection_cups.index = 0

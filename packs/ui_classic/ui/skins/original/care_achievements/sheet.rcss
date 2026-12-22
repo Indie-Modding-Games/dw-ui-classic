@@ -1,11 +1,7 @@
-/* The carer's achievements on the collections screen's sheet (../collections/sheet.rcss, linked before this one),
-   dimming the partner page it opens over: the heading on the left and the earned count on the right, the level
+/* The carer's achievements on the collections screen's sheet (../collections/sheet.rcss, linked before this
+   one): the heading on the left and the earned count on the right, the level
    and its bar in a strip under the header rule with a rule of its own, and the list and the card in the shorter
    page below it. Only the layout: each skin that uses it draws the rest. */
-
-body #scrim {
-	background-color: #000000d8;
-}
 
 body #scrim #title .collection-tab {
 	white-space: nowrap;

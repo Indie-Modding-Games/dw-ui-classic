@@ -3,6 +3,7 @@
 	<title>Jukebox</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="../common/talk_wait.lua"></script>
 	<script src="../common/game_menu.lua"></script>
 	<script src="logic.lua"></script>

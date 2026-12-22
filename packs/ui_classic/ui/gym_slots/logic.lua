@@ -12,7 +12,8 @@ local reels = 3
 local rows = 4
 local symbols = 7
 -- TRN_SLOT_SPRITE1: each symbol's picture, 32 x 32 at u = (symbol - 1) x 32, v 216 of the
--- trai00 map's texture (its CLUT is the image's palette 3), the same in every look.
+-- trai00 map's texture (its CLUT is the image's palette 3).
+local symbol_sheet = "/map/trai00/texture4/001?palette=3"
 local symbol_pixels = 32
 local symbol_v = 216
 -- One pixel of the original is 3dp; its screen's middle is 120 pixels from the top.
@@ -60,8 +61,9 @@ local function fill_reels(document)
       picture:set_class("hidden", symbol <= 0)
       if symbol > 0 then
         local u = (symbol - 1) * symbol_pixels
-        picture:set_attribute(
-          "rect",
+        disc_art.set(
+          picture,
+          symbol_sheet,
           string.format("%d %d %d %d", u, symbol_v, symbol_pixels, symbol_pixels)
         )
       end

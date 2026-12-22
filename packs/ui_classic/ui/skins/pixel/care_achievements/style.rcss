@@ -52,6 +52,27 @@ body #scrim #detail-bar {
 	width: 352dp;
 }
 
+/* Our medals at their own size, over the original's rules this skin extends. */
+body #scrim .ach-ribbon,
+body #scrim .ach-shadow {
+	width: 23dp;
+	height: 36dp;
+	margin-right: 4dp;
+}
+
+body #scrim #ach-list .ach-bar {
+	width: 60dp;
+}
+
+body #scrim .ach-ribbon.hidden,
+body #scrim #detail-ribbon.hidden {
+	display: none;
+}
+
+body #scrim .ach-shadow {
+	margin-left: 0;
+}
+
 body #scrim #ach-list .ach-row {
 	padding-left: 30dp;
 	font-size: 26dp;

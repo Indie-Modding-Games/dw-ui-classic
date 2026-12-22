@@ -32,8 +32,9 @@ local function whole(name)
   return math.floor(setting(name, 0))
 end
 
-local function face_rect(face)
-  return string.format("%d 0 %d %d", face * FaceWidth, FaceWidth, FaceWidth)
+local function show_face(image, face)
+  local rect = string.format("%d 0 %d %d", face * FaceWidth, FaceWidth, FaceWidth)
+  disc_art.set(image, "/map/gcan11/texture4/000?palette=0", rect)
 end
 
 local function set_classes(element, prefix, names, chosen)
@@ -65,7 +66,7 @@ local function draw_customer(document)
   local face_image = document:get("haggle-face")
   face_image:set_class("hidden", face < 0)
   if face >= 0 then
-    face_image:set_attribute("rect", face_rect(face))
+    show_face(face_image, face)
   end
   local reaction_text = document:get("haggle-reaction")
   reaction_text:set_text(reaction ~= "" and t("shop_job.reaction." .. reaction) or "")
@@ -91,8 +92,7 @@ local function draw_item(document)
   local source = setting("item_icon", "")
   icon:set_class("hidden", source == "")
   if source ~= "" then
-    icon:set_attribute("src", source)
-    icon:set_attribute("rect", setting("item_icon_rect", ""))
+    disc_art.set(icon, source, setting("item_icon_rect", ""))
   end
 end
 
@@ -117,9 +117,7 @@ local function draw_rows(document)
       profit = math.floor(row_setting(row, "profit", 0)),
     }))
     document:get(id .. "-chance"):set_text(t("shop_job.haggle.row_chance", { chance = chance }))
-    document
-      :get(id .. "-face")
-      :set_attribute("rect", face_rect(math.floor(row_setting(row, "face", 0))))
+    show_face(document:get(id .. "-face"), math.floor(row_setting(row, "face", 0)))
     local button = document:get(id)
     button:set_class("offered", row_setting(row, "offered", false) == true)
     button:set_class("regular", row == regular)
@@ -156,9 +154,10 @@ local function draw_history(document)
     if shown then
       local base = "shop_haggle.offer." .. (slot - 1) .. "."
       local reaction = ui.setting(base .. "reaction") or ""
-      document
-        :get("offer-" .. slot .. "-face")
-        :set_attribute("rect", face_rect(math.floor(ui.setting(base .. "face") or 0)))
+      show_face(
+        document:get("offer-" .. slot .. "-face"),
+        math.floor(ui.setting(base .. "face") or 0)
+      )
       document:get("offer-" .. slot .. "-text"):set_text(t("shop_job.haggle.offer", {
         price = math.floor(ui.setting(base .. "price") or 0),
         reaction = reaction ~= "" and t("shop_job.reaction." .. reaction) or "",

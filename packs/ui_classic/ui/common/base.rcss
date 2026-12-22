@@ -20,6 +20,11 @@ body {
 	display: none;
 }
 
+/* A page under another screen (common/covered.lua): moved off the window, because a hidden one loses its focus. */
+body.covered {
+	transform: translateX(-10000dp);
+}
+
 /* A bar's value as the original's digit sprites (common/hud_digits.lua): only the skins that have the sprites show
    them (skins/original/theme.rcss). */
 .hud-digit {

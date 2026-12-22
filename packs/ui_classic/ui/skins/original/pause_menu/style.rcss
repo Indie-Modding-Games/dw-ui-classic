@@ -143,7 +143,7 @@
 	#option-list { max-height: 102dp; }
 }
 #page-options button.option { display: flex; align-items: center; height: 30dp; line-height: 30dp; }
-#page-options .option .label { flex: 1 1 auto; overflow: hidden; }
+#page-options .option .label { flex: 1 1 auto; }
 #page-options .option .control { display: flex; align-items: center; }
 #page-options .option .value { float: none; min-width: 240dp; text-align: center; }
 #page-options .option .cell { min-width: 240dp; }

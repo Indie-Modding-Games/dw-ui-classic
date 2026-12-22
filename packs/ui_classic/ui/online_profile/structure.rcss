@@ -33,13 +33,13 @@
 	white-space: nowrap;
 }
 
-.profile-icon { decorator: image(/ui/online_profile/icons/egg.png contain); }
-.profile-icon.icon-egg { decorator: image(/ui/online_profile/icons/egg.png contain); }
+.profile-icon { decorator: image(online-egg contain); }
+.profile-icon.icon-egg { decorator: image(online-egg contain); }
 .profile-icon.icon-device { decorator: image(/ui/online_profile/icons/device.png contain); }
-.profile-icon.icon-crown { decorator: image(/ui/online_profile/icons/crown.png contain); }
-.profile-icon.icon-swords { decorator: image(/ui/online_profile/icons/swords.png contain); }
-.profile-icon.icon-tree { decorator: image(/ui/online_profile/icons/tree.png contain); }
-.profile-icon.icon-dumbbell { decorator: image(/ui/online_profile/icons/dumbbell.png contain); }
+.profile-icon.icon-crown { decorator: image(online-crown contain); }
+.profile-icon.icon-swords { decorator: image(online-swords contain); }
+.profile-icon.icon-tree { decorator: image(online-tree contain); }
+.profile-icon.icon-dumbbell { decorator: image(online-dumbbell contain); }
 
 /* The head: the icon large at the left, the name beside it, the record at the right. */
 #profile-head {

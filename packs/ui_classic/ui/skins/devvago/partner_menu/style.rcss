@@ -2522,8 +2522,8 @@ body.layout-pages-compact #scrim .trait-desc { margin: 0; font-family: "Pixel Sm
 
 /* The liked and disliked weather: right of the tabs; on the compact page under the hearts, a heading and a row each
    with the weather's name. */
-#status-weather .sw-mark.up { decorator: image(/ui/battle/arrow_up.png contain center center); image-color: #6ee0a0; }
-#status-weather .sw-mark.down { decorator: image(/ui/battle/arrow_down.png contain center center); image-color: #f0707a; }
+#status-weather .sw-mark.up { decorator: image(mark-up contain center center); image-color: #6ee0a0; }
+#status-weather .sw-mark.down { decorator: image(mark-down contain center center); image-color: #f0707a; }
 #status-weather { left: auto; right: 6dp; top: -51dp; width: 156dp; height: 42dp; border-radius: 0; background-color: #071522e6; }
 #status-weather .sw-row { height: 42dp; margin: 0 6dp; }
 #status-weather .sw-icon { width: 36dp; height: 36dp; }

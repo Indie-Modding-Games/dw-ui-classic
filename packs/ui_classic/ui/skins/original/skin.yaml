@@ -345,6 +345,22 @@ document_classes:
 # One sheet per image and palette: the original picks each sprite's palette when drawing it. Rectangles in pixels of the
 # original (the decompilation's); the x4 copy of ui_original multiplies them by itself.
 sprite_sheets:
+  # The online icons and the arrows in this look's own big pixels.
+  - name: online-icons
+    image: ui/skins/original/assets/online_icons
+    dp_per_pixel: 0.5
+    sprites:
+      online-egg: [0, 0, 52, 52]
+      online-crown: [64, 0, 44, 44]
+      online-swords: [128, 0, 56, 56]
+      online-dumbbell: [192, 0, 60, 60]
+      online-tree: [256, 0, 52, 52]
+  - name: marks
+    image: ui/skins/original/assets/arrows
+    dp_per_pixel: 1
+    sprites:
+      mark-up: [0, 0, 11, 12]
+      mark-down: [16, 0, 11, 12]
   # The six icons of the field menu, measured in FI_INFO of the user's disc.
   - name: ow-field-menu
     image: texture/etcdat/fi_info

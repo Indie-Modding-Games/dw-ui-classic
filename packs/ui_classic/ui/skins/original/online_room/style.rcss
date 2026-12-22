@@ -124,11 +124,11 @@
 	height: 108dp;
 	margin: 6dp 0 12dp 0;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/tree.png contain);
+	decorator: image(online-tree contain);
 }
 
-#mode-card.mode-versus #mode-card-scene { decorator: image(/ui/online_profile/icons/swords.png contain); }
-#mode-card.mode-training #mode-card-scene { decorator: image(/ui/online_profile/icons/dumbbell.png contain); }
+#mode-card.mode-versus #mode-card-scene { decorator: image(online-swords contain); }
+#mode-card.mode-training #mode-card-scene { decorator: image(online-dumbbell contain); }
 #mode-card.mode-free #mode-card-scene { decorator: image(/ui/online_profile/icons/device.png contain); }
 
 #mode-card-name { margin: 0 0 9dp 0; font-size: 33dp; line-height: 39dp; color: #fff371; }
@@ -191,7 +191,7 @@
 	width: 33dp;
 	height: 33dp;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/crown.png contain);
+	decorator: image(online-crown contain);
 }
 
 .ready-mark {

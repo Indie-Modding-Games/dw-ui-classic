@@ -64,6 +64,23 @@ correcto, cada uno con su razón; no es un lugar para deuda.
 `packages/tooling/skin_sheet.py` de dw-engine muestra una pantalla en todos los aspectos lado a lado, desde un build
 del juego.
 
+## Iconos
+
+El aspecto original muestra las imágenes pequeñas del disco del jugador. Los demás muestran nuestros propios dibujos, en
+`ui/icons`: el script de una pantalla pone una imagen con `disc_art.set(image, source, rect)`
+(`ui/common/disc_art.lua`), que la cambia por el dibujo que la sustituye cuando lo hay. Los dibujos tienen unos 128
+píxeles reales por lado, contorno oscuro, tres o cuatro tonos y la luz desde arriba a la izquierda; revisa cada uno
+nuevo al tamaño que tiene en la pantalla, no solo ampliado.
+
+Los sprites del disco que nombra una hoja (`image(stat-hp)`) se cambian en cambio en el `skin.yaml` del aspecto: un
+sprite con el mismo nombre en `devvago` o `pixel` (sus hojas `disc-glyphs` y `disc-marks`) gana al del aspecto original.
+
+El aspecto pixel tiene su propio pixel art de cada icono, en `ui/skins/pixel/assets` (`icons`, `items`, `glyphs`,
+`marks`, `pictures`): un píxel real por píxel dibujado, tres por cada píxel de la imagen del disco, sin bordes
+semitransparentes. Esas imágenes son PNG indexados con un `<nombre>_meta.yaml` que lista dos paletas. Así siguen
+indexadas al cocinar el pack, y con `palette: 0` en `skin.yaml` (o `?palette=0` en un script) el juego dibuja sus
+píxeles nítidos a cualquier tamaño; una imagen sin paleta se suaviza. La segunda paleta es una copia de la primera.
+
 ## La comprobación del look de los aspectos
 
 `python3 checks/skin_look.py` comprueba que las hojas de cada aspecto le den de verdad su look a cada elemento: para

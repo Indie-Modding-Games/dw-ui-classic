@@ -51,6 +51,7 @@ end
 -- (renderDigiviceMedals): its cell is marked `showing` for the game, which draws it into
 -- #medal-figure.
 function pause_player.refresh_medals(document)
+  disc_art.medals(document, 15)
   local held = lists.number_list("player.medals.held")
   local index = player_page.medal_index
   local shown = (held[index] or 0) ~= 0
@@ -297,8 +298,7 @@ local function draw_native_slot(document, slot, tool)
   local by_icon = owned and not by_sprite and tool.icon ~= ""
   image:set_class("hidden", not by_icon)
   if by_icon then
-    image:set_attribute("src", tool.icon)
-    image:set_attribute("rect", tool.icon_rect)
+    disc_art.set(image, tool.icon, tool.icon_rect)
   end
   local gauge = document:get("player-tool-gauge-" .. slot)
   local text = tool ~= nil and tool.gauge or ""
@@ -318,8 +318,7 @@ local function draw_mini_slot(document, slot, tool)
   box:set_class("missing", not tool.owned)
   image:set_class("hidden", not shown)
   if shown then
-    image:set_attribute("src", tool.icon)
-    image:set_attribute("rect", tool.icon_rect)
+    disc_art.set(image, tool.icon, tool.icon_rect)
   end
   local gauge = document:get("player-tool-mini-gauge-" .. slot)
   gauge:set_text(tool.gauge or "")

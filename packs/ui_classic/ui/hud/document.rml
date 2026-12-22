@@ -4,6 +4,7 @@
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
 	<link type="text/rcss" href="need_bubble.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="presenter.lua"></script>
 	<script src="alerts.lua"></script>
 	<script src="bubble.lua"></script>

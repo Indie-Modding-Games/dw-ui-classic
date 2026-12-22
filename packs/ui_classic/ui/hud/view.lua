@@ -268,8 +268,7 @@ local function draw_shop_job(document)
     if has_bonus then
       bonus:set_property("left", at(job.bonus))
       local icon = document:get("shop-job-mark-bonus-icon")
-      icon:set_attribute("src", job.bonus_icon)
-      icon:set_attribute("rect", job.bonus_icon_rect)
+      disc_art.set(icon, job.bonus_icon, job.bonus_icon_rect)
       icon:set_class("hidden", job.bonus_icon == "")
     end
   end

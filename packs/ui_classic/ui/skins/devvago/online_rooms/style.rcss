@@ -62,7 +62,7 @@
 	decorator: image(menu-partner-icon contain center center);
 }
 
-.room-icon-versus .room-icon { background-color: transparent; decorator: image(/ui/online_profile/icons/swords.png contain center center); }
+.room-icon-versus .room-icon { background-color: transparent; decorator: image(online-swords contain center center); }
 .room-row.full:not(:focus) .room-icon { opacity: 0.5; }
 
 .ping .bar { background-color: #345875; }

@@ -4,6 +4,7 @@
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
 	<script src="../common/original_box.lua"></script>
+	<script src="../common/disc_art.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <!-- own-sounds: the game plays the box's sounds (DOO2_openEggBox, DOO2_tickEggInput), not the menu's. -->

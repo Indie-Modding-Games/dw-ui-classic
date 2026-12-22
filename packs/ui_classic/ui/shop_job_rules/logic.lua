@@ -48,8 +48,7 @@ local function refresh(document)
   local source = setting("bonus_icon", "")
   icon:set_class("hidden", source == "")
   if source ~= "" then
-    icon:set_attribute("src", source)
-    icon:set_attribute("rect", setting("bonus_icon_rect", ""))
+    disc_art.set(icon, source, setting("bonus_icon_rect", ""))
   end
   document:get("rules-talk"):set_text(t("shop_job.rules.talk", { needs = whole("talk_needs") }))
 end
@@ -59,6 +58,10 @@ local function refresh_prompts(document)
 end
 
 function on_show(document)
+  for face = 0, 4 do
+    local image = document:get("rules-face-" .. face)
+    disc_art.set(image, "/map/gcan11/texture4/000?palette=0", face * 32 .. " 0 32 32")
+  end
   refresh(document)
   refresh_prompts(document)
   document:get("rules-close"):focus()

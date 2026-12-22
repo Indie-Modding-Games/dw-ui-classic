@@ -63,6 +63,23 @@ generic look is right, each with a reason; it is not a place for debt.
 
 dw-engine's `packages/tooling/skin_sheet.py` shows a screen in every skin side by side, from a game build.
 
+## Icons
+
+The original skin shows the small pictures of the player's disc. The other skins show our own drawings, in
+`ui/icons`: a screen's script puts a picture with `disc_art.set(image, source, rect)` (`ui/common/disc_art.lua`),
+which swaps it for the drawing that stands in for it when there is one. The drawings have about 128 real pixels a
+side, a dark outline, three or four tones and the light from the upper left; check a new one at its size on the
+screen, not only enlarged.
+
+The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: a sprite with the same
+name in `devvago` or `pixel` (their sheets `disc-glyphs` and `disc-marks`) wins over the original skin's.
+
+The pixel skin has its own pixel art of every icon, in `ui/skins/pixel/assets` (`icons`, `items`, `glyphs`, `marks`,
+`pictures`): one real pixel per drawn pixel, three for each pixel of the disc's picture, no half-transparent edges.
+Those images are indexed PNGs with a `<name>_meta.yaml` that lists two palettes. That keeps them indexed when the pack
+is cooked, and with `palette: 0` in `skin.yaml` (or `?palette=0` in a script) the game draws their pixels sharp at any
+size; an image without a palette is smoothed. The second palette is a copy of the first.
+
 ## The skin look check
 
 `python3 checks/skin_look.py` asks whether each skin's sheets really give every element its look: for every element
