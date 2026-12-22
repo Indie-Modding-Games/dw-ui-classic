@@ -22,7 +22,7 @@ pause_tabs = {
 -- The game's own actions over the tabs, left to right; over the title only quit.
 local quick_actions = { "options-save", "options-to-title", "options-quit" }
 local title_quick_actions = { "options-quit" }
-local slot_parts = { "label", "value", "less", "more", "bar", "fill", "cell" }
+local slot_parts = { "label", "room", "value", "less", "more", "bar", "fill", "cell" }
 -- The keys under the options: the tabs', left and right (the keyboard's arrows, the pad's
 -- directions), confirm and back, for the device in use.
 local option_hints = { "hint-tabs", "hint-change", "hint-accept", "hint-back" }
@@ -85,10 +85,20 @@ local function refresh_info(document)
   end
 end
 
+-- A label wider than the room the value column leaves it is squeezed (common/fit_text.lua).
+local function draw_label(parts, text)
+  if parts.label_text == text then
+    return
+  end
+  parts.label_text = text
+  parts.label:set_text(text)
+  fit_text.fit(parts.room, { parts.label })
+end
+
 local function draw_row(parts, entry)
   local kind = pause_options.kind(entry)
   local value = pause_options.value(entry)
-  parts.label:set_text(t(entry.label))
+  draw_label(parts, t(entry.label))
   parts.value:set_text(pause_options.text(entry))
   parts.row:set_class("locked", pause_options.locked(entry))
   for _, name in ipairs({ "toggle", "list", "range", "info" }) do

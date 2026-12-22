@@ -20,7 +20,7 @@ files["packs/*/ui/**/*.lua"] = {
     "clock", "field", "partner", "bag", "player", "options", "battle", "versus", "story", "dialog",
     "naming", "online", "talk_wait", "carer", "text_field_prompts", "commands", "option_ids",
     "lists", "battle_widgets", "game_menu", "paged_list", "value_line", "online_screen", "tournament_screen", "coop_screen",
-    "carer_level", "weather", "stages",
+    "carer_level", "weather", "stages", "covered", "disc_art",
   },
 }
 
@@ -89,6 +89,15 @@ files["packs/*/ui/common/talk_wait.lua"] = {
 -- The carer's level, score and bar, loaded into the cleanup HUD and the achievements screen.
 files["packs/*/ui/common/carer_level.lua"] = {
   globals = { "carer_level" },
+}
+
+-- A menu page another screen opens over, and the drawings that stand in for the disc's pictures.
+files["packs/*/ui/common/covered.lua"] = {
+  globals = { "covered" },
+}
+
+files["packs/*/ui/common/disc_art.lua"] = {
+  globals = { "disc_art" },
 }
 
 files["packs/*/ui/common/touch_input.lua"] = {

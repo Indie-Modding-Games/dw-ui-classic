@@ -86,14 +86,9 @@ body {
 
 .ach-ribbon,
 .ach-shadow {
-	width: 20dp;
-	height: 32dp;
-	margin-right: 12dp;
-}
-
-.ach-shadow,
-#detail-shadow {
-	image-color: #ffffff40;
+	width: 23dp;
+	height: 36dp;
+	margin-right: 10dp;
 }
 
 .ach-ribbon.hidden,

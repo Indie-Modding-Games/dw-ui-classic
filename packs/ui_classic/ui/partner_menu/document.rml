@@ -2,8 +2,10 @@
 <head>
 	<title>Partner menu</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
+	<script src="../common/disc_art.lua"></script>
 	<script src="../common/original_box.lua"></script>
 	<script src="../common/panel_enter.lua"></script>
+	<script src="../common/covered.lua"></script>
 	<script src="../common/bag_slot.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
 	<script src="../common/fit_text.lua"></script>

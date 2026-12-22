@@ -18,6 +18,7 @@
    column, and a toggle or an info row keeps its arrows' room without showing them. A number's cell is as wide as its
    value, beside its bar. */
 #page-options .option .control, #page-options .option .cell { flex-shrink: 0; }
+#page-options .option .label { min-width: 0; overflow: visible; white-space: nowrap; }
 #page-options .option .cell { display: flex; justify-content: center; align-items: center; }
 #page-options .option.kind-toggle .arrow, #page-options .option.kind-info .arrow { display: inline-block; visibility: hidden; }
 #page-options .option.hidden, #option-tag.hidden, #reset-confirm.hidden { display: none; }

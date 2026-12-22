@@ -13,8 +13,7 @@ function hud_alerts.draw(document, icon, index, alert)
   local image = document:get("field-partner-bubble-alert-" .. index)
   local has_image = alert ~= nil and alert.icon ~= ""
   if has_image then
-    image:set_attribute("src", alert.icon)
-    image:set_attribute("rect", alert.icon_rect)
+    disc_art.set(image, alert.icon, alert.icon_rect)
   end
   image:set_class("hidden", not has_image)
   document:get("field-partner-bubble-mark-" .. index):set_class("hidden", alert == nil or has_image)

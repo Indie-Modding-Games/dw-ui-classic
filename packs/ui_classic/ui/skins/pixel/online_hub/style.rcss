@@ -48,9 +48,9 @@
 
 .hub-entry.back { height: 56dp; }
 .entry-icon { display: block; left: 12dp; top: 16dp; width: 46dp; height: 46dp; }
-#entry-versus .entry-icon { decorator: image(nb-on-swords contain center center); }
-#entry-rooms .entry-icon { decorator: image(nb-on-egg contain center center); }
-#entry-profile .entry-icon { decorator: image(nb-on-avatar contain center center); }
+#entry-versus .entry-icon { decorator: image(online-swords contain center center); }
+#entry-rooms .entry-icon { decorator: image(online-egg contain center center); }
+#entry-profile .entry-icon { decorator: image(online-avatar contain center center); }
 .entry-name { padding-top: 4dp; font-size: 30dp; line-height: 40dp; }
 .back .entry-name { line-height: 50dp; }
 .entry-hint { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #93a6bc; opacity: 1; }

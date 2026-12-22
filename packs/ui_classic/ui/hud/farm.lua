@@ -14,8 +14,7 @@ function hud_farm.draw(document)
   element:set_property("top", string.format("%.1f%%", bubble.y))
   local icon = document:get("field-farm-bubble-icon")
   if bubble.icon ~= "" then
-    icon:set_attribute("src", bubble.icon)
-    icon:set_attribute("rect", bubble.icon_rect)
+    disc_art.set(icon, bubble.icon, bubble.icon_rect)
   end
   icon:set_class("hidden", bubble.icon == "")
 end

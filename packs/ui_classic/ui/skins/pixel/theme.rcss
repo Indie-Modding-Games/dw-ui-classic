@@ -140,13 +140,13 @@ body #scrim #medal-grid .medal-cell.cursor,
 
 body .box-outline { border-color: #7cb6e2; }
 
-/* The weather icons, drawn by packages/tooling/art/make_weather_icons.py. */
-.weather-icon.clear { decorator: image(/ui/skins/pixel/assets/weather/clear.png contain); }
-.weather-icon.cloudy { decorator: image(/ui/skins/pixel/assets/weather/cloudy.png contain); }
-.weather-icon.light_rain { decorator: image(/ui/skins/pixel/assets/weather/light_rain.png contain); }
-.weather-icon.heavy_rain { decorator: image(/ui/skins/pixel/assets/weather/heavy_rain.png contain); }
-.weather-icon.light_snow { decorator: image(/ui/skins/pixel/assets/weather/light_snow.png contain); }
-.weather-icon.heavy_snow { decorator: image(/ui/skins/pixel/assets/weather/heavy_snow.png contain); }
-.weather-icon.fog { decorator: image(/ui/skins/pixel/assets/weather/fog.png contain); }
-.weather-icon.storm { decorator: image(/ui/skins/pixel/assets/weather/storm.png contain); }
-.weather-icon.wind { decorator: image(/ui/skins/pixel/assets/weather/wind.png contain); }
+/* The weather icons. */
+.weather-icon.clear { decorator: image(weather-clear contain); }
+.weather-icon.cloudy { decorator: image(weather-cloudy contain); }
+.weather-icon.light_rain { decorator: image(weather-light-rain contain); }
+.weather-icon.heavy_rain { decorator: image(weather-heavy-rain contain); }
+.weather-icon.light_snow { decorator: image(weather-light-snow contain); }
+.weather-icon.heavy_snow { decorator: image(weather-heavy-snow contain); }
+.weather-icon.fog { decorator: image(weather-fog contain); }
+.weather-icon.storm { decorator: image(weather-storm contain); }
+.weather-icon.wind { decorator: image(weather-wind contain); }

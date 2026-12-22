@@ -65,15 +65,15 @@ button:active {
 }
 
 /* The weather icons, drawn by packages/tooling/art/make_weather_icons.py. */
-.weather-icon.clear { decorator: image(/ui/skins/modern/assets/weather/clear.png contain); }
-.weather-icon.cloudy { decorator: image(/ui/skins/modern/assets/weather/cloudy.png contain); }
-.weather-icon.light_rain { decorator: image(/ui/skins/modern/assets/weather/light_rain.png contain); }
-.weather-icon.heavy_rain { decorator: image(/ui/skins/modern/assets/weather/heavy_rain.png contain); }
-.weather-icon.light_snow { decorator: image(/ui/skins/modern/assets/weather/light_snow.png contain); }
-.weather-icon.heavy_snow { decorator: image(/ui/skins/modern/assets/weather/heavy_snow.png contain); }
-.weather-icon.fog { decorator: image(/ui/skins/modern/assets/weather/fog.png contain); }
-.weather-icon.storm { decorator: image(/ui/skins/modern/assets/weather/storm.png contain); }
-.weather-icon.wind { decorator: image(/ui/skins/modern/assets/weather/wind.png contain); }
+.weather-icon.clear { decorator: image(/ui/icons/weather/clear.png contain); }
+.weather-icon.cloudy { decorator: image(/ui/icons/weather/cloudy.png contain); }
+.weather-icon.light_rain { decorator: image(/ui/icons/weather/light_rain.png contain); }
+.weather-icon.heavy_rain { decorator: image(/ui/icons/weather/heavy_rain.png contain); }
+.weather-icon.light_snow { decorator: image(/ui/icons/weather/light_snow.png contain); }
+.weather-icon.heavy_snow { decorator: image(/ui/icons/weather/heavy_snow.png contain); }
+.weather-icon.fog { decorator: image(/ui/icons/weather/fog.png contain); }
+.weather-icon.storm { decorator: image(/ui/icons/weather/storm.png contain); }
+.weather-icon.wind { decorator: image(/ui/icons/weather/wind.png contain); }
 
 /* The stage colour table (apps/docs/modding/skins.md#stage-colours): one colour per stage, Fresh to Mega, that
    every screen naming a species' stage reads by class: .stage-box (a chart box: fill and bevelled border),

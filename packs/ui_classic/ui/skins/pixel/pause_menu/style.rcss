@@ -112,8 +112,7 @@
 .menu-sleep,
 #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-icon contain); }
 #panel.on-main .menu-fish { height: 60dp; padding: 0; }
-/* Carer: the poop kit's bag-and-shovel icon, its 16 pixels at three times over the 60 of the others. */
-#panel.on-main .menu-carer { left: 19dp; top: 15dp; width: 48dp; height: 48dp; padding: 0; }
+#panel.on-main .menu-carer { height: 60dp; padding: 0; decorator: image(menu-carer-icon contain); }
 
 #panel.on-main .menu-label {
 	top: 84dp;
@@ -294,6 +293,9 @@
 	border-left-width: 26dp;
 	color: #f2f0e1;
 }
+
+/* A label too long for its row. */
+#page-options .original-condensed { font-family: "Pixel Small"; font-size: 26dp; }
 
 #page-options button.option:focus {
 	decorator: image(nb-cursor scale-none left center) border-box, ninepatch(nb-row-outer, nb-row-inner, 1) padding-box;
@@ -784,3 +786,8 @@
 }
 /* The modern list's tool strip: this skin draws the tools in its own slots. */
 #player-tools-line { display: none; }
+
+/* A medal the player lacks is a picture of its own, not a cover over the earned one. */
+.medal-ribbon { display: none; }
+.medal-cell.held .medal-ribbon { display: block; }
+.medal-shadow { left: 6dp; }

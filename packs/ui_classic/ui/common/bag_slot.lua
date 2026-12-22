@@ -85,8 +85,7 @@ function bag_slot.draw(document, id, index, empty_text)
     local source = filled and bag_slot.setting(index, "icon", "") or ""
     icon:set_class("hidden", source == "")
     if source ~= "" then
-      icon:set_attribute("src", source)
-      icon:set_attribute("rect", bag_slot.setting(index, "icon_rect", ""))
+      disc_art.set(icon, source, bag_slot.setting(index, "icon_rect", ""))
     end
   end
 end

@@ -36,11 +36,11 @@
 	box-sizing: border-box;
 	padding: 8dp 8dp 13dp 8dp;
 	border-bottom: 3dp #4a79a8;
-	decorator: image(nb-heart contain center center) content-box;
+	decorator: image(px-heart-48 contain center center) content-box;
 }
 
 .slot.empty {
-	decorator: image(nb-heart-empty contain center center) content-box;
+	decorator: image(px-heart-48-empty contain center center) content-box;
 }
 
 .slot .life {

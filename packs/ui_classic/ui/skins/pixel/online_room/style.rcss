@@ -94,14 +94,14 @@
 	decorator: image(nb-on-device contain center center);
 }
 
-.mode-versus .mode-icon { decorator: image(nb-on-swords contain center center); }
-.mode-training .mode-icon { decorator: image(nb-on-dumbbell contain center center); }
-.mode-free .mode-icon { decorator: image(nb-on-tree contain center center); }
+.mode-versus .mode-icon { decorator: image(online-swords contain center center); }
+.mode-training .mode-icon { decorator: image(online-dumbbell contain center center); }
+.mode-free .mode-icon { decorator: image(online-tree contain center center); }
 
 /* A guest's card of the chosen mode. */
 #mode-card { padding: 20dp; }
 #mode-card-scene { decorator: image(nb-on-forest contain center center); background-color: transparent; }
-#mode-card.mode-versus #mode-card-scene { decorator: image(nb-on-swords contain center center); }
+#mode-card.mode-versus #mode-card-scene { decorator: image(online-swords contain center center); }
 #mode-card-name { font-size: 36dp; color: #efc63c; }
 #mode-card-text { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
 
@@ -124,7 +124,7 @@
 .avatar {
 	border-radius: 0;
 	background-color: transparent;
-	decorator: image(nb-on-avatar contain center center);
+	decorator: image(online-avatar contain center center);
 }
 
 .member.waiting .avatar { opacity: 0.35; }
@@ -145,7 +145,7 @@
 	width: 30dp;
 	height: 24dp;
 	background-color: transparent;
-	decorator: image(nb-on-crown contain center center);
+	decorator: image(online-crown contain center center);
 }
 
 .ready-mark {
@@ -153,7 +153,7 @@
 	font-family: "Pixel Small";
 	font-size: 22dp;
 	color: #5fd36a;
-	decorator: image(nb-on-check contain left center);
+	decorator: image(online-check contain left center);
 }
 
 /* The buttons, the code and the notice. */
@@ -185,8 +185,8 @@
 
 #start.unavailable { color: #5f6f82; background-color: #26364d; }
 
-.button-icon { width: 14dp; height: 20dp; decorator: image(nb-on-play contain center center); }
-#start.action-ready .button-icon { width: 22dp; decorator: image(nb-on-check contain center center); }
+.button-icon { width: 14dp; height: 20dp; decorator: image(online-play contain center center); }
+#start.action-ready .button-icon { width: 22dp; decorator: image(online-check contain center center); }
 #start.unavailable .button-icon { opacity: 0.4; }
 
 #start { width: 284dp; }
@@ -198,13 +198,13 @@
 	width: 18dp;
 	height: 18dp;
 	margin-left: 6dp;
-	decorator: image(nb-on-copy contain center center);
+	decorator: image(online-copy contain center center);
 }
 
 /* Two lines of notice beside the prompts. */
 #toast { left: 420dp; top: 552dp; width: 812dp; height: 70dp; padding: 7dp 16dp 4dp 56dp; }
 .toast-icon { top: 20dp; }
-.toast-icon { border: 0; border-radius: 0; decorator: image(nb-on-info contain center center); }
+.toast-icon { border: 0; border-radius: 0; decorator: image(online-info contain center center); }
 #toast-text { font-family: "Pixel Small"; font-size: 22dp; line-height: 24dp; }
 
 #prompts {

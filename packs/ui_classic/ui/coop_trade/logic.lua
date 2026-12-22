@@ -56,8 +56,7 @@ local function draw_item(document, id, prefix, shown, count)
   local source = text(prefix .. "icon")
   icon:set_class("hidden", source == "")
   if source ~= "" then
-    icon:set_attribute("src", source)
-    icon:set_attribute("rect", text(prefix .. "icon_rect"))
+    disc_art.set(icon, source, text(prefix .. "icon_rect"))
   end
 end
 

@@ -53,7 +53,7 @@ button:focus {
 	white-space: nowrap;
 }
 
-/* The profile's icons: the shared pictures (ui/online_profile/icons), on the skin's dark blue. */
+/* The profile's icons: the shared pictures, on the skin's dark blue. */
 .profile-icon {
 	background-color: transparent;
 }

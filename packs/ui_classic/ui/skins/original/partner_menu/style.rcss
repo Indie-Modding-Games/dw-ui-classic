@@ -1310,8 +1310,8 @@ button:focus .original-look, button.original-look:focus {
 #status-weather .sw-row { height: 42dp; margin: 0 6dp; }
 #status-weather .sw-icon { width: 36dp; height: 36dp; }
 #status-weather .sw-mark { width: 18dp; height: 21dp; }
-#status-weather .sw-mark.up { decorator: image(/ui/battle/arrow_up.png contain center center); image-color: #58f858; }
-#status-weather .sw-mark.down { decorator: image(/ui/battle/arrow_down.png contain center center); image-color: #f85858; }
+#status-weather .sw-mark.up { decorator: image(mark-up contain center center); image-color: #58f858; }
+#status-weather .sw-mark.down { decorator: image(mark-down contain center center); image-color: #f85858; }
 
 /* The partner's stage: a tag in the original-look font at the portrait area's top left, with the chart box's colours
    of that stage (theme.rcss). */

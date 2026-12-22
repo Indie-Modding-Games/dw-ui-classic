@@ -411,18 +411,6 @@ sprite_sheets:
       card-icon-toilet: [78, 0, 20, 20]
       card-icon-happy: [56, 22, 20, 20]
       card-icon-whistle: [78, 22, 20, 20]
-  # The player's items in the Player page, the two rods and the other two (game_menu.c: renderPlayerInfoView,
-  # triggers 45 to 48, palette 7).
-  - name: player-items
-    image: texture/etcdat/system_w
-    palette: 7
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      player-item-0: [176, 32, 16, 16]
-      player-item-1: [192, 32, 16, 16]
-      player-item-2: [224, 32, 16, 16]
-      player-item-3: [208, 32, 16, 16]
   # The boxes' rounded corner (ui.c: renderUIBoxBorder, palette 4).
   - name: ow-box
     image: texture/etcdat/system_w
@@ -434,18 +422,6 @@ sprite_sheets:
       box-tr: [124, 16, 4, 4]
       box-bl: [120, 20, 4, 4]
       box-br: [124, 20, 4, 4]
-  # The confirm button of a box that waits for the player, in three 16 x 12 drawings at u = 0x4C + drawing x 16, v 0xB7
-  # of the page (320, 0), which is row 55 of SYSTEM_W, with CLUT (96, 500), palette 12 (script_textbox.c:
-  # renderUIBox).
-  - name: confirm-icon
-    image: texture/etcdat/system_w
-    palette: 12
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      confirm-icon-0: [76, 55, 16, 12]
-      confirm-icon-1: [92, 55, 16, 12]
-      confirm-icon-2: [108, 55, 16, 12]
   # The MENU and COUNT labels of the item keeper's table (script_menu.c: createItemKeepWindow, palette 4).
   - name: keeper-labels
     image: texture/etcdat/system_w
@@ -461,18 +437,6 @@ sprite_sheets:
       keeper-point-label: [80, 48, 20, 7]
       # The PLACE label of the bird transport (shop/script_menu.c: renderBirdraTransportMenu, ITEM_MENU_HEADER_UVS 6).
       keeper-place-label: [56, 48, 20, 7]
-  # The card of each rarity in the card shop's lists (script_common.c: renderCardSprite, palette 5).
-  - name: card-rarity
-    image: texture/etcdat/system_w
-    palette: 5
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      card-rarity-0: [0, 64, 12, 12]
-      card-rarity-1: [12, 64, 12, 12]
-      card-rarity-2: [24, 64, 12, 12]
-      card-rarity-3: [36, 64, 12, 12]
-      card-rarity-4: [48, 64, 12, 12]
   # The labels of the number and title of the jukebox list (script_menu.c: renderJukeboxMenu,
   # ITEM_MENU_HEADER_UVS 4 and 5, palette 4).
   - name: jukebox-labels
@@ -491,29 +455,6 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       field-bar-frame: [0, 108, 75, 8]
-  # The happy and sad happiness face (palette 15), and the face it alternates with in a zone the partner
-  # likes (11 pixels to the left) or dislikes (11 to the right): partner_impl.c: renderStatusBars.
-  - name: ow-face
-    image: texture/etcdat/system_w
-    palette: 15
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      face-happy: [64, 116, 11, 11]
-      face-sad: [97, 116, 11, 11]
-      face-happy-liked: [53, 116, 11, 11]
-      face-happy-disliked: [75, 116, 11, 11]
-      face-sad-liked: [86, 116, 11, 11]
-      face-sad-disliked: [108, 116, 11, 11]
-  # The discipline icon, above and below 50 (palette 10).
-  - name: ow-discipline
-    image: texture/etcdat/system_w
-    palette: 10
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      discipline-high: [22, 116, 11, 11]
-      discipline-low: [33, 116, 11, 11]
   # Status section labels; the image comes only from the user's local disc.
   - name: status-profile-meta
     image: texture/etcdat/system_w
@@ -524,34 +465,6 @@ sprite_sheets:
       status-special-heading: [25, 56, 25, 8]
       status-type-heading: [0, 56, 25, 8]
       status-active-heading: [50, 56, 25, 8]
-  - name: status-types-conditions
-    image: texture/etcdat/system_w
-    palette: 0
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      status-type-1: [0, 0, 12, 12]
-      status-type-2: [12, 0, 12, 12]
-      status-type-3: [24, 0, 12, 12]
-      status-condition-injured: [60, 12, 12, 12]
-      status-condition-hungry: [72, 12, 12, 12]
-      status-condition-sleepy: [84, 12, 12, 12]
-      status-condition-toilet: [96, 72, 12, 12]
-  - name: status-condition-mood
-    image: texture/etcdat/system_w
-    palette: 2
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      status-condition-sick: [48, 12, 12, 12]
-      status-condition-sulking: [96, 12, 12, 12]
-  - name: status-condition-fatigue
-    image: texture/etcdat/system_w
-    palette: 1
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      status-condition-tired: [108, 12, 12, 12]
   - name: status-profile-labels
     image: texture/etcdat/system_w
     palette: 9
@@ -562,14 +475,6 @@ sprite_sheets:
       status-species-label: [154, 48, 26, 10]
       status-age-label: [128, 58, 19, 10]
       status-weight-label: [180, 48, 28, 10]
-  - name: status-lives
-    image: texture/etcdat/system_w
-    palette: 6
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      status-life-full: [232, 12, 12, 11]
-      status-life-outline: [244, 12, 12, 11]
   - name: status-happiness-title
     image: texture/etcdat/system_w
     palette: 4
@@ -582,15 +487,6 @@ sprite_sheets:
       status-happiness-name-fixed: [214, 60, 41, 8]
       status-speed-name: [212, 70, 36, 12]
       status-brains-name: [212, 82, 36, 12]
-  - name: status-meter-icons
-    image: texture/etcdat/system_w
-    palette: 10
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      status-happy: [0, 116, 11, 11]
-      status-sad: [11, 116, 11, 11]
-      status-virus: [44, 116, 9, 11]
   # Native meter strips: page 0x18, CLUT rows 501/502 of the user's SBOY texture.
   - name: status-meter-pink
     image: texture/etcdat/sboy
@@ -663,62 +559,6 @@ sprite_sheets:
       tech-column-5: [168, 12, 4, 5]
       tech-column-6: [172, 12, 4, 5]
       tech-column-7: [176, 12, 4, 5]
-  - name: tech-grid-glyphs-0
-    image: texture/etcdat/system_w
-    palette: 0
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      tech-glyph-0-0: [36, 0, 12, 12]
-      tech-glyph-0-1: [48, 0, 12, 12]
-      tech-glyph-1-0: [60, 0, 12, 12]
-      tech-glyph-1-1: [72, 0, 12, 12]
-      tech-glyph-6-0: [180, 0, 12, 12]
-      tech-glyph-6-1: [192, 0, 12, 12]
-      tech-help-current: [84, 0, 12, 12]
-  - name: tech-grid-glyphs-1
-    image: texture/etcdat/system_w
-    palette: 1
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      tech-glyph-2-0: [84, 0, 12, 12]
-      tech-glyph-2-1: [96, 0, 12, 12]
-      tech-glyph-3-0: [108, 0, 12, 12]
-      tech-glyph-3-1: [120, 0, 12, 12]
-      tech-glyph-4-0: [132, 0, 12, 12]
-      tech-glyph-4-1: [144, 0, 12, 12]
-  - name: tech-grid-glyphs-2
-    image: texture/etcdat/system_w
-    palette: 2
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      tech-glyph-5-0: [156, 0, 12, 12]
-      tech-glyph-5-1: [168, 0, 12, 12]
-  - name: tech-effects
-    image: texture/etcdat/system_w
-    palette: 0
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      tech-poison: [0, 12, 12, 12]
-      tech-confusion: [12, 12, 12, 12]
-      tech-stun: [24, 12, 12, 12]
-      tech-flatten: [36, 12, 12, 12]
-  # The parameter icons in the partner menu (the status view, palette 11).
-  - name: ow-stat
-    image: texture/etcdat/system_w
-    palette: 11
-    original_size: [256, 128]
-    dp_per_pixel: 3
-    sprites:
-      stat-hp: [147, 58, 11, 11]
-      stat-mp: [158, 58, 11, 11]
-      stat-off: [169, 58, 11, 11]
-      stat-def: [180, 58, 11, 11]
-      stat-speed: [191, 58, 11, 11]
-      stat-brains: [202, 58, 10, 11]
   # The field clock (clock.c: renderGameClock): the dial (palette 0), the bells and the hours' dot
   # (palette 1), the sun and moon (palette 2) and the minutes hand (palette 3).
   - name: ow-clock-dial
@@ -764,16 +604,6 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       battle-bar-frame: [128, 40, 104, 8]
-  - name: ow-battle-icons
-    image: texture/etcdat/bi_in
-    palette: 11
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      battle-hp: [144, 48, 11, 11]
-      # The end box's up arrow by a rising stat (battle_ui.c: renderPostBattleStatsBox, u 96 and v 180).
-      battle-up-arrow: [96, 52, 12, 12]
-      battle-mp: [155, 48, 11, 11]
   # The countdown over the fallen partner (command_menu.c: BTL_initializeDeathCountdown, BTL_tickDeathCountdown):
   # the 40 x 40 star at u 0x32, v 0x80 of the page (896, 256), row 0 of BI_IN, with CLUTs 0x1ed to 0x1ef
   # (palettes 13 to 15) by turns, and the 16 x 16 digits with palette 13 (BTL_DEATH_COUNTDOWN_DIGIT_U/V; the 1 at
@@ -784,39 +614,11 @@ sprite_sheets:
     original_size: [256, 64]
     dp_per_pixel: 3
     sprites:
-      death-badge-0: [50, 0, 40, 40]
       death-digit-5: [80, 40, 16, 16]
       death-digit-4: [104, 16, 16, 16]
       death-digit-3: [88, 16, 16, 16]
       death-digit-2: [104, 0, 16, 16]
       death-digit-1: [88, 0, 16, 16]
-  - name: ow-battle-death-badge-1
-    image: texture/etcdat/bi_in
-    palette: 14
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      death-badge-1: [50, 0, 40, 40]
-  - name: ow-battle-death-badge-2
-    image: texture/etcdat/bi_in
-    palette: 15
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      death-badge-2: [50, 0, 40, 40]
-  # The anger mark over the enemies at the start of the battle (btl.c: renderFleeBubble, palette 7): the red bubble
-  # and the face inside.
-  - name: ow-battle-anger
-    image: texture/etcdat/bi_in
-    palette: 7
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      anger-bubble: [184, 0, 24, 24]
-      anger-mark: [200, 24, 16, 16]
-      # The one of whoever does not fight and flees (setFleeBubble(id, 1)): the next bubble and face.
-      flee-bubble: [208, 0, 24, 24]
-      flee-mark: [216, 24, 16, 16]
   # A tournament battle's clock (std_main.c: STD_renderCounterDigits): the TIME.TIM panel (8-bit page 0x2c0, v 0x78,
   # CLUT (512, 255)) and, from the STDTIM page (832, 0) with CLUT (16, 480), the 12 x 15 digits at
   # u = digit x 12, v 0x30, and the two 8 x 18 side pieces at u 0x78 and 0x88.
@@ -895,19 +697,6 @@ sprite_sheets:
       damage-digit-7: [56, 55, 8, 8]
       damage-digit-8: [64, 55, 8, 8]
       damage-digit-9: [72, 55, 8, 8]
-  # The icons of the healing and boost digits (entity_text.c: ENTITY_TEXT_ICON_U; utils2.c: drawEntityTextIcon):
-  # 8 x 8 cells at v = 0xb8 (row 56 of BI_IN) with CLUT (256, 486), palette 6.
-  - name: ow-battle-number-icons
-    image: texture/etcdat/bi_in
-    palette: 6
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      number-icon-hp: [176, 56, 8, 8]
-      number-icon-offense: [184, 56, 8, 8]
-      number-icon-defense: [192, 56, 8, 8]
-      number-icon-mp: [200, 56, 8, 8]
-      number-icon-speed: [208, 56, 8, 8]
   # The pieces of the "BATTLE" label (battle_hud.c: BTL_renderBattleStartText): three 8 x 8 textures and the trail, with
   # palette 8; when all arrive, the label blinks with palettes 8, 9 and 10.
   - name: ow-battle-banner-0
@@ -964,79 +753,6 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       finish-push: [138, 8, 27, 9]
-  # The icons of the battle commands (command_menu.c: BTL_renderCommandMenu; BTLCOMND, palette 0): one per command,
-  # from flee to switch, and one per technique type, each with its second frame next to it for the blink. The v are
-  # the decompilation's less 192, the image's edge in its page.
-  - name: ow-command-icons
-    image: texture/etcdat/btlcomnd
-    palette: 0
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      command-1: [0, 0, 16, 15]
-      command-1-blink: [16, 0, 16, 15]
-      command-2: [32, 0, 16, 15]
-      command-2-blink: [48, 0, 16, 15]
-      command-3: [64, 0, 16, 15]
-      command-3-blink: [80, 0, 16, 15]
-      command-4: [96, 0, 16, 15]
-      command-4-blink: [112, 0, 16, 15]
-      command-5: [128, 0, 16, 15]
-      command-5-blink: [144, 0, 16, 15]
-      command-6: [160, 0, 16, 15]
-      command-6-blink: [176, 0, 16, 15]
-      command-7: [192, 0, 16, 15]
-      command-7-blink: [208, 0, 16, 15]
-      special-0: [0, 16, 16, 16]
-      special-0-blink: [16, 16, 16, 16]
-      special-1: [32, 16, 16, 16]
-      special-1-blink: [48, 16, 16, 16]
-      special-2: [64, 16, 16, 16]
-      special-2-blink: [80, 16, 16, 16]
-      special-3: [96, 16, 16, 16]
-      special-3-blink: [112, 16, 16, 16]
-      special-4: [128, 16, 16, 16]
-      special-4-blink: [144, 16, 16, 16]
-      special-5: [160, 16, 16, 16]
-      special-5-blink: [176, 16, 16, 16]
-      special-6: [192, 16, 16, 16]
-      special-6-blink: [208, 16, 16, 16]
-  # The same battle commands' icons at the cards bar's size: the sheet again at 1 dp per pixel, so
-  # its 16-pixel sprites draw 16 dp and fit the bar's small buttons.
-  - name: ow-command-icons-small
-    image: texture/etcdat/btlcomnd
-    palette: 0
-    original_size: [256, 64]
-    dp_per_pixel: 1
-    sprites:
-      small-command-1: [0, 0, 16, 15]
-      small-command-1-blink: [16, 0, 16, 15]
-      small-command-2: [32, 0, 16, 15]
-      small-command-2-blink: [48, 0, 16, 15]
-      small-command-3: [64, 0, 16, 15]
-      small-command-3-blink: [80, 0, 16, 15]
-      small-command-4: [96, 0, 16, 15]
-      small-command-4-blink: [112, 0, 16, 15]
-      small-command-5: [128, 0, 16, 15]
-      small-command-5-blink: [144, 0, 16, 15]
-      small-command-6: [160, 0, 16, 15]
-      small-command-6-blink: [176, 0, 16, 15]
-      small-command-7: [192, 0, 16, 15]
-      small-command-7-blink: [208, 0, 16, 15]
-      small-special-0: [0, 16, 16, 16]
-      small-special-0-blink: [16, 16, 16, 16]
-      small-special-1: [32, 16, 16, 16]
-      small-special-1-blink: [48, 16, 16, 16]
-      small-special-2: [64, 16, 16, 16]
-      small-special-2-blink: [80, 16, 16, 16]
-      small-special-3: [96, 16, 16, 16]
-      small-special-3-blink: [112, 16, 16, 16]
-      small-special-4: [128, 16, 16, 16]
-      small-special-4-blink: [144, 16, 16, 16]
-      small-special-5: [160, 16, 16, 16]
-      small-special-5-blink: [176, 16, 16, 16]
-      small-special-6: [192, 16, 16, 16]
-      small-special-6-blink: [208, 16, 16, 16]
   # The versus score screen (vs_scene.c: VS_renderVersusIntro; STDDAT\TAISEN1.TIM with the CLUT rows 0x1e8 and 0x1e9):
   # each side's row bar played (v 0xec) and to play (v 0xd8), 134 pixels wide, "1P" and "2P", the number boxes and the
   # frame's pieces (VS_VERSUS_TEXT_PIECES 11 to 20).
@@ -1078,8 +794,6 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       vs-mode: [48, 0, 77, 14]
-      vs-pip-won: [48, 40, 16, 16]
-      vs-pip-lost: [64, 40, 16, 16]
       vs-flash: [48, 16, 78, 24]
   # Each fighter's face on the score screen (VS_renderFighterNamePlate; STDDAT\16TAISEN.TIM): the 16 x 16 corner of
   # a 32 x 32 cell by the species' number less 3, eight to a row, each with its species' CLUT (vs_scene.c's sprite CLUT
@@ -1191,78 +905,6 @@ sprite_sheets:
       frame-even: [25, 32, 14, 31]
       frame-right-odd: [39, 32, 11, 31]
       frame-right-even: [50, 32, 11, 31]
-  # The needs bubble over the partner (bubble.c: the bubble with palette 4; hunger, bathroom and injury with
-  # 3; sleep with 2).
-  - name: ow-bubble
-    image: texture/etcdat/feel_ef
-    palette: 4
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      need-bubble: [160, 16, 32, 32]
-      # The same bubble in pieces for the bubble with several needs (improvement, need_bubble_stack): its left
-      # edge (columns 0 to 12), column 12 repeated to widen it, the two halves of the center with
-      # the tip (13 to 15 and 16 to 18), column 19 repeated and the right edge (19 to 31). Nothing is stretched.
-      need-bubble-left: [160, 16, 13, 32]
-      need-bubble-fill-left: [172, 16, 1, 32]
-      need-bubble-middle-left: [173, 16, 3, 32]
-      need-bubble-middle-right: [176, 16, 3, 32]
-      need-bubble-fill-right: [179, 16, 1, 32]
-      need-bubble-right: [179, 16, 13, 32]
-      # The burst it leaves with (bubble.c: CONDITION_SPRITES[10], in its frame 51).
-      need-bubble-burst: [208, 48, 16, 16]
-  - name: ow-need
-    image: texture/etcdat/feel_ef
-    palette: 3
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    # The frames of each animation (bubble.c: renderConditionBubble, CONDITION_HUNGRY_FRAMES and the
-    # bathroom and injury tables).
-    sprites:
-      need-hunger: [144, 0, 16, 16]
-      need-hunger-1: [160, 0, 16, 16]
-      need-hunger-2: [176, 0, 16, 16]
-      need-hunger-3: [192, 48, 16, 16]
-      need-toilet: [208, 16, 16, 16]
-      need-toilet-1: [224, 16, 16, 16]
-      need-toilet-2: [240, 16, 16, 16]
-      need-injured: [208, 32, 16, 16]
-      need-injured-1: [224, 32, 16, 16]
-      need-injured-2: [240, 32, 16, 16]
-  - name: ow-sleep
-    image: texture/etcdat/feel_ef
-    palette: 2
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    # The three "Z"s of sleep, from low to high (bubble.c: CONDITION_ICON_SLEEPY).
-    sprites:
-      need-sleep: [128, 48, 8, 8]
-      need-sleep-1: [152, 16, 8, 8]
-      need-sleep-2: [144, 16, 8, 8]
-  # Tiredness and illness (bubble.c: CONDITION_SPRITES[6] and [7], u 0xC0 and v 0x80 and 0x90 with the CLUT of
-  # row 0x1E1): the four falling drops (CONDITION_TIRED_FRAME_U) and the illness's two frames.
-  - name: ow-tired
-    image: texture/etcdat/feel_ef
-    palette: 1
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      need-tired: [192, 0, 16, 16]
-      need-tired-1: [208, 0, 16, 16]
-      need-tired-2: [224, 0, 16, 16]
-      need-tired-3: [240, 0, 16, 16]
-      need-sick: [192, 16, 16, 16]
-      need-sick-1: [192, 32, 16, 16]
-  - name: ow-evolving
-    image: texture/etcdat/feel_ef
-    palette: 2
-    original_size: [256, 64]
-    dp_per_pixel: 3
-    sprites:
-      need-evolving: [128, 56, 16, 8]
-      need-evolving-1: [144, 48, 16, 16]
-      need-evolving-2: [160, 48, 16, 16]
-      need-evolving-3: [176, 48, 16, 16]
   # The cover behind the main menu (main_menu.c: renderInitialMenu draws over TITLE2). It is indexed with its only
   # CLUT (main.c loads ETCNA\TITLE2.TIM with loadTIMFile, which uploads it with the image; clut_rect (0, 480)): palette 0
   # of its metadata, so it is drawn sharp like the rest of the disc's art. With the "rescaled" texture filter
@@ -1309,3 +951,184 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       boot-wide: [0, 0, 428, 206]
+  # The pictograms of the disc's SYSTEM_W and BI_IN pages, redrawn: conditions, faces, techniques, stats.
+  - name: disc-glyphs
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-type-1: [672, 0, 72, 72]
+      status-type-2: [744, 0, 72, 72]
+      status-type-3: [816, 0, 72, 72]
+      status-condition-injured: [888, 0, 72, 72]
+      status-condition-hungry: [960, 0, 72, 72]
+      status-condition-sleepy: [1032, 0, 72, 72]
+      status-condition-toilet: [0, 96, 72, 72]
+      status-condition-sick: [72, 96, 72, 72]
+      status-condition-sulking: [144, 96, 72, 72]
+      status-condition-tired: [216, 96, 72, 72]
+      status-life-full: [792, 168, 72, 66]
+      status-life-outline: [864, 168, 72, 66]
+      status-happy: [936, 168, 66, 66]
+      status-sad: [1002, 168, 66, 66]
+      status-virus: [852, 240, 54, 66]
+      face-happy: [936, 168, 66, 66]
+      face-sad: [1002, 168, 66, 66]
+      face-happy-liked: [1068, 168, 66, 66]
+      face-happy-disliked: [0, 240, 66, 66]
+      face-sad-liked: [66, 240, 66, 66]
+      face-sad-disliked: [132, 240, 66, 66]
+      discipline-high: [198, 240, 66, 66]
+      discipline-low: [264, 240, 66, 66]
+      tech-glyph-0-0: [288, 96, 72, 72]
+      tech-glyph-0-1: [360, 96, 72, 72]
+      tech-glyph-1-0: [432, 96, 72, 72]
+      tech-glyph-1-1: [504, 96, 72, 72]
+      tech-glyph-2-0: [576, 96, 72, 72]
+      tech-glyph-2-1: [648, 96, 72, 72]
+      tech-glyph-3-0: [720, 96, 72, 72]
+      tech-glyph-3-1: [792, 96, 72, 72]
+      tech-glyph-4-0: [864, 96, 72, 72]
+      tech-glyph-4-1: [936, 96, 72, 72]
+      tech-glyph-5-0: [1008, 96, 72, 72]
+      tech-glyph-5-1: [1080, 96, 72, 72]
+      tech-glyph-6-0: [0, 96, 72, 72]
+      tech-glyph-6-1: [0, 168, 72, 72]
+      tech-poison: [72, 168, 72, 72]
+      tech-confusion: [144, 168, 72, 72]
+      tech-stun: [216, 168, 72, 72]
+      tech-flatten: [288, 168, 72, 72]
+      stat-hp: [330, 240, 66, 66]
+      stat-mp: [396, 240, 66, 66]
+      stat-off: [462, 240, 66, 66]
+      stat-def: [528, 240, 66, 66]
+      stat-speed: [594, 240, 66, 66]
+      stat-brains: [792, 240, 60, 66]
+      battle-hp: [660, 240, 66, 66]
+      battle-mp: [726, 240, 66, 66]
+      battle-up-arrow: [360, 168, 72, 72]
+      number-icon-hp: [906, 240, 48, 48]
+      number-icon-offense: [954, 240, 48, 48]
+      number-icon-defense: [1002, 240, 48, 48]
+      number-icon-mp: [1050, 240, 48, 48]
+      number-icon-speed: [1098, 240, 48, 48]
+      confirm-icon-0: [384, 0, 96, 72]
+      confirm-icon-1: [480, 0, 96, 72]
+      confirm-icon-2: [576, 0, 96, 72]
+      card-rarity-0: [432, 168, 72, 72]
+      card-rarity-1: [504, 168, 72, 72]
+      card-rarity-2: [576, 168, 72, 72]
+      card-rarity-3: [648, 168, 72, 72]
+      card-rarity-4: [720, 168, 72, 72]
+      player-item-0: [0, 0, 96, 96]
+      player-item-1: [96, 0, 96, 96]
+      player-item-2: [192, 0, 96, 96]
+      player-item-3: [288, 0, 96, 96]
+  # The disc's battle commands, needs and marks, redrawn (the BTLCOMND, BI_IN, FEEL_EF and TAISEN2 pages).
+  - name: disc-marks
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      command-1: [1632, 240, 96, 90]
+      command-1-blink: [1728, 240, 96, 90]
+      command-2: [1824, 240, 96, 90]
+      command-2-blink: [0, 336, 96, 90]
+      command-3: [96, 336, 96, 90]
+      command-3-blink: [192, 336, 96, 90]
+      command-4: [288, 336, 96, 90]
+      command-4-blink: [384, 336, 96, 90]
+      command-5: [480, 336, 96, 90]
+      command-5-blink: [576, 336, 96, 90]
+      command-6: [672, 336, 96, 90]
+      command-6-blink: [768, 336, 96, 90]
+      command-7: [864, 336, 96, 90]
+      command-7-blink: [960, 336, 96, 90]
+      special-0: [1056, 336, 96, 90]
+      special-0-blink: [1152, 336, 96, 90]
+      special-1: [1248, 336, 96, 90]
+      special-1-blink: [1344, 336, 96, 90]
+      special-2: [1440, 336, 96, 90]
+      special-2-blink: [1536, 336, 96, 90]
+      special-3: [1632, 336, 96, 90]
+      special-3-blink: [1728, 336, 96, 90]
+      special-4: [1824, 336, 96, 90]
+      special-4-blink: [0, 426, 96, 90]
+      special-5: [96, 426, 96, 90]
+      special-5-blink: [192, 426, 96, 90]
+      special-6: [288, 426, 96, 90]
+      special-6-blink: [384, 426, 96, 90]
+      vs-pip-won: [1200, 0, 96, 96]
+      vs-pip-lost: [1296, 0, 96, 96]
+      need-bubble: [720, 0, 192, 192]
+      need-bubble-burst: [1392, 0, 96, 96]
+      need-hunger: [1488, 0, 96, 96]
+      need-hunger-1: [1584, 0, 96, 96]
+      need-hunger-2: [1680, 0, 96, 96]
+      need-hunger-3: [1776, 0, 96, 96]
+      need-toilet: [0, 240, 96, 96]
+      need-toilet-1: [96, 240, 96, 96]
+      need-toilet-2: [192, 240, 96, 96]
+      need-injured: [288, 240, 96, 96]
+      need-injured-1: [384, 240, 96, 96]
+      need-injured-2: [480, 240, 96, 96]
+      need-sleep: [648, 426, 48, 48]
+      need-sleep-1: [648, 426, 48, 48]
+      need-sleep-2: [648, 426, 48, 48]
+      need-tired: [576, 240, 96, 96]
+      need-tired-1: [672, 240, 96, 96]
+      need-tired-2: [768, 240, 96, 96]
+      need-tired-3: [864, 240, 96, 96]
+      need-sick: [960, 240, 96, 96]
+      need-sick-1: [1056, 240, 96, 96]
+      need-evolving: [552, 426, 96, 48]
+      need-evolving-1: [1152, 240, 96, 96]
+      need-evolving-2: [1248, 240, 96, 96]
+      need-evolving-3: [1344, 240, 96, 96]
+      death-badge-0: [0, 0, 240, 240]
+      death-badge-1: [240, 0, 240, 240]
+      death-badge-2: [480, 0, 240, 240]
+      anger-bubble: [912, 0, 144, 144]
+      flee-bubble: [1056, 0, 144, 144]
+      anger-mark: [1440, 240, 96, 96]
+      flee-mark: [1536, 240, 96, 96]
+      tech-help-current: [480, 426, 72, 72]
+      need-bubble-left: [720, 0, 78, 192]
+      need-bubble-fill-left: [792, 0, 6, 192]
+      need-bubble-middle-left: [798, 0, 18, 192]
+      need-bubble-middle-right: [816, 0, 18, 192]
+      need-bubble-fill-right: [834, 0, 6, 192]
+      need-bubble-right: [834, 0, 78, 192]
+  - name: disc-marks-small
+    image: ui/skins/devvago/assets/marks_small
+    original_size: [640, 172]
+    dp_per_pixel: 0.5
+    sprites:
+      small-command-1: [544, 80, 32, 30]
+      small-command-1-blink: [576, 80, 32, 30]
+      small-command-2: [608, 80, 32, 30]
+      small-command-2-blink: [0, 112, 32, 30]
+      small-command-3: [32, 112, 32, 30]
+      small-command-3-blink: [64, 112, 32, 30]
+      small-command-4: [96, 112, 32, 30]
+      small-command-4-blink: [128, 112, 32, 30]
+      small-command-5: [160, 112, 32, 30]
+      small-command-5-blink: [192, 112, 32, 30]
+      small-command-6: [224, 112, 32, 30]
+      small-command-6-blink: [256, 112, 32, 30]
+      small-command-7: [288, 112, 32, 30]
+      small-command-7-blink: [320, 112, 32, 30]
+      small-special-0: [352, 112, 32, 30]
+      small-special-0-blink: [384, 112, 32, 30]
+      small-special-1: [416, 112, 32, 30]
+      small-special-1-blink: [448, 112, 32, 30]
+      small-special-2: [480, 112, 32, 30]
+      small-special-2-blink: [512, 112, 32, 30]
+      small-special-3: [544, 112, 32, 30]
+      small-special-3-blink: [576, 112, 32, 30]
+      small-special-4: [608, 112, 32, 30]
+      small-special-4-blink: [0, 142, 32, 30]
+      small-special-5: [32, 142, 32, 30]
+      small-special-5-blink: [64, 142, 32, 30]
+      small-special-6: [96, 142, 32, 30]
+      small-special-6-blink: [128, 142, 32, 30]

@@ -106,12 +106,12 @@
 	height: 38dp;
 	border-radius: 0;
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/tree.png contain center center);
+	decorator: image(online-tree contain center center);
 }
 
 #scrim:not(.skin-original) .room-icon-versus .room-icon {
 	background-color: transparent;
-	decorator: image(/ui/online_profile/icons/swords.png contain center center);
+	decorator: image(online-swords contain center center);
 }
 
 #scrim:not(.skin-original) .room-row.full:not(:focus) .room-icon { opacity: 0.45; }

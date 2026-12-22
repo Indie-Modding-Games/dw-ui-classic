@@ -74,12 +74,12 @@
 	top: 20dp;
 	border-radius: 0;
 	background-color: transparent;
-	decorator: image(nb-on-egg contain center center);
+	decorator: image(online-egg contain center center);
 }
 
 .room-icon-versus .room-icon {
 	background-color: transparent;
-	decorator: image(nb-on-swords contain center center);
+	decorator: image(online-swords contain center center);
 }
 
 .room-row.full { color: #93a6bc; }
@@ -127,7 +127,7 @@
 	border: 0;
 	border-radius: 0;
 	background-color: transparent;
-	decorator: image(nb-on-search contain center center);
+	decorator: image(online-search contain center center);
 }
 
 .field-text { font-family: "Pixel Small"; font-size: 26dp; }
@@ -158,7 +158,7 @@
 .toast-icon {
 	border: 0;
 	border-radius: 0;
-	decorator: image(nb-on-info contain center center);
+	decorator: image(online-info contain center center);
 }
 
 .dialog-title { font-size: 30dp; color: #efc63c; }

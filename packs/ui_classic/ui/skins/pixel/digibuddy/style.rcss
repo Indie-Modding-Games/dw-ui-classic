@@ -12,3 +12,9 @@
 .cell:active { border-color: #efc63c; background-color: #efc63c; color: #050c1a; }
 .cell.soon, .cell.soon:hover, .cell.soon:active { border-color: #2a4466; background-color: #0a1428; color: #828282; }
 #date { font-family: "Pixel Body"; font-size: 30dp; color: #efc63c; }
+
+/* The icons this look has in its own pixel art. */
+.touch-icon-accept { decorator: image(touch-accept contain center center); }
+.touch-icon-back { decorator: image(touch-back contain center center); }
+.touch-icon-map { decorator: image(touch-map contain center center); }
+.icon.menu-digimon { decorator: image(menu-partner-icon contain center center); }

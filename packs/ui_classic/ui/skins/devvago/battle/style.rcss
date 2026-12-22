@@ -1917,12 +1917,12 @@ body #partner-panel { border-color: #72c7ff; background-color: #0b1c2df2; }
 }
 
 .bw-mark.up {
-	decorator: image(/ui/battle/arrow_up.png contain center center);
+	decorator: image(mark-up contain center center);
 	image-color: #6ee0a0;
 }
 
 .bw-mark.down {
-	decorator: image(/ui/battle/arrow_down.png contain center center);
+	decorator: image(mark-down contain center center);
 	image-color: #f0707a;
 }
 

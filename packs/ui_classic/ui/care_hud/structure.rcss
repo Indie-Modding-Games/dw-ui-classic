@@ -101,7 +101,7 @@ body {
 	top: 0dp;
 	width: 30dp;
 	height: 30dp;
-	decorator: image(/ui/battle/arrow_up.png contain center center);
+	decorator: image(mark-up contain center center);
 	image-color: #7fd18b;
 	transform: rotate(90deg);
 	animation: 0.6s sine-in-out infinite alternate care-hint-nudge;

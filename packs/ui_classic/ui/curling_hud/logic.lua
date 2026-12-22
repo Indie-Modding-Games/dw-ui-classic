@@ -189,6 +189,10 @@ local function refresh(document)
 end
 
 function on_show(document)
+  disc_art.set(document:get("hand"), texels .. "8", "0 40 24 24")
+  for i = 1, 10 do
+    disc_art.set(document:get("chevron-" .. i), texels .. (i < 10 and "7" or "3"), "48 24 16 16")
+  end
   refresh(document)
 end
 

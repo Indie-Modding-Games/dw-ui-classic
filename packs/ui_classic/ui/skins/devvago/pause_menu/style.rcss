@@ -143,7 +143,8 @@
 	#option-list { max-height: 102dp; }
 }
 #page-options button.option { display: flex; align-items: center; height: 30dp; line-height: 30dp; }
-#page-options .option .label { flex: 1 1 auto; overflow: hidden; }
+#page-options .option .label { flex: 1 1 auto; }
+#page-options .original-condensed { font-family: "Pixel Small"; font-size: 26dp; }
 #page-options .option .control { display: flex; align-items: center; }
 #page-options .option .value { float: none; min-width: 240dp; text-align: center; }
 #page-options .option .cell { min-width: 240dp; }
@@ -284,10 +285,10 @@
 #panel.on-main #scold { left: 153dp; top: 201dp; }
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
 #panel.on-main #fish { left: 45dp; top: 81dp; }
-/* Carer: the poop kit's bag-and-shovel icon beside Fish in the top row or in Fish's place, its name in text. */
+/* Carer: a bag-and-shovel icon beside Fish in the top row or in Fish's place, its name in text. */
 #panel.on-main #open-carer { left: 45dp; top: 81dp; }
 #panel.on-main.has-fishing #open-carer { left: 153dp; }
-.menu-carer { decorator: image(/ui/items/poop_kit.png contain center center); }
+.menu-carer { decorator: image(/ui/icons/carer.png contain center center); }
 #panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
 #panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
 #panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 201dp; }
@@ -672,6 +673,10 @@ body.layout-tabs-minimal #panel #player-tab-back { margin-left: auto; margin-rig
 /* renderMedalView: a held medal has no dark cover; the selected one's name in the box at (56, 111) of the page and its
    three lines from (23, 127), 13 pixels apart. */
 .medal-cell.held .medal-shadow { display: none; }
+/* A medal the player lacks is a picture of its own, not a cover over the earned one. */
+.medal-ribbon { display: none; }
+.medal-cell.held .medal-ribbon { display: block; }
+.medal-shadow { left: 6dp; }
 .medal-text { position: absolute; height: 36dp; font-size: 30dp; line-height: 36dp; color: #d6d6d6; white-space: nowrap; }
 #medal-name { left: 168dp; top: 333dp; }
 .medal-line { left: 69dp; }
@@ -700,7 +705,7 @@ body.layout-medals-profile #panel .medal-line,
 body.layout-medals-profile #panel #medals-prompts { display: none; }
 body.layout-medals-profile #panel .medal-cell,
 body.layout-medals-profile #panel .medal-cell:focus { width: 44dp; height: 64dp; padding: 0; border-width: 0; background-color: transparent; }
-body.layout-medals-profile #panel .medal-shadow { left: 0; width: 40dp; height: 64dp; }
+body.layout-medals-profile #panel .medal-shadow { left: 4dp; width: 40dp; height: 64dp; }
 body.layout-medals-profile #panel .medal-ribbon { left: 4dp; width: 40dp; height: 64dp; }
 body.layout-medals-profile #panel #medal-name { left: 12dp; top: 250dp; width: 376dp; height: 30dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; text-align: center; color: #ffe64a; }
 
