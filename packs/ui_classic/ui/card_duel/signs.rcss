@@ -1,0 +1,60 @@
+/* The pictures of the card duel (each skin draws its own in its sheet card-duel-art) and the colours that mean
+   something on the table: the same rules in every skin. */
+
+/* The duellists and their piles. */
+#you-face .halo { decorator: image(cd-halo-you); }
+#rival-face .halo { decorator: image(cd-halo-rival); }
+.ring { decorator: image(cd-ring); }
+.gem { decorator: image(cd-gem-none); }
+#you-face .gem.won { decorator: image(cd-gem-you); }
+#rival-face .gem.won { decorator: image(cd-gem-rival); }
+.points { decorator: image(cd-points); }
+.layer { decorator: image(cd-back-edge); }
+
+/* The creatures: the forms under them, the empty ring, the life by how much is left and what sets them apart. */
+.below { decorator: image(cd-frame-other); image-color: #a8b0c0; }
+.empty { decorator: image(cd-slot); }
+.life-left { background-color: #4fbf56; border-top: 2dp #b9f2a0; }
+.life-left.low { background-color: #e0872c; border-top-color: #ffd08a; }
+.life-left.last { background-color: #d23a2c; border-top-color: #ff9d8a; }
+.life-lost { background-color: #ffdf6b; }
+.first { background-color: #c74309e6; }
+.mark { color: #7ff0ff; }
+.mark.bad { color: #ff9d8a; }
+
+/* The attacks: a colour and a sign each. */
+.attack-0 .pill { decorator: image(cd-pill-0); }
+.attack-1 .pill { decorator: image(cd-pill-1); }
+.attack-2 .pill { decorator: image(cd-pill-2); }
+.attack-0.focused .pill, .attack-0.chosen .pill { decorator: image(cd-pill-on-0); }
+.attack-1.focused .pill, .attack-1.chosen .pill { decorator: image(cd-pill-on-1); }
+.attack-2.focused .pill, .attack-2.chosen .pill { decorator: image(cd-pill-on-2); }
+.attack-value.up { color: #8dffa0; }
+.attack-value.down { color: #ff9d8a; }
+.sign-0 { decorator: image(cd-sign-0); }
+.sign-1 { decorator: image(cd-sign-1); }
+.sign-2 { decorator: image(cd-sign-2); }
+
+/* The stages, the big button and the band. */
+#stage-prepare .stage-icon { decorator: image(cd-phase-prepare); }
+#stage-evolve .stage-icon { decorator: image(cd-phase-evolve); }
+#stage-battle .stage-icon { decorator: image(cd-phase-battle); }
+#stage-prepare.current .stage-icon { decorator: image(cd-phase-on-prepare); }
+#stage-evolve.current .stage-icon { decorator: image(cd-phase-on-evolve); }
+#stage-battle.current .stage-icon { decorator: image(cd-phase-on-battle); }
+#table .stage.done .stage-icon { decorator: image(cd-phase-done); }
+#next { decorator: image(cd-button); }
+#next:hover, #next.focused { decorator: image(cd-button-lit); }
+#next.off { decorator: image(cd-button-off); }
+.stage-prepare #band-icon { decorator: image(cd-phase-on-prepare); }
+.stage-evolve #band-icon { decorator: image(cd-phase-on-evolve); }
+.stage-battle #band-icon { decorator: image(cd-phase-on-battle); }
+#band.rival { border-color: #7fb4ff; }
+
+/* A card's specialty. */
+#info-kind.spec-0 { color: #ff9a77; }
+#info-kind.spec-1 { color: #7db8ff; }
+#info-kind.spec-2 { color: #8ee07a; }
+#info-kind.spec-3 { color: #c9b2ef; }
+#info-kind.spec-4 { color: #ffd968; }
+.empty.mute { color: transparent; font-effect: none; }

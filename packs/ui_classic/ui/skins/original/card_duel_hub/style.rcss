@@ -1,0 +1,35 @@
+/* The card mode's first screen in the original look, over ../online/style.rcss: one of the original's windows with
+   the yellow title, the note in the ink at three times the font's cell, the line under it in the description grey, the
+   button as a text row and the prompts under a cyan line. */
+
+#panel {
+	width: 920dp;
+	height: 408dp;
+	margin-left: -460dp;
+	margin-top: -204dp;
+	padding: 9dp 30dp 0 30dp;
+}
+
+#title { margin: 0 0 12dp 0; line-height: 45dp; }
+#coming { padding-left: 12dp; font-size: 33dp; line-height: 39dp; color: #d0d0d0; }
+#detail { margin: 9dp 0 0 0; padding-left: 12dp; font-size: 22dp; line-height: 27dp; color: #b2b2b2; opacity: 1; }
+#buttons { left: 30dp; right: 30dp; bottom: 66dp; }
+
+.hub-button {
+	min-width: 160dp;
+	height: 48dp;
+	padding: 0 8dp;
+	font-size: 33dp;
+	line-height: 42dp;
+	color: #d0d0d0;
+}
+
+.hub-button:focus { color: #fff371; }
+
+#prompts {
+	left: 12dp;
+	right: 12dp;
+	bottom: 6dp;
+	padding: 9dp 18dp 0 18dp;
+	border-top: 3dp #90d9fa;
+}

@@ -1,0 +1,18 @@
+/* The card mode's first screen in the DevVago look, over ../online_common/style.rcss: the terminal card over the night
+   grid, the note at 30dp, the detail in the description blue and the button as the rules screen's row. */
+
+#panel {
+	width: 920dp;
+	height: 400dp;
+	margin-left: -460dp;
+	margin-top: -200dp;
+	padding: 18dp 28dp;
+}
+
+#title { margin: 0 0 16dp 0; padding: 0 6dp 6dp 6dp; line-height: 48dp; border-bottom: 2dp #397ca4; }
+#coming { font-size: 30dp; line-height: 40dp; color: #d8f1ff; text-align: center; }
+#detail { margin-top: 14dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #a8c7d9; opacity: 1; text-align: center; }
+#buttons { left: 28dp; right: 28dp; bottom: 66dp; }
+.hub-button { min-width: 178dp; height: 52dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 48dp; }
+#prompts { left: 28dp; right: 28dp; bottom: 14dp; line-height: 36dp; }
+.prompt { margin-right: 18dp; }

@@ -1,0 +1,78 @@
+/* The first screen of a mode that starts outside the field, whatever the skin: one panel in the middle of the window
+   (kept inside it by common/screen_fit.lua) with the mode's name, the note and the quit button. The skins give the
+   look (ui/skins/<id>/card_duel_hub/); the plain colours here are the fallback of a skin without a sheet for it. */
+
+#scrim {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #08121ef2;
+}
+
+#panel {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 860dp;
+	height: 340dp;
+	margin-left: -430dp;
+	margin-top: -170dp;
+	box-sizing: border-box;
+	padding: 16dp 24dp;
+	border: 2dp #5c91bd;
+	background-color: #0c1d2ee8;
+}
+
+#title {
+	margin: 0 0 10dp 0;
+	font-size: 33dp;
+	line-height: 48dp;
+	white-space: nowrap;
+}
+
+#coming {
+	margin: 0;
+	font-size: 24dp;
+	line-height: 32dp;
+}
+
+#detail {
+	margin: 8dp 0 0 0;
+	font-size: 18dp;
+	line-height: 24dp;
+	opacity: 0.75;
+}
+
+#buttons {
+	position: absolute;
+	left: 24dp;
+	right: 24dp;
+	bottom: 56dp;
+	text-align: center;
+}
+
+.hub-button {
+	display: inline-block;
+	min-width: 176dp;
+	margin: 0 6dp;
+	height: 44dp;
+	padding: 0 12dp;
+	font-size: 22dp;
+	line-height: 44dp;
+	white-space: nowrap;
+	text-align: center;
+}
+
+#prompts {
+	position: absolute;
+	left: 24dp;
+	right: 24dp;
+	bottom: 12dp;
+	font-size: 18dp;
+	white-space: nowrap;
+}
+
+.hidden { display: none; }
+.hub-button.disabled { opacity: 0.45; }

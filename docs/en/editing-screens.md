@@ -29,6 +29,9 @@ Each document goes in its own folder, because `menu.rml` and `menu.rcss` in one 
 Style goes in the skins, not in the document: a document only links `../common/base.rcss` and its
 `structure.rcss`.
 
+`tools/art/make_card_table.py` draws the card duel's sprites for every skin (`card_duel/art.png`) and prints their
+lines for `skin.yaml`; it needs Pillow and Chrome or Chromium.
+
 ## Previewing a change in the game
 
 A development build of dw-engine mounts the UI from its submodule, `packages/ui_classic/packs`. To try a checkout of

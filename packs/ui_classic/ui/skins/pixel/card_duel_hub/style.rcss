@@ -1,0 +1,44 @@
+/* The card mode's first screen in the pixel look, over the original's: the rooms screens' window over the grid with
+   the emblem, the note in the cream ink and the detail in the slate blue, and the button as a key cap that the focus
+   turns into the gold row with its cursor. */
+
+#scrim {
+	background-color: #08141c;
+	decorator: image(/ui/skins/pixel/assets/online_back.png cover center center);
+}
+
+#panel {
+	width: 1040dp;
+	height: 380dp;
+	margin-left: -520dp;
+	margin-top: -190dp;
+	padding: 20dp 34dp;
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
+		ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
+}
+
+#title { font-size: 36dp; line-height: 50dp; color: #f2f0e1; border-bottom: 2dp #4a79a8; }
+#coming { padding-left: 0; font-size: 30dp; line-height: 38dp; color: #f2f0e1; }
+#detail { padding-left: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #93a6bc; opacity: 1; }
+#buttons { left: 34dp; right: 34dp; bottom: 70dp; }
+
+.hub-button {
+	min-width: 144dp;
+	height: 52dp;
+	padding: 0 20dp 0 26dp;
+	font-size: 30dp;
+	line-height: 46dp;
+	color: #93a6bc;
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box;
+}
+
+.hub-button:focus {
+	color: #efc63c;
+	decorator: image(nb-cursor scale-none left center) padding-box, ninepatch(nb-row-outer, nb-row-inner, 1) border-box;
+}
+
+#prompts { left: 34dp; bottom: 18dp; border-top: 0; font-family: "Pixel Small"; font-size: 26dp; }

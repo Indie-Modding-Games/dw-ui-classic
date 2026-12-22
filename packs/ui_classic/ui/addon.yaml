@@ -4,7 +4,7 @@
 id: default
 name: Interfaz del juego
 version: 1.0.0
-ui_api: "0.54"
+ui_api: "0.61"
 type: ui
 screens:
   hud: hud/document
@@ -35,6 +35,8 @@ screens:
   online_status: online_status/document
   online_rooms: online_rooms/document
   online_room: online_room/document
+  card_duel_hub: card_duel_hub/document
+  card_duel: card_duel/document
   tournament_schedule: tournament_schedule/document
   tournament_bracket: tournament_bracket/document
   tournament_match: tournament_match/document

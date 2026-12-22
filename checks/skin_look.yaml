@@ -16,6 +16,8 @@ allow:
   - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
+  - {sheet: card_duel/cards.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the printed cards and their backs, from each skin's own pictures"}
+  - {sheet: card_duel/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the skin's own pictures and the colours that mean something, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-north .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-south .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}

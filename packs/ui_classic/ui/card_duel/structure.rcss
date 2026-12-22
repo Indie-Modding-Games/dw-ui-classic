@@ -1,0 +1,290 @@
+/* The card duel's table, whatever the skin: a 1280x720 board, with the rival across the top and the player along the
+   bottom, the two creatures in the middle with their attacks beside them, the hand as a fan at the foot and the stages
+   of the turn with the big button in the corner. table_view.lua keeps the board as large as the window allows. The
+   cards are in cards.rcss, what covers the table in overlays.rcss, and each skin's art and letters in
+   ui/skins/<id>/card_duel/ (its sheet card-duel-art, made by tools/art/make_card_table.py). */
+
+#scrim {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #04080e;
+	color: #ffffff;
+	font-size: 15dp;
+}
+
+#table {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 1280dp;
+	height: 720dp;
+	margin-left: -640dp;
+	margin-top: -360dp;
+}
+
+#cloth { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
+.view-deck #table > div { display: none; }
+.view-deck #table #cloth,
+.view-deck #table #deck-view,
+.view-deck #table #shade,
+.view-deck #table #info:not(.hidden) { display: block; }
+
+/* A key's cap with the control of the device in use, and the label of a pile. */
+#table .key {
+	display: inline-block;
+	box-sizing: border-box;
+	min-width: 20dp;
+	height: 20dp;
+	margin-right: 5dp;
+	padding: 0 5dp;
+	border: 0;
+	border-bottom: 3dp #9aa6bb;
+	border-radius: 4dp;
+	background-color: #f4f6fb;
+	color: #1a2130;
+	font-size: 12dp;
+	font-weight: bold;
+	line-height: 17dp;
+	text-align: center;
+	vertical-align: middle;
+	font-effect: none;
+}
+
+#table .key.hidden { display: none; }
+
+.tag {
+	position: absolute;
+	height: 18dp;
+	padding: 0 7dp;
+	border-radius: 5dp;
+	background-color: #080b12c7;
+	color: #d6deeb;
+	font-size: 11dp;
+	line-height: 18dp;
+	white-space: nowrap;
+}
+
+.count { margin-left: 4dp; color: #ffffff; font-size: 13dp; font-weight: bold; }
+
+/* The duellists: the portrait over its light, the wins as gems and the evolve points on a plate. */
+.face { position: absolute; width: 0; height: 0; }
+#rival-face { left: 640dp; top: 64dp; }
+#you-face { left: 640dp; top: 528dp; }
+.halo { position: absolute; left: -127dp; top: -127dp; width: 254dp; height: 254dp; }
+.portrait { position: absolute; left: -48dp; top: -48dp; width: 96dp; height: 96dp; }
+.ring { position: absolute; left: -57dp; top: -57dp; width: 114dp; height: 114dp; }
+.gem { position: absolute; width: 40dp; height: 40dp; }
+.gem-0 { left: -91dp; top: -42dp; }
+.gem-1 { left: -101dp; top: -17dp; }
+.gem-2 { left: -91dp; top: 8dp; }
+
+.points {
+	position: absolute;
+	left: -35dp;
+	top: 26dp;
+	width: 70dp;
+	height: 48dp;
+	line-height: 46dp;
+	text-align: center;
+}
+
+.points .word { color: #ffd685; font-size: 11dp; font-weight: bold; }
+.points .number { margin-left: 3dp; font-size: 20dp; font-weight: bold; }
+
+.who { position: absolute; margin: -3dp 0 0 -9dp; padding: 3dp 9dp; border-radius: 8dp; background-color: #080b12b8; }
+#rival-who { left: 753dp; top: 34dp; }
+#you-who { left: 235dp; top: 648dp; }
+.name { height: 26dp; font-size: 21dp; font-weight: bold; line-height: 26dp; white-space: nowrap; }
+.deck-name { height: 18dp; color: #dfe6f2; font-size: 13dp; line-height: 18dp; white-space: nowrap; }
+
+/* The piles rise with their cards: a layer every three. */
+.pile { position: absolute; }
+#rival-deck { left: 1026.7dp; top: 24dp; }
+#rival-discard { left: 1117.3dp; top: 24dp; }
+#you-deck { left: 30.7dp; top: 564dp; }
+#you-discard { left: 130.7dp; top: 572dp; }
+#rival-deck, #rival-discard { width: 74.7dp; height: 101.6dp; font-size: 7.47dp; }
+#you-deck, #you-discard { width: 88dp; height: 119.7dp; font-size: 8.8dp; }
+.layer { position: absolute; width: 10em; height: 13.6em; }
+.layer-0 { left: 0dp; top: -0.0dp; }
+.layer-1 { left: -1dp; top: -3.4dp; }
+.layer-2 { left: -2dp; top: -6.8dp; }
+.layer-3 { left: -3dp; top: -10.2dp; }
+.layer-4 { left: -4dp; top: -13.6dp; }
+.layer-5 { left: -5dp; top: -17.0dp; }
+.layer-6 { left: -6dp; top: -20.4dp; }
+.layer-7 { left: -7dp; top: -23.8dp; }
+.layer-8 { left: -8dp; top: -27.2dp; }
+.layer-9 { left: -9dp; top: -30.6dp; }
+#rival-deck .layer-0, #rival-discard .layer-0 { left: -0.0dp; top: 0dp; }
+#rival-deck .layer-1, #rival-discard .layer-1 { left: -0.6dp; top: -2dp; }
+#rival-deck .layer-2, #rival-discard .layer-2 { left: -1.2dp; top: -4dp; }
+#rival-deck .layer-3, #rival-discard .layer-3 { left: -1.8dp; top: -6dp; }
+#rival-deck .layer-4, #rival-discard .layer-4 { left: -2.4dp; top: -8dp; }
+#rival-deck .layer-5, #rival-discard .layer-5 { left: -3.0dp; top: -10dp; }
+#rival-deck .layer-6, #rival-discard .layer-6 { left: -3.6dp; top: -12dp; }
+#rival-deck .layer-7, #rival-discard .layer-7 { left: -4.2dp; top: -14dp; }
+#rival-deck .layer-8, #rival-discard .layer-8 { left: -4.8dp; top: -16dp; }
+#rival-deck .layer-9, #rival-discard .layer-9 { left: -5.4dp; top: -18dp; }
+#rival-deck-tag { left: 1035dp; top: 132dp; }
+#rival-discard-tag { left: 1119dp; top: 132dp; }
+#you-deck-tag { left: 41dp; top: 690dp; }
+#you-discard-tag { left: 141dp; top: 696dp; }
+
+/* The cards charged as points: the last three. */
+#rival-points-pile { position: absolute; left: 890.7dp; top: 110.7dp; font-size: 7.87dp; }
+#you-points-pile { position: absolute; left: 269.3dp; top: 437.3dp; font-size: 8.8dp; }
+.points-card { position: absolute; }
+#you-points-pile .points-0 { left: 0; top: 5dp; transform: rotate(-5deg); }
+#you-points-pile .points-1 { left: 22.7dp; top: 0; }
+#you-points-pile .points-2 { left: 45.3dp; top: 5dp; transform: rotate(5deg); }
+#rival-points-pile .points-0 { left: 0; top: 0; transform: rotate(3deg); }
+#rival-points-pile .points-1 { left: 24dp; top: 5dp; transform: rotate(6deg); }
+#rival-points-pile .points-2 { left: 48dp; top: 10dp; transform: rotate(9deg); }
+#rival-points-tag { left: 904dp; top: 230dp; }
+#you-points-tag { left: 313dp; top: 572dp; }
+
+/* The two creatures, with the life left over the card and the forms under it peeping out behind. */
+.fighter { position: absolute; top: 221dp; width: 164dp; height: 223dp; font-size: 16.4dp; }
+#you-fighter { left: 431.3dp; }
+#rival-fighter { left: 684.7dp; }
+.below { position: absolute; width: 10em; height: 13.6em; }
+.below-0 { left: -5dp; top: 4dp; }
+.below-1 { left: -10dp; top: 8dp; }
+#rival-fighter .below-0 { left: 5dp; }
+#rival-fighter .below-1 { left: 10dp; }
+.empty {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 164dp;
+	height: 223dp;
+	color: #ffffff;
+	font-size: 14dp;
+	line-height: 223dp;
+	text-align: center;
+	white-space: nowrap;
+	font-effect: outline(2dp #000000c0);
+}
+.life { position: absolute; left: 0.7dp; top: -18dp; width: 158.7dp; height: 6.7dp; border: 2dp #05070c; border-radius: 5dp; background-color: #23262e; }
+.life-left,
+.life-lost { position: absolute; left: 0; top: 0; height: 6.7dp; border-radius: 3dp; }
+.life-left { height: 4.7dp; }
+.first {
+	position: absolute;
+	left: 12dp;
+	top: -40dp;
+	width: 140dp;
+	height: 18dp;
+	border-radius: 5dp;
+	font-size: 11dp;
+	font-weight: bold;
+	line-height: 18dp;
+	text-align: center;
+	white-space: nowrap;
+}
+#rival-first { top: 230dp; }
+
+.damage {
+	position: absolute;
+	top: 280dp;
+	width: 260dp;
+	font-size: 66dp;
+	font-weight: bold;
+	line-height: 78dp;
+	text-align: center;
+	font-effect: outline(5dp #a01408);
+	z-index: 6;
+}
+
+#you-damage { left: 383dp; }
+#rival-damage { left: 637dp; }
+
+/* A support card in play, beside its duellist. */
+.support { position: absolute; width: 86dp; height: 117dp; font-size: 8.6dp; }
+#you-support { left: 416dp; top: 456dp; }
+#rival-support { left: 772dp; top: 80dp; }
+.support .tag { left: 0; top: 98dp; width: 86dp; padding: 0; background-color: #080b12f0; text-align: center; }
+
+/* The attacks: the player's are buttons, the rival's mirror them. */
+.attacks { position: absolute; top: 266.7dp; width: 200dp; height: 142dp; }
+#you-attacks { left: 174.7dp; }
+#rival-attacks { left: 908dp; }
+.attack { position: absolute; left: 0; width: 200dp; height: 41.3dp; }
+.attack-0 { top: 0; }
+.attack-1 { top: 50.7dp; }
+.attack-2 { top: 101.3dp; }
+.pill { position: absolute; left: -12dp; top: -12.3dp; width: 224dp; height: 66dp; }
+#rival-attacks .pill { transform: scale(-1, 1); }
+.attack.passed { opacity: 0.45; }
+#table .attack .key { position: absolute; left: -30dp; top: 11dp; margin: 0; }
+.attack-name { position: absolute; left: 45dp; top: 0; width: 100dp; height: 41.3dp; font-size: 14.5dp; font-weight: bold; line-height: 41.3dp; white-space: nowrap; }
+.attack-name.tight { font-size: 12dp; }
+.attack-name.long { top: 6dp; font-size: 11dp; line-height: 14.5dp; white-space: pre; }
+.cross { position: absolute; color: #b9c6da; font-size: 11dp; white-space: nowrap; }
+/* What the third attack does besides, on a tab of its own under it. */
+.attack .cross { left: 20dp; top: 43dp; width: 160dp; height: 17dp; border-radius: 0 0 8dp 8dp; background-color: #0a0d15f2; line-height: 17dp; text-align: center; }
+.attack-value { position: absolute; right: 14dp; top: 0; width: 48dp; height: 41.3dp; font-size: 20dp; font-weight: bold; line-height: 41.3dp; text-align: right; }
+#rival-attacks .attack-name { left: 55dp; text-align: right; }
+#rival-attacks .attack-value { left: 14dp; right: auto; text-align: left; }
+
+/* The hand, a fan cut by the window's edge: the card under the cursor comes up and stands straight. */
+#hand { position: absolute; left: 0; top: 0; font-size: 13.73dp; }
+.hand-card { position: absolute; transform-origin: 50% 120%; transition: top 0.12s cubic-out; }
+.hand-0 { left: 393.3dp; top: 653dp; transform: rotate(-6.3deg); }
+.hand-1 { left: 512dp; top: 644.3dp; transform: rotate(-2.1deg); }
+.hand-2 { left: 630.7dp; top: 644.3dp; transform: rotate(2.1deg); }
+.hand-3 { left: 749.3dp; top: 653dp; transform: rotate(6.3deg); }
+.hand-card.focused { top: 598dp; transform: rotate(0deg); z-index: 3; }
+.mark {
+	position: absolute;
+	left: 0;
+	top: 30dp;
+	width: 129.3dp;
+	padding: 0 4dp;
+	border-radius: 0;
+	background-color: #080b12d9;
+	font-size: 11dp;
+	font-weight: bold;
+	line-height: 17dp;
+	text-align: center;
+}
+
+.rival-back { font-size: 8.53dp; }
+
+/* What the keys do now, and what the other side does. */
+#hint { position: absolute; left: 174.7dp; top: 269dp; box-sizing: border-box; min-width: 180dp; max-width: 250dp; padding: 7dp 10dp 8dp 10dp; border-radius: 7dp; background-color: #080b12d9; }
+#hint.over-attacks { top: auto; bottom: 460dp; padding: 4dp 10dp; }
+#hint-title { font-size: 14dp; font-weight: bold; line-height: 20dp; }
+.hint-row { height: 23dp; font-size: 13dp; line-height: 23dp; white-space: nowrap; }
+.note { position: absolute; box-sizing: border-box; width: 200dp; padding: 7dp 11dp; border-radius: 7dp; background-color: #080b12e6; font-size: 14dp; line-height: 19dp; }
+#rival-note { left: 908dp; top: 269dp; }
+#rival-note.under-attacks { top: 434dp; }
+#you-note { left: 174.7dp; top: 212dp; }
+
+/* The turn's stages and the button that ends one. */
+.stage { position: absolute; top: 562dp; width: 80dp; height: 46dp; text-align: center; }
+#stage-prepare { left: 1022.5dp; }
+#stage-evolve { left: 1100.5dp; }
+#stage-battle { left: 1178.5dp; }
+.stage-icon { position: absolute; left: 23dp; top: 0; width: 34dp; height: 34dp; }
+.stage-name { display: inline-block; margin-top: 33dp; padding: 0 5dp; border-radius: 7dp; background-color: #080b12d9; color: #dfe6f2; font-size: 10dp; line-height: 13dp; white-space: nowrap; }
+.stage-name.long { margin-left: -12dp; margin-right: -12dp; padding: 0 3dp; font-size: 9dp; }
+.stage.current .stage-icon { left: 16dp; top: -13dp; width: 48dp; height: 48dp; }
+.stage.current .stage-name { color: #ffd685; font-weight: bold; }
+
+#next { position: absolute; left: 1014.7dp; top: 601dp; width: 252dp; height: 84dp; }
+#next-text { margin-top: 16dp; font-size: 21dp; font-weight: bold; line-height: 52dp; text-align: center; font-effect: outline(1dp #00000070); }
+#next.off #next-text { color: #dfe6f2; }
+#next-hint { position: absolute; right: 14dp; top: 677dp; min-width: 253dp; font-size: 13dp; line-height: 22dp; text-align: center; white-space: nowrap; }
+.next-line { display: inline-block; padding: 0 9dp; border-radius: 11dp; background-color: #080b12b8; }
+#veil { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
+
+/* The band that opens a stage. */
+#band { position: absolute; left: 0; top: 278.7dp; width: 1280dp; height: 109.3dp; border-top: 2dp #ff9d3c; border-bottom: 2dp #ff9d3c; background-color: #0a0f19ec; }
+#band-icon { position: absolute; left: 352dp; top: -7dp; width: 123dp; height: 123dp; }
+#band-title { position: absolute; left: 500dp; top: 8dp; font-size: 56dp; font-weight: bold; line-height: 66dp; white-space: nowrap; }
+#band-text { position: absolute; left: 502dp; top: 76dp; color: #ffd685; font-size: 18dp; font-weight: bold; line-height: 24dp; white-space: nowrap; }

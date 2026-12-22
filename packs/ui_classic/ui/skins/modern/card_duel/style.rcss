@@ -1,0 +1,12 @@
+/* The card duel in the modern look: the table's own finish (ui/card_duel) is this one, with the panels in the pause
+   menu's slate and the marks in its amber. Scoped to #scrim:not(.skin-original): the skins that extend this one mark
+   the scrim skin-original in their skin.yaml (document_classes) and keep none of it. */
+
+#scrim:not(.skin-original) .panel { border: 1dp #d8a94e; border-radius: 14dp; background-color: #121922f5; }
+#scrim:not(.skin-original) .fact { background-color: #1c2733; }
+#scrim:not(.skin-original) .answer,
+#scrim:not(.skin-original) .entry { border: 1dp #2c3a4d; background-color: #18212c; }
+#scrim:not(.skin-original) .answer.focused,
+#scrim:not(.skin-original) .entry.focused,
+#scrim:not(.skin-original) .answer:hover,
+#scrim:not(.skin-original) .entry:hover { border: 1dp #f2a93b; background-color: #4a3410; }

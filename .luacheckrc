@@ -164,6 +164,10 @@ files["packs/*/ui/collections/*.lua"] = {
   globals = { "collection_medals", "collection_cups" },
 }
 
+files["packs/*/ui/card_duel/*.lua"] = {
+  globals = { "card_face", "panels", "table_view", "turn_view" },
+}
+
 files["packs/*/ui/main_menu/*.lua"] = {
   globals = { "main_menu_language", "main_menu_press", "main_menu_scenery" },
 }

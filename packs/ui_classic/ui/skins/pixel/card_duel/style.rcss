@@ -1,0 +1,80 @@
+/* The card duel in the pixel look: the table's art as pixel art, the panels as the skin's nine-patch boxes, the text in
+   the cream ink with the slate blue for the hints, and the focus as the gold row. */
+
+#scrim { color: #f2f0e1; }
+.panel { border: 3dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+.tag, .who, .stage-name, .next-line, .note, #hint, .prompts, .mark, .fact { border-radius: 0; background-color: #0e1b28e0; }
+.answer, .entry { border: 3dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box; color: #93a6bc; }
+.answer.focused, .entry.focused { background-color: transparent; decorator: ninepatch(nb-row-outer, nb-row-inner, 1) border-box; color: #efc63c; }
+.life-left, .life-lost { border-radius: 0; }
+.tag, .cross, .stage-name, .fact-label, #deck-count, #end-hint, #next.off #next-text { color: #cfd8e2; }
+.count, .deck-name, .empty { color: #f2f0e1; }
+.attack .cross { left: 10dp; width: 180dp; border-radius: 0; background-color: #0e1b28f0; }
+.support .tag { background-color: #0e1b28f0; }
+.first { border-radius: 0; }
+.life { border: 2dp #0e1b28f0; border-radius: 0; background-color: #33475c; }
+.info-attack { border-bottom: 1dp #33475c; }
+#shade { background-color: #0e1b28c0; }
+#band { border-color: #efc63c; background-color: #0e1b28f0; }
+#band-text, .points .word, #info-support, .stage.current .stage-name { color: #efc63c; }
+
+/* Letters: the two pixel fonts only at whole steps of their grid (Pixel Body 15dp, Pixel Small 13dp), so every text of
+   the table takes one of those sizes, whatever the plain table asks for. */
+#scrim { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
+#scrim .name,
+#scrim #next-text,
+#scrim #info-name,
+#scrim #menu-title,
+#scrim #deck-title { font-size: 30dp; font-weight: normal; }
+#scrim #band-title,
+#scrim #end-title { font-size: 60dp; font-weight: normal; }
+#scrim .damage { width: 260dp; margin-left: 0; background-color: transparent; font-size: 75dp; line-height: 78dp; font-weight: normal; }
+#scrim #band-text,
+#scrim #ask-text,
+#scrim .answer,
+#scrim .entry,
+#scrim .points .number,
+#scrim .fact-value { font-size: 30dp; font-weight: normal; }
+#scrim .deck-name,
+#scrim .hint-row,
+#scrim .note,
+#scrim #hint-title,
+#scrim .count,
+#scrim #next-hint,
+#scrim #info-kind,
+#scrim .prompts,
+#scrim #deck-count,
+#scrim .info-attack .attack-name,
+#scrim #info-text { font-size: 15dp; font-weight: normal; }
+#scrim .tag,
+#scrim .key,
+#scrim .first,
+#scrim .empty,
+#scrim .mark,
+#scrim .cross,
+#scrim .points .word,
+#scrim .stage-name,
+#scrim .fact-label,
+#scrim #end-hint,
+#scrim #info-support,
+#scrim .attack .attack-name { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+#scrim .attack-value { font-size: 30dp; font-weight: normal; }
+
+/* A long stage name shows only while its stage is on: two of them do not fit side by side in these letters. */
+#scrim .stage:not(.current) .stage-name.long { display: none; }
+#table .key { border: 0; border-radius: 0; background-color: transparent; color: #f2f0e1; line-height: 18dp; }
+
+/* The big numbers leave the attacks' names less room: the longer ones take two lines. */
+#scrim .attack .attack-name.tight { top: 6dp; width: 78dp; line-height: 14dp; white-space: normal; }
+
+/* These letters are wide: the longest answers of the languages need larger boxes. */
+#menu { left: 420dp; width: 440dp; }
+#ask { left: 260dp; width: 760dp; }
+#ask-text { width: 708dp; }
+.answer { width: 344dp; }
+
+/* The creatures on the field, whose numbers must read at 1280x720: whole steps of the pixel letters. */
+#scrim .fighter .values { margin-left: 3.6dp; }
+#scrim .fighter .value { width: 24.2dp; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 18dp; }
+#scrim .fighter .value.wide { font-size: 11dp; }
+#scrim .fighter .hp { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 31dp; }

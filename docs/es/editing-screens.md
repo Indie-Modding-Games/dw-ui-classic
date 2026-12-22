@@ -29,6 +29,9 @@ Cada documento va en su propia carpeta, porque `menu.rml` y `menu.rcss` en una m
 El estilo va en los aspectos, no en el documento: un documento solo enlaza `../common/base.rcss` y su
 `structure.rcss`.
 
+`tools/art/make_card_table.py` dibuja los sprites del duelo de cartas de cada aspecto (`card_duel/art.png`) y escribe
+sus líneas para `skin.yaml`; necesita Pillow y Chrome o Chromium.
+
 ## Ver un cambio en el juego
 
 Un build de desarrollo de dw-engine monta la interfaz desde su submódulo, `packages/ui_classic/packs`. Para probar un
