@@ -128,6 +128,8 @@ screens:
     styles: [ui/skins/modern/card_duel_hub/style]
   card_duel:
     styles: [ui/skins/modern/card_duel/style]
+  card_market:
+    styles: [ui/skins/modern/card_market/style]
   # The care menu (key C): the pause menu's panel and rows.
   care_menu:
     styles: [ui/skins/modern/care_menu/style]
@@ -208,6 +210,7 @@ layout:
   new_game_rules: {menu: modern, picture: modern}
   egg_box: {box: modern}
   field_item_notice: {box: modern}
+  world_map: {look: modern}
 sprite_sheets:
   # The online screens' icons and the plain arrows the styles tint: one drawing for every look but the original's.
   - name: online-icons
@@ -225,6 +228,43 @@ sprite_sheets:
       online-copy: [1024, 0, 128, 128]
       online-check: [1152, 0, 128, 128]
       online-play: [1280, 0, 128, 128]
+  # The world map's icons and markers, white for the sheets to tint.
+  - name: world-map
+    image: ui/world_map/icons_atlas
+    dp_per_pixel: 0.333333
+    downscale: smooth
+    sprites:
+      map-shop: [8, 8, 72, 72]
+      map-restaurant: [88, 8, 72, 72]
+      map-toilet: [168, 8, 72, 72]
+      map-training: [248, 8, 72, 72]
+      map-fishing: [328, 8, 72, 72]
+      map-save: [408, 8, 72, 72]
+      map-drinks: [488, 8, 72, 72]
+      map-boat: [568, 8, 72, 72]
+      map-bird: [8, 88, 72, 72]
+      map-arena: [88, 88, 72, 72]
+      map-play: [168, 88, 72, 72]
+      map-cards: [248, 88, 72, 72]
+      map-visited: [328, 88, 72, 72]
+      map-flag: [408, 88, 72, 72]
+      map-search: [488, 88, 72, 72]
+      map-filters: [568, 88, 72, 72]
+      map-home: [8, 168, 72, 72]
+      map-plus: [88, 168, 72, 72]
+      map-minus: [168, 168, 72, 72]
+      map-legend: [248, 168, 72, 72]
+      map-arrow: [328, 168, 72, 72]
+      map-sun: [408, 168, 72, 72]
+      map-moon: [488, 168, 72, 72]
+      map-close: [568, 168, 72, 72]
+      map-lift: [8, 248, 72, 72]
+      map-below: [88, 248, 72, 72]
+      map-disc: [168, 248, 72, 72]
+      map-ring: [248, 248, 72, 72]
+      map-arrows: [328, 248, 72, 72]
+      map-pin: [8, 328, 120, 164]
+      map-shade: [144, 328, 120, 48]
   - name: marks
     image: ui/icons/arrows
     dp_per_pixel: 0.5

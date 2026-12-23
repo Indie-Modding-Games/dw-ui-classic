@@ -409,14 +409,14 @@ local function listed(entry, tab, count)
   return tab_of(entry) == tab and count < pause_options.slot_count and shown
 end
 
--- The rows of a tab: the display rows, then game_options' entries of the tab, in order, the
--- locked ones last.
+-- The rows of a tab: the style group (option_styles.lua) at the top of the game's, the display
+-- rows, then game_options' other entries of the tab, in order, the locked ones last.
 function pause_options.tab_entries(tab)
-  local list = {}
+  local list = tab == "game" and option_styles.entries() or {}
   local locked = {}
   for _, entries in ipairs({ pause_options.display_entries, game_options }) do
     for _, entry in ipairs(entries) do
-      if listed(entry, tab, #list + #locked) then
+      if not option_styles.holds(entry) and listed(entry, tab, #list + #locked) then
         table.insert(pause_options.locked(entry) and locked or list, entry)
       end
     end
@@ -427,9 +427,10 @@ function pause_options.tab_entries(tab)
   return list
 end
 
--- Every entry of the page by its id: the display rows and the game's options.
+-- Every entry of the page by its id: the style, the display rows and the game's options.
 function pause_options.entry_by_id(id)
-  for _, entries in ipairs({ pause_options.display_entries, game_options }) do
+  local lists_of = { { option_styles.entry }, pause_options.display_entries, game_options }
+  for _, entries in ipairs(lists_of) do
     for _, entry in ipairs(entries) do
       if entry.id == id then
         return entry

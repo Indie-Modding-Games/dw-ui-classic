@@ -77,6 +77,34 @@
 /* The cursors' pictures fill the frame round them, which the logic places and a skin may draw on instead. */
 .cursor-frame .cursor-picture { display: block; width: 100%; height: 100%; }
 
+/* The style group (option_styles.lua): its rows sit in from Style, on a line. */
+#page-options .option.style-row .label { margin-left: 8dp; padding-left: 14dp; border-left: 2dp transparent; }
+/* A window with room for it has a second column beside the list: the focused row's text or, for a row with pictures, the
+   same thing in both styles, its text then under the list. Any other window keeps the one column. The skins give the
+   sizes: both layouts are as tall, so the foot stays put. */
+#option-side { display: none; }
+#side-tag.hidden { display: none; }
+.style-picture { position: relative; overflow: hidden; }
+.picture-map { display: block; }
+.picture-items { display: none; align-items: center; justify-content: space-around; }
+.picture-name { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.style-picture.of-items .picture-map { display: none; }
+.style-picture.of-items .picture-items { display: flex; }
+@media (min-width: 1200dp) and (min-height: 700dp) {
+	#scrim #panel.on-options:not(.touch) #option-main { display: flex; justify-content: space-between; }
+	#scrim #panel.on-options:not(.touch) #option-list { flex: 0 0 auto; box-sizing: border-box; height: 100%; max-height: 100%; }
+	#scrim #panel.on-options:not(.touch) #option-side { display: block; flex: 0 0 auto; height: 100%; }
+	#scrim #panel.on-options:not(.touch) #side-info { box-sizing: border-box; height: 100%; }
+	#scrim #panel.on-options:not(.touch) #side-tag { display: inline-block; }
+	#scrim #panel.on-options:not(.touch) #side-tag.hidden { display: none; }
+	#scrim #panel.on-options:not(.touch) #side-help { display: block; }
+	#scrim #panel.on-options:not(.touch) .style-picture { display: none; }
+	#scrim #panel.on-options:not(.touch) #option-info { display: none; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { display: flex; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #side-info { display: none; }
+	#scrim #panel.on-options.style-pictures:not(.touch) .style-picture { display: block; }
+}
+
 /* The options' key hints keep to one line, squeezed into their room when long (common/fit_text.lua). */
 #options-hints-row { display: inline-block; white-space: nowrap; }
 

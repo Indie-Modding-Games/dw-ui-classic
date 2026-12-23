@@ -24,6 +24,13 @@ files["packs/*/ui/**/*.lua"] = {
   },
 }
 
+-- The world map's modules, one global each, loaded by its document before its script (ui/world_map/).
+files["packs/*/ui/world_map/*.lua"] = {
+  globals = {
+    "map_text", "map_portraits", "map_names", "map_marks", "map_card", "map_panels", "map_bars",
+  },
+}
+
 -- The HUD's presenter, which its view reads (ui/hud/presenter.lua, ui/hud/view.lua).
 files["packs/*/ui/hud/presenter.lua"] = {
   globals = { "hud" },
@@ -166,6 +173,12 @@ files["packs/*/ui/collections/*.lua"] = {
 
 files["packs/*/ui/card_duel/*.lua"] = {
   globals = { "card_face", "panels", "table_view", "turn_view" },
+}
+
+-- The card pack shop's views (ui/card_market/), which draw through the duel's cards.
+files["packs/*/ui/card_market/*.lua"] = {
+  globals = { "album", "cards", "inside", "opening", "rack", "widgets" },
+  read_globals = { "card_face" },
 }
 
 files["packs/*/ui/main_menu/*.lua"] = {

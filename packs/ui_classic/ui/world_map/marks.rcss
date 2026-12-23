@@ -1,0 +1,156 @@
+/* What stands on the drawn world map: the names, the services, the markers and the plates. Nothing here takes the
+   pointer but the friends' markers: the map under it does. */
+
+#chart {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.label {
+	position: absolute;
+	width: 40em;
+	margin-left: -20em;
+	margin-top: -0.65em;
+	line-height: 1.3em;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.label.dim { opacity: 0.4; }
+
+.badge {
+	position: absolute;
+	width: 20dp;
+	height: 20dp;
+	margin: -10dp 0 0 -10dp;
+	border-radius: 10dp;
+	box-sizing: border-box;
+}
+
+#screen .badge .icon {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 12dp;
+	height: 12dp;
+	margin: -6dp 0 0 -6dp;
+}
+
+/* The foot of a stand is its point of the map. */
+.stand {
+	position: absolute;
+	width: 39dp;
+	height: 54dp;
+	margin: -54dp 0 0 -19.5dp;
+	z-index: 1;
+}
+
+.stand.friend { pointer-events: auto; width: 33dp; height: 46dp; margin: -46dp 0 0 -16.5dp; }
+#me { z-index: 2; }
+
+.shade {
+	position: absolute;
+	left: 15%;
+	bottom: -4dp;
+	width: 70%;
+	height: 9dp;
+	decorator: image(map-shade contain);
+	image-color: #00000090;
+}
+
+.marker {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+#me .marker { animation: 0.7s cubic-in-out infinite alternate map-marker-bob; }
+
+@keyframes map-marker-bob {
+	from { transform: translateY(0); }
+	to { transform: translateY(-4dp); }
+}
+
+.pin {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	decorator: image(map-pin contain);
+}
+
+.face {
+	position: absolute;
+	left: 8%;
+	top: 6%;
+	width: 84%;
+	height: 60%;
+	border-radius: 16dp;
+}
+
+.portrait {
+	position: absolute;
+	left: 50%;
+	top: 36%;
+	width: 24dp;
+	height: 24dp;
+	margin: -12dp 0 0 -12dp;
+}
+
+.friend .portrait { width: 21.333dp; height: 21.333dp; margin: -10.667dp 0 0 -10.667dp; }
+.friend .face { border-radius: 14dp; }
+
+.initial {
+	position: absolute;
+	left: 0;
+	top: 14%;
+	width: 100%;
+	text-align: center;
+}
+
+#screen #me-dot {
+	position: absolute;
+	left: 50%;
+	top: 36%;
+	width: 22dp;
+	height: 22dp;
+	margin: -11dp 0 0 -11dp;
+}
+
+#goal {
+	position: absolute;
+	width: 28dp;
+	height: 28dp;
+	margin: -30dp 0 0 -8dp;
+}
+
+#screen #goal .icon { width: 100%; height: 100%; }
+
+.plate {
+	position: absolute;
+	padding: 0.3em 0.65em;
+	line-height: 1.25em;
+	text-align: center;
+	white-space: nowrap;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.plate-name { font-size: 1.12em; line-height: 1.2em; }
+.plate-note { font-size: 0.8em; line-height: 1.3em; }
+#me-plate .plate-name { font-size: 1em; }
+#me-plate.tag { padding: 0.12em 0.4em; font-size: 0.86em; }
+
+/* The game sizes the points and the names of an upright phone by its width; the marks grow to match. */
+@media (orientation: portrait) {
+	.badge { transform: scale(3.6); }
+	.stand { transform: scale(3.6); transform-origin: 50% 100%; }
+	#goal { transform: scale(3.6); transform-origin: 28.6% 107%; }
+}

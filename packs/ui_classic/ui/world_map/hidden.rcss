@@ -1,0 +1,3 @@
+/* The last of the sheets, so that it wins over every display they give. */
+
+#screen .hidden { display: none; }

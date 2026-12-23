@@ -88,7 +88,7 @@ screens:
   # The bird transport: the original's boxes and the PLACE and POINT labels.
   bird_transport:
     styles: [ui/skins/original/bird_transport/style]
-  # The island map (M key, a dwe improvement): the original's boxes, ink and font.
+  # The world map (M key, a dwe improvement): the skin's own boxes and colours.
   world_map:
     styles: [ui/skins/original/world_map/style]
   # The money box that the script opens over the talk: the original's box.
@@ -176,6 +176,8 @@ screens:
     styles: [ui/skins/original/online/style, ui/skins/original/card_duel_hub/style]
   card_duel:
     styles: [ui/skins/original/online/style, ui/skins/original/card_duel/style]
+  card_market:
+    styles: [ui/skins/original/card_market/style]
   # The care menu (key C): the pause menu's box and rows.
   care_menu:
     styles: [ui/skins/original/care_menu/style]
@@ -209,6 +211,7 @@ screens:
 # The original's layout in the screens that share a document and script with the modern look (ui.layout,
 # apps/docs/architecture/ui.md#skins): each screen's arrangement and its boxes that grow from a gray outline.
 layout:
+  world_map: {look: original}
   pause_menu: {menu: original, box: original, vitals: bars, font: original, icons: original}
   partner_menu: {menu: original, box: original, pages: original, values: boxes, icons: original}
   battle: {menu: original, strip: cards, hp_bar: short, end_skip: row}
@@ -329,6 +332,8 @@ document_classes:
     scrim: [skin-original]
   card_duel:
     scrim: [skin-original]
+  card_market:
+    scrim: [skin-original]
   # The screens the modern look styles under #<root>:not(.skin-original): these keep their own sheets.
   award_notice:
     box: [skin-original]
@@ -357,9 +362,6 @@ document_classes:
   tournament_match:
     frame: [skin-original]
   tournament_schedule:
-    frame: [skin-original]
-  world_map:
-    backdrop: [skin-original]
     frame: [skin-original]
   hud:
     field-meter-0-bar: [pips]

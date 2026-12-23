@@ -50,6 +50,43 @@ local function variant_text(key)
   return t(key, { variant = variant and t(variant) or "" })
 end
 
+local function follows_host(entry)
+  return entry ~= nil and entry.setting ~= nil and options.follows_host(entry.setting)
+end
+
+local function draw_tag(element, tag, hosted)
+  element:set_class("hidden", tag == nil)
+  element:set_class("improvement", tag == "improvement")
+  element:set_class("original", tag == "original")
+  element:set_class("locked", tag == "locked")
+  if tag == "locked" then
+    element:set_text(hosted and t("pause_menu.tag.host") or variant_text("pause_menu.tag.locked"))
+  else
+    element:set_text(tag and t("pause_menu.tag." .. tag) or "")
+  end
+end
+
+-- The description is in the panel under the list and, for a wide window, beside it (the skins' rcss
+-- shows one of the two).
+local info_places = { { "option-tag", "option-help" }, { "side-tag", "side-help" } }
+
+local function draw_info(document, place, entry, help)
+  local tag = entry ~= nil and pause_options.tag(entry) or nil
+  local text = document:get(place[2])
+  local hosted = follows_host(entry)
+  if tag == "locked" then
+    text:set_text(hosted and t("pause_menu.help.host") or variant_text("pause_menu.help.locked"))
+  elseif entry ~= nil and entry.help_text ~= nil then
+    text:set_text(entry.help_text())
+  else
+    -- {key} in a help names the control of the entry's help_prompt action, as the device shows it.
+    local key = entry ~= nil and entry.help_prompt and ("{prompt:" .. entry.help_prompt .. "}")
+      or ""
+    text:set_prompt_text(help and t(help, { key = key }) or "")
+  end
+  draw_tag(document:get(place[1]), tag, hosted)
+end
+
 -- What the description panel says: the focused row's help and tag, or the action's.
 local function refresh_info(document)
   local focus = pause_tabs.info_focus
@@ -62,27 +99,10 @@ local function refresh_info(document)
     quit = pause_state.at_title and "pause_menu.help.quit_title" or "pause_menu.help.quit",
   }
   local help = entry ~= nil and entry.help or action_help[focus]
-  local tag = entry ~= nil and pause_options.tag(entry) or nil
-  if tag == "locked" then
-    document:get("option-help"):set_text(variant_text("pause_menu.help.locked"))
-  elseif entry ~= nil and entry.help_text ~= nil then
-    document:get("option-help"):set_text(entry.help_text())
-  else
-    -- {key} in a help names the control of the entry's help_prompt action, as the device shows it.
-    local key = entry ~= nil and entry.help_prompt and ("{prompt:" .. entry.help_prompt .. "}")
-      or ""
-    document:get("option-help"):set_prompt_text(help and t(help, { key = key }) or "")
+  for _, place in ipairs(info_places) do
+    draw_info(document, place, entry, help)
   end
-  local element = document:get("option-tag")
-  element:set_class("hidden", tag == nil)
-  element:set_class("improvement", tag == "improvement")
-  element:set_class("original", tag == "original")
-  element:set_class("locked", tag == "locked")
-  if tag == "locked" then
-    element:set_text(variant_text("pause_menu.tag.locked"))
-  else
-    element:set_text(tag and t("pause_menu.tag." .. tag) or "")
-  end
+  option_styles.draw_pictures(document, entry)
 end
 
 -- A label wider than the room the value column leaves it is squeezed (common/fit_text.lua).
@@ -101,6 +121,8 @@ local function draw_row(parts, entry)
   draw_label(parts, t(entry.label))
   parts.value:set_text(pause_options.text(entry))
   parts.row:set_class("locked", pause_options.locked(entry))
+  parts.row:set_class("style-head", entry == option_styles.entry)
+  parts.row:set_class("style-row", option_styles.holds(entry))
   for _, name in ipairs({ "toggle", "list", "range", "info" }) do
     parts.row:set_class("kind-" .. name, kind == name)
   end

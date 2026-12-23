@@ -24,7 +24,18 @@ local reasons = {
   ["no-gpu"] = true,
 }
 
+-- The one notice of the two styles (options.style), for a player who knew only one.
+local function refresh_styles(document)
+  document:get("title"):set_text(t("pause_menu.style"))
+  document:get("body"):set_text(t("pause_menu.style_notice"))
+  document:get("fix"):set_text("")
+end
+
 local function refresh(document)
+  if ui.setting("software_notice.kind") == "styles" then
+    refresh_styles(document)
+    return
+  end
   local prefix = ui.setting("software_notice.kind") == "compatible"
       and "software_notice.compatible."
     or "software_notice."

@@ -1,0 +1,53 @@
+/* The pack shop in the pixel look: navy windows with the double light-blue line and the gold brackets, the peg board
+   and the lit shelf behind the packs, the tabs and the key caps of the skin, and the gold row on what is chosen. */
+
+#scrim { color: #f2f0e1; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+#stage .window { border: 3dp transparent; background-color: transparent; decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+#stage .window.flat { decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+#stage .rule { border-color: #4a79a8; }
+.ink { color: #f2f0e1; }
+.gold, .head { color: #efc63c; }
+.mut { color: #93a6bc; }
+.soft { color: #cfd8e2; }
+.lab { color: #b6e4f7; }
+
+/* The letters: whole steps of their grid at 720 and 1440 lines, and at 1080 and 2160 (below) the larger ones of the
+   design, which are whole there. */
+#stage .head, #stage .body { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 24dp; }
+#stage .big { font-family: "Pixel Body"; font-size: 30dp; font-weight: normal; line-height: 36dp; }
+#stage .small { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 21dp; }
+#stage .card { font-family: "Pixel Small"; }
+
+.choice { border: 2.7dp #4a79a8; background-color: #101a29; }
+.choice.on { border-color: #efc63c; background-color: #3a3320; }
+.choice.on .set-name { color: #f2f0e1; }
+#stage .choice.off { background-color: #101a29; color: #93a6bc; }
+#stage .choice.off .body, #stage .choice.off .small { color: #93a6bc; }
+.price { border: 2.7dp #557ea8; background-color: #101a29; }
+.price .small { color: #93a6bc; }
+.price.on { border-color: #efc63c; background-color: #3a3320; }
+.price.on .small { color: #efc63c; }
+.show-sell .label { border: 2.7dp #557ea8; background-color: #101a29; }
+.show-sell .label.on { border-color: #efc63c; background-color: #3a3320; }
+.bar { border-color: #557ea8; background-color: #050c1a; }
+.pip { border: 2.7dp #4a79a8; background-color: #101a29; }
+.pip.on { border-color: #ffe39a; background-color: #c98a2b; }
+.pip.due-soon { border-color: #efc63c; }
+#board { decorator: image(/ui/skins/pixel/card_market/board.png repeat); }
+#shelf { decorator: vertical-gradient(#5f93c4 #1d3350); border-top: 2.7dp #b6e4f7; border-bottom: 2dp #0b101c; }
+.tab { padding: 6dp 20dp 0 20dp; background-color: transparent; color: #93a6bc; decorator: ninepatch(nb-tab-outer, nb-tab-inner, 0.5); }
+.tab.on { color: #efc63c; decorator: ninepatch(nb-tab-on-outer, nb-tab-on-inner, 0.5); }
+#stage .key { height: 25dp; min-width: 25dp; margin: 0 5dp 0 0; padding: 0 6dp; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
+#stage #tabs .key { margin: 0 5dp 8dp 5dp; }
+#note { border: 2.7dp #efc63c; background-color: #101a29; color: #efc63c; }
+
+@media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; line-height: 46dp; }
+}
+@media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; line-height: 46dp; }
+}

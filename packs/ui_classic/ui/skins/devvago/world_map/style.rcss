@@ -1,84 +1,109 @@
-/* The island map in the original look (the original has no island map): one of the original's boxes (theme.rcss
-   .original-box) and its font, at the 22dp the bitmap font draws sharp. The title is yellow as a speaker's name
-   (colour 2), the rest the font's grey (0x6B5A). */
+/* The world map in the devvago look: the digivice's blue panels with their light line, its yellow for titles and for
+   what is chosen. */
 
-body #backdrop { background-color: #000000c8; }
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
 
-#title, #here, #exits, #exits-title, .exit-area, #footer {
-	font-family: "Pixel Body";
+#screen {
+	font-size: 17dp;
 	font-weight: normal;
+	color: #eef6ff;
 }
 
-body #title { font-size: 30dp; color: #f8f800; }
-body #here, body #here-label { font-family: "Pixel Small"; font-size: 26dp; color: #d0d0d0; }
-
-body #frame {
-	border: 3dp transparent;
-	background-color: #2d3840c0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-}
-
-body #map {
-	border: 3dp #d0d0d0;
+#edge {
+	border: 5dp #0b2444;
 	border-radius: 0;
+	decorator: none;
 }
 
-/* The areas' names keep the small modern font: at 22dp the original's would cover the island. */
-body .region {
-	font-family: "Noto Sans";
-	font-weight: bold;
-	color: #f0f0f0;
-	font-effect: outline(2dp #000000);
+#edge-line { border: 2dp #7cc4ff; }
+
+.box {
+	color: #eef6ff;
+	border: 2dp #7cc4ff;
+	border-radius: 0;
+	background-color: #0b2444f2;
+	decorator: vertical-gradient(#174a7e #0b2444);
 }
-body .region.unknown { color: #b8b8b8; font-weight: normal; font-effect: outline(2dp #000000); }
-body .region.exit { color: #f8f800; font-effect: outline(2dp #000000); }
-body .region.here { color: #f8f800; font-effect: outline(3dp #e03028); }
 
-body #marker-dot { border: 3dp #000000; background-color: #f8f800; border-radius: 9dp; }
-body #marker-pulse { border: 3dp #f8f800; }
-body .player-dot { border: 3dp #000000; background-color: #40c8f8; }
-body .player.fighting .player-dot { background-color: #f83828; }
-body .player-name { font-family: "Noto Sans"; color: #f0f0f0; font-effect: outline(2dp #000000); }
-body .player.selected .player-dot { border: 3dp #f8f800; }
-body #go-to { font-family: "Pixel Small"; font-size: 26dp; color: #f8f800; }
-
-body #exits-title { font-family: "Pixel Small"; font-size: 26dp; color: #f8f800; }
-body #exits { font-family: "Pixel Small"; font-size: 26dp; line-height: 27dp; color: #d0d0d0; }
-body .exit-row { margin-right: 22dp; }
-body .exit-area { font-family: "Pixel Small"; font-size: 26dp; color: #a0a0a0; }
-body #no-exits { font-family: "Pixel Small"; font-size: 26dp; color: #a0a0a0; }
-
-body #footer { font-family: "Pixel Small"; font-size: 26dp; color: #d0d0d0; }
-body .legend-here { background-color: #f8f800; }
-body .legend-exit { background-color: #f8f800; border-radius: 0; }
-body .legend-unknown { background-color: #a0a0a0; }
-
-/* Map overlay in the digital field palette: cyan marks the frame, yellow marks the current place. */
-body #backdrop { background-color: #061321d8; }
-body #title, body #exits-title { color: #ffe64a; }
-body #here, body #here-label, body #exits, body #footer { color: #d8f1ff; }
-body #frame {
-	border: 2dp #72c7ff;
-	background-color: #0b1c2df2;
-	decorator: vertical-gradient(#153653 #0a1929);
+.plate {
+	color: #eef6ff;
+	border: 2dp #7cc4ff;
+	border-radius: 0;
+	background-color: #0b2444f2;
+	decorator: vertical-gradient(#174a7e #0b2444);
 }
-body #map { border-color: #72c7ff; }
-body .region { color: #d8f1ff; }
-body .region.unknown, body .exit-area, body #no-exits { color: #8eb8d4; }
-body .region.exit, body .region.here { color: #ffe64a; }
-body .region.here { font-effect: outline(3dp #0b1c2d); }
-body #marker-dot { border-color: #0b1c2d; background-color: #ffd51e; }
-body #marker-pulse { border-color: #72c7ff; }
-body .legend-here, body .legend-exit { background-color: #ffd51e; }
-body .legend-unknown { background-color: #52728a; }
 
-/* The box shows all four edges: 690dp tall in the middle of the screen, the gap under the destinations taken out
-   (D-62). */
-body #frame { top: 15dp; height: 690dp; }
-body #exits { height: 52dp; }
-body #footer { top: 648dp; }
+.label {
+	font-weight: normal;
+	color: #ffffff;
+	font-effect: outline(2dp #0b2444);
+}
 
-/* The title in yellow, the rest in the skin's light ink (D-63). */
-body #title { color: #fff371; }
-body #here, body #here-label, body #exits, body #footer { color: #d8f1ff; }
+.crumb, .turn { color: #a3c6ea; }
+.crumb.on, #card-name, #route-name, .plate-name { font-weight: normal; color: #ffe64a; }
+#clock-time { color: #ffe64a; }
+#clock-sky { image-color: #ffd84a; }
+.plate-note { color: #eef6ff; }
+
+#screen .key { border: 2dp #7cc4ff; color: #f6e25a; background-color: #0b2a4e; }
+
+#screen .key { decorator: none; font-family: "Pixel Body"; font-weight: normal; }
+#screen .key .icon { image-color: #ffe64a; }
+.level { color: #a3c6ea; background-color: transparent; border-radius: 0; }
+.tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 0; }
+.act {
+	border: 2dp #7cc4ff;
+	border-radius: 0;
+	color: #eef6ff;
+	background-color: #0b2a4e;
+}
+
+/* What is chosen, or under the pointer. */
+.level.on, .level:hover,
+.tool.on, .tool:hover,
+.filter.on, .filter.focus, .filter:hover,
+.result.focus, .result:hover,
+.letter.focus, .letter:hover,
+.way:hover, .mate.picked, .mate:hover, .act:hover {
+	color: #0b2444;
+	background-color: #f6e25a;
+}
+.filter.focus { background-color: #ffe64a; }
+
+.icon { image-color: #eef6ff; }
+.tool.on > .icon, .tool:hover > .icon,
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #0b2444; }
+.service > .icon { image-color: #ffe64a; }
+#route > .flag, #goal > .flag { image-color: #ff7a5c; }
+
+.side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #a3c6ea; }
+.on > .count, .focus > .count, .filter:hover > .count,
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #0b2444; }
+
+#search-line { border: 2dp #7cc4ff; border-radius: 0; background-color: #0b2a4e; }
+#card-bar { background-color: #06182e; border-radius: 0; }
+#card-fill { background-color: #f6e25a; }
+
+.badge { border: 1dp #ffffff50; background-color: #0b2444; }
+.badge .icon { image-color: #ffffff; }
+.badge.found { border-color: #0b2444; background-color: #f6e25a; }
+.badge.found .icon { image-color: #0b2444; }
+
+.pin { image-color: #f6e25a; }
+.friend .pin { image-color: #7fe0a0; }
+.friend.picked .pin { image-color: #f6e25a; }
+.friend.fighting .pin { image-color: #ff7a5c; }
+.face, .mate-face { border: 1dp #0b2444; background-color: #0b2a4e; }
+.mate-face { border: 2dp #7fe0a0; }
+#me-dot { image-color: #f6e25a; }
+.letter, .mate-letter { color: #ffffff; }
+
+.line, .dash { border-color: #0b2444; background-color: #e9f5ff; }
+.drop { border-color: #0b2444; background-color: #e4f6ff; }
+.door { background-color: #e9f5ff; }
+.door .icon { image-color: #0b2444; }
+.dot { background-color: #0b2444; }
+.dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
+.dot .icon { background-color: transparent; }
+.dot.next { background-color: #f6e25a; }
+.dot.unvisited .core { background-color: #8d99ab; }

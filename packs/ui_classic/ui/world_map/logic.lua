@@ -1,244 +1,139 @@
--- The island map (M), a dwe improvement. The game opens it (apps/game/src/world_map_screen.cpp) and
--- publishes it as settings, bumping world_map.revision when they change: world_map.image (the
--- painted island) and .aspect, .here_key and .area_key (the player's place and area, text keys),
--- .marker with .marker_x and .marker_y (percent of the map), .regions and
--- world_map.region.<n>.name/x/y/known/here/exit, .exits and world_map.exit.<n>.name/area, and in
--- a co-op game's free roam .players and world_map.player.<n>.name (else .name_key with .number)
--- /x/y/fighting/id/go. The map waits for nothing: M or cancel close it, through the game
--- (world_map_action). «Go to» (#450): the arrows pick one of the players this one may go to now
--- (.go) and confirm, or a click on its marker, sends world_map_go_to with its id.
+-- The world map (the world_map key, M), a dwe improvement. The game draws the island, its roads and
+-- its points, moves the view and publishes what goes over it as the settings world_map.*
+-- (dw-engine's apps/docs/modules/apps/game.md#world-map); this document draws the names, the marks
+-- and the panels. world_map.revision goes up when the panels change and world_map.view_revision
+-- when what stands on the map does; pan_x and pan_y move all of it.
+--
+-- Every button goes to the game: the tools as world_map_tool, the arrows, confirm and cancel as
+-- world_map_action. The game keeps the pointer for the map except over the panels listed here.
 
-local Slots = 40
-local ExitSlots = 8
-local PlayerSlots = 3
--- The map's box in dp (structure.rcss #map): the island keeps its proportions inside it.
-local MapWidth = 912
-local MapHeight = 520
+local Panels = "top clock close mates route levels legend hints tools filters card search "
+  .. "player-0 player-1 player-2"
+-- What the game draws in the skin's colours: accent, ring, road, road's edge and the sea's tint, as
+-- rrggbbaa, then saturation, contrast and the size of the names.
+local Looks = {
+  pixel = "ffe45cff 171d33ff fff1bfff 3a2a1cff 1b46b057 1 1 1",
+  original = "ffe45cff 20262bff f6e9bdff 2a2620ff 2c6a626b 0.88 1.05 1.08",
+  modern = "ffb44dff 10161dff ffffffff 1a2430ff 1b6f8f00 1 1 0.86",
+  devvago = "ffe45cff 0b2444ff e9f5ffff 0b2444ff 0a7be85c 1 1 1.08",
+}
+local Tools = {
+  map_zoom_in = "zoom_in",
+  map_zoom_out = "zoom_out",
+  map_home = "home",
+  map_goal = "goal",
+  map_filters = "filters",
+  map_search = "search",
+  map_legend = "legend",
+  map_friend = "friend",
+}
+local Directions = { up = true, down = true, left = true, right = true, confirm = true }
 
-local function number(name)
-  return tonumber(ui.setting(name)) or 0
+local function draw_panels(document)
+  map_bars.draw(document)
+  map_card.draw(document)
+  map_panels.draw(document)
+  map_names.measure(document)
 end
 
-local function text(name)
-  local key = ui.setting(name) or ""
-  if key == "" then
-    return ""
-  end
-  -- The original's map names are centred with spaces on its banner.
-  return (string.match(t(key), "^%s*(.-)%s*$"))
-end
-
-local function fit_map(document)
-  local aspect = number("world_map.aspect")
-  if aspect <= 0 then
-    return
-  end
-  local width, height = MapWidth, MapWidth / aspect
-  if height > MapHeight then
-    width, height = MapHeight * aspect, MapHeight
-  end
-  local map = document:get("map")
-  map:set_property("width", string.format("%ddp", math.floor(width + 0.5)))
-  map:set_property("height", string.format("%ddp", math.floor(height + 0.5)))
-  map:set_property("left", string.format("%ddp", math.floor(24 + (MapWidth - width) / 2 + 0.5)))
-end
-
-local function draw_regions(document)
-  local total = math.floor(number("world_map.regions"))
-  for slot = 0, Slots - 1 do
-    local label = document:get("region-" .. slot)
-    local prefix = "world_map.region." .. slot .. "."
-    local shown = slot < total
-    label:set_class("hidden", not shown)
-    if shown then
-      label:set_text(text(prefix .. "name"))
-      label:set_property("left", string.format("%.2f%%", number(prefix .. "x")))
-      label:set_property("top", string.format("%.2f%%", number(prefix .. "y")))
-      label:set_class("unknown", not ui.setting(prefix .. "known"))
-      label:set_class("exit", ui.setting(prefix .. "exit") == true)
-      label:set_class("here", ui.setting(prefix .. "here") == true)
-    end
-  end
-end
-
-local function draw_marker(document)
-  local marker = document:get("marker")
-  local shown = ui.setting("world_map.marker") == true
-  marker:set_class("hidden", not shown)
-  if shown then
-    marker:set_property("left", string.format("%.2f%%", number("world_map.marker_x")))
-    marker:set_property("top", string.format("%.2f%%", number("world_map.marker_y")))
-  end
-end
-
--- The slot of the player «Go to» would pick, nil when none can be.
-local picked = nil
-
-local function can_go(slot)
-  return slot < math.floor(number("world_map.players"))
-    and ui.setting("world_map.player." .. slot .. ".go") == true
-end
-
-local function keep_pick()
-  if picked ~= nil and can_go(picked) then
-    return
-  end
-  picked = nil
-  for slot = 0, PlayerSlots - 1 do
-    if can_go(slot) then
-      picked = slot
-      return
-    end
-  end
-end
-
-local function player_name(prefix)
-  local name = ui.setting(prefix .. "name") or ""
-  local key = ui.setting(prefix .. "name_key") or ""
-  if name == "" and key ~= "" then
-    local count = tostring(math.floor(number(prefix .. "number")))
-    name = (string.gsub(t(key), "{number}", count))
-  end
-  return name
-end
-
-local function draw_players(document)
-  local total = math.floor(number("world_map.players"))
-  keep_pick()
-  for slot = 0, PlayerSlots - 1 do
-    local prefix = "world_map.player." .. slot .. "."
-    local shown = slot < total
-    local marker = document:get("player-" .. slot)
-    marker:set_class("hidden", not shown)
-    if shown then
-      marker:set_property("left", string.format("%.2f%%", number(prefix .. "x")))
-      marker:set_property("top", string.format("%.2f%%", number(prefix .. "y")))
-      local fighting = ui.setting(prefix .. "fighting") == true
-      marker:set_class("fighting", fighting)
-      local name = player_name(prefix)
-      if fighting then
-        name = name .. " (" .. t("world_map.fighting") .. ")"
-      end
-      document:get("player-name-" .. slot):set_text(name)
-    end
-    marker:set_class("selected", shown and picked == slot)
-  end
-  -- The pick's prompt under the exits: its marker may stand in a crowd of names.
-  document:get("go-to"):set_class("hidden", picked == nil)
-  if picked ~= nil then
-    local name = player_name("world_map.player." .. picked .. ".")
-    document:get("go-to-key"):set_text(ui.prompt("confirm"))
-    document:get("go-to-text"):set_text((string.gsub(t("world_map.go_to"), "{name}", function()
-      return name
-    end)))
-  end
-end
-
-local function draw_exits(document)
-  local total = math.floor(number("world_map.exits"))
-  for slot = 0, ExitSlots - 1 do
-    local prefix = "world_map.exit." .. slot .. "."
-    local shown = slot < total
-    document:get("exit-" .. slot):set_class("hidden", not shown)
-    document:get("exit-name-" .. slot):set_text(shown and text(prefix .. "name") or "")
-    -- The area in brackets after a place of it: "Lava Cave (Drill Tunnel)".
-    local area = shown and text(prefix .. "area") or ""
-    document:get("exit-area-" .. slot):set_text(area ~= "" and "(" .. area .. ")" or "")
-  end
-  document:get("no-exits"):set_class("hidden", total > 0)
-end
-
-local function draw_here(document)
-  local place = text("world_map.here_key")
-  local area = text("world_map.area_key")
-  if area ~= "" and area ~= place then
-    place = place .. " (" .. area .. ")"
-  end
-  document:get("here-name"):set_text(" " .. place)
-  document:get("here"):set_class("hidden", place == "")
-end
-
-local LegendGap = 20
-
-local function fit_legends(document)
-  local legends = document:get("legends")
-  fit_text.fit(legends, {
-    document:get("legend-here"),
-    document:get("legend-exit"),
-    document:get("legend-unknown"),
-  }, function()
-    local left = legends:rect()
-    local close = document:get("close"):rect()
-    return close - LegendGap - left
-  end)
+local function draw_view(document)
+  map_names.pan(document)
+  map_names.draw(document)
+  map_marks.draw(document)
 end
 
 local function refresh(document)
-  document:get("map-image"):set_attribute("src", ui.setting("world_map.image") or "")
-  fit_map(document)
-  draw_regions(document)
-  draw_players(document)
-  draw_marker(document)
-  draw_exits(document)
-  draw_here(document)
-  document:get("close-key"):set_text(ui.prompt("world_map"))
-  fit_legends(document)
+  document:get("screen"):set_class(touch_input.layout_class, touch_input.active())
+  draw_panels(document)
+  draw_view(document)
 end
 
 function on_show(document)
+  ui.report("world_map.look", Looks[ui.layout("look")] or Looks.modern)
+  ui.report("world_map.panels", Panels)
+  ui.report("world_map.fingers", "own")
+  map_text.undress()
+  map_names.forget()
+  map_panels.open(document)
   refresh(document)
-end
-
--- The close key's glyph follows the device the player last used.
-function on_device(document)
-  document:get("close-key"):set_text(ui.prompt("world_map"))
-  draw_players(document)
-  fit_legends(document)
-end
-
-function on_tick()
-  fit_text.tick()
 end
 
 function on_setting(document, name)
   if name == "world_map.revision" then
-    refresh(document)
+    draw_panels(document)
+  elseif name == "world_map.view_revision" then
+    draw_view(document)
+  elseif name == "world_map.pan_x" or name == "world_map.pan_y" or name == "world_map.top" then
+    map_names.pan(document)
   end
+end
+
+function on_tick(document, seconds)
+  map_marks.lay(document)
+  map_panels.tick(document, seconds)
 end
 
 function on_language(document)
+  map_names.forget()
   refresh(document)
 end
 
-function go_to(_document, slot)
-  if can_go(slot) then
-    ui.send(commands.WorldMapGoTo, number("world_map.player." .. slot .. ".id"))
+function on_device(document)
+  refresh(document)
+end
+
+function tool(name)
+  ui.send(commands.WorldMapTool, name)
+end
+
+function close_map()
+  ui.send(commands.WorldMapAction, "menu")
+end
+
+function level(number)
+  ui.send(commands.WorldMapLevel, number)
+end
+
+function filter(row)
+  ui.send(commands.WorldMapFilter, row)
+end
+
+function letter(row)
+  ui.send(commands.WorldMapWrite, ui.setting("world_map.letter." .. row .. ".text"))
+end
+
+function erase()
+  ui.send(commands.WorldMapWrite, "")
+end
+
+function result(row)
+  ui.send(commands.WorldMapResult, row)
+end
+
+function way(row)
+  ui.send(commands.WorldMapWay, row)
+end
+
+function show_player(row)
+  ui.send(commands.WorldMapPlayer, row)
+end
+
+function go_to(row)
+  if row >= 0 and map_text.is("world_map.player." .. row .. ".go") then
+    ui.send(commands.WorldMapGoTo, map_text.number("world_map.player." .. row .. ".id"))
   end
 end
 
-local function step_pick(document, step)
-  if picked == nil then
-    return
-  end
-  for offset = 1, PlayerSlots do
-    local slot = (picked + step * offset) % PlayerSlots
-    if can_go(slot) then
-      picked = slot
-      draw_players(document)
-      return
-    end
-  end
+function join()
+  go_to(map_text.whole("world_map.card_player"))
 end
 
--- No entry takes the focus: the arrows and confirm pick a player to go to, cancel closes.
-function on_action(document, action)
-  if action == "left" or action == "up" then
-    step_pick(document, -1)
-  elseif action == "right" or action == "down" then
-    step_pick(document, 1)
-  elseif action == "confirm" and picked ~= nil then
-    go_to(document, picked)
-  else
+function on_action(_document, action)
+  if Tools[action] then
+    ui.send(commands.WorldMapTool, Tools[action])
+  elseif action == "map_back" then
+    ui.send(commands.WorldMapAction, "cancel")
+  elseif Directions[action] or action == "cancel" then
     ui.send(commands.WorldMapAction, action)
   end
   return true

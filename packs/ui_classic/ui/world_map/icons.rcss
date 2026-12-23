@@ -1,0 +1,88 @@
+/* The world map's icons (icons_atlas.png): white, in the colour each skin gives them. */
+
+#screen .icon {
+	display: inline-block;
+	width: 1.3em;
+	height: 1.3em;
+	vertical-align: middle;
+}
+
+.shop > .icon { decorator: image(map-shop contain); }
+.restaurant > .icon { decorator: image(map-restaurant contain); }
+.toilet > .icon { decorator: image(map-toilet contain); }
+.training > .icon { decorator: image(map-training contain); }
+.fishing > .icon { decorator: image(map-fishing contain); }
+.save > .icon { decorator: image(map-save contain); }
+.drinks > .icon { decorator: image(map-drinks contain); }
+.boat > .icon { decorator: image(map-boat contain); }
+.bird > .icon { decorator: image(map-bird contain); }
+.arena > .icon { decorator: image(map-arena contain); }
+.play > .icon { decorator: image(map-play contain); }
+.cards > .icon { decorator: image(map-cards contain); }
+.visited > .icon { decorator: image(map-visited contain); }
+.icon.flag { decorator: image(map-flag contain); }
+.icon.search { decorator: image(map-search contain); }
+.icon.filters { decorator: image(map-filters contain); }
+.icon.home { decorator: image(map-home contain); }
+.icon.plus { decorator: image(map-plus contain); }
+.icon.minus { decorator: image(map-minus contain); }
+.icon.legend { decorator: image(map-legend contain); }
+.icon.arrow { decorator: image(map-arrow contain); }
+.icon.arrows { decorator: image(map-arrows contain); }
+.icon.sun { decorator: image(map-sun contain); }
+.icon.moon { decorator: image(map-moon contain); }
+.icon.close { decorator: image(map-close contain); }
+.icon.lift { decorator: image(map-lift contain); }
+.icon.below { decorator: image(map-below contain); }
+
+/* An exit's arrow points to the side of the map it leaves by. */
+.to-southeast .arrow { transform: rotate(45deg); }
+.to-south .arrow { transform: rotate(90deg); }
+.to-southwest .arrow { transform: rotate(135deg); }
+.to-west .arrow { transform: rotate(180deg); }
+.to-northwest .arrow { transform: rotate(225deg); }
+.to-north .arrow { transform: rotate(270deg); }
+.to-northeast .arrow { transform: rotate(315deg); }
+
+/* The legend's samples, as the game draws the roads and the points. */
+.line {
+	width: 2.4em;
+	height: 0.24em;
+	margin: 0.3em auto 0 auto;
+	border-width: 0.12em;
+	border-radius: 0.24em;
+}
+
+.dash,
+.drop {
+	display: inline-block;
+	width: 0.7em;
+	height: 0.24em;
+	margin: 0.3em 0.12em 0 0.12em;
+	border-width: 0.12em;
+	border-radius: 0.24em;
+}
+
+.drop { width: 0.2em; height: 0.2em; }
+
+.dot,
+.door {
+	position: relative;
+	width: 0.94em;
+	height: 0.94em;
+	margin: 0 auto;
+	border-radius: 0.47em;
+}
+
+.door { border-radius: 0.12em; }
+#screen .door .icon,
+#screen .dot .icon { position: absolute; left: 0.07em; top: 0.07em; width: 0.8em; height: 0.8em; }
+
+.core {
+	position: absolute;
+	left: 0.15em;
+	top: 0.15em;
+	width: 0.64em;
+	height: 0.64em;
+	border-radius: 0.32em;
+}

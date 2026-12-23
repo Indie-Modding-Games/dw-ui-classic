@@ -32,6 +32,10 @@ Style goes in the skins, not in the document: a document only links `../common/b
 `tools/art/make_card_table.py` draws the card duel's sprites for every skin (`card_duel/art.png`) and prints their
 lines for `skin.yaml`; it needs Pillow and Chrome or Chromium.
 
+`tools/art/make_card_market.py` draws the pack shop's pictures (`card_market/art/`): the plain packs, the signs of the
+sets and rarities and the opening's lights. A content pack may bring its own packs as `duel/pack/<pack>_front.png`,
+`_hero.png`, `_body.png` and `_strip.png`; `--tear <folder>` makes the last two from the others.
+
 ## Previewing a change in the game
 
 A development build of dw-engine mounts the UI from its submodule, `packages/ui_classic/packs`. To try a checkout of

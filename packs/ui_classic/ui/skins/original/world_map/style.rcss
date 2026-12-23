@@ -1,62 +1,115 @@
-/* The island map in the original look (the original has no island map): one of the original's boxes (theme.rcss
-   .original-box) and its font, at the 22dp the bitmap font draws sharp. The title is yellow as a speaker's name
-   (colour 2), the rest the font's grey (0x6B5A). */
+/* The world map in the original look (the original has none): its windows (theme.rcss .original-box), nearly opaque over
+   the drawn island, its yellow for titles and for what is chosen, and its light cyan lines. */
 
-body #backdrop { background-color: #000000c8; }
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
 
-#title, #here, #exits, #exits-title, .exit-area, #footer {
-	font-family: original-look;
+#screen {
+	font-size: 17dp;
 	font-weight: normal;
+	color: #f2f2ea;
 }
 
-body #title { font-size: 33dp; color: #f8f800; }
-body #here, body #here-label { font-size: 22dp; color: #d0d0d0; }
+#edge {
+	border: 7dp #2a2d31;
+	border-radius: 0;
+	decorator: none;
+}
 
-body #frame {
+#edge-line { border: 2dp #90d9fa; }
+
+.box {
+	color: #f2f2ea;
 	border: 3dp transparent;
-	background-color: #2d3840c0;
+	border-radius: 0;
+	background-color: #2d3840e8;
 	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
 		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
 
-body #map {
-	border: 3dp #d0d0d0;
+.plate {
+	color: #f2f2ea;
+	border: 3dp transparent;
 	border-radius: 0;
+	background-color: #2d3840e8;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
 
-/* The areas' names keep the small modern font: at 22dp the original's would cover the island. */
-body .region {
-	font-family: "Noto Sans";
-	font-weight: bold;
-	color: #f0f0f0;
-	font-effect: outline(2dp #000000);
+.label {
+	font-weight: normal;
+	color: #ffffff;
+	font-effect: outline(2dp #20262b);
 }
-body .region.unknown { color: #b8b8b8; font-weight: normal; font-effect: outline(2dp #000000); }
-body .region.exit { color: #f8f800; font-effect: outline(2dp #000000); }
-body .region.here { color: #f8f800; font-effect: outline(3dp #e03028); }
 
-body #marker-dot { border: 3dp #000000; background-color: #f8f800; border-radius: 9dp; }
-body #marker-pulse { border: 3dp #f8f800; }
-body .player-dot { border: 3dp #000000; background-color: #40c8f8; }
-body .player.fighting .player-dot { background-color: #f83828; }
-body .player-name { font-family: "Noto Sans"; color: #f0f0f0; font-effect: outline(2dp #000000); }
-body .player.selected .player-dot { border: 3dp #f8f800; }
-body #go-to { font-size: 22dp; color: #f8f800; }
+.crumb, .turn { color: #b6bcbf; }
+.crumb.on, #card-name, #route-name, .plate-name { font-weight: normal; color: #f8f800; }
+#clock-time { color: #f8f800; }
+#clock-sky { image-color: #ffd84a; }
+.plate-note { color: #f2f2ea; }
 
-body #exits-title { font-size: 22dp; color: #f8f800; }
-body #exits { font-size: 22dp; line-height: 26dp; color: #d0d0d0; }
-body .exit-row { margin-right: 22dp; }
-body .exit-area { font-size: 22dp; color: #a0a0a0; }
-body #no-exits { font-size: 22dp; color: #a0a0a0; }
+#screen .key { border: 2dp #90d9fa; color: #f6e25a; background-color: #24272a; }
 
-body #footer { font-size: 22dp; color: #d0d0d0; }
-body .legend-here { background-color: #f8f800; }
-body .legend-exit { background-color: #f8f800; border-radius: 0; }
-body .legend-unknown { background-color: #a0a0a0; }
+/* The window's own lines are 12dp thick. */
+#screen .box, #screen .plate { padding: 12dp 16dp; }
+#screen #levels, #screen #hints, #screen #tools { height: 52dp; padding: 0 16dp; box-sizing: border-box; }
 
-/* The box whole on screen: 15dp from the top, 690dp high, the empty gap under the exits gone (O-68); the close key
-   22dp clear of the squeezed legend (O-69). The pixel look shares the frame's placement (P-62). */
-body #frame { top: 15dp; height: 690dp; }
-body #exits { height: 52dp; }
-body #footer { top: 648dp; }
-#close { padding-left: 22dp; }
+#screen .key { decorator: none; font-family: "Pixel Body"; font-weight: normal; }
+#screen .key .icon { image-color: #f8f800; }
+.level { color: #b6bcbf; background-color: transparent; border-radius: 0; }
+.tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 0; }
+.act {
+	border: 2dp #90d9fa;
+	border-radius: 0;
+	color: #f2f2ea;
+	background-color: #24272a;
+}
+
+/* What is chosen, or under the pointer. */
+.level.on, .level:hover,
+.tool.on, .tool:hover,
+.filter.on, .filter.focus, .filter:hover,
+.result.focus, .result:hover,
+.letter.focus, .letter:hover,
+.way:hover, .mate.picked, .mate:hover, .act:hover {
+	color: #24272a;
+	background-color: #f6e25a;
+}
+.filter.focus { background-color: #f8f800; }
+
+.icon { image-color: #f2f2ea; }
+.tool.on > .icon, .tool:hover > .icon,
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #24272a; }
+.service > .icon { image-color: #f8f800; }
+#route > .flag, #goal > .flag { image-color: #ff7a5c; }
+
+.side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #b6bcbf; }
+.on > .count, .focus > .count, .filter:hover > .count,
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #24272a; }
+
+#search-line { border: 2dp #90d9fa; border-radius: 0; background-color: #24272a; }
+#card-bar { background-color: #15181a; border-radius: 0; }
+#card-fill { background-color: #f6e25a; }
+
+.badge { border: 1dp #ffffff50; background-color: #20262b; }
+.badge .icon { image-color: #ffffff; }
+.badge.found { border-color: #24272a; background-color: #f6e25a; }
+.badge.found .icon { image-color: #24272a; }
+
+.pin { image-color: #f6e25a; }
+.friend .pin { image-color: #7fe0a0; }
+.friend.picked .pin { image-color: #f6e25a; }
+.friend.fighting .pin { image-color: #ff7a5c; }
+.face, .mate-face { border: 1dp #20262b; background-color: #24272a; }
+.mate-face { border: 2dp #7fe0a0; }
+#me-dot { image-color: #f6e25a; }
+.letter, .mate-letter { color: #ffffff; }
+
+.line, .dash { border-color: #2a2620; background-color: #f6e9bd; }
+.drop { border-color: #2a2620; background-color: #e4f6ff; }
+.door { background-color: #f6e9bd; }
+.door .icon { image-color: #2a2620; }
+.dot { background-color: #20262b; }
+.dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
+.dot .icon { background-color: transparent; }
+.dot.next { background-color: #f6e25a; }
+.dot.unvisited .core { background-color: #8d99ab; }

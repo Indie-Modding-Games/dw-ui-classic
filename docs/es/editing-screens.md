@@ -32,6 +32,11 @@ El estilo va en los aspectos, no en el documento: un documento solo enlaza `../c
 `tools/art/make_card_table.py` dibuja los sprites del duelo de cartas de cada aspecto (`card_duel/art.png`) y escribe
 sus líneas para `skin.yaml`; necesita Pillow y Chrome o Chromium.
 
+`tools/art/make_card_market.py` dibuja las imágenes de la tienda de sobres (`card_market/art/`): los sobres sencillos,
+los signos de las colecciones y las rarezas y las luces de la apertura. Un paquete de contenido puede traer sus sobres
+como `duel/pack/<sobre>_front.png`, `_hero.png`, `_body.png` y `_strip.png`; `--tear <carpeta>` saca los dos últimos
+de los otros.
+
 ## Ver un cambio en el juego
 
 Un build de desarrollo de dw-engine monta la interfaz desde su submódulo, `packages/ui_classic/packs`. Para probar un
