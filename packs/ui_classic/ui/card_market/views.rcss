@@ -1,0 +1,378 @@
+/* Where the parts of each view of the pack shop go; rack.lua, inside.lua, opening.lua and album.lua fill them. */
+
+/* The light behind an opening. */
+#light, #rays, #sparks, #ring { display: none; }
+#light { left: 40dp; top: -253.3dp; width: 1200dp; height: 1200dp; }
+#rays { left: 40dp; top: -280dp; width: 1200dp; height: 1200dp; }
+#sparks { left: 0; top: 0; width: 1280dp; height: 720dp; }
+#ring { left: 293.3dp; top: -13.3dp; width: 693.3dp; height: 693.3dp; }
+.show-opening #light, .show-opening #rays, .show-opening #sparks, .stage-shown #ring,
+.show-complete #light, .show-complete #rays, .show-complete #sparks { display: block; }
+
+/* The rack. */
+#rack { left: 16dp; top: 313.3dp; width: 1248dp; height: 226.7dp; }
+#board { left: 8dp; right: 8dp; top: 8dp; bottom: 8dp; }
+#shelf { left: 22.7dp; top: 480dp; width: 1234.7dp; height: 17.3dp; }
+.pack { cursor: pointer; }
+.pack > div { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pack .pack-shadow { left: 6%; top: 87%; width: 88%; height: 9%; }
+.pack .pack-glow { display: none; left: -16%; top: -5%; width: 132%; height: 106%; }
+.pack.on .pack-glow { display: block; }
+.pack .lock { display: none; left: 50%; top: 44%; width: 52dp; height: 61.3dp; margin-left: -26dp; }
+.pack.locked .lock { display: block; }
+.price { top: 482.7dp; width: 150.7dp; height: 47.3dp; border: 1dp #34445a; background-color: #1a2331; text-align: center; cursor: pointer; }
+.price.on { width: 166.7dp; border-color: #f2a93b; }
+.price.won .price-line { color: #efc63c; }
+.price-line { height: 22.7dp; line-height: 22.7dp; }
+.price .small { line-height: 20dp; }
+
+#info { left: 16dp; top: 545.3dp; width: 860dp; height: 118.7dp; }
+.info-part { top: 10.7dp; height: 97.3dp; }
+.info-part > div { position: absolute; }
+#info-set { left: 17.3dp; width: 237.3dp; }
+#info-luck { left: 266.7dp; width: 310.7dp; }
+#info-featured { left: 674.7dp; width: 174.7dp; }
+#info-luck, #info-featured { border-left: 1.3dp; border-color: #35557a; }
+#info-featured { border-left-width: 0; }
+#info-sign { left: 0; top: 0; width: 30.7dp; height: 30.7dp; margin: 0; }
+#info-name { left: 38.7dp; top: 2.7dp; }
+#info-inside { left: 0; top: 37.3dp; }
+#info-missing { right: 0; top: 37.3dp; }
+#info-bar { left: 0; top: 69.3dp; width: 237.3dp; height: 16dp; }
+#info-last { left: 12dp; top: 3.3dp; }
+#info-odds { right: 9.3dp; top: 1.3dp; white-space: nowrap; }
+#info-odds .rarity { margin: 0 0 0 0.7em; }
+#info-s-icon, #info-ss-icon { left: 12dp; width: 21.3dp; height: 21.3dp; margin: 0; }
+#info-s-icon { top: 36.7dp; }
+#info-ss-icon { top: 66.7dp; }
+#info-s { left: 38.7dp; top: 41.3dp; width: 73.3dp; height: 13.3dp; }
+#info-s .box { float: left; width: 10.7dp; height: 12dp; margin-right: 3.3dp; }
+#info-s-text { right: 9.3dp; top: 37.3dp; }
+#info-ss { left: 38.7dp; top: 70.7dp; width: 180dp; height: 14.7dp; }
+#info-ss-text { right: 9.3dp; top: 67.3dp; }
+#info-featured-name { left: 0; top: 0; white-space: nowrap; }
+#info-featured-kind { left: 0; top: 26.7dp; }
+#info-featured-sure { left: 0; top: 46.7dp; width: 174.7dp; white-space: normal; }
+.plain #info-odds { top: 37.3dp; }
+.plain #info-featured { left: 593.3dp; width: 256dp; }
+.plain #info-featured-sure { top: 5.3dp; width: 256dp; }
+.won #info { width: 1248dp; }
+.won #info-featured, .won #info-featured-sure { width: 628dp; }
+.box { border: 2dp #557ea8; background-color: #0a1220; }
+.box.on { background-color: #c07bff; }
+
+/* What the shelf has left, under the money. */
+#stock { left: 945.3dp; top: 92dp; width: 318.7dp; height: 98dp; }
+#stock-left { left: 16dp; top: 10dp; }
+#stock-packs { left: 16dp; top: 35dp; width: 286dp; height: 24dp; white-space: nowrap; }
+#stock-more { left: 16dp; top: 62dp; }
+.pip { float: left; width: 17dp; height: 23dp; margin-right: 9dp; border: 1.3dp #557ea8; background-color: #0a1220; }
+.pip.on { border-color: #ffe39a; background-color: #e0a93a; }
+.pip.due-soon { border-color: #e0a93a; }
+
+.choice { cursor: pointer; }
+.choice > div { position: absolute; }
+.amount { left: 886.7dp; width: 377.3dp; height: 37.3dp; }
+#amount-0 { top: 545.3dp; }
+#amount-1 { top: 586dp; }
+#amount-2 { top: 626.7dp; }
+.amount .choice-name { left: 13.3dp; top: 5.3dp; }
+.amount .choice-price { right: 13.3dp; top: 5.3dp; }
+.amount .choice-extra { right: 105.3dp; top: 6.7dp; }
+.amount .choice-wait { right: 13.3dp; top: 6.7dp; }
+.choice.waits .choice-price { display: none; }
+.choice-extra .icon { width: 24dp; height: 24dp; }
+
+/* A pack up close. */
+#hero-light { left: -53.3dp; top: 66.7dp; width: 506.7dp; height: 573.3dp; }
+#hero { left: 2.7dp; top: 80dp; width: 393.3dp; height: 562dp; }
+#has { left: 397.3dp; top: 90.7dp; width: 426.7dp; height: 313.3dp; }
+#has-title, #luck-title { left: 18.7dp; top: 12dp; }
+#has .rule, #luck > .rule { left: 18.7dp; right: 18.7dp; top: 40dp; }
+.slot { left: 18.7dp; width: 386.7dp; height: 56dp; }
+#slot-0 { top: 50.7dp; }
+#slot-1 { top: 110.7dp; }
+#slot-2 { top: 170.7dp; }
+.slot .bar { position: absolute; left: 0; top: 25.3dp; width: 226.7dp; height: 22.7dp; }
+.slot-odds { position: absolute; left: 237.3dp; top: 22.7dp; white-space: nowrap; }
+.slot-odds .icon { width: 25.3dp; height: 25.3dp; }
+#has-last { left: 18.7dp; top: 170.7dp; width: 386.7dp; height: 100dp; }
+#has-last .bar { position: absolute; left: 0; top: 26.7dp; width: 386.7dp; height: 29.3dp; }
+#has-last .slot-odds { left: 0; top: 61.3dp; }
+#has-last .icon { width: 30.7dp; height: 30.7dp; }
+#has-last .rarity { margin-right: 1.6em; }
+#has-shiny { left: 18.7dp; top: 274.7dp; }
+#recent { left: 397.3dp; top: 413.3dp; width: 426.7dp; height: 117.3dp; }
+#recent-title { left: 18.7dp; top: 10.7dp; }
+#recent-note { right: 18.7dp; top: 10.7dp; }
+#recent-none { left: 18.7dp; top: 50.7dp; }
+.recent { top: 38.7dp; width: 38.7dp; height: 66.7dp; text-align: center; }
+.recent .icon { width: 33.3dp; height: 33.3dp; margin: 0; }
+#recent-0 { left: 20dp; }
+#recent-1 { left: 58.7dp; }
+#recent-2 { left: 97.3dp; }
+#recent-3 { left: 136dp; }
+#recent-4 { left: 174.7dp; }
+#recent-5 { left: 213.3dp; }
+#recent-6 { left: 252dp; }
+#recent-7 { left: 290.7dp; }
+#recent-8 { left: 329.3dp; }
+#recent-9 { left: 368dp; }
+
+#luck { left: 834.7dp; top: 90.7dp; width: 429.3dp; height: 440dp; }
+#luck-s, #luck-ss, #luck-featured { left: 18.7dp; width: 392dp; }
+#luck-s > div, #luck-ss > div, #luck-featured > div { position: absolute; }
+#luck-s { top: 49.3dp; height: 60dp; }
+#luck-s .icon, #luck-ss .icon { left: 0; top: 0; width: 26.7dp; height: 26.7dp; margin: 0; }
+#luck-s-name, #luck-ss-name { position: absolute; left: 34.7dp; top: 2.7dp; }
+#luck-s-text, #luck-ss-text { right: 0; top: 2.7dp; }
+#luck-s .box { top: 33.3dp; width: 72dp; height: 17.3dp; }
+#luck-s-0 { left: 0; }
+#luck-s-1 { left: 80dp; }
+#luck-s-2 { left: 160dp; }
+#luck-s-3 { left: 240dp; }
+#luck-s-4 { left: 320dp; }
+#luck-ss { top: 112dp; height: 125.3dp; }
+.pillar { bottom: 26.7dp; width: 10dp; height: 8dp; background-color: #33445c; }
+.pillar.rising { background-color: #8a6a20; }
+.pillar.on { background-color: #efb52a; }
+#luck-first { left: 0; bottom: 0; }
+#luck-rises { left: 120dp; bottom: 0; width: 220dp; text-align: center; }
+#luck-at { right: 0; bottom: 0; }
+#luck-featured { top: 248dp; height: 146.7dp; }
+#luck-card, #luck-kind, #luck-sure, #luck-why { left: 121.3dp; }
+#luck-sure, #luck-why { width: 270.7dp; }
+#luck-card { top: 0; }
+#luck-kind { top: 26.7dp; }
+#luck-featured .rule { left: 121.3dp; right: 0; top: 54.7dp; }
+#luck-sure { top: 61.3dp; height: 45.3dp; white-space: normal; }
+#luck-why { top: 106.7dp; height: 45.3dp; white-space: normal; }
+#luck-none { left: 18.7dp; right: 18.7dp; top: 56dp; white-space: normal; }
+.plain #luck-s, .plain #luck-ss, .plain #luck-featured { display: none; }
+.lucky #luck-none { display: none; }
+#luck-won, #luck-wins { left: 18.7dp; right: 18.7dp; white-space: normal; }
+#luck-won { top: 122.7dp; }
+#luck-wins { top: 154.7dp; }
+#luck-wins-bar { left: 18.7dp; right: 18.7dp; top: 186.7dp; height: 16dp; }
+
+.order { top: 542.7dp; width: 282.7dp; height: 61.3dp; }
+#order-0 { left: 397.3dp; }
+#order-1 { left: 689.3dp; }
+#order-2 { left: 981.3dp; }
+.order .choice-name { left: 13.3dp; top: 17.3dp; }
+.order .choice-price { right: 13.3dp; top: 17.3dp; }
+.order .choice-extra { left: 13.3dp; top: 32dp; }
+.order.boxed .choice-name, .order.waits .choice-name { top: 5.3dp; }
+.order .choice-wait { left: 13.3dp; top: 32dp; }
+#notes { left: 16dp; top: 613.3dp; width: 1248dp; height: 49.3dp; }
+#notes-owned { left: 16dp; top: 13.3dp; }
+#notes-stock { left: 374dp; top: 13.3dp; width: 500dp; text-align: center; }
+#notes-spares { right: 16dp; top: 13.3dp; }
+
+/* The odds in full. */
+#odds { left: 16dp; top: 96dp; width: 640dp; height: 564dp; }
+#odds-title, #curve-title { left: 18.7dp; top: 13.3dp; }
+.odds-row { left: 18.7dp; width: 600dp; height: 32dp; border-bottom: 1.3dp; border-color: #35557a; }
+.odds-row > div { position: absolute; top: 5.3dp; line-height: 22.7dp; }
+#odds-top { top: 44dp; }
+#odds-row-0 { top: 77.3dp; }
+#odds-row-1 { top: 110.7dp; }
+#odds-row-2 { top: 144dp; }
+#odds-row-3 { top: 177.3dp; }
+#odds-row-4 { top: 210.7dp; }
+#odds-row-5 { top: 244dp; }
+.odds-name { left: 5.3dp; white-space: nowrap; }
+.odds-cell { width: 100dp; text-align: right; }
+.odds-cell-0 { left: 193.3dp; }
+.odds-cell-1 { left: 300dp; }
+.odds-cell-2 { left: 400dp; }
+.odds-cell-3 { left: 494.7dp; }
+#rules-title { left: 18.7dp; top: 313.3dp; }
+.odds-rule { left: 18.7dp; }
+.odds-rule .icon { width: 28dp; height: 28dp; margin-right: 9.3dp; }
+#odds-rule-0 { top: 349.3dp; }
+#odds-rule-1 { top: 385.3dp; }
+#odds-rule-2 { top: 421.3dp; }
+#odds-rule-3 { top: 457.3dp; }
+#rules-kept { left: 18.7dp; right: 18.7dp; top: 501.3dp; white-space: normal; }
+#curve { left: 666.7dp; top: 96dp; width: 597.3dp; height: 564dp; }
+.curve-line { left: 80dp; width: 493.3dp; height: 1.3dp; background-color: #35557a; }
+.curve-mark { left: 6.7dp; width: 65.3dp; text-align: right; }
+.column { width: 13.3dp; background-color: #58b8ff; }
+.column.rising { background-color: #efc63c; }
+.curve-pack { top: 460dp; width: 40dp; text-align: center; }
+.curve-note { white-space: nowrap; padding: 0 4dp; background-color: #0b1624e0; }
+#curve-text { left: 80dp; top: 496dp; width: 493.3dp; white-space: normal; }
+
+/* Opening. */
+#tells { left: 40dp; top: 100dp; width: 293.3dp; height: 200dp; }
+#tells-title { left: 18.7dp; top: 12dp; }
+#tells .rule { left: 18.7dp; right: 18.7dp; top: 38.7dp; }
+.tell { left: 18.7dp; }
+.tell-light { display: inline-block; width: 22.7dp; height: 22.7dp; margin-right: 10.7dp; vertical-align: middle; }
+#tell-0 { top: 48dp; }
+#tell-1 { top: 81.3dp; }
+#tell-2 { top: 114.7dp; }
+#tell-3 { top: 148dp; }
+#body { left: 426.7dp; top: 44dp; width: 426.7dp; height: 609.3dp; }
+#flash { left: 373.3dp; top: -40dp; width: 533.3dp; height: 413.3dp; }
+#strip { left: 673.3dp; top: 13.3dp; width: 373.3dp; height: 533.3dp; transform: rotate(24deg); }
+#tear { left: 482.7dp; top: 133.3dp; width: 310.7dp; height: 8dp; transform: rotate(-2.7deg); }
+#tear > div { position: absolute; left: 0; }
+#tear-line { top: 2.7dp; width: 310.7dp; height: 2.7dp; background-color: #ffffffa0; }
+#tear-done { top: 0; width: 0; height: 8dp; background-color: #ffe27a; }
+#opening-title { left: 0; top: 73.3dp; width: 1280dp; text-align: center; }
+#opening-count { left: 0; top: 29.3dp; width: 1280dp; text-align: center; }
+#shown-badge { left: 797.3dp; top: 5.3dp; width: 160dp; height: 160dp; margin: 0; transform: rotate(8deg); }
+#shown-left { left: 40dp; top: 261.3dp; width: 413.3dp; }
+#shown-right { left: 866.7dp; top: 280dp; width: 386.7dp; }
+#shown-text { margin-top: 8dp; white-space: normal; }
+#body, #flash, #strip, #tear, #tells, #opening-title, #shown-badge, #shown-left, #shown-right { display: none; }
+.stage-sealed #body, .stage-sealed #tells, .stage-sealed #tear, .stage-torn #body, .stage-torn #flash, .stage-torn #strip,
+.stage-backs #opening-title, .stage-shown #shown-badge, .stage-shown #shown-left, .stage-shown #shown-right { display: block; }
+.stage-torn #body { top: 93.3dp; }
+
+/* What a purchase gave. */
+/* The panels leave the middle free: the player stands there, at the counter. */
+.show-opened .group { display: none; }
+.group .icon { left: 10dp; top: 6dp; width: 32dp; height: 32dp; margin: 0; }
+.group .group-line { left: 50dp; top: 9dp; height: 26dp; white-space: nowrap; }
+.group .lab { margin-left: 12dp; }
+#group-0, #group-1, #group-2 { top: 93.3dp; height: 300dp; }
+#group-0 { left: 16dp; width: 230dp; }
+#group-1 { left: 16dp; width: 548dp; }
+#group-1.beside { left: 254dp; width: 310dp; }
+#group-2 { left: 748dp; width: 516dp; }
+#group-3 { left: 16dp; top: 401.3dp; width: 1248dp; height: 128dp; }
+#gave { left: 16dp; top: 537.3dp; width: 1248dp; height: 122.7dp; }
+#gave-title { left: 18.7dp; top: 13.3dp; }
+#gave-side { right: 18.7dp; top: 14.7dp; }
+#gave-bar { left: 18.7dp; top: 45.3dp; width: 1209.3dp; height: 18.7dp; }
+#gave-s, #gave-ss { display: none; top: 76dp; width: 22.7dp; height: 22.7dp; margin: 0; }
+#gave-s { left: 18.7dp; }
+#gave-ss { left: 557.3dp; }
+#gave.lucky #gave-s, #gave.lucky #gave-ss { display: block; }
+#gave.lucky #gave-left { left: 48dp; }
+#gave-left { left: 18.7dp; top: 77.3dp; }
+#gave-middle { left: 0; top: 77.3dp; width: 1246.7dp; text-align: center; }
+#gave-right { right: 18.7dp; top: 77.3dp; }
+
+/* Spare copies. */
+#spares { left: 16dp; top: 93.3dp; width: 826.7dp; height: 566.7dp; }
+#spares-title { left: 18.7dp; top: 12dp; }
+#spares-note { right: 18.7dp; top: 14.7dp; }
+#spares-none { left: 18.7dp; right: 18.7dp; top: 60dp; white-space: normal; }
+#marked { left: 853.3dp; top: 93.3dp; width: 410.7dp; height: 280dp; }
+#marked-title { left: 18.7dp; top: 12dp; }
+#marked > .rule { left: 18.7dp; right: 18.7dp; top: 41.3dp; }
+#marked > #marked-rule { top: 186.7dp; }
+.sell-row { left: 18.7dp; right: 18.7dp; height: 32dp; }
+.sell-row .icon { width: 26.7dp; height: 26.7dp; margin-right: 8dp; }
+.sell-worth { position: absolute; right: 0; top: 0; }
+.sell-row .sell-worth .icon { width: 17.3dp; height: 17.3dp; }
+#sell-row-0 { top: 50.7dp; }
+#sell-row-1 { top: 84dp; }
+#sell-row-2 { top: 117.3dp; }
+#sell-row-3 { top: 150.7dp; }
+.marked-sum { left: 18.7dp; right: 18.7dp; }
+#sum-bits { top: 200dp; }
+#sum-points { top: 236dp; }
+.trade { left: 853.3dp; width: 410.7dp; height: 58.7dp; }
+.trade .choice-name { left: 13.3dp; top: 16dp; }
+.trade .choice-price { right: 13.3dp; top: 16dp; }
+#trade-bits { top: 384dp; }
+#trade-points { top: 450.7dp; }
+#about { left: 853.3dp; top: 520dp; width: 410.7dp; height: 140dp; }
+#about-text { left: 18.7dp; right: 18.7dp; top: 16dp; white-space: normal; }
+.show-sell .label { height: 50.7dp; border: 1dp #34445a; background-color: #1a2331; }
+.show-sell .label.on { border-color: #f2a93b; }
+.show-sell .label > span { display: block; padding: 2.7dp 0 0 0; }
+.show-sell .label .worth { display: block; }
+.worth .icon { width: 14.7dp; height: 14.7dp; }
+
+/* The collection. */
+#sets { left: 16dp; top: 93.3dp; width: 316dp; height: 416dp; }
+.set-row { left: 13.3dp; width: 288dp; height: 60dp; }
+#set-0 { top: 12dp; }
+#set-1 { top: 77.3dp; }
+#set-2 { top: 142.7dp; }
+#set-3 { top: 208dp; }
+#set-4 { top: 273.3dp; }
+#set-5 { top: 338.7dp; }
+.set-sign { left: 8dp; top: 9.3dp; width: 38.7dp; height: 38.7dp; margin: 0; }
+.set-name { left: 56dp; top: 5.3dp; }
+.set-row .bar { left: 56dp; top: 34.7dp; width: 100dp; height: 14.7dp; }
+.set-count { left: 164dp; top: 30.7dp; }
+.set-row .back { left: 244dp; top: 6dp; font-size: 3.3dp; }
+.set-row:not(.whole) .face-down { image-color: #707070; }
+#page { left: 342.7dp; top: 93.3dp; width: 921.3dp; height: 416dp; }
+#page-top { left: 16dp; top: 9.3dp; height: 26.7dp; white-space: nowrap; display: flex; align-items: center; }
+#page-title { margin-right: 17.3dp; }
+#page-top .rarity { margin-right: 17.3dp; }
+#page-top .icon { width: 22.7dp; height: 22.7dp; margin-right: 4dp; }
+#page-count { right: 16dp; top: 12dp; }
+#page-none { left: 16dp; top: 60dp; }
+#goal { left: 16dp; top: 518.7dp; width: 1248dp; height: 141.3dp; }
+#goal-title { left: 18.7dp; top: 10.7dp; }
+#goal-steps { left: 253.3dp; top: 12dp; }
+#goal-note { right: 141.3dp; top: 12dp; }
+#goal-bar { left: 30.7dp; top: 64dp; width: 1060dp; height: 18.7dp; }
+#goal-owned { top: 40dp; width: 80dp; text-align: center; }
+.step { top: 56dp; width: 440dp; height: 73.3dp; text-align: center; }
+.step .icon { width: 36dp; height: 36dp; margin: 0; }
+.step .step-text { display: inline-block; white-space: nowrap; padding-top: 2.7dp; color: #9aa8ba; }
+.step.done .step-text { color: #f2a93b; }
+#step-3 { text-align: right; }
+#goal-trophy { right: 13.3dp; top: 2.7dp; width: 109.3dp; height: 133.3dp; }
+
+/* A card up close. */
+#facts { left: 600dp; top: 100dp; width: 506.7dp; height: 470.7dp; }
+#facts-name { left: 20dp; top: 14.7dp; }
+#facts-kind { left: 20dp; top: 44dp; }
+#facts > .rule { left: 20dp; right: 20dp; top: 72dp; }
+.fact-row { left: 20dp; right: 20dp; height: 34.7dp; }
+.fact-row .fact-name { position: absolute; left: 0; top: 6.7dp; }
+.fact-row .fact-value { position: absolute; right: 0; top: 4dp; }
+#attack-0 { top: 81.3dp; }
+#attack-1 { top: 117.3dp; }
+#attack-2 { top: 153.3dp; }
+#facts-cross { left: 20dp; right: 20dp; top: 193.3dp; white-space: normal; }
+#facts-text { left: 20dp; right: 20dp; top: 226.7dp; white-space: normal; }
+.wordy #facts-text { top: 82.7dp; }
+#facts > #facts-line { top: 333.3dp; }
+#fact-set { top: 341.3dp; }
+#fact-copies { top: 378.7dp; }
+#fact-shiny { top: 416dp; }
+#fact-set, #fact-copies, #fact-shiny { height: 36dp; }
+#facts.brief { height: 378.7dp; }
+#facts.brief > #facts-line { top: 241.3dp; }
+.brief #fact-set { top: 249.3dp; }
+.brief #fact-copies { top: 286.7dp; }
+.brief #fact-shiny { top: 324dp; }
+#facts .icon { position: absolute; left: 0; top: 2dp; width: 32dp; height: 32dp; margin: 0; }
+#facts .icon ~ .fact-name { left: 44dp; top: 7dp; }
+#facts .icon ~ .fact-value { top: 7dp; }
+
+/* The whole collection. */
+.whole-back { font-size: 12.7dp; }
+#whole-back-0 { left: 80dp; top: 300dp; transform: rotate(-22deg); }
+#whole-back-1 { left: 193.3dp; top: 277.3dp; transform: rotate(-16deg); }
+#whole-back-2 { left: 320dp; top: 256dp; transform: rotate(-9deg); }
+#whole-back-3 { left: 866.7dp; top: 260dp; transform: rotate(12deg); }
+#whole-back-4 { left: 986.7dp; top: 280dp; transform: rotate(18deg); }
+#whole-back-5 { left: 1093.3dp; top: 300dp; transform: rotate(23deg); }
+#whole-trophy { left: 430.7dp; top: 97.3dp; width: 376.7dp; height: 460dp; }
+#whole-back { left: 709.3dp; top: 280dp; width: 142.7dp; height: 194dp; transform: rotate(7deg); }
+#whole { left: 320dp; top: 17.3dp; width: 640dp; height: 85.3dp; }
+#whole-title, #whole-text { left: 0; right: 0; text-align: center; }
+#whole-title { top: 13.3dp; }
+#whole-text { top: 50.7dp; }
+#prizes { left: 100dp; top: 538.7dp; width: 1080dp; height: 120dp; }
+.prize { top: 16dp; height: 88dp; }
+.prize > div { margin-left: 100dp; }
+.prize > .prize-art { position: absolute; left: 0; top: 0; width: 86.7dp; height: 86.7dp; margin: 0; }
+#prize-back { left: 21.3dp; }
+#prize-table { left: 246.7dp; }
+#prize-title { left: 506.7dp; }
+#prize-trophy { left: 833.3dp; }
+#prizes .prize .body { padding-top: 16dp; }

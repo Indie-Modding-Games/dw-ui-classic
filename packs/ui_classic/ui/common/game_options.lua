@@ -4,7 +4,9 @@
 -- page fills a free row of each option's tab, so no document needs a row of its own.
 --
 -- Each entry: id, setting (the option's name), label, default, values, texts, range, tab, help,
--- help_prompt and original, as the descriptors of ui/api/options.lua.
+-- help_prompt and original, as the descriptors of ui/api/options.lua, classic and retail: the value
+-- each style gives an option of the style group (nil outside it), and shown: whether the content it
+-- switches is installed.
 --
 -- The menu never changes a setting itself: it asks with options.set and shows what the game
 -- publishes back.
@@ -26,6 +28,11 @@ for _, option in ipairs(options.list()) do
     help = option.help_key,
     help_prompt = option.help_prompt,
     original = option.original,
+    classic = option.classic,
+    retail = option.retail,
+    shown = function()
+      return options.available(option.name)
+    end,
   }
 end
 

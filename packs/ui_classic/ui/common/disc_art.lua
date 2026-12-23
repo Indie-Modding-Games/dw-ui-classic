@@ -58,18 +58,20 @@ local function scaled(x, y, side, scale)
   return string.format("%d %d %d %d", x * scale, y * scale, side * scale, side * scale)
 end
 
--- The drawings the skin asks for (`icons` in its layout), or nil when it keeps the disc's.
-local function drawings()
+-- The drawings the skin asks for (`icons` in its layout), or nil when it, or the player's style
+-- (`item_art`, or the `style` asked for), keeps the disc's.
+local function drawings(style)
   local icons = ui.layout("icons")
-  if icons == "original" then
+  if icons == "original" or (style or ui.setting("item_art")) == "classic" then
     return nil
   end
   return icons == "pixel" and pixel or smooth
 end
 
--- The image and the rectangle to draw for a picture of the disc.
-function disc_art.of(source, rect)
-  local set = drawings()
+-- The image and the rectangle to draw for a picture of the disc, in the player's style or in
+-- `style`.
+function disc_art.of(source, rect, style)
+  local set = drawings(style)
   if set == nil then
     return source, rect
   end
@@ -90,8 +92,8 @@ function disc_art.of(source, rect)
 end
 
 -- Shows a picture of the disc in an image, or the drawing that stands in for it.
-function disc_art.set(image, source, rect)
-  local own, own_rect = disc_art.of(source, rect)
+function disc_art.set(image, source, rect, style)
+  local own, own_rect = disc_art.of(source, rect, style)
   image:set_attribute("src", own)
   image:set_attribute("rect", own_rect)
 end

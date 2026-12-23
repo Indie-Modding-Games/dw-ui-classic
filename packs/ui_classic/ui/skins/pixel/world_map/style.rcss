@@ -1,34 +1,109 @@
-/* world_map in the new look (concept area B, mockups 187-191): the island's window as the concept's box over the
-   original's dark scrim, the texts in the pixel fonts (the title 30 in the original's yellow, the rest in the small
-   font), the painted map, its labels and the marker as the original draws them. */
+/* The world map in the pixel look: the skin's thin navy box with its light-blue line, its yellow for titles and
+   for what is chosen, and its key caps, in the pixel font. */
 
-body #frame {
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+#screen {
+	font-size: 16dp;
+	font-weight: normal;
+	color: #f4f4ee;
+}
+
+#edge {
+	border: 8dp #171d33;
+	border-radius: 0;
+	decorator: none;
+}
+
+#edge-line { border: 2dp #78b8f0; }
+
+.box {
+	color: #f4f4ee;
+	border: 8dp transparent;
+	border-radius: 0;
 	background-color: transparent;
-	decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
+	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
 }
 
-#title, #here, #exits, #exits-title, .exit-area, #footer {
-	font-family: "Pixel Small";
+.plate {
+	color: #f4f4ee;
+	border: 2dp #78b8f0;
+	border-radius: 0;
+	background-color: #171d33f2;
+	decorator: none;
 }
 
-body #title {
-	font-family: "Pixel Body";
-	font-size: 30dp;
-	color: #f8f800;
+.label {
+	font-weight: normal;
+	color: #ffffff;
+	font-effect: outline(2dp #171d33);
 }
 
-body #here,
-body #here-label,
-body #exits-title,
-body #exits,
-body .exit-area,
-body #no-exits,
-body #footer {
-	font-size: 26dp;
+.crumb, .turn { color: #a9b6d2; }
+.crumb.on, #card-name, #route-name, .plate-name { font-weight: normal; color: #f6e25a; }
+#clock-time { color: #f6e25a; }
+#clock-sky { image-color: #ffd84a; }
+.plate-note { color: #f4f4ee; }
+
+#screen .key { border: 2dp #78b8f0; border-radius: 3dp; color: #f6e25a; background-color: #222b4a; }
+
+#screen .key { decorator: none; font-family: "Pixel Body"; font-weight: normal; }
+#screen .key .icon { image-color: #f6e25a; }
+.level { color: #a9b6d2; background-color: transparent; border-radius: 0; }
+.tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 0; }
+.act {
+	border: 2dp #78b8f0;
+	border-radius: 0;
+	color: #f4f4ee;
+	background-color: #222b4a;
 }
 
-body #exits {
-	line-height: 26dp;
+/* What is chosen, or under the pointer. */
+.level.on, .level:hover,
+.tool.on, .tool:hover,
+.filter.on, .filter.focus, .filter:hover,
+.result.focus, .result:hover,
+.letter.focus, .letter:hover,
+.way:hover, .mate.picked, .mate:hover, .act:hover {
+	color: #1b2138;
+	background-color: #f6e25a;
 }
+.filter.focus { background-color: #f6e25a; }
 
-#close { padding-left: 0; }
+.icon { image-color: #f4f4ee; }
+.tool.on > .icon, .tool:hover > .icon,
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #1b2138; }
+.service > .icon { image-color: #f6e25a; }
+#route > .flag, #goal > .flag { image-color: #ff7a5c; }
+
+.side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #a9b6d2; }
+.on > .count, .focus > .count, .filter:hover > .count,
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #1b2138; }
+
+#search-line { border: 2dp #78b8f0; border-radius: 0; background-color: #222b4a; }
+#card-bar { background-color: #0b0f1f; border-radius: 0; }
+#card-fill { background-color: #f6e25a; }
+
+.badge { border: 1dp #ffffff50; background-color: #171d33; }
+.badge .icon { image-color: #ffffff; }
+.badge.found { border-color: #1b2138; background-color: #f6e25a; }
+.badge.found .icon { image-color: #1b2138; }
+
+.pin { image-color: #f6e25a; }
+.friend .pin { image-color: #7fe0a0; }
+.friend.picked .pin { image-color: #f6e25a; }
+.friend.fighting .pin { image-color: #ff7a5c; }
+.face, .mate-face { border: 1dp #171d33; background-color: #222b4a; }
+.mate-face { border: 2dp #7fe0a0; }
+#me-dot { image-color: #f6e25a; }
+.letter, .mate-letter { color: #ffffff; }
+
+.line, .dash { border-color: #3a2a1c; background-color: #fff1bf; }
+.drop { border-color: #3a2a1c; background-color: #e4f6ff; }
+.door { background-color: #fff1bf; }
+.door .icon { image-color: #3a2a1c; }
+.dot { background-color: #171d33; }
+.dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
+.dot .icon { background-color: transparent; }
+.dot.next { background-color: #f6e25a; }
+.dot.unvisited .core { background-color: #8d99ab; }

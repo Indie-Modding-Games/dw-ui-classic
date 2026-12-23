@@ -1,0 +1,88 @@
+/* The pack shop's pictures (tools/art/make_card_market.py) and the colours that mean something in every skin: the
+   rarities, the sets and the light of an opening, which never promises more than the pack holds. */
+
+.icon.rarity-0, .card .badge.rarity-0 { decorator: image(/ui/card_market/art/rarity_0.png?downscale=smooth contain); }
+.icon.rarity-1, .card .badge.rarity-1 { decorator: image(/ui/card_market/art/rarity_1.png?downscale=smooth contain); }
+.icon.rarity-2, .card .badge.rarity-2 { decorator: image(/ui/card_market/art/rarity_2.png?downscale=smooth contain); }
+.icon.rarity-3, .card .badge.rarity-3 { decorator: image(/ui/card_market/art/rarity_3.png?downscale=smooth contain); }
+
+.icon.sign-fire { decorator: image(/ui/card_market/art/set_fire.png?downscale=smooth contain); }
+.icon.sign-ice { decorator: image(/ui/card_market/art/set_ice.png?downscale=smooth contain); }
+.icon.sign-nature { decorator: image(/ui/card_market/art/set_nature.png?downscale=smooth contain); }
+.icon.sign-darkness { decorator: image(/ui/card_market/art/set_darkness.png?downscale=smooth contain); }
+.icon.sign-rare { decorator: image(/ui/card_market/art/set_rare.png?downscale=smooth contain); }
+.icon.sign-story { decorator: image(/ui/card_market/art/set_story.png?downscale=smooth contain); }
+.icon.sign-classic { decorator: image(/ui/card_market/art/set_classic.png?downscale=smooth contain); }
+.icon.sign-champion { decorator: image(/ui/card_market/art/set_champion.png?downscale=smooth contain); }
+
+.icon.bits { decorator: image(/ui/card_market/art/bits.png?downscale=smooth contain); }
+.icon.points { decorator: image(/ui/card_market/art/points.png?downscale=smooth contain); }
+.icon.lock { decorator: image(/ui/card_market/art/lock.png?downscale=smooth contain); }
+.icon.step-mark { decorator: image(/ui/card_market/art/step_open.png?downscale=smooth contain); }
+.step.done .icon.step-mark { decorator: image(/ui/card_market/art/step_done.png?downscale=smooth contain); }
+.icon.shiny-sign { decorator: image(/ui/card_market/art/shine.png?downscale=smooth contain); }
+.card .shine { decorator: image(/ui/card_market/art/shine.png?downscale=smooth fill); }
+#prize-back-art, #whole-back { decorator: image(/ui/card_market/art/crown.png?downscale=smooth contain); }
+#prize-table-art { decorator: image(/ui/card_market/art/table.png?downscale=smooth contain); }
+#prize-title-art { decorator: image(/ui/card_market/art/title.png?downscale=smooth contain); }
+
+#light, #hero-light, #flash, .pack .pack-glow, .pack .pack-shadow, .tell-light { decorator: image(/ui/card_market/art/glow.png?downscale=smooth fill); }
+#rays { decorator: image(/ui/card_market/art/rays.png?downscale=smooth fill); animation: 90s linear infinite market-rays; }
+#sparks { decorator: image(/ui/card_market/art/sparks.png?downscale=smooth cover); }
+#ring { decorator: image(/ui/card_market/art/ring.png?downscale=smooth fill); animation: 60s linear infinite market-rays; }
+@keyframes market-rays {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+.pack .pack-shadow { image-color: #000000c0; }
+.pack.locked .pack-art { image-color: #6a6a6a; }
+#flash { image-color: #fff3b8; }
+
+/* The set of a pack: its glow in the hand and its bar. */
+.set-fire .pack-glow, #hero-light.set-fire { image-color: #ffb347; }
+.bar.set-fire .fill-0 { decorator: vertical-gradient(#ff7a1e #a83208); }
+.set-ice .pack-glow, #hero-light.set-ice { image-color: #8fe6ff; }
+.bar.set-ice .fill-0 { decorator: vertical-gradient(#37b6ea #1f78b0); }
+.set-nature .pack-glow, #hero-light.set-nature { image-color: #b8f06a; }
+.bar.set-nature .fill-0 { decorator: vertical-gradient(#5cc04a #2c7a2c); }
+.set-darkness .pack-glow, #hero-light.set-darkness { image-color: #c79aff; }
+.bar.set-darkness .fill-0 { decorator: vertical-gradient(#9a62f0 #5a30a8); }
+.set-rare .pack-glow, #hero-light.set-rare { image-color: #ff9ad0; }
+.bar.set-rare .fill-0 { decorator: vertical-gradient(#ff6ab8 #b0388a); }
+.set-story .pack-glow, #hero-light.set-story { image-color: #ffe9b0; }
+.bar.set-story .fill-0 { decorator: vertical-gradient(#ffd685 #a87a2c); }
+.set-champion .pack-glow, #hero-light.set-champion { image-color: #ffffff; }
+.bar.set-champion .fill-0 { decorator: vertical-gradient(#dfe8f4 #8a94a4); }
+.set-classic .pack-glow, #hero-light.set-classic { image-color: #ffd98a; }
+.bar.set-classic .fill-0 { decorator: vertical-gradient(#ffd98a #b88a2c); }
+#gave-bar .fill-1 { background-color: #ffe27a; }
+#info-ss .fill-0, #luck-wins-bar .fill-0, #goal-bar .fill-0 { decorator: vertical-gradient(#fff0a0 #efb52a); }
+
+/* The rarities' bars. */
+.slot .fill-0, #last-bar .fill-0 { decorator: vertical-gradient(#e6ebf2 #aab2be); }
+.slot .fill-1, #last-bar .fill-1 { decorator: vertical-gradient(#58b8ff #2c7fc0); }
+.slot .fill-2, #last-bar .fill-2 { decorator: vertical-gradient(#c07bff #7a3ac0); }
+.slot .fill-3, #last-bar .fill-3 { decorator: vertical-gradient(#fff0a0 #ffcf3a); }
+.pillar.on { decorator: vertical-gradient(#fff0a0 #efb52a); }
+
+/* The light: two rares, three or more, an S, an SS. */
+.light-0 #light, .light-0 #rays, .tell-light-0 { image-color: #e8eef6; }
+.light-1 #light, .light-1 #rays, .tell-light-1 { image-color: #58b8ff; }
+.light-2 #light, .light-2 #rays, .tell-light-2 { image-color: #c07bff; }
+.light-3 #light, .light-3 #rays, .tell-light-3 { image-color: #ffcf3a; }
+.show-complete #light, .show-complete #rays { image-color: #ffcf3a; }
+.show-opening #light { opacity: 0.8; }
+.show-opening #rays { opacity: 0.6; }
+.stage-torn #rays, .stage-shown #rays { opacity: 0.95; }
+
+/* The rim of a card that is shown for its rarity. */
+.card.rim-1:not(.none) .glow { decorator: image(/ui/card_market/art/glow.png?downscale=smooth fill); image-color: #58b8ff; left: -4em; right: -4em; top: -4em; bottom: -4em; }
+.card.rim-2:not(.none) .glow { decorator: image(/ui/card_market/art/glow.png?downscale=smooth fill); image-color: #c07bff; left: -4em; right: -4em; top: -4em; bottom: -4em; }
+.card.rim-3:not(.none) .glow { decorator: image(/ui/card_market/art/glow.png?downscale=smooth fill); image-color: #ffcf3a; left: -4em; right: -4em; top: -4em; bottom: -4em; }
+.card.rim-0:not(.none) .glow { decorator: image(/ui/card_market/art/glow.png?downscale=smooth fill); image-color: #e8eef6; left: -4em; right: -4em; top: -4em; bottom: -4em; }
+
+/* What a card is to the collection. */
+.label.new > span { background-color: #ffe27a; color: #3a2500; }
+.label.spare > span { background-color: #bdf5e6; color: #0b3d34; }
+.label.have > span { background-color: #cfd8e2; color: #1b2634; }
+.label.box > span { background-color: #c07bff; color: #1c0838; }

@@ -30,7 +30,8 @@ end
 local function pack_text(table_key, id)
   local key = string.format("duel_cards.%s.%04d", table_key, id)
   local text = t(key)
-  if text == nil or text == "" or text == key then
+  -- "None" is how the card game's own table says a card has no text.
+  if text == nil or text == "" or text == key or text == "None" then
     return nil
   end
   return plain_text(text)

@@ -1,0 +1,109 @@
+/* The shop of card packs (apps/game: card_market/CardMarketMenu.cpp), whatever the skin: a 1280x720 stage over the
+   darkened shop with the views of the screen, one shown at a time, the 52 cards any of them places (cards.lua) and
+   what every view has: the title, the money, the tabs and the keys. views.rcss places each view's parts and signs.rcss
+   has the pictures and the colours that mean something; the plain windows here are the fallback of a skin without a
+   sheet for it (ui/skins/<id>/card_market/). */
+
+#scrim {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #05091448;
+	color: #e9eef5;
+}
+
+#stage {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 1280dp;
+	height: 720dp;
+	margin-left: -640dp;
+	margin-top: -360dp;
+}
+
+#stage div { box-sizing: border-box; }
+#stage > div { position: absolute; }
+.view { left: 0; top: 0; width: 1280dp; height: 720dp; display: none; }
+.view > div { position: absolute; }
+.window > div { position: absolute; }
+#stage .hidden { display: none; }
+
+.show-buy #view-buy,
+.show-pack #view-pack,
+.show-odds #view-odds,
+.show-opening #view-opening,
+.show-opened #view-result,
+.show-haul #view-result,
+.show-sell #view-sell,
+.show-album #view-album,
+.show-card #view-card,
+.show-complete #view-complete { display: block; }
+
+.show-pack #scrim, .show-odds #scrim { background-color: #050914c0; }
+.show-opening #scrim, .show-opened #scrim, .show-haul #scrim, .show-card #scrim, .show-complete #scrim { background-color: #050914a0; }
+
+.window { border: 1dp #263243; background-color: #121922f2; }
+.rule { height: 0; border-top: 1.3dp; border-color: #35557a; }
+.head { font-size: 20dp; line-height: 24dp; color: #f2a93b; white-space: nowrap; }
+.body { font-size: 18dp; line-height: 24dp; white-space: nowrap; }
+.small { font-size: 15dp; line-height: 21dp; white-space: nowrap; }
+.big { font-size: 36dp; line-height: 42dp; }
+.left { position: absolute; left: 0; top: 0; }
+.right { position: absolute; right: 0; top: 0; }
+
+.icon { display: inline-block; width: 1.2em; height: 1.2em; margin-right: 0.3em; vertical-align: middle; }
+.rarity { display: inline-block; margin-right: 0.8em; }
+.rarity .icon { width: 1.5em; height: 1.5em; }
+
+.choice { border: 1dp #3a4a5e; background-color: #1a2331; }
+.choice.on { border-color: #f2a93b; }
+.choice.off .icon { opacity: 0.4; }
+
+.bar { display: flex; border: 2dp #557ea8; background-color: #050c1a; overflow: hidden; }
+.fill { flex: 0 0 auto; width: 0; height: 100%; }
+
+/* What every view has. */
+#top { left: 16dp; top: 14.7dp; width: 333.3dp; height: 70.7dp; overflow: hidden; }
+#top-title { left: 17.3dp; top: 8.7dp; }
+#top-text { left: 17.3dp; top: 33.3dp; }
+#money { left: 945.3dp; top: 14.7dp; width: 318.7dp; height: 70.7dp; }
+#money-bits { left: 20dp; top: 21.3dp; }
+#money-points { right: 20dp; top: 21.3dp; }
+#tabs { left: 365.3dp; top: 29.3dp; width: 566.7dp; height: 41.3dp; display: flex; align-items: flex-end; }
+#tabs .key { flex: 0 0 auto; margin: 0 5.3dp 8dp 5.3dp; }
+.tab { flex: 0 0 auto; height: 36dp; margin-right: 4dp; padding: 5.3dp 16dp 0 16dp; color: #9aa8ba; background-color: #121922e0; }
+.tab.on { height: 41.3dp; color: #f2a93b; }
+#stage:not(.tabbed) #tabs, .show-opening #top, .show-opening #money, .show-complete #top, .show-complete #money { display: none; }
+
+#hints { left: 16dp; top: 669.3dp; width: 1248dp; height: 49.3dp; padding: 0 16dp; display: flex; align-items: center; justify-content: space-between; }
+/* The arrow keys, drawn: no font of the game has them. */
+.key.arrow-left { decorator: image(/ui/card_market/art/arrow_left.png contain); }
+.key.arrow-right { decorator: image(/ui/card_market/art/arrow_right.png contain); }
+.key.arrow-up { decorator: image(/ui/card_market/art/arrow_up.png contain); }
+.key.arrow-down { decorator: image(/ui/card_market/art/arrow_down.png contain); }
+#hints .hint { position: relative; flex: 0 0 auto; display: flex; align-items: center; white-space: nowrap; }
+#hints .hint.hidden { display: none; }
+.show-opening #hints, .show-complete #hints { justify-content: space-around; }
+.show-opening #hints { left: 306.7dp; width: 666.7dp; }
+.show-complete #hints { left: 373.3dp; width: 533.3dp; }
+#note { left: 440dp; top: 266.7dp; width: 400dp; height: 40dp; line-height: 38.7dp; border: 1dp #f2a93b; background-color: #10161dfa; text-align: center; z-index: 3; }
+.show-buy #note { top: 204dp; }
+
+/* The cards: cards.rcss draws a card, and a card face down or with its badge or finish is one more layer. */
+#stage .card { cursor: pointer; }
+.card .badge { left: 7.2em; top: 1.5em; width: 2.5em; height: 2.5em; }
+.card .shine, .card .face-down, .card.down > div { display: none; }
+.card.shiny .shine { display: block; left: 0; right: 0; top: 0; bottom: 0; }
+.card.down .glow, .card.down .face-down { display: block; }
+.card.classic .frame, .card.classic .card-name, .card.classic .card-level, .card.classic .values, .card.classic .plate { display: none; }
+.card.classic .art { left: 0; right: 0; top: 0; bottom: 0; }
+.card.tiny .card-name, .card.tiny .card-level, .card.tiny .values, .card.tiny .plate, .card.tiny .kind { display: none; }
+.card.lacking .art, .card.lacking .frame { image-color: #404040; }
+.card.behind .art, .card.behind .frame { image-color: #b0b0b0; }
+
+.label { height: 26.7dp; text-align: center; }
+.label > span { display: inline-block; padding: 0 8dp; }
+.label .worth { display: none; }

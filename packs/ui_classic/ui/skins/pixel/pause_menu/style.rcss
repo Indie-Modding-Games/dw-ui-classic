@@ -791,3 +791,32 @@
 .medal-ribbon { display: none; }
 .medal-cell.held .medal-ribbon { display: block; }
 .medal-shadow { left: 6dp; }
+
+/* The style group and the column beside the list (structure.rcss). */
+#page-options .option.style-head .label { color: #efc63c; }
+#page-options .option.style-row .label { border-left-color: #4a79a8; }
+#page-options .option.style-row:focus .label { border-left-color: transparent; }
+@media (min-width: 1200dp) and (min-height: 700dp) {
+	#scrim #panel.on-options:not(.touch) { width: 1086dp; margin-left: -575dp; }
+	#scrim #panel.on-options:not(.touch) #menu-tabs { left: 34dp; width: 1040dp; }
+	#scrim #panel.on-options:not(.touch) #menu-tabs .option-tab { flex: 1 1 0; width: auto; }
+	#scrim #panel.on-options:not(.touch) .tab-key { display: inline-block; }
+	#scrim #panel.on-options:not(.touch) #option-main { height: 435dp; margin-bottom: 14dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 348dp; margin-bottom: 4dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 86dp; }
+	#scrim #panel.on-options:not(.touch) #option-list { width: 616dp; }
+	#scrim #panel.on-options:not(.touch) #option-side { width: 470dp; }
+}
+.style-picture { width: 464dp; height: 162dp; border: 3dp #4a79a8; }
+#picture-retail { margin-top: 12dp; }
+.picture-map { width: 464dp; height: 164dp; margin-top: -1dp; }
+.picture-items { box-sizing: border-box; height: 162dp; padding: 24dp 16dp 0 16dp; }
+.picture-items img { width: 48dp; height: 48dp; }
+.style-picture { border-radius: 0; }
+.style-picture.in-use { border-color: #efc63c; }
+.picture-name { border-radius: 0; padding: 0 12dp; background-color: #0b1424e0; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #f2f0e1; }
+.in-use .picture-name { color: #efc63c; }
+#side-info { border-radius: 0; background-color: transparent; padding: 4dp 0 0 20dp; border-left: 3dp #4a79a8; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #c3cedb; }
+#side-tag { border-radius: 0; background-color: transparent; font-size: 26dp; font-weight: normal; margin-bottom: 12dp; padding: 0 8dp; border: 3dp #4a5a64; line-height: 30dp; color: #93a6bc; }
+#side-tag.improvement { background-color: transparent; border-color: #a97c1c; color: #efc63c; }
+#side-tag.locked { background-color: transparent; border-color: #a0503c; color: #f08a6a; }

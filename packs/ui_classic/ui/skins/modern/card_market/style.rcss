@@ -1,0 +1,38 @@
+/* The pack shop in the modern look: the pause menu's slate panels with a hairline, the bold titles, and what is
+   chosen filled in amber. Scoped to #scrim:not(.skin-original): the skins that extend this one mark the scrim
+   skin-original in their skin.yaml (document_classes) and keep none of it. */
+
+#scrim:not(.skin-original) .window { border: 1dp #263243; border-radius: 10dp; background-color: #121922f2; }
+#scrim:not(.skin-original) .rule { border-top-width: 1dp; border-color: #243042; }
+#scrim:not(.skin-original) .ink { color: #e9eef5; }
+#scrim:not(.skin-original) .gold { color: #f2a93b; }
+#scrim:not(.skin-original) .head { color: #ffffff; font-weight: bold; }
+#scrim:not(.skin-original) .mut { color: #9aa8ba; }
+#scrim:not(.skin-original) .soft { color: #cdd6e2; }
+#scrim:not(.skin-original) .lab { color: #8fc4ff; }
+#scrim:not(.skin-original) .choice { border: 1dp #3a4a5e; border-radius: 7dp; background-color: #1a2331; }
+#scrim:not(.skin-original) .choice.on { border-color: #ffd38a; background-color: #f2a93b; color: #1a1f27; }
+#scrim:not(.skin-original) .choice.on .small { color: #1a1f27; }
+#scrim:not(.skin-original) .choice.off { background-color: #1a2331; color: #9aa8ba; }
+#scrim:not(.skin-original) .choice.off .body, #scrim:not(.skin-original) .choice.off .small { color: #9aa8ba; }
+#scrim:not(.skin-original) .price { border: 1dp #34445a; border-radius: 7dp; background-color: #1a2331; }
+#scrim:not(.skin-original) .price .small { color: #9aa8ba; }
+#scrim:not(.skin-original) .price.on { border-color: #ffd38a; background-color: #f2a93b; color: #1a1f27; }
+#scrim:not(.skin-original) .price.on .small, #scrim:not(.skin-original) .price.on.won .price-line { color: #1a1f27; }
+#scrim:not(.skin-original) .show-sell .label { border: 1dp #34445a; border-radius: 7dp; background-color: #1a2331; }
+#scrim:not(.skin-original) .show-sell .label.on { border-color: #ffd38a; background-color: #f2a93b; color: #1a1f27; }
+#scrim:not(.skin-original) .bar { border-width: 0; border-radius: 6dp; background-color: #243042; }
+#scrim:not(.skin-original) #info-luck { border-left: 1dp #243042; }
+#scrim:not(.skin-original) .odds-row { border-bottom: 1dp #243042; }
+#scrim:not(.skin-original) #board { decorator: image(/ui/skins/modern/card_market/board.png repeat); }
+#scrim:not(.skin-original) #shelf { border-radius: 4dp; decorator: vertical-gradient(#54657d #1a2433); }
+#scrim:not(.skin-original) .tab { padding: 6dp 15dp 0 15dp; border-radius: 8dp; font-weight: bold; }
+#scrim:not(.skin-original) .tab.on { border-bottom: 3dp #f2a93b; color: #ffffff; }
+#scrim:not(.skin-original) .box { border: 1dp #4a5b72; border-radius: 3dp; }
+#scrim:not(.skin-original) .pip { border: 1dp #4a5b72; border-radius: 3dp; background-color: #1c2635; }
+#scrim:not(.skin-original) .pip.on { border-color: #ffd38a; background-color: #f2a93b; }
+#scrim:not(.skin-original) .pip.due-soon { border-color: #f2a93b; }
+#scrim:not(.skin-original) .label > span { border-radius: 4dp; }
+#scrim:not(.skin-original) #note { border-radius: 8dp; color: #ffd38a; }
+#scrim:not(.skin-original) .key { height: 25dp; min-width: 25dp; margin: 0 6dp 0 0; line-height: 21dp; background-color: #1c2635; }
+#scrim:not(.skin-original) #tabs .key { margin: 0 5dp 8dp 5dp; }

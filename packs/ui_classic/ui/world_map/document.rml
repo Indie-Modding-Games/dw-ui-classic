@@ -1,84 +1,282 @@
 <rml>
 <head>
-	<title>Island map</title>
+	<title>World map</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
-	<script src="../common/fit_text.lua"></script>
+	<link type="text/rcss" href="marks.rcss"/>
+	<link type="text/rcss" href="icons.rcss"/>
+	<link type="text/rcss" href="hidden.rcss"/>
+	<script src="../common/touch_input.lua"></script>
+	<script src="map_text.lua"></script>
+	<script src="map_portraits.lua"></script>
+	<script src="map_names.lua"></script>
+	<script src="map_marks.lua"></script>
+	<script src="map_card.lua"></script>
+	<script src="map_panels.lua"></script>
+	<script src="map_bars.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <body>
-	<div id="backdrop"></div>
-	<div id="frame">
-		<div id="header">
-			<div id="title" text-key="world_map.title"></div>
-			<div id="here"><span id="here-label" text-key="world_map.here"></span><span id="here-name"></span></div>
-		</div>
-		<div id="map">
-			<img id="map-image"/>
-			<div id="labels">
-				<div class="region" id="region-0"></div>
-				<div class="region" id="region-1"></div>
-				<div class="region" id="region-2"></div>
-				<div class="region" id="region-3"></div>
-				<div class="region" id="region-4"></div>
-				<div class="region" id="region-5"></div>
-				<div class="region" id="region-6"></div>
-				<div class="region" id="region-7"></div>
-				<div class="region" id="region-8"></div>
-				<div class="region" id="region-9"></div>
-				<div class="region" id="region-10"></div>
-				<div class="region" id="region-11"></div>
-				<div class="region" id="region-12"></div>
-				<div class="region" id="region-13"></div>
-				<div class="region" id="region-14"></div>
-				<div class="region" id="region-15"></div>
-				<div class="region" id="region-16"></div>
-				<div class="region" id="region-17"></div>
-				<div class="region" id="region-18"></div>
-				<div class="region" id="region-19"></div>
-				<div class="region" id="region-20"></div>
-				<div class="region" id="region-21"></div>
-				<div class="region" id="region-22"></div>
-				<div class="region" id="region-23"></div>
-				<div class="region" id="region-24"></div>
-				<div class="region" id="region-25"></div>
-				<div class="region" id="region-26"></div>
-				<div class="region" id="region-27"></div>
-				<div class="region" id="region-28"></div>
-				<div class="region" id="region-29"></div>
-				<div class="region" id="region-30"></div>
-				<div class="region" id="region-31"></div>
-				<div class="region" id="region-32"></div>
-				<div class="region" id="region-33"></div>
-				<div class="region" id="region-34"></div>
-				<div class="region" id="region-35"></div>
-				<div class="region" id="region-36"></div>
-				<div class="region" id="region-37"></div>
-				<div class="region" id="region-38"></div>
-				<div class="region" id="region-39"></div>
+<div id="screen">
+	<div id="chart">
+		<div class="label" id="label-0"></div>
+		<div class="label" id="label-1"></div>
+		<div class="label" id="label-2"></div>
+		<div class="label" id="label-3"></div>
+		<div class="label" id="label-4"></div>
+		<div class="label" id="label-5"></div>
+		<div class="label" id="label-6"></div>
+		<div class="label" id="label-7"></div>
+		<div class="label" id="label-8"></div>
+		<div class="label" id="label-9"></div>
+		<div class="label" id="label-10"></div>
+		<div class="label" id="label-11"></div>
+		<div class="label" id="label-12"></div>
+		<div class="label" id="label-13"></div>
+		<div class="label" id="label-14"></div>
+		<div class="label" id="label-15"></div>
+		<div class="label" id="label-16"></div>
+		<div class="label" id="label-17"></div>
+		<div class="label" id="label-18"></div>
+		<div class="label" id="label-19"></div>
+		<div class="label" id="label-20"></div>
+		<div class="label" id="label-21"></div>
+		<div class="label" id="label-22"></div>
+		<div class="label" id="label-23"></div>
+		<div class="label" id="label-24"></div>
+		<div class="label" id="label-25"></div>
+		<div class="label" id="label-26"></div>
+		<div class="label" id="label-27"></div>
+		<div class="label" id="label-28"></div>
+		<div class="label" id="label-29"></div>
+		<div class="label" id="label-30"></div>
+		<div class="label" id="label-31"></div>
+		<div class="label" id="label-32"></div>
+		<div class="label" id="label-33"></div>
+		<div class="label" id="label-34"></div>
+		<div class="label" id="label-35"></div>
+		<div class="label" id="label-36"></div>
+		<div class="label" id="label-37"></div>
+		<div class="label" id="label-38"></div>
+		<div class="label" id="label-39"></div>
+		<div class="label" id="label-40"></div>
+		<div class="label" id="label-41"></div>
+		<div class="label" id="label-42"></div>
+		<div class="label" id="label-43"></div>
+		<div class="label" id="label-44"></div>
+		<div class="label" id="label-45"></div>
+		<div class="label" id="label-46"></div>
+		<div class="label" id="label-47"></div>
+		<div class="label" id="label-48"></div>
+		<div class="label" id="label-49"></div>
+		<div class="label" id="label-50"></div>
+		<div class="label" id="label-51"></div>
+		<div class="label" id="label-52"></div>
+		<div class="label" id="label-53"></div>
+		<div class="label" id="label-54"></div>
+		<div class="label" id="label-55"></div>
+		<div class="label" id="label-56"></div>
+		<div class="label" id="label-57"></div>
+		<div class="label" id="label-58"></div>
+		<div class="label" id="label-59"></div>
+		<div class="label" id="label-60"></div>
+		<div class="label" id="label-61"></div>
+		<div class="label" id="label-62"></div>
+		<div class="label" id="label-63"></div>
+		<div class="badge" id="badge-0"><div class="icon"></div></div>
+		<div class="badge" id="badge-1"><div class="icon"></div></div>
+		<div class="badge" id="badge-2"><div class="icon"></div></div>
+		<div class="badge" id="badge-3"><div class="icon"></div></div>
+		<div class="badge" id="badge-4"><div class="icon"></div></div>
+		<div class="badge" id="badge-5"><div class="icon"></div></div>
+		<div class="badge" id="badge-6"><div class="icon"></div></div>
+		<div class="badge" id="badge-7"><div class="icon"></div></div>
+		<div class="badge" id="badge-8"><div class="icon"></div></div>
+		<div class="badge" id="badge-9"><div class="icon"></div></div>
+		<div class="badge" id="badge-10"><div class="icon"></div></div>
+		<div class="badge" id="badge-11"><div class="icon"></div></div>
+		<div class="badge" id="badge-12"><div class="icon"></div></div>
+		<div class="badge" id="badge-13"><div class="icon"></div></div>
+		<div class="badge" id="badge-14"><div class="icon"></div></div>
+		<div class="badge" id="badge-15"><div class="icon"></div></div>
+		<div class="badge" id="badge-16"><div class="icon"></div></div>
+		<div class="badge" id="badge-17"><div class="icon"></div></div>
+		<div class="badge" id="badge-18"><div class="icon"></div></div>
+		<div class="badge" id="badge-19"><div class="icon"></div></div>
+		<div class="badge" id="badge-20"><div class="icon"></div></div>
+		<div class="badge" id="badge-21"><div class="icon"></div></div>
+		<div class="badge" id="badge-22"><div class="icon"></div></div>
+		<div class="badge" id="badge-23"><div class="icon"></div></div>
+		<div class="badge" id="badge-24"><div class="icon"></div></div>
+		<div class="badge" id="badge-25"><div class="icon"></div></div>
+		<div class="badge" id="badge-26"><div class="icon"></div></div>
+		<div class="badge" id="badge-27"><div class="icon"></div></div>
+		<div class="badge" id="badge-28"><div class="icon"></div></div>
+		<div class="badge" id="badge-29"><div class="icon"></div></div>
+		<div class="badge" id="badge-30"><div class="icon"></div></div>
+		<div class="badge" id="badge-31"><div class="icon"></div></div>
+		<div class="badge" id="badge-32"><div class="icon"></div></div>
+		<div class="badge" id="badge-33"><div class="icon"></div></div>
+		<div class="badge" id="badge-34"><div class="icon"></div></div>
+		<div class="badge" id="badge-35"><div class="icon"></div></div>
+		<div class="badge" id="badge-36"><div class="icon"></div></div>
+		<div class="badge" id="badge-37"><div class="icon"></div></div>
+		<div class="badge" id="badge-38"><div class="icon"></div></div>
+		<div class="badge" id="badge-39"><div class="icon"></div></div>
+		<div class="badge" id="badge-40"><div class="icon"></div></div>
+		<div class="badge" id="badge-41"><div class="icon"></div></div>
+		<div class="badge" id="badge-42"><div class="icon"></div></div>
+		<div class="badge" id="badge-43"><div class="icon"></div></div>
+		<div class="badge" id="badge-44"><div class="icon"></div></div>
+		<div class="badge" id="badge-45"><div class="icon"></div></div>
+		<div class="badge" id="badge-46"><div class="icon"></div></div>
+		<div class="badge" id="badge-47"><div class="icon"></div></div>
+		<div id="goal"><div class="icon flag"></div></div>
+		<div class="stand friend" id="player-0" onclick="go_to(0)">
+			<div class="shade"></div>
+			<div class="marker">
+				<div class="pin"></div>
+				<div class="face"></div>
+				<img class="portrait" id="player-face-0"/>
+				<div class="initial" id="player-letter-0"></div>
 			</div>
-			<div class="player hidden" id="player-0" onclick="go_to(document, 0)"><div class="player-dot"></div><div class="player-name" id="player-name-0"></div></div>
-			<div class="player hidden" id="player-1" onclick="go_to(document, 1)"><div class="player-dot"></div><div class="player-name" id="player-name-1"></div></div>
-			<div class="player hidden" id="player-2" onclick="go_to(document, 2)"><div class="player-dot"></div><div class="player-name" id="player-name-2"></div></div>
-			<div id="marker" class="hidden"><div id="marker-pulse"></div><div id="marker-dot"></div></div>
 		</div>
-		<div id="exits">
-			<span id="exits-title" text-key="world_map.exits"></span>
-			<span class="exit-row hidden" id="exit-0"><span class="exit-name" id="exit-name-0"></span><span class="exit-area" id="exit-area-0"></span></span>
-			<span class="exit-row hidden" id="exit-1"><span class="exit-name" id="exit-name-1"></span><span class="exit-area" id="exit-area-1"></span></span>
-			<span class="exit-row hidden" id="exit-2"><span class="exit-name" id="exit-name-2"></span><span class="exit-area" id="exit-area-2"></span></span>
-			<span class="exit-row hidden" id="exit-3"><span class="exit-name" id="exit-name-3"></span><span class="exit-area" id="exit-area-3"></span></span>
-			<span class="exit-row hidden" id="exit-4"><span class="exit-name" id="exit-name-4"></span><span class="exit-area" id="exit-area-4"></span></span>
-			<span class="exit-row hidden" id="exit-5"><span class="exit-name" id="exit-name-5"></span><span class="exit-area" id="exit-area-5"></span></span>
-			<span class="exit-row hidden" id="exit-6"><span class="exit-name" id="exit-name-6"></span><span class="exit-area" id="exit-area-6"></span></span>
-			<span class="exit-row hidden" id="exit-7"><span class="exit-name" id="exit-name-7"></span><span class="exit-area" id="exit-area-7"></span></span>
-			<span id="no-exits" class="hidden" text-key="world_map.no_exits"></span>
+		<div class="stand friend" id="player-1" onclick="go_to(1)">
+			<div class="shade"></div>
+			<div class="marker">
+				<div class="pin"></div>
+				<div class="face"></div>
+				<img class="portrait" id="player-face-1"/>
+				<div class="initial" id="player-letter-1"></div>
+			</div>
 		</div>
-		<div id="go-to" class="hidden"><span class="key" id="go-to-key"></span><span id="go-to-text"></span></div>
-		<div id="footer">
-			<span id="legends"><span class="legend-dot legend-here"></span><span id="legend-here" class="legend" text-key="world_map.legend_here"></span><span class="legend-dot legend-exit"></span><span id="legend-exit" class="legend" text-key="world_map.legend_exit"></span><span class="legend-dot legend-unknown"></span><span id="legend-unknown" class="legend" text-key="world_map.legend_unknown"></span></span>
-			<span id="close"><span class="key" id="close-key"></span><span text-key="world_map.close"></span></span>
+		<div class="stand friend" id="player-2" onclick="go_to(2)">
+			<div class="shade"></div>
+			<div class="marker">
+				<div class="pin"></div>
+				<div class="face"></div>
+				<img class="portrait" id="player-face-2"/>
+				<div class="initial" id="player-letter-2"></div>
+			</div>
+		</div>
+		<div class="stand" id="me">
+			<div class="shade"></div>
+			<div class="marker">
+				<div class="pin"></div>
+				<div class="face"></div>
+				<img class="portrait" id="me-face"/>
+				<div class="icon home" id="me-dot"></div>
+			</div>
 		</div>
 	</div>
+	<div class="plate" id="me-plate"><div class="plate-note" id="me-note" text-key="world_map.legend_here"></div><div class="plate-name" id="me-name"></div></div>
+	<div class="plate" id="plate"><div class="plate-name" id="plate-name"></div><div class="plate-note" id="plate-note"></div></div>
+	<div id="edge"><div id="edge-line"></div></div>
+	<div class="box" id="top"><span class="crumb" id="crumb-world" text-key="world_map.level_world" onclick="level(0)"></span><span class="turn" id="turn-land">›</span><span class="crumb" id="crumb-land" onclick="level(1)"></span><span class="turn" id="turn-zone">›</span><span class="crumb" id="crumb-zone"></span></div>
+	<div class="box" id="clock"><span id="clock-day"></span><span id="clock-time"></span><div class="icon sun" id="clock-sky"></div></div>
+	<div class="box" id="close" onclick="close_map()"><div class="icon close"></div></div>
+	<div class="box" id="mates">
+		<div class="mate" id="mate-0" onclick="show_player(0)"><div class="mate-face"></div><img class="mate-portrait" id="mate-face-0"/><div class="mate-letter" id="mate-letter-0"></div><span id="mate-name-0"></span></div>
+		<div class="mate" id="mate-1" onclick="show_player(1)"><div class="mate-face"></div><img class="mate-portrait" id="mate-face-1"/><div class="mate-letter" id="mate-letter-1"></div><span id="mate-name-1"></span></div>
+		<div class="mate" id="mate-2" onclick="show_player(2)"><div class="mate-face"></div><img class="mate-portrait" id="mate-face-2"/><div class="mate-letter" id="mate-letter-2"></div><span id="mate-name-2"></span></div>
+	</div>
+	<div class="box" id="route"><div class="icon flag"></div><span id="route-name"></span><span id="route-steps"></span><div class="tool" id="route-clear" onclick="tool('clear_goal')"><div class="icon close"></div></div></div>
+	<div class="box" id="legend">
+		<div class="legend-row" id="legend-road"><div class="sample"><div class="line"></div></div><span text-key="world_map.legend_road"></span></div>
+		<div class="legend-row" id="legend-tunnel"><div class="sample"><div class="dash"></div><div class="dash"></div></div><span text-key="world_map.legend_tunnel"></span></div>
+		<div class="legend-row" id="legend-sea"><div class="sample"><div class="drop"></div><div class="drop"></div><div class="drop"></div></div><span text-key="world_map.legend_sea"></span></div>
+		<div class="legend-row" id="legend-lift"><div class="sample"><div class="door"><div class="icon lift"></div></div></div><span text-key="world_map.legend_lift"></span></div>
+		<div class="legend-row" id="legend-visited"><div class="sample"><div class="dot"><div class="core"></div></div></div><span text-key="world_map.legend_visited"></span></div>
+		<div class="legend-row" id="legend-exit"><div class="sample"><div class="dot next"><div class="core"></div></div></div><span text-key="world_map.legend_exit"></span></div>
+		<div class="legend-row" id="legend-below"><div class="sample"><div class="dot"><div class="icon below"></div></div></div><span text-key="world_map.legend_below"></span></div>
+		<div class="legend-row" id="legend-unvisited"><div class="sample"><div class="dot unvisited"><div class="core"></div></div></div><span text-key="world_map.legend_unknown"></span></div>
+	</div>
+	<div id="bar">
+		<div class="box" id="levels">
+			<div class="level" id="level-world" text-key="world_map.level_world" onclick="level(0)"></div>
+			<div class="level" id="level-island" text-key="world_map.level_island" onclick="level(1)"></div>
+			<div class="level" id="level-zone" text-key="world_map.level_zone" onclick="level(2)"></div>
+		</div>
+		<div class="box" id="hints">
+			<div class="hint" id="hint-move"><span class="key" id="hint-move-key"></span><span class="key" id="hint-move-arrows"><div class="icon arrows"></div></span><span id="hint-move-text"></span></div>
+			<div class="hint" id="hint-enter"><span class="key" id="hint-enter-key"></span><span id="hint-enter-text"></span></div>
+			<div class="hint" id="hint-goal"><span class="key" id="hint-goal-key"></span><span id="hint-goal-text"></span></div>
+			<div class="hint" id="hint-back"><span class="key" id="hint-back-key"></span><span id="hint-back-text"></span></div>
+		</div>
+		<div class="box" id="tools">
+			<div class="tool" id="tool-zoom_out" onclick="tool('zoom_out')"><div class="icon minus"></div><span class="key" id="tool-zoom_out-key"></span></div>
+			<div class="tool" id="tool-zoom_in" onclick="tool('zoom_in')"><div class="icon plus"></div><span class="key" id="tool-zoom_in-key"></span></div>
+			<div class="tool" id="tool-home" onclick="tool('home')"><div class="icon home"></div><span class="key" id="tool-home-key"></span></div>
+			<div class="tool" id="tool-filters" onclick="tool('filters')"><div class="icon filters"></div><span class="key" id="tool-filters-key"></span></div>
+			<div class="tool" id="tool-search" onclick="tool('search')"><div class="icon search"></div><span class="key" id="tool-search-key"></span></div>
+			<div class="tool" id="tool-legend" onclick="tool('legend')"><div class="icon legend"></div><span class="key" id="tool-legend-key"></span></div>
+		</div>
+	</div>
+	<div class="box" id="filters">
+		<div class="filter" id="filter-0" onclick="filter(0)"><div class="icon"></div><span class="filter-name" id="filter-name-0"></span><span class="count" id="filter-count-0"></span></div>
+		<div class="filter" id="filter-1" onclick="filter(1)"><div class="icon"></div><span class="filter-name" id="filter-name-1"></span><span class="count" id="filter-count-1"></span></div>
+		<div class="filter" id="filter-2" onclick="filter(2)"><div class="icon"></div><span class="filter-name" id="filter-name-2"></span><span class="count" id="filter-count-2"></span></div>
+		<div class="filter" id="filter-3" onclick="filter(3)"><div class="icon"></div><span class="filter-name" id="filter-name-3"></span><span class="count" id="filter-count-3"></span></div>
+		<div class="filter" id="filter-4" onclick="filter(4)"><div class="icon"></div><span class="filter-name" id="filter-name-4"></span><span class="count" id="filter-count-4"></span></div>
+		<div class="filter" id="filter-5" onclick="filter(5)"><div class="icon"></div><span class="filter-name" id="filter-name-5"></span><span class="count" id="filter-count-5"></span></div>
+		<div class="filter" id="filter-6" onclick="filter(6)"><div class="icon"></div><span class="filter-name" id="filter-name-6"></span><span class="count" id="filter-count-6"></span></div>
+		<div class="filter" id="filter-7" onclick="filter(7)"><div class="icon"></div><span class="filter-name" id="filter-name-7"></span><span class="count" id="filter-count-7"></span></div>
+		<div class="filter" id="filter-8" onclick="filter(8)"><div class="icon"></div><span class="filter-name" id="filter-name-8"></span><span class="count" id="filter-count-8"></span></div>
+		<div class="filter" id="filter-9" onclick="filter(9)"><div class="icon"></div><span class="filter-name" id="filter-name-9"></span><span class="count" id="filter-count-9"></span></div>
+		<div class="filter" id="filter-10" onclick="filter(10)"><div class="icon"></div><span class="filter-name" id="filter-name-10"></span><span class="count" id="filter-count-10"></span></div>
+		<div class="filter" id="filter-11" onclick="filter(11)"><div class="icon"></div><span class="filter-name" id="filter-name-11"></span><span class="count" id="filter-count-11"></span></div>
+		<div class="filter" id="filter-12" onclick="filter(12)"><div class="icon"></div><span class="filter-name" id="filter-name-12"></span><span class="count" id="filter-count-12"></span></div>
+	</div>
+	<div class="box" id="card">
+		<div class="tool" id="card-close" onclick="tool('close_card')"><div class="icon close"></div></div>
+		<div id="card-name"></div>
+		<div id="card-note"></div>
+		<div id="card-about"></div>
+		<div id="card-count"></div>
+		<div id="card-bar"><div id="card-fill"></div></div>
+		<div id="services">
+			<div class="service" id="service-0"><div class="icon"></div><span id="service-name-0"></span></div>
+			<div class="service" id="service-1"><div class="icon"></div><span id="service-name-1"></span></div>
+			<div class="service" id="service-2"><div class="icon"></div><span id="service-name-2"></span></div>
+			<div class="service" id="service-3"><div class="icon"></div><span id="service-name-3"></span></div>
+			<div class="service" id="service-4"><div class="icon"></div><span id="service-name-4"></span></div>
+			<div class="service" id="service-5"><div class="icon"></div><span id="service-name-5"></span></div>
+			<div class="service" id="service-6"><div class="icon"></div><span id="service-name-6"></span></div>
+			<div class="service" id="service-7"><div class="icon"></div><span id="service-name-7"></span></div>
+			<div class="service" id="service-8"><div class="icon"></div><span id="service-name-8"></span></div>
+			<div class="service" id="service-9"><div class="icon"></div><span id="service-name-9"></span></div>
+			<div class="service" id="service-10"><div class="icon"></div><span id="service-name-10"></span></div>
+			<div class="service" id="service-11"><div class="icon"></div><span id="service-name-11"></span></div>
+		</div>
+		<div id="ways-title" text-key="world_map.card_exits"></div>
+		<div id="ways">
+			<div class="way" id="way-0" onclick="way(0)"><div class="icon arrow"></div><span class="way-name" id="way-name-0"></span><span class="side" id="way-side-0"></span></div>
+			<div class="way" id="way-1" onclick="way(1)"><div class="icon arrow"></div><span class="way-name" id="way-name-1"></span><span class="side" id="way-side-1"></span></div>
+			<div class="way" id="way-2" onclick="way(2)"><div class="icon arrow"></div><span class="way-name" id="way-name-2"></span><span class="side" id="way-side-2"></span></div>
+			<div class="way" id="way-3" onclick="way(3)"><div class="icon arrow"></div><span class="way-name" id="way-name-3"></span><span class="side" id="way-side-3"></span></div>
+			<div class="way" id="way-4" onclick="way(4)"><div class="icon arrow"></div><span class="way-name" id="way-name-4"></span><span class="side" id="way-side-4"></span></div>
+			<div class="way" id="way-5" onclick="way(5)"><div class="icon arrow"></div><span class="way-name" id="way-name-5"></span><span class="side" id="way-side-5"></span></div>
+			<div class="way" id="way-6" onclick="way(6)"><div class="icon arrow"></div><span class="way-name" id="way-name-6"></span><span class="side" id="way-side-6"></span></div>
+			<div class="way" id="way-7" onclick="way(7)"><div class="icon arrow"></div><span class="way-name" id="way-name-7"></span><span class="side" id="way-side-7"></span></div>
+			<div class="way" id="way-8" onclick="way(8)"><div class="icon arrow"></div><span class="way-name" id="way-name-8"></span><span class="side" id="way-side-8"></span></div>
+			<div class="way" id="way-9" onclick="way(9)"><div class="icon arrow"></div><span class="way-name" id="way-name-9"></span><span class="side" id="way-side-9"></span></div>
+		</div>
+		<div id="card-bird" text-key="world_map.card_bird"></div>
+		<div id="acts"><div class="act" id="act-enter" text-key="world_map.enter" onclick="tool('enter')"></div><div class="act" id="act-goal" onclick="tool('goal')"></div><div class="act" id="act-join" onclick="join()"></div></div>
+	</div>
+	<div class="box" id="search">
+		<div id="search-line"><div class="icon search"></div><span id="search-text"></span><span id="search-caret">_</span></div>
+		<div id="letters"><span class="letter" id="letter-0" onclick="letter(0)"></span><span class="letter" id="letter-1" onclick="letter(1)"></span><span class="letter" id="letter-2" onclick="letter(2)"></span><span class="letter" id="letter-3" onclick="letter(3)"></span><span class="letter" id="letter-4" onclick="letter(4)"></span><span class="letter" id="letter-5" onclick="letter(5)"></span><span class="letter" id="letter-6" onclick="letter(6)"></span><span class="letter" id="letter-7" onclick="letter(7)"></span><span class="letter" id="letter-8" onclick="letter(8)"></span><span class="letter" id="letter-9" onclick="letter(9)"></span><span class="letter" id="letter-10" onclick="letter(10)"></span><span class="letter" id="letter-11" onclick="letter(11)"></span><span class="letter" id="letter-12" onclick="letter(12)"></span><span class="letter" id="letter-13" onclick="letter(13)"></span><span class="letter" id="letter-14" onclick="letter(14)"></span><span class="letter" id="letter-15" onclick="letter(15)"></span><span class="letter" id="letter-16" onclick="letter(16)"></span><span class="letter" id="letter-17" onclick="letter(17)"></span><span class="letter" id="letter-18" onclick="letter(18)"></span><span class="letter" id="letter-19" onclick="letter(19)"></span><span class="letter" id="letter-20" onclick="letter(20)"></span><span class="letter" id="letter-21" onclick="letter(21)"></span><span class="letter" id="letter-22" onclick="letter(22)"></span><span class="letter" id="letter-23" onclick="letter(23)"></span><span class="letter" id="letter-24" onclick="letter(24)"></span><span class="letter" id="letter-25" onclick="letter(25)"></span><span class="letter" id="letter-26" onclick="letter(26)"></span><span class="letter" id="letter-27" onclick="letter(27)"></span><span class="letter" id="letter-erase" onclick="erase()">&lt;</span></div>
+		<div class="result" id="result-0" onclick="result(0)"><span class="result-name" id="result-name-0"></span><span class="side" id="result-zone-0"></span></div>
+		<div class="result" id="result-1" onclick="result(1)"><span class="result-name" id="result-name-1"></span><span class="side" id="result-zone-1"></span></div>
+		<div class="result" id="result-2" onclick="result(2)"><span class="result-name" id="result-name-2"></span><span class="side" id="result-zone-2"></span></div>
+		<div class="result" id="result-3" onclick="result(3)"><span class="result-name" id="result-name-3"></span><span class="side" id="result-zone-3"></span></div>
+		<div class="result" id="result-4" onclick="result(4)"><span class="result-name" id="result-name-4"></span><span class="side" id="result-zone-4"></span></div>
+		<div class="result" id="result-5" onclick="result(5)"><span class="result-name" id="result-name-5"></span><span class="side" id="result-zone-5"></span></div>
+		<div class="result" id="result-6" onclick="result(6)"><span class="result-name" id="result-name-6"></span><span class="side" id="result-zone-6"></span></div>
+		<div id="search-none" text-key="world_map.search_none"></div>
+	</div>
+	<div class="box" id="notice"></div>
+</div>
 </body>
 </rml>

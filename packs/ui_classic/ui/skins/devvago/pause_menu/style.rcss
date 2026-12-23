@@ -1002,3 +1002,29 @@ body.layout-medals-profile #panel #perks-rule { display: block; }
 .page-prompts { color: #d8f1ff; }
 /* The modern list's tool strip: this skin draws the tools in its own slots. */
 #player-tools-line { display: none; }
+
+/* The style group and the column beside the list (structure.rcss). */
+#page-options .option.style-head .label { color: #ffe64a; }
+#page-options .option.style-row .label { border-left-color: #397ca4; }
+#page-options .option.style-row:focus .label { border-left-color: transparent; }
+@media (min-width: 1200dp) and (min-height: 700dp) {
+	#scrim #panel.on-options:not(.touch) { width: 1130dp; margin-left: -575dp; }
+	#scrim #panel.on-options:not(.touch) #option-main { height: 432dp; margin-bottom: 24dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 360dp; margin-bottom: 0dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 81dp; }
+	#scrim #panel.on-options:not(.touch) #option-list { width: 640dp; }
+	#scrim #panel.on-options:not(.touch) #option-side { width: 470dp; }
+}
+.style-picture { width: 464dp; height: 168dp; border: 3dp #397ca4; }
+#picture-retail { margin-top: 12dp; }
+.picture-map { width: 464dp; height: 164dp; margin-top: 2dp; }
+.picture-items { box-sizing: border-box; height: 168dp; padding: 24dp 16dp 0 16dp; }
+.picture-items img { width: 64dp; height: 64dp; }
+.style-picture { border-radius: 0; }
+.style-picture.in-use { border-color: #ffd34a; }
+.picture-name { border-radius: 0; padding: 0 12dp; background-color: #0a2035e0; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #d8f1ff; }
+.in-use .picture-name { color: #ffe64a; }
+#side-info { border-radius: 0; background-color: transparent; padding: 3dp 0 0 20dp; border-left: 3dp #397ca4; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #c9e2f0; }
+#side-tag { border-radius: 0; background-color: transparent; font-size: 26dp; font-weight: normal; margin-bottom: 12dp; padding: 0 8dp; border: 3dp #4a5a64; line-height: 30dp; color: #a8c7d9; }
+#side-tag.improvement { background-color: transparent; border-color: #72c7ff; color: #ffe64a; }
+#side-tag.locked { background-color: transparent; border-color: #c9784a; color: #ffb98a; }

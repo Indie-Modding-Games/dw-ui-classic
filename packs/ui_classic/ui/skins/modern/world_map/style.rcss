@@ -1,25 +1,109 @@
-/* The world map in the modern look: the backdrop as the menus' scrim, the title in the panels' ink over the hairline
-   of the pause menu's title (../pause_menu/style.rcss), the map in the panel's hairline border and rounded corners,
-   the texts in the look's ink and secondary ink, the exits' heading in amber.
+/* The world map in the modern look: rounded panels of the look's dark glass with its hairline, the amber for what is
+   chosen and white titles in bold. */
 
-   Every rule is scoped to #frame:not(.skin-original) and #backdrop:not(.skin-original): the skins that extend this one
-   mark them skin-original in their skin.yaml (document_classes) and keep none of it. */
+#screen, #screen span, #screen div { font-family: "Noto Sans"; }
 
-#backdrop:not(.skin-original) { background-color: #06090df0; }
-
-#frame:not(.skin-original) #header { border-bottom: 1dp #243042; }
-#frame:not(.skin-original) #title { color: #e9eef5; }
-#frame:not(.skin-original) #here { color: #e9eef5; }
-#frame:not(.skin-original) #here-label { color: #9aa8ba; }
-
-#frame:not(.skin-original) #map {
-	border: 1dp #263243;
-	border-radius: 12dp;
+#screen {
+	font-size: 14dp;
+	font-weight: normal;
+	color: #f3f6fa;
 }
 
-#frame:not(.skin-original) #exits { color: #e9eef5; }
-#frame:not(.skin-original) #exits-title { color: #f2a93b; }
-#frame:not(.skin-original) .exit-area,
-#frame:not(.skin-original) #no-exits { color: #9aa8ba; }
-#frame:not(.skin-original) #go-to { color: #f2a93b; }
-#frame:not(.skin-original) #footer { border-top: 1dp #243042; color: #9aa8ba; }
+#edge {
+	border: 0;
+	border-radius: 0;
+	decorator: none;
+}
+
+#edge-line { border: 0 transparent; }
+
+.box {
+	color: #f3f6fa;
+	border: 1dp #ffffff2e;
+	border-radius: 8dp;
+	background-color: #121922ee;
+	decorator: none;
+}
+
+.plate {
+	color: #f3f6fa;
+	border: 1dp #ffffff2e;
+	border-radius: 8dp;
+	background-color: #121922ee;
+	decorator: none;
+}
+
+.label {
+	font-weight: bold;
+	color: #ffffff;
+	font-effect: outline(2dp #10161d);
+}
+
+.crumb, .turn { color: #9fb0c2; }
+.crumb.on, #card-name, #route-name, .plate-name { font-weight: bold; color: #ffffff; }
+#clock-time { color: #ffffff; }
+#clock-sky { image-color: #ffb44d; }
+.plate-note { color: #f3f6fa; }
+
+#screen .key { border: 1dp #ffffff40; border-radius: 4dp; color: #ffffff; background-color: #1f2935; }
+
+#screen .key { decorator: none; font-family: "Noto Sans"; font-weight: bold; }
+#screen .key .icon { image-color: #ffffff; }
+.level { color: #9fb0c2; background-color: transparent; border-radius: 6dp; }
+.tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 6dp; }
+.act {
+	border: 1dp #ffffff30;
+	border-radius: 6dp;
+	color: #f3f6fa;
+	background-color: #1f2935;
+}
+
+/* What is chosen, or under the pointer. */
+.level.on, .level:hover,
+.tool.on, .tool:hover,
+.filter.on, .filter.focus, .filter:hover,
+.result.focus, .result:hover,
+.letter.focus, .letter:hover,
+.way:hover, .mate.picked, .mate:hover, .act:hover {
+	color: #1c1406;
+	background-color: #ffb44d;
+}
+.filter.focus { background-color: #ffd08a; }
+
+.icon { image-color: #f3f6fa; }
+.tool.on > .icon, .tool:hover > .icon,
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #1c1406; }
+.service > .icon { image-color: #ffffff; }
+#route > .flag, #goal > .flag { image-color: #ff7a5c; }
+
+.side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #9fb0c2; }
+.on > .count, .focus > .count, .filter:hover > .count,
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #1c1406; }
+
+#search-line { border: 1dp #ffffff30; border-radius: 6dp; background-color: #1f2935; }
+#card-bar { background-color: #0a0f15; border-radius: 6dp; }
+#card-fill { background-color: #ffb44d; }
+
+.badge { border: 1dp #ffffff50; background-color: #10161d; }
+.badge .icon { image-color: #ffffff; }
+.badge.found { border-color: #1c1406; background-color: #ffb44d; }
+.badge.found .icon { image-color: #1c1406; }
+
+.pin { image-color: #ffb44d; }
+.friend .pin { image-color: #7fe0a0; }
+.friend.picked .pin { image-color: #ffb44d; }
+.friend.fighting .pin { image-color: #ff7a5c; }
+.face, .mate-face { border: 1dp #10161d; background-color: #1f2935; }
+.mate-face { border: 2dp #7fe0a0; }
+#me-dot { image-color: #ffb44d; }
+.letter, .mate-letter { color: #ffffff; }
+
+.line, .dash { border-color: #1a2430; background-color: #ffffff; }
+.drop { border-color: #1a2430; background-color: #e4f6ff; }
+.door { background-color: #ffffff; }
+.door .icon { image-color: #1a2430; }
+.dot { background-color: #10161d; }
+.dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
+.dot .icon { background-color: transparent; }
+.dot.next { background-color: #ffb44d; }
+.dot.unvisited .core { background-color: #8d99ab; }
