@@ -1,0 +1,51 @@
+/* The deck builder in the DevVago look: night-blue windows with a thin light line, square corners, and the yellow line
+   with yellow text on what is chosen. */
+
+#scrim { color: #d8f1ff; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+#stage .window { border: 2dp #6cc0f0; border-radius: 0; background-color: transparent; decorator: vertical-gradient(#17406af2 #0a1a2ef5); }
+#stage .rule { border-color: #397ca4; }
+.gold, .head { color: #ffe14a; }
+.mut { color: #a8c7d9; }
+.soft { color: #d8f1ff; }
+.lab { color: #7fd0ff; }
+#title { color: #ffe14a; }
+
+/* The letters: whole steps of their grid at 720 and 1440 lines, and at 1080 and 2160 (below) the larger ones of the
+   design, which are whole there. */
+#stage .head, #stage .body { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 24dp; }
+#stage .big { font-family: "Pixel Body"; font-size: 30dp; font-weight: normal; line-height: 36dp; }
+#stage .small { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 20dp; }
+#stage .card, #stage .lost { font-family: "Pixel Small"; }
+
+.choice { border: 2dp #397ca4; background-color: #0a2238; }
+.choice.on { border-color: #ffe14a; background-color: #17466f; color: #ffe14a; }
+.choice.off, .tile.off { color: #7fa3b8; }
+.choice.chosen { border-color: #ffffff; }
+.chip { margin: 0; }
+.tab.used { border-bottom-color: #ffe14a; }
+.dot { border-radius: 0; }
+.tag span { border: 1dp #ffe14a; color: #ffe14a; }
+.tile { border: 1dp #397ca4; background-color: #0a2238; }
+.bar { border-color: #6cc0f0; background-color: #06182a; }
+#track { border: 1dp #397ca4; background-color: #06182a; }
+#thumb { background-color: #ffe14a; }
+.place .pill span { border: 1dp #397ca4; border-radius: 0; background-color: #0a2238; color: #d8f1ff; }
+.place .pill.lit span { border-color: #ffe14a; background-color: #17466f; color: #ffe14a; }
+.place .sheet { border-color: #6cc0f0; background-color: #12395c; }
+.place .lost { border: 2dp #397ca4; background-color: #0a2238; color: #a8c7d9; }
+.place.focused .lost { border-color: #ffe14a; }
+#stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; border: 2dp #7fd0ff; background-color: #0d2c49; font-family: "Pixel Small"; font-size: 13dp; line-height: 20dp; }
+#stage #note { border: 2dp #ffe14a; background-color: #0a2238; color: #ffe14a; }
+#name-box.bare { color: #7fa3b8; }
+#name-caret { color: #ffe14a; }
+
+@media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; }
+}
+@media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; }
+}

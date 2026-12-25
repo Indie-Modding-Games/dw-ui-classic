@@ -38,6 +38,7 @@ screens:
   card_duel_hub: card_duel_hub/document
   card_duel: card_duel/document
   card_market: card_market/document
+  card_deck: card_deck/document
   tournament_schedule: tournament_schedule/document
   tournament_bracket: tournament_bracket/document
   tournament_match: tournament_match/document

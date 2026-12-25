@@ -97,6 +97,8 @@ screens:
     styles: [card_duel/style]
   card_market:
     styles: [card_market/style]
+  card_deck:
+    styles: [card_deck/style]
   online_rooms:
     styles: [online_rooms/style]
   coop_hud:

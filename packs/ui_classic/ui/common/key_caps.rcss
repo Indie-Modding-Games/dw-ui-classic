@@ -1,0 +1,9 @@
+/* The arrow keys, drawn: no font of the game has them (key_cap.lua). */
+.key.arrow-left { decorator: image(/ui/card_market/art/arrow_left.png contain); }
+.key.arrow-right { decorator: image(/ui/card_market/art/arrow_right.png contain); }
+.key.arrow-up { decorator: image(/ui/card_market/art/arrow_up.png contain); }
+.key.arrow-down { decorator: image(/ui/card_market/art/arrow_down.png contain); }
+
+/* A pad's own mark (menu, view) fills its key; a stick pushed in points down beside its name. */
+#stage .key.key-art { width: 1.9em; }
+#stage .key.key-press { padding-right: 1.15em; decorator: image(/glyph/modern/@down scale-down right center); }

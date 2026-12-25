@@ -104,40 +104,23 @@ function widgets.chosen_pack()
   return widgets.text("pack." .. widgets.number("pack.cursor") .. ".id")
 end
 
-local Arrows = { "left", "right", "up", "down" }
-
--- Escape leaves the shop as the cancel action does, and is the key to tell on a keyboard.
-local function told(action)
-  if action == "cancel" and ui.prompt("settings") == t("prompt.key.escape") then
-    return "settings"
-  end
-  return action
-end
-
--- The key of an action, with the arrow keys drawn instead of named.
-local function draw_key(element, action)
-  local key = told(action)
-  element:set_prompt(key)
-  local shown = ui.prompt(key)
-  for _, arrow in ipairs(Arrows) do
-    local drawn = shown == t("prompt.key." .. arrow)
-    element:set_class("arrow-" .. arrow, drawn)
-    if drawn then
-      element:set_text("")
-    end
-  end
-end
-
 -- The keys at the foot: { action, text, values } or { first action, text, values, second action }.
+local told = {}
+
+function widgets.hint_action(slot)
+  return told[slot]
+end
+
 function widgets.hints(document, list)
   for slot = 0, Hints - 1 do
     local hint = list[slot + 1]
     widgets.show(document, "hint-" .. slot, hint ~= nil)
+    told[slot] = hint and not hint[4] and hint[1] or nil
     if hint then
-      draw_key(document:get("hint-" .. slot .. "-key"), hint[1])
-      local second = widgets.show(document, "hint-" .. slot .. "-second", hint[4] ~= nil)
+      key_cap.draw(document, "hint-" .. slot .. "-key", hint[1])
+      widgets.show(document, "hint-" .. slot .. "-second", hint[4] ~= nil)
       if hint[4] then
-        draw_key(second, hint[4])
+        key_cap.draw(document, "hint-" .. slot .. "-second", hint[4])
         key_pair.show_once(document, "hint-" .. slot .. "-second", hint[1], hint[4])
       end
       widgets.write(document, "hint-" .. slot .. "-text", "hint." .. hint[2], hint[3])
@@ -158,11 +141,5 @@ end
 
 -- Keeps the stage as large as the window allows.
 function widgets.fit(document)
-  local width, height = screen_fit.room(document:get("scrim"))
-  local transform = string.format("scale(%.4f)", math.min(width / StageWidth, height / StageHeight))
-  local stage = document:get("stage")
-  if width > 0 and stage:attribute("data-fit") ~= transform then
-    stage:set_attribute("data-fit", transform)
-    stage:set_property("transform", transform)
-  end
+  screen_fit.stage(document, StageWidth, StageHeight)
 end

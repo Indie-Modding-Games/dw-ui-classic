@@ -15,26 +15,39 @@ end
 -- The pack's inline icons (apps/docs/formats/card-duel.md, card texts), which the text catalog
 -- leaves as {name:value} or (name:value): an attack's sign, a colour and a level as words, a line
 -- break as a space, and the rest dropped.
-local function plain_text(text)
-  text = text:gsub("[%({]attack:(%d)[%)}]", function(slot)
-    return t("card_duel.attack." .. slot)
-  end)
-  text = text:gsub("[%({]specialty:(%d)[%)}]", function(value)
-    return t("card_duel.specialty." .. value)
-  end)
+local function plain_text(text, words)
+  text = text:gsub("[%({](%a+):(%w)[%)}]", words)
   text = text:gsub("[%({]br[%)}]", " ")
   text = text:gsub("%(%a+:[^)]*%)", ""):gsub("{%a+:[^}]*}", "")
   return (text:gsub("%s+", " "):gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
-local function pack_text(table_key, id)
+local function player_words(name, value)
+  if name == "attack" or name == "specialty" then
+    return t("card_duel." .. name .. "." .. value)
+  end
+end
+
+-- What a card does is written whole in one language: a pack's sentence is in English, and so are
+-- the words of its icons whatever the player's language.
+local English = {
+  attack = { ["0"] = "Circle", ["1"] = "Triangle", ["2"] = "Cross" },
+  specialty = { ["0"] = "Red", ["1"] = "Blue", ["2"] = "Green", ["3"] = "Black", ["4"] = "Yellow" },
+  level = { ["3"] = "Level 1", a = "Armor", ["4"] = "Level 2", ["5"] = "Level 3" },
+}
+
+local function english_words(name, value)
+  return English[name] and English[name][value]
+end
+
+local function pack_text(table_key, id, words)
   local key = string.format("duel_cards.%s.%04d", table_key, id)
   local text = t(key)
   -- "None" is how the card game's own table says a card has no text.
   if text == nil or text == "" or text == key or text == "None" then
     return nil
   end
-  return plain_text(text)
+  return plain_text(text, words or player_words)
 end
 
 function card_face.name(id)
@@ -46,7 +59,9 @@ function card_face.attack_name(id, slot)
 end
 
 function card_face.text(id)
-  return pack_text("card_text", id) or ""
+  local text = pack_text("card_text", id, english_words) or ""
+  -- "Level is Level 3" and "a Level Armor" already name the level.
+  return (text:gsub("(Levels? %a%a%a? ?)Level (%d)", "%1%2"):gsub("(Level )Level (%d)", "%1%2"))
 end
 
 -- The id of the card under a prefix, -1 for none.

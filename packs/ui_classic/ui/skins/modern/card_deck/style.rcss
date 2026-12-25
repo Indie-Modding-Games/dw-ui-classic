@@ -1,0 +1,31 @@
+/* The deck builder in the modern look: the pause menu's slate panels with a hairline, the bold titles, and what is
+   chosen filled in amber. Scoped to #scrim:not(.skin-original): the skins that extend this one mark the scrim
+   skin-original in their skin.yaml (document_classes) and keep none of it. */
+
+#scrim:not(.skin-original) .window { border: 1dp #263243; border-radius: 10dp; background-color: #121922f2; }
+#scrim:not(.skin-original) .rule { border-top-width: 1dp; border-color: #243042; }
+#scrim:not(.skin-original) .gold { color: #f2a93b; }
+#scrim:not(.skin-original) .head, #scrim:not(.skin-original) .big { color: #ffffff; font-weight: bold; }
+#scrim:not(.skin-original) .mut { color: #9aa8ba; }
+#scrim:not(.skin-original) .soft { color: #cdd6e2; }
+#scrim:not(.skin-original) .lab { color: #8fc4ff; }
+#scrim:not(.skin-original) .choice { border: 1dp #3a4a5e; border-radius: 7dp; background-color: #1a2331; }
+#scrim:not(.skin-original) .choice.on { border-color: #ffd38a; background-color: #f2a93b; color: #1a1f27; }
+#scrim:not(.skin-original) .choice.off { color: #7f8da0; }
+#scrim:not(.skin-original) .choice.on.off { background-color: #2c3850; color: #9aa8ba; }
+#scrim:not(.skin-original) .choice.chosen { border: 2dp #ffffff; }
+#scrim:not(.skin-original) .chip.chosen { padding: 3dp 3dp 0 3dp; }
+#scrim:not(.skin-original) .tab.used { border-bottom: 4dp #7fe06a; }
+#scrim:not(.skin-original) .tag span { border: 1dp #7fe06a; border-radius: 6dp; color: #a8ec8a; }
+#scrim:not(.skin-original) .tile { border-radius: 6dp; background-color: #1b2432; }
+#scrim:not(.skin-original) .bar { border-width: 0; border-radius: 5dp; background-color: #243042; }
+#scrim:not(.skin-original) #track, #scrim:not(.skin-original) #thumb { border-radius: 3dp; }
+#scrim:not(.skin-original) .place .pill span { border: 1dp #3a4a5e; border-radius: 10dp; background-color: #0b1018; }
+#scrim:not(.skin-original) .place .pill.lit span { border-color: #f2a93b; background-color: #5a3f12; color: #ffe0a8; }
+#scrim:not(.skin-original) .place .sheet { border-radius: 5dp; }
+#scrim:not(.skin-original) .place .lost { border-radius: 6dp; }
+#scrim:not(.skin-original) #note { border-radius: 8dp; color: #ffd38a; }
+#scrim:not(.skin-original) .key { height: 25dp; min-width: 25dp; margin-right: 6dp; line-height: 21dp; background-color: #1c2635; }
+#scrim:not(.skin-original) #name-box { background-color: #0b1018; color: #ffffff; }
+#scrim:not(.skin-original) #name-box.bare { color: #7f8da0; }
+#scrim:not(.skin-original) #name-caret { color: #f2a93b; }

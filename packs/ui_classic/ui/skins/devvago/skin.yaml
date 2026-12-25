@@ -176,6 +176,8 @@ screens:
     styles: [online_common/style, card_duel/style]
   card_market:
     styles: [card_market/style]
+  card_deck:
+    styles: [card_deck/style]
   # The care menu (key C): the pause menu's night-blue window.
   care_menu:
     styles: [care_menu/style]
@@ -287,6 +289,8 @@ document_classes:
   card_duel:
     scrim: [skin-original]
   card_market:
+    scrim: [skin-original]
+  card_deck:
     scrim: [skin-original]
   # The screens the modern look styles under #<root>:not(.skin-original): these keep their own sheets.
   award_notice:

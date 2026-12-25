@@ -79,17 +79,13 @@
 #stage:not(.tabbed) #tabs, .show-opening #top, .show-opening #money, .show-complete #top, .show-complete #money { display: none; }
 
 #hints { left: 16dp; top: 669.3dp; width: 1248dp; height: 49.3dp; padding: 0 16dp; display: flex; align-items: center; justify-content: space-between; }
-/* The arrow keys, drawn: no font of the game has them. */
-.key.arrow-left { decorator: image(/ui/card_market/art/arrow_left.png contain); }
-.key.arrow-right { decorator: image(/ui/card_market/art/arrow_right.png contain); }
-.key.arrow-up { decorator: image(/ui/card_market/art/arrow_up.png contain); }
-.key.arrow-down { decorator: image(/ui/card_market/art/arrow_down.png contain); }
 #hints .hint { position: relative; flex: 0 0 auto; display: flex; align-items: center; white-space: nowrap; }
 #hints .hint.hidden { display: none; }
 .show-opening #hints, .show-complete #hints { justify-content: space-around; }
 .show-opening #hints { left: 306.7dp; width: 666.7dp; }
 .show-complete #hints { left: 373.3dp; width: 533.3dp; }
-#note { left: 440dp; top: 266.7dp; width: 400dp; height: 40dp; line-height: 38.7dp; border: 1dp #f2a93b; background-color: #10161dfa; text-align: center; z-index: 3; }
+#note { left: 440dp; top: 266.7dp; width: 400dp; height: 40dp; border: 1dp #f2a93b; background-color: #10161dfa; text-align: center; z-index: 3; }
+#stage #note { line-height: 38.7dp; }
 .show-buy #note { top: 204dp; }
 
 /* The cards: cards.rcss draws a card, and a card face down or with its badge or finish is one more layer. */

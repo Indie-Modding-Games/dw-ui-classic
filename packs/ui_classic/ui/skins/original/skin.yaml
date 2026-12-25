@@ -178,6 +178,8 @@ screens:
     styles: [ui/skins/original/online/style, ui/skins/original/card_duel/style]
   card_market:
     styles: [ui/skins/original/card_market/style]
+  card_deck:
+    styles: [ui/skins/original/card_deck/style]
   # The care menu (key C): the pause menu's box and rows.
   care_menu:
     styles: [ui/skins/original/care_menu/style]
@@ -333,6 +335,8 @@ document_classes:
   card_duel:
     scrim: [skin-original]
   card_market:
+    scrim: [skin-original]
+  card_deck:
     scrim: [skin-original]
   # The screens the modern look styles under #<root>:not(.skin-original): these keep their own sheets.
   award_notice:

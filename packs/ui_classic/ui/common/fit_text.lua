@@ -12,8 +12,12 @@
 -- width in dp the text may take (the element's own width when nil, or a function that returns it
 -- when the room is that of a box round the text, known only once laid out). `origin` is where the
 -- squeeze holds the text, its left edge when nil ("100% 50%" for a text set from its right edge).
+-- `tight` also gives the room saved back to what stands after the text, for texts in a row.
 -- fit_text.cut(element, text, room) writes the text and cuts it with "..." instead, for names with
 -- no length limit.
+-- fit_text.wrap(element, text, room) writes a text of several lines and gives it smaller letters
+-- until it is no taller than `room` (a height in dp or a function that returns it, the same one at
+-- each call); the element's font size is em of its parent's.
 
 fit_text = {}
 
@@ -62,6 +66,10 @@ local function squeeze(entry)
     element:set_property("transform", string.format("scale(%.4f, 1)", room / width))
   else
     element:set_property("transform", "none")
+  end
+  if entry.tight then
+    local saved = room > 0 and math.max(0, width - room) or 0
+    element:set_property("margin-right", string.format("%.1fdp", -saved))
   end
 end
 
@@ -126,6 +134,16 @@ local function cut(entry)
   cuts[element.id] = { text = entry.text, kept = entry.kept }
 end
 
+local function follow(entry)
+  for index, other in ipairs(pending) do
+    if other.element.id == entry.element.id then
+      pending[index] = entry
+      return
+    end
+  end
+  pending[#pending + 1] = entry
+end
+
 -- Writes `text` and cuts it to `room` (as fit's) with "..." at its end instead of squeezing it: for
 -- a name with no length limit (a room's), which would be squeezed past reading.
 function fit_text.cut(element, text, room)
@@ -138,6 +156,7 @@ function fit_text.cut(element, text, room)
     ticks = measure_ticks,
     text = text,
     letters = letters_of(text),
+    apply = cut,
   }
   local known = cuts[element.id]
   if known ~= nil and known.text == text then
@@ -147,16 +166,48 @@ function fit_text.cut(element, text, room)
     cuts[element.id] = nil
     element:set_text(text)
   end
-  for index, other in ipairs(pending) do
-    if other.element.id == element.id then
-      pending[index] = entry
-      return
-    end
-  end
-  pending[#pending + 1] = entry
+  follow(entry)
 end
 
-function fit_text.fit(element, parts, room, origin)
+-- The smallest letters of a wrapped text, and the step its size goes by.
+local smallest, size_step = 0.6, 0.05
+-- The size each wrapped text ended with, by element id: written again it shows so at once.
+local sizes = {}
+
+local function set_size(entry, size)
+  entry.size = size
+  entry.element:set_property("font-size", string.format("%.2fem", size))
+  sizes[entry.element.id] = { text = entry.text, room = entry.room, size = size }
+end
+
+local function wrap(entry)
+  local element = entry.element
+  if not element:valid() then
+    return
+  end
+  local _, _, _, height = element:rect()
+  local room = type(entry.room) == "function" and entry.room() or entry.room
+  -- As with a cut text, the height is the old size's until it changes.
+  if room <= 0 or height <= room + 0.5 or height == entry.measured or entry.size <= smallest then
+    return
+  end
+  entry.measured = height
+  local wanted = math.ceil(entry.size * math.sqrt(room / height) / size_step) * size_step
+  set_size(entry, math.max(smallest, math.min(wanted, entry.size - size_step)))
+end
+
+function fit_text.wrap(element, text, room)
+  settled[element.id] = nil
+  element:set_text(text)
+  local known = sizes[element.id]
+  local entry = { element = element, text = text, room = room, ticks = measure_ticks }
+  entry.apply = wrap
+  local same = known ~= nil and known.text == text and known.room == room
+  set_size(entry, same and known.size or 1)
+  follow(entry)
+end
+
+function fit_text.fit(element, parts, room, origin, tight)
   settled[element.id] = nil
   element:set_class("original-condensed", false)
   local entry = {
@@ -164,15 +215,11 @@ function fit_text.fit(element, parts, room, origin)
     parts = parts or { element },
     room = room,
     origin = origin,
+    tight = tight,
     ticks = measure_ticks,
+    apply = squeeze,
   }
-  for index, other in ipairs(pending) do
-    if other.element.id == element.id then
-      pending[index] = entry
-      return
-    end
-  end
-  pending[#pending + 1] = entry
+  follow(entry)
 end
 
 local recheck_ticks = 30
@@ -182,10 +229,8 @@ local function recheck()
   for id, entry in pairs(settled) do
     if not entry.element:valid() then
       settled[id] = nil
-    elseif entry.letters ~= nil then
-      cut(entry)
     else
-      squeeze(entry)
+      entry.apply(entry)
     end
   end
 end
@@ -198,11 +243,7 @@ function fit_text.tick()
   end
   for index = #pending, 1, -1 do
     local entry = pending[index]
-    if entry.letters ~= nil then
-      cut(entry)
-    else
-      squeeze(entry)
-    end
+    entry.apply(entry)
     entry.ticks = entry.ticks - 1
     if entry.ticks <= 0 then
       table.remove(pending, index)

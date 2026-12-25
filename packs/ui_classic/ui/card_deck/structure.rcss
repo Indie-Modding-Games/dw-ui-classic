@@ -1,0 +1,137 @@
+/* The deck builder (apps/game: card_deck/CardDeckMenu.cpp), whatever the skin: a 1280x720 stage with the cards owned on
+   the left over the chosen one, and the deck on the right. A place holds a whole card, its copies behind it and the
+   words at its foot; it is ten of its em wide, as a card is. signs.rcss has the pictures and the colours that mean
+   something; the plain windows here are the fallback of a skin without a sheet for it (ui/skins/<id>/card_deck/). */
+
+#scrim {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #070c16;
+	color: #e9eef5;
+}
+
+#stage {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 1280dp;
+	height: 720dp;
+	margin-left: -640dp;
+	margin-top: -360dp;
+}
+
+#stage div { box-sizing: border-box; }
+#stage > div, .window > div, #cards > div, .place > div { position: absolute; }
+#stage .hidden { display: none; }
+
+.window { border: 1dp #263243; background-color: #121922f2; }
+.rule { height: 0; border-top: 1.3dp; border-color: #35557a; }
+.head { font-size: 20dp; line-height: 24dp; color: #f2a93b; white-space: nowrap; }
+.body { font-size: 18dp; line-height: 24dp; white-space: nowrap; }
+.small { font-size: 15dp; line-height: 20dp; white-space: nowrap; }
+.big { font-size: 30dp; line-height: 36dp; white-space: nowrap; }
+#stage span { display: inline-block; }
+
+.choice { border: 1dp #3a4a5e; background-color: #1a2331; cursor: pointer; }
+.choice.on { border-color: #f2a93b; }
+.choice.off { color: #9aa8ba; }
+.dot { display: inline-block; width: 11dp; height: 11dp; margin-right: 4dp; border-radius: 6dp; }
+
+/* The decks and the filters. */
+#title { left: 18dp; top: 8dp; }
+#range { left: 18dp; top: 42dp; }
+#tabs { left: 254dp; top: 18dp; width: 446dp; height: 34dp; display: flex; align-items: center; justify-content: flex-end; }
+#tabs .key { flex: 0 0 auto; margin: 0 4dp; cursor: pointer; }
+.tab { flex: 0 0 auto; min-width: 90dp; height: 32dp; margin: 0 3dp; padding: 5dp 6dp 0 6dp; text-align: center; white-space: nowrap; }
+.tab.used { border-bottom-width: 4dp; }
+#filters { left: 18dp; top: 68dp; width: 682dp; height: 30dp; display: flex; align-items: center; }
+.chip { flex: 1 0 auto; height: 30dp; margin: 0 2dp; padding: 4dp 4dp 0 4dp; text-align: center; }
+
+/* The cards owned. */
+#cards { left: 12dp; top: 98dp; width: 658dp; height: 398dp; }
+#nothing { left: 8dp; top: 170dp; width: 642dp; text-align: center; }
+#pages { left: 676dp; top: 108dp; width: 24dp; height: 360dp; }
+.page { position: absolute; left: 0; width: 24dp; height: 24dp; cursor: pointer; }
+.page.up { top: 0; }
+.page.down { bottom: 0; }
+.page.off { opacity: 0.35; }
+.page .arrow { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+#track { position: absolute; left: 9dp; top: 28dp; width: 6dp; height: 304dp; background-color: #243042; }
+#thumb { position: absolute; left: 0; width: 6dp; background-color: #f2a93b; }
+
+/* A card at its place. */
+.place { position: absolute; width: 10em; height: 13.6em; cursor: pointer; }
+.place .sheet { display: none; left: 0.25em; right: -0.25em; top: -0.35em; bottom: 0.35em; }
+.place .sheet-2 { left: 0.5em; right: -0.5em; top: -0.7em; bottom: 0.7em; }
+.sheets-1 .sheet-1, .sheets-2 .sheet { display: block; border: 1dp #8b97a8; background-color: #1a2331; }
+.place .lost { left: 0; right: 0; top: 0; bottom: 0; border: 1dp #6a7688; background-color: #0b0c11; color: #8b97a8; font-size: 2em; line-height: 6.6em; text-align: center; }
+.place.focused .lost { border: 2dp #f2a93b; }
+.place .pill { left: -1em; right: -1em; bottom: -10dp; height: 20dp; text-align: center; }
+.place .pill span { padding: 0 8dp; border: 1dp #3a4a5e; border-radius: 10dp; background-color: #0b1018; line-height: 18dp; }
+#cards .place .pill { bottom: -24dp; }
+
+/* The chosen card. */
+#picked { left: 16dp; top: 500dp; width: 684dp; height: 164dp; }
+#chosen { left: 14dp; top: 11dp; }
+.empty > div { display: none; }
+#chosen-name { left: 130dp; top: 6dp; }
+#chosen-kind { left: 130dp; top: 28dp; }
+#facts { left: 130dp; top: 46dp; white-space: nowrap; }
+.fact { display: inline-block; margin-right: 12dp; }
+.fact .mut { margin-right: 5dp; }
+#attacks { left: 130dp; top: 66dp; width: 290dp; height: 24dp; display: flex; align-items: center; }
+.attack { flex: 0 0 auto; display: flex; align-items: center; margin-right: 12dp; }
+.sign { width: 20dp; height: 20dp; margin-right: 4dp; }
+#cross { left: 130dp; top: 89dp; white-space: nowrap; }
+#chosen-text { left: 130dp; top: 92dp; width: 284dp; white-space: normal; }
+.crossed #chosen-text { top: 109dp; }
+.words #chosen-text { top: 50dp; }
+#chosen-words { line-height: 1.15em; }
+/* Where the text ends at the latest: a skin with a thick frame moves it. */
+#chosen-end { left: 130dp; bottom: 7dp; width: 1dp; height: 0; }
+#pairs-title { left: 424dp; top: 6dp; }
+.reason { width: 282dp; margin-left: -100dp; text-align: center; white-space: nowrap; }
+
+/* The deck. */
+#deck { left: 708dp; top: 14dp; width: 556dp; height: 650dp; }
+#deck-name { left: 18dp; top: 10dp; }
+#deck-use { right: 134dp; top: 12dp; }
+.tag span { padding: 0 6dp; border: 1dp #3a4a5e; }
+#deck-count { right: 18dp; top: 10dp; }
+#deck-bar { left: 18dp; top: 40dp; width: 520dp; height: 10dp; }
+.bar { border: 2dp #557ea8; background-color: #050c1a; overflow: hidden; }
+.fill { width: 0; height: 100%; }
+.kind-line { width: 520dp; height: 20dp; }
+.kind-line .count { position: absolute; right: 0; top: 0; }
+#deck-rule { left: 18dp; top: 520dp; width: 520dp; }
+#levels { left: 18dp; top: 523dp; width: 520dp; height: 44dp; display: flex; justify-content: space-between; }
+#types { left: 18dp; top: 569dp; width: 520dp; height: 24dp; display: flex; }
+.tile { flex: 0 0 auto; background-color: #1a2331; text-align: center; overflow: hidden; }
+.tile.off { color: #6f7e90; }
+.tile.off .dot { opacity: 0.5; }
+.level-tile { width: 124dp; height: 44dp; padding-top: 1dp; }
+.type-tile { flex: 1 0 auto; height: 24dp; margin-left: 6dp; padding: 2dp 4dp 0 4dp; }
+#type-0 { margin-left: 0; }
+#fault { left: 18dp; top: 592dp; }
+#fault-old { left: 18dp; top: 613dp; }
+
+/* A text is as wide as its words, past its box too, for fit_text.lua to squeeze it into its room. */
+#dialog-title, #fault, #fault-old, #cross, #pairs-title { margin-right: -500dp; }
+.wide { margin: 0 -200dp; }
+.row .wide { margin-left: 0; }
+
+/* What opens over them. */
+#veil { left: -2000dp; top: -2000dp; width: 5280dp; height: 4720dp; background-color: #050914a0; z-index: 4; }
+#dialog { left: 440dp; width: 400dp; z-index: 5; }
+#dialog-title { left: 18dp; top: 12dp; }
+.row { left: 18dp; width: 364dp; height: 36dp; padding: 5dp 10dp 0 10dp; text-align: left; }
+.row.half { width: 178dp; }
+#name-box { left: 18dp; top: 48dp; width: 364dp; height: 36dp; padding: 5dp 10dp 0 10dp; }
+#stage #note { left: 390dp; top: 330dp; width: 500dp; height: 42dp; line-height: 39dp; border: 1dp #f2a93b; background-color: #10161dfa; text-align: center; z-index: 6; }
+
+#hints { left: 16dp; top: 670dp; width: 1248dp; height: 44dp; padding: 0 14dp; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+#hints .hint { position: relative; flex: 0 0 auto; display: flex; align-items: center; cursor: pointer; }
+#hints .hint.hidden { display: none; }
