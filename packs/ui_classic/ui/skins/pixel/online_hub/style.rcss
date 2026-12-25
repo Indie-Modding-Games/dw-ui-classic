@@ -1,4 +1,4 @@
-/* The «Multiplayer» hub in the pixel look: the rooms screens' window (double light-blue line, gold corner brackets) over
+/* The online adventure's hub in the pixel look: the rooms screens' window (double light-blue line, gold corner brackets) over
    the grid with the emblem, the gold ▶ and line on the chosen entry, and key caps on the prompts. The layout stays
    the screen's (ui/online_hub/structure.rcss), larger for this skin's fonts. */
 
@@ -9,9 +9,9 @@
 
 #panel {
 	width: 800dp;
-	height: 600dp;
+	height: 512dp;
 	margin-left: -400dp;
-	margin-top: -300dp;
+	margin-top: -256dp;
 	padding: 20dp 34dp;
 	border: 3dp transparent;
 	background-color: transparent;
@@ -48,7 +48,6 @@
 
 .hub-entry.back { height: 56dp; }
 .entry-icon { display: block; left: 12dp; top: 16dp; width: 46dp; height: 46dp; }
-#entry-versus .entry-icon { decorator: image(online-swords contain center center); }
 #entry-rooms .entry-icon { decorator: image(online-egg contain center center); }
 #entry-profile .entry-icon { decorator: image(online-avatar contain center center); }
 .entry-name { padding-top: 4dp; font-size: 30dp; line-height: 40dp; }

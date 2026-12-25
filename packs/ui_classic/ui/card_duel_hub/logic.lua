@@ -27,6 +27,10 @@ local function refresh(document)
   end
   document:get("prompt-confirm"):set_prompt("confirm")
   document:get("prompt-cancel"):set_prompt("cancel")
+end
+
+-- Only on showing: taking the focus brings the document to the front, over a duel in play.
+local function focus_button(document)
   document:get(Buttons[focus]):focus()
 end
 
@@ -43,11 +47,13 @@ end
 function on_show(document)
   focus = first_button()
   refresh(document)
+  focus_button(document)
 end
 
 function on_setting(document, name)
   if name == "card_duel_hub.cards" then
     refresh(document)
+    focus_button(document)
   end
 end
 
@@ -71,7 +77,7 @@ local function move(document, step)
   elseif focus > 3 then
     focus = low
   end
-  document:get(Buttons[focus]):focus()
+  focus_button(document)
 end
 
 function on_action(document, action)

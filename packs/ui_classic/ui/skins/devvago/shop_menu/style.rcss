@@ -98,8 +98,7 @@
 }
 
 #page {
-	float: right;
-	margin: 12dp 0 0 0;
+	margin: 6dp 0 0 0;
 	line-height: 30dp;
 	color: #a8c7d9;
 	font-family: "Pixel Small"; font-size: 26dp;
@@ -107,7 +106,7 @@
 
 .page-turn {
 	min-height: 33dp;
-	margin: 6dp 6dp 0 0;
+	margin: 6dp 0 0 0;
 	padding: 0 9dp;
 	font-family: "Pixel Small"; font-size: 26dp;
 	line-height: 30dp;
@@ -210,6 +209,11 @@ body #description {
 	#panel { margin-left: -200dp; }
 }
 
+/* In a 4:3 window it fills the room right of the money box. */
+@media (min-width: 761dp) and (max-width: 1099dp) {
+	#panel { left: 278dp; width: 672dp; margin-left: 0; }
+}
+
 @media (max-width: 760dp) {
 	#panel {
 		width: 92%;
@@ -225,10 +229,13 @@ body #description {
 /* The partner's favourite food: its row in the terminal yellow with the focus yellow's bar at the left. */
 #list .row.favorite { color: #ffe64a; border-left: 3dp #ffd51e; }
 
-/* The description under a full page of eight rows, 18dp lower so the two boxes no longer touch, and lined up with
-   the panel's left edge and width (D-157, D-158). */
-body #description { top: 606dp; left: 135dp; width: 690dp; line-height: 34dp; }
+/* The description under a full page of eight rows with the page buttons, lined up with the panel's left edge and
+   width (D-157, D-158). */
+body #description { top: 640dp; left: 135dp; width: 690dp; line-height: 34dp; }
 body #bits-box { line-height: 34dp; }
 @media (min-width: 1100dp) {
 	body #description { left: 280dp; }
+}
+@media (min-width: 761dp) and (max-width: 1099dp) {
+	body #description { left: 278dp; width: 672dp; }
 }

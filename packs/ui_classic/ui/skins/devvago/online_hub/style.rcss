@@ -1,13 +1,13 @@
-/* The «Multiplayer» hub in the DevVago look, over ../online_common/style.rcss: one terminal card over the night grid,
+/* The online adventure's hub in the DevVago look, over ../online_common/style.rcss: one terminal card over the night grid,
    the player's card with the name in the heading yellow, and the entries as the rules screen's rows (name at 30dp,
    what it opens in Pixel Small in the description blue) with the skin's own icons where it has one (the device for the
    rooms, the player's face for the profile). The layout stays the screen's (ui/online_hub/structure.rcss), larger. */
 
 #panel {
 	width: 780dp;
-	height: 580dp;
+	height: 498dp;
 	margin-left: -390dp;
-	margin-top: -290dp;
+	margin-top: -249dp;
 	padding: 18dp 28dp;
 }
 

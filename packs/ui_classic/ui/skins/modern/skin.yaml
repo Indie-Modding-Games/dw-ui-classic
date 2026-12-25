@@ -204,7 +204,8 @@ screens:
 layout:
   pause_menu: {menu: modern, box: modern}
   partner_menu: {menu: modern, box: modern, pages: modern}
-  battle: {menu: modern, strip: cards}
+  battle: {menu: modern, strip: cards, pad_keys: flat}
+  collections: {pad_keys: flat}
   main_menu: {menu: modern, picture: modern}
   save_slots: {menu: modern, picture: modern}
   new_game_rules: {menu: modern, picture: modern}
@@ -271,6 +272,45 @@ sprite_sheets:
     sprites:
       mark-up: [0, 0, 128, 128]
       mark-down: [128, 0, 128, 128]
+  # The orders on the strip of a versus match, each with its second frame below for the blink.
+  - name: versus-commands
+    image: ui/skins/modern/assets/battle_commands
+    dp_per_pixel: 0.5
+    sprites:
+      versus-command-1: [0, 0, 96, 90]
+      versus-command-1-blink: [0, 90, 96, 90]
+      versus-command-2: [96, 0, 96, 90]
+      versus-command-2-blink: [96, 90, 96, 90]
+      versus-command-3: [192, 0, 96, 90]
+      versus-command-3-blink: [192, 90, 96, 90]
+      versus-command-4: [288, 0, 96, 90]
+      versus-command-4-blink: [288, 90, 96, 90]
+      versus-command-5: [384, 0, 96, 90]
+      versus-command-5-blink: [384, 90, 96, 90]
+      versus-command-6: [480, 0, 96, 90]
+      versus-command-6-blink: [480, 90, 96, 90]
+      versus-command-7: [576, 0, 96, 90]
+      versus-command-7-blink: [576, 90, 96, 90]
+      versus-special-0: [672, 0, 96, 90]
+      versus-special-0-blink: [672, 90, 96, 90]
+      versus-special-1: [768, 0, 96, 90]
+      versus-special-1-blink: [768, 90, 96, 90]
+      versus-special-2: [864, 0, 96, 90]
+      versus-special-2-blink: [864, 90, 96, 90]
+      versus-special-3: [960, 0, 96, 90]
+      versus-special-3-blink: [960, 90, 96, 90]
+      versus-special-4: [1056, 0, 96, 90]
+      versus-special-4-blink: [1056, 90, 96, 90]
+      versus-special-5: [1152, 0, 96, 90]
+      versus-special-5-blink: [1152, 90, 96, 90]
+      versus-special-6: [1248, 0, 96, 90]
+      versus-special-6-blink: [1248, 90, 96, 90]
+  # The danger mark over a wild monster that would crush the partner.
+  - name: danger
+    image: ui/icons/danger
+    dp_per_pixel: 0.25
+    sprites:
+      danger-devil: [0, 0, 128, 128]
   # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
   # same layout.
   - name: card-duel-art
@@ -344,6 +384,7 @@ sprite_sheets:
       boost-up: [0, 0, 28, 32]
       boost-down: [36, 0, 28, 32]
   # The need icons of the shared need bubble styles (ui/hud/need_bubble.rcss). The sheets
+  # give every step of a need its one picture (the look's style makes it sway) and
   # carry the names of the original look's sheets that hold those sprites, so the looks with the original's
   # pictures replace them whole and draw their own.
   - name: ow-need
@@ -352,15 +393,26 @@ sprite_sheets:
     dp_per_pixel: 1
     sprites:
       need-hunger: [8, 4, 48, 52]
+      need-hunger-1: [8, 4, 48, 52]
+      need-hunger-2: [8, 4, 48, 52]
+      need-hunger-3: [8, 4, 48, 52]
       need-toilet: [72, 8, 48, 48]
+      need-toilet-1: [72, 8, 48, 48]
+      need-toilet-2: [72, 8, 48, 48]
       need-injured: [200, 8, 48, 44]
+      need-injured-1: [200, 8, 48, 44]
+      need-injured-2: [200, 8, 48, 44]
   - name: ow-tired
     image: ui/skins/modern/assets/need_icons
     original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-tired-1: [140, 8, 36, 48]
+      need-tired: [140, 8, 36, 48]
+      need-tired-2: [140, 8, 36, 48]
+      need-tired-3: [140, 8, 36, 48]
       need-sick: [264, 8, 48, 44]
+      need-sick-1: [264, 8, 48, 44]
   - name: ow-sleep
     image: ui/skins/modern/assets/need_icons
     original_size: [640, 64]
@@ -369,12 +421,23 @@ sprite_sheets:
       need-sleep: [576, 0, 32, 32]
       need-sleep-1: [576, 32, 32, 32]
       need-sleep-2: [608, 0, 32, 32]
+  - name: ow-sleep-small
+    image: ui/skins/modern/assets/need_icons
+    original_size: [640, 64]
+    dp_per_pixel: 0.6667
+    sprites:
+      need-sleep-small: [576, 0, 32, 32]
+      need-sleep-small-1: [576, 32, 32, 32]
+      need-sleep-small-2: [608, 0, 32, 32]
   - name: ow-evolving
     image: ui/skins/modern/assets/need_icons
     original_size: [640, 64]
     dp_per_pixel: 1
     sprites:
       need-evolving: [512, 16, 64, 32]
+      need-evolving-1: [512, 16, 64, 32]
+      need-evolving-2: [512, 16, 64, 32]
+      need-evolving-3: [512, 16, 64, 32]
   - name: ow-battle-icons
     image: ui/skins/modern/assets/need_icons
     original_size: [640, 64]

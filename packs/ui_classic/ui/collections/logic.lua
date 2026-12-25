@@ -10,6 +10,13 @@ local function prompts(document)
   document:get("prompt-cancel"):set_prompt("cancel", true)
   document:get("prompt-left"):set_prompt("move_left", true)
   document:get("prompt-right"):set_prompt("move_right", true)
+  -- The filter's row has no room for the stick's name: its drawing.
+  local stick = key_pair.show_once(document, "prompt-right", "move_left", "move_right")
+  document:get("prompt-left"):set_class("key-drawn", stick and not pad_key.flat())
+  if pad_key.flat() then
+    pad_key.set(document, "prompt-left", "move_left")
+    pad_key.set(document, "prompt-right", "move_right")
+  end
   document:get("prompt-confirm"):set_prompt("confirm", true)
   document:get("prompt-enter"):set_class("hidden", not (collection_cups.counter and page == "cups"))
   local other = page == "medals" and "collections.cups" or "collections.medals"

@@ -25,8 +25,8 @@ body {
 	background-color: #1a1f27e0;
 }
 
-/* Under the box, the key that opens the options from the pause (Select/Back on the pad, «In-game options»; no keyboard shortcut): the engine's, not the
-   original's. */
+/* Under the box, the keys that go on and that open the options from the pause («In-game options»): the engine's, not
+   the original's. */
 /* Centred on the box: with its border it is 174dp wide and its middle sits 9dp right of the screen's. */
 #hint {
 	position: absolute;
@@ -36,4 +36,8 @@ body {
 	text-align: center;
 	font-size: 18dp;
 	color: #c9d3de;
+}
+
+#hint-options {
+	margin-left: 14dp;
 }

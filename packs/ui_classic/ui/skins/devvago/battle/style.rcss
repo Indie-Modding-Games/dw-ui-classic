@@ -429,7 +429,7 @@
 	position: absolute;
 	left: 60dp;
 	top: 144dp;
-	width: 600dp;
+	width: auto;
 	margin: 0;
 	font-size: 33dp;
 	color: #d0d0d0;
@@ -509,8 +509,8 @@
 	position: absolute;
 	left: 30dp;
 	right: 30dp;
-	bottom: 26dp;
-	height: 100dp;
+	bottom: 40dp;
+	height: 190dp;
 	display: block;
 	margin: 0;
 	padding: 0;
@@ -523,39 +523,29 @@
 #command-row.bar .command:focus,
 #command-row.bar .command.current {
 	position: absolute;
-	width: 24dp;
-	height: 24dp;
+	box-sizing: border-box;
+	width: 44dp;
+	height: 44dp;
 	margin: 0;
-	padding: 0;
+	padding: 4dp;
 	overflow: visible;
 	white-space: nowrap;
-	border-radius: 12dp;
+	border-radius: 22dp;
 	border: 2dp #72c7ff;
 	background-color: #0b1c2df2;
 	color: transparent;
 }
 
-#command-row.bar .command:focus {
+/* The current stance reads at a glance: a bright blue plate; the yellow is the cursor's. */
+#command-row.bar .command.current,
+#command-row.bar .command.current:focus {
 	border-color: #d8f1ff;
+	background-color: #2a78ac;
 }
 
-/* The current stance reads at a glance: its frame in the headings' yellow. */
-#command-row.bar .command.current {
-	border-color: #ffd51e;
-}
-
-/* The techniques' slots: square, a step wider than the round buttons, the strip's small icon
-   inside. */
+/* The techniques' slots: square, the strip's small icon inside. */
 #command-row.bar .command.kind-technique {
-	width: 32dp;
-	height: 32dp;
 	border-radius: 4dp;
-}
-
-/* The stances' cross: the atlas' faces in their round frames. */
-#command-row.bar .command.kind-stance {
-	width: 34dp;
-	height: 34dp;
 }
 
 #command-row.bar .command.no-icon,
@@ -566,22 +556,16 @@
 	text-align: center;
 }
 
-/* The target and the queue's clearing: a round button each. */
-#command-row.bar .command.kind-action {
-	width: 26dp;
-	height: 26dp;
-}
-
 /* The bag: the wide button with its name. */
 #command-row.bar #open-bag,
 #command-row.bar #open-bag:focus {
 	display: block;
 	position: absolute;
-	width: 84dp;
-	height: 24dp;
+	width: 108dp;
+	height: 44dp;
 	border-radius: 4dp;
-	font-size: 14dp;
-	line-height: 20dp;
+	font-size: 18dp;
+	line-height: 32dp;
 	text-align: center;
 	color: #d8f1ff;
 }
@@ -589,13 +573,13 @@
 /* The flee: apart at the screen's right edge, in the warning's red so it is never a stray press;
    its name reads instead of the strip's running icon. */
 #command-row.bar .command.flee {
-	width: 76dp;
-	height: 22dp;
+	width: 96dp;
+	height: 36dp;
 	border-radius: 4dp;
 	border-color: #e07a5f;
 	decorator: none;
-	font-size: 14dp;
-	line-height: 18dp;
+	font-size: 18dp;
+	line-height: 24dp;
 	text-align: center;
 	color: #ffb4a0;
 }
@@ -606,61 +590,34 @@
 }
 
 /* The bar's icons: the commands' sprites at their 16 dp size. */
-#command-row.bar .command.icon-command-1 { decorator: image(small-command-1 scale-none center center); }
-#command-row.bar .command.icon-command-1.blink { decorator: image(small-command-1-blink scale-none center center); }
-#command-row.bar .command.icon-command-2 { decorator: image(small-command-2 scale-none center center); }
-#command-row.bar .command.icon-command-2.blink { decorator: image(small-command-2-blink scale-none center center); }
-#command-row.bar .command.icon-command-3 { decorator: image(small-command-3 scale-none center center); }
-#command-row.bar .command.icon-command-3.blink { decorator: image(small-command-3-blink scale-none center center); }
-#command-row.bar .command.icon-command-4 { decorator: image(small-command-4 scale-none center center); }
-#command-row.bar .command.icon-command-4.blink { decorator: image(small-command-4-blink scale-none center center); }
-#command-row.bar .command.icon-command-5 { decorator: image(small-command-5 scale-none center center); }
-#command-row.bar .command.icon-command-5.blink { decorator: image(small-command-5-blink scale-none center center); }
-#command-row.bar .command.icon-command-6 { decorator: image(small-command-6 scale-none center center); }
-#command-row.bar .command.icon-command-6.blink { decorator: image(small-command-6-blink scale-none center center); }
-#command-row.bar .command.icon-command-7 { decorator: image(small-command-7 scale-none center center); }
-#command-row.bar .command.icon-command-7.blink { decorator: image(small-command-7-blink scale-none center center); }
-#command-row.bar .command.icon-special-0 { decorator: image(small-special-0 scale-none center center); }
-#command-row.bar .command.icon-special-0.blink { decorator: image(small-special-0-blink scale-none center center); }
-#command-row.bar .command.icon-special-1 { decorator: image(small-special-1 scale-none center center); }
-#command-row.bar .command.icon-special-1.blink { decorator: image(small-special-1-blink scale-none center center); }
-#command-row.bar .command.icon-special-2 { decorator: image(small-special-2 scale-none center center); }
-#command-row.bar .command.icon-special-2.blink { decorator: image(small-special-2-blink scale-none center center); }
-#command-row.bar .command.icon-special-3 { decorator: image(small-special-3 scale-none center center); }
-#command-row.bar .command.icon-special-3.blink { decorator: image(small-special-3-blink scale-none center center); }
-#command-row.bar .command.icon-special-4 { decorator: image(small-special-4 scale-none center center); }
-#command-row.bar .command.icon-special-4.blink { decorator: image(small-special-4-blink scale-none center center); }
-#command-row.bar .command.icon-special-5 { decorator: image(small-special-5 scale-none center center); }
-#command-row.bar .command.icon-special-5.blink { decorator: image(small-special-5-blink scale-none center center); }
-#command-row.bar .command.icon-special-6 { decorator: image(small-special-6 scale-none center center); }
-#command-row.bar .command.icon-special-6.blink { decorator: image(small-special-6-blink scale-none center center); }
-
-/* The buttons with a key keep their sprite and name their key small in the corner (ui.prompt, by
-   the last device). */
-#command-row.bar .command.capped {
-	color: #d8f1ff;
-	font-size: 11dp;
-	line-height: 12dp;
-	text-align: left;
-	font-effect: shadow(1dp 1dp #071522);
-}
-
-/* The focused command's name in its own card at the bar's foot: the box hugs the word (a floor
-   keeps a short name legible). */
-#commands.bar #command-name {
-	left: 30dp;
-	right: auto;
-	top: auto;
-	bottom: 2dp;
-	width: auto;
-	min-width: 140dp;
-	padding: 2dp 10dp;
-	border: 1dp #345875;
-	border-radius: 0;
-	background-color: #0b1c2df2;
-	font-size: 16dp;
-	line-height: 18dp;
-}
+#command-row.bar .command.icon-command-1 { decorator: image(small-command-1 contain center center); }
+#command-row.bar .command.icon-command-1.blink { decorator: image(small-command-1-blink contain center center); }
+#command-row.bar .command.icon-command-2 { decorator: image(small-command-2 contain center center); }
+#command-row.bar .command.icon-command-2.blink { decorator: image(small-command-2-blink contain center center); }
+#command-row.bar .command.icon-command-3 { decorator: image(small-command-3 contain center center); }
+#command-row.bar .command.icon-command-3.blink { decorator: image(small-command-3-blink contain center center); }
+#command-row.bar .command.icon-command-4 { decorator: image(small-command-4 contain center center); }
+#command-row.bar .command.icon-command-4.blink { decorator: image(small-command-4-blink contain center center); }
+#command-row.bar .command.icon-command-5 { decorator: image(small-command-5 contain center center); }
+#command-row.bar .command.icon-command-5.blink { decorator: image(small-command-5-blink contain center center); }
+#command-row.bar .command.icon-command-6 { decorator: image(small-command-6 contain center center); }
+#command-row.bar .command.icon-command-6.blink { decorator: image(small-command-6-blink contain center center); }
+#command-row.bar .command.icon-command-7 { decorator: image(small-command-7 contain center center); }
+#command-row.bar .command.icon-command-7.blink { decorator: image(small-command-7-blink contain center center); }
+#command-row.bar .command.icon-special-0 { decorator: image(small-special-0 contain center center); }
+#command-row.bar .command.icon-special-0.blink { decorator: image(small-special-0-blink contain center center); }
+#command-row.bar .command.icon-special-1 { decorator: image(small-special-1 contain center center); }
+#command-row.bar .command.icon-special-1.blink { decorator: image(small-special-1-blink contain center center); }
+#command-row.bar .command.icon-special-2 { decorator: image(small-special-2 contain center center); }
+#command-row.bar .command.icon-special-2.blink { decorator: image(small-special-2-blink contain center center); }
+#command-row.bar .command.icon-special-3 { decorator: image(small-special-3 contain center center); }
+#command-row.bar .command.icon-special-3.blink { decorator: image(small-special-3-blink contain center center); }
+#command-row.bar .command.icon-special-4 { decorator: image(small-special-4 contain center center); }
+#command-row.bar .command.icon-special-4.blink { decorator: image(small-special-4-blink contain center center); }
+#command-row.bar .command.icon-special-5 { decorator: image(small-special-5 contain center center); }
+#command-row.bar .command.icon-special-5.blink { decorator: image(small-special-5-blink contain center center); }
+#command-row.bar .command.icon-special-6 { decorator: image(small-special-6 contain center center); }
+#command-row.bar .command.icon-special-6.blink { decorator: image(small-special-6-blink contain center center); }
 
 /* ------------------------------------------------------------------------------------------------------------------
    The enemies' HP bars (battle_main.c: BTL_renderEnemyHPBars; captures battle_hud_enemy_hp_bar*), each beside its
@@ -1900,6 +1857,15 @@ body #partner-panel { border-color: #72c7ff; background-color: #0b1c2df2; }
 	border-radius: 0dp;
 }
 
+#fight.folder #battle-weather.crowded {
+	top: 20dp;
+	bottom: auto;
+}
+
+#fight:not(.folder) #battle-weather.crowded {
+	bottom: 64dp;
+}
+
 #bw-icon {
 	width: 36dp;
 	height: 36dp;
@@ -1933,3 +1899,45 @@ body #command-row.bar .command.flee, body #command-row.bar .command.flee.blink {
 /* The partner's name fits its header: the small pixel letter, cut at the box's edge (D-146). */
 .partner.ally .fighter-head { height: 34dp; overflow: hidden; white-space: nowrap; }
 .partner.ally .fighter-name { font-family: "Pixel Small"; font-size: 26dp; line-height: 34dp; }
+
+#command-row.bar .command-key {
+	min-width: 12dp;
+	height: 20dp;
+	margin: 0 0 -14dp -9dp;
+	padding: 0 4dp;
+	border-width: 2dp;
+	font-size: 22dp;
+	line-height: 18dp;
+	background-color: #0b1c2d;
+}
+
+#command-row.bar .command-key.key-drawn:not(.glyph-arrow) {
+	margin-bottom: -20dp;
+}
+
+/* The bar's cursor: a yellow frame round the hovered button, whatever its size. */
+#command-cursor.on-bar {
+	box-sizing: border-box;
+	border: 3dp #ffd51e;
+	border-radius: 6dp;
+	decorator: none;
+}
+
+#fight.folder #commands.bar #command-name {
+	margin-top: -7dp;
+}
+
+#fight.folder #command-cost:not(.hidden) {
+	display: inline;
+	margin-left: 12dp;
+	color: #72c7ff;
+}
+
+#prompts {
+	font-size: 20dp;
+}
+
+#fight.folder .fighter.enemy.targeted {
+	border: 2dp #d8f1ff;
+	background-color: #1d5c88f0;
+}

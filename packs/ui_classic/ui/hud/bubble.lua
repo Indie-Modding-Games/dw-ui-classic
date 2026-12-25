@@ -141,6 +141,53 @@ for alert in pairs(hud.bubble_alerts) do
   shared_icon_classes[#shared_icon_classes + 1] = alert
 end
 
+-- The step each need's icon shows on a frame, as its class "step-<n>": the original's pictures on
+-- the original's frames (bubble.c: renderConditionBubble), as the frame each step starts on over a
+-- loop of `period` frames. need_bubble.rcss draws the steps. An alert has one picture and
+-- sways: its steps are "sway-<n>".
+local need_steps = {
+  hunger = { period = 19, starts = { 0, 4, 5, 9, 10, 14, 15 } },
+  toilet = { period = 13, starts = { 0, 7, 8, 12 } },
+  tired = { period = 13, starts = { 0, 2, 4, 6, 9, 10, 11, 12 } },
+  sleep = { period = 19, starts = { 0, 8, 9, 10, 15 } },
+  injured = { period = 20, starts = { 0, 3, 10, 13, 19 } },
+  sick = { period = 40, starts = { 0, 20 } },
+  evolving = { period = 19, starts = { 0, 6, 8, 10 } },
+}
+local sway_steps = { period = 20, starts = { 0, 5, 10, 15 } }
+
+local function step_class(need, frame)
+  if need == nil then
+    return ""
+  end
+  local steps = need_steps[need] or sway_steps
+  local at = frame % steps.period
+  local step = 0
+  for index, start in ipairs(steps.starts) do
+    if at >= start then
+      step = index - 1
+    end
+  end
+  return (need_steps[need] and "step-" or "sway-") .. step
+end
+
+local function draw_shared_steps(document, icons, frame)
+  for index = 0, hud.bubble_stack_most - 1 do
+    local icon = document:get("field-need-bubble-icon-" .. index)
+    local old = icon:attribute("data-step") or ""
+    local new = step_class(icons[index + 1], frame)
+    if old ~= new then
+      icon:set_attribute("data-step", new)
+      if old ~= "" then
+        icon:set_class(old, false)
+      end
+      if new ~= "" then
+        icon:set_class(new, true)
+      end
+    end
+  end
+end
+
 -- A shared look: its count, and each slot's need, the most urgent in slot 0, at full size in slot 0
 -- and in every slot of the pill.
 local function draw_shared(document, bubble, style, icons)
@@ -156,6 +203,13 @@ local function draw_shared(document, bubble, style, icons)
       icon:set_class(class, icons[index + 1] == class)
     end
   end
+end
+
+local function icons_of(state)
+  if state.evolving ~= nil then
+    return { "evolving" }
+  end
+  return #state.stack > 0 and state.stack or { state.need }
 end
 
 local function draw_classic(document, bubble, state, evolving, count, icons)
@@ -202,11 +256,12 @@ function hud_bubble.draw(document)
   bubble:set_class("shown", true)
   bubble:set_class("evolving", evolving)
   draw_bubble_frame(bubble, state.frame)
-  local icons = count > 0 and state.stack or { not evolving and state.need or nil }
   if style == "classic" then
+    local icons = count > 0 and state.stack or { not evolving and state.need or nil }
     draw_classic(document, bubble, state, evolving, count, icons)
   else
-    draw_shared(document, bubble, style, evolving and { "evolving" } or icons)
+    draw_shared(document, bubble, style, icons_of(state))
+    draw_shared_steps(document, icons_of(state), state.frame)
   end
   place_bubble(document, bubble, count > 0, state.x, state.y, style ~= "classic")
 end
@@ -252,6 +307,9 @@ function hud_bubble.tick(document, seconds)
     local bubble = bubble_of(document, style)
     local state = hud.bubble()
     draw_bubble_frame(bubble, state.frame)
+    if style ~= "classic" then
+      draw_shared_steps(document, icons_of(state), state.frame)
+    end
     place_bubble(document, bubble, #state.stack > 0, state.x, state.y, style ~= "classic")
   end
 end

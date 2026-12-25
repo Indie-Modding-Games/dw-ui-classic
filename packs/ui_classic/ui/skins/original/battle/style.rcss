@@ -277,9 +277,9 @@
    their `bottom` (strip.lua). */
 #command-row.bar {
 	position: absolute;
-	left: 30dp;
-	right: 30dp;
-	bottom: 26dp;
+	left: 36dp;
+	right: 36dp;
+	bottom: 36dp;
 	height: 265dp;
 	display: block;
 	margin: 0;
@@ -442,13 +442,15 @@
 #command-frame-11 { left: 504dp; }
 #command-frame-12 { left: 546dp; }
 
-/* The hovered command's name, white in a black outline so it reads over the bright sand too. */
+/* The hovered command's name, white on a dark plate so it reads over the bright sand too. */
 #command-name {
 	position: absolute;
-	left: 60dp;
+	left: 54dp;
 	top: 144dp;
-	width: 600dp;
+	width: auto;
 	margin: 0;
+	padding: 0 12dp;
+	background-color: #10161cdc;
 	font-size: 33dp;
 	color: #ffffff;
 	font-effect: outline(3dp #000000);
@@ -1471,8 +1473,6 @@
 #fight.folder #command-name,
 #fight.folder #command-name.problem {
 	display: block;
-	left: 320dp;
-	top: 528dp;
 	width: auto;
 }
 
@@ -1683,6 +1683,15 @@
 	border-radius: 0dp;
 }
 
+#fight.folder #battle-weather.crowded {
+	top: 20dp;
+	bottom: auto;
+}
+
+#fight:not(.folder) #battle-weather.crowded {
+	bottom: 64dp;
+}
+
 #bw-icon {
 	width: 36dp;
 	height: 36dp;
@@ -1707,4 +1716,71 @@
 .bw-mark.down {
 	decorator: image(mark-down contain center center);
 	image-color: #f85858;
+}
+
+/* The Folder battle's action bar: each icon on the strip's dark plate, the order the partner follows on a blue one and
+   the strip's own yellow cursor round the hovered one. */
+#command-row.bar .command,
+#command-row.bar .command:focus,
+#command-row.bar .command.current {
+	box-sizing: border-box;
+	width: 54dp;
+	height: 54dp;
+	margin: 0;
+	border: 3dp #505050;
+	background-color: #10161cdc;
+}
+
+#command-row.bar .command.current,
+#command-row.bar .command.current:focus {
+	border-color: #90d9fa;
+	background-color: #2f6c98;
+}
+
+#command-row.bar .command-key {
+	min-width: 12dp;
+	height: 22dp;
+	margin: 0 0 -16dp -12dp;
+	padding: 0 4dp;
+	border-width: 2dp;
+	text-align: center;
+	font-size: 22dp;
+	line-height: 22dp;
+	color: #ffffff;
+	background-color: #10161c;
+}
+
+#command-row.bar .command-key.key-drawn:not(.glyph-arrow) {
+	margin-bottom: -20dp;
+}
+
+#command-row.bar #open-bag {
+	display: none;
+}
+
+#command-name.empty {
+	visibility: hidden;
+}
+
+#fight.folder #commands.bar #command-name {
+	border-left: 3dp #e8d048;
+	font-size: 30dp;
+	line-height: 36dp;
+}
+
+#fight.folder #commands.bar #command-cost:not(.hidden) {
+	display: inline;
+	margin-left: 12dp;
+	font-size: 26dp;
+	color: #90d9fa;
+}
+
+#prompts {
+	font-size: 20dp;
+	color: #e8e8e8;
+}
+
+#fight.folder .fighter.enemy.targeted {
+	border: 3dp #90d9fa;
+	background-color: #1c4a6cf0;
 }

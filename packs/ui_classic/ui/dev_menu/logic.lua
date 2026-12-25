@@ -2,10 +2,11 @@
 -- opens it, over a game or the title; no player menu names it. Its first entry is the developer
 -- switches' page (dev_tools, free_exploration: it sends the setting's name with the new value, as
 -- the options page did, and shows what the game publishes back); over the title
--- (dev_menu.game false) it is the only page. Each other entry runs console lines with
--- ui.send(commands.DevMenuRun, line) (the game runs only the commands this menu offers), opens a
--- page, or sends the game menu's quick_save. The first page has a slot more than a list's page. The
--- game publishes the lists it picks from:
+-- (dev_menu.game false) it is the page the menu opens on. That page leads to the options that the
+-- options page does not list (game_options.developer), a press each to change. Each other entry
+-- runs console lines with ui.send(commands.DevMenuRun, line) (the game runs only the commands this
+-- menu offers), opens a page, or sends the game menu's quick_save. The first page has a slot more
+-- than a list's page. The game publishes the lists it picks from:
 -- dev_menu.<list>.count and dev_menu.<list>.<n>.id/.name (from 0) for the lists items, species
 -- and maps (the maps the adventure visited). dev_menu_close closes it.
 
@@ -59,6 +60,7 @@ local Pages = {
     entries = {
       { label = "dev_menu.dev_tools", toggle = "dev_tools" },
       { label = "dev_menu.exploration", toggle = "free_exploration" },
+      { label = "dev_menu.options", page = "options" },
     },
   },
   money = {
@@ -126,6 +128,7 @@ local Pages = {
 
 -- The list pages: the list the game publishes and the line an entry runs with its id.
 local Lists = {
+  options = { title = "dev_menu.options", parent = "settings" },
   items = {
     title = "dev_menu.items",
     line = function(id)
@@ -146,7 +149,35 @@ local Lists = {
   },
 }
 
+local option_names = {}
+for _, option in ipairs(game_options.developer) do
+  option_names[option.setting] = true
+end
+
+local function options_shown()
+  local shown = {}
+  for _, option in ipairs(game_options.developer) do
+    if option.shown() then
+      shown[#shown + 1] = option
+    end
+  end
+  return shown
+end
+
+-- The options and, last, the row that puts them all back.
+local function option_entry(slot)
+  local shown = options_shown()
+  local index = (list_page - 1) * PageSize + slot
+  if index == #shown + 1 then
+    return { label = "pause_menu.options_reset", reset = true }
+  end
+  return shown[index] ~= nil and { option = shown[index] } or nil
+end
+
 local function list_count()
+  if page_name == "options" then
+    return #options_shown() + 1
+  end
   return math.floor(ui.setting("dev_menu." .. page_name .. ".count") or 0)
 end
 
@@ -162,6 +193,9 @@ local function entry_of(slot)
   end
   if slot > PageSize then
     return nil
+  end
+  if page_name == "options" then
+    return option_entry(slot)
   end
   local index = (list_page - 1) * PageSize + slot - 1
   if index >= list_count() then
@@ -185,6 +219,12 @@ end
 local function label_of(entry)
   if entry.name ~= nil then
     return entry.name
+  end
+  if entry.option ~= nil then
+    return t("dev_menu.option", {
+      name = t(entry.option.label),
+      value = game_options.text(entry.option),
+    })
   end
   if entry.toggle ~= nil then
     local on = ui.setting(entry.toggle) == true
@@ -238,6 +278,14 @@ function choose(document, slot)
     show_page(document, entry.page)
     return
   end
+  if entry.option ~= nil then
+    game_options.change(entry.option, 1, false)
+    return
+  end
+  if entry.reset then
+    game_options.reset(options_shown())
+    return
+  end
   if entry.toggle ~= nil then
     ui.send(entry.toggle, ui.setting(entry.toggle) ~= true)
     return
@@ -270,7 +318,10 @@ function turn(document, step)
 end
 
 function back(document)
-  if page_name == "main" or at_title() then
+  local list = Lists[page_name]
+  if list ~= nil and list.parent ~= nil then
+    show_page(document, list.parent)
+  elseif page_name == "main" or at_title() then
     ui.send(commands.DevMenuClose, true)
   else
     show_page(document, "main")
@@ -287,9 +338,9 @@ function on_language(document)
   refresh_prompts(document)
 end
 
--- The switches show what the game publishes back once it took the change.
+-- The switches and the options show what the game publishes back once it took the change.
 function on_setting(document, name)
-  if name == "dev_tools" or name == "free_exploration" then
+  if name == "dev_tools" or name == "free_exploration" or option_names[name] then
     refresh(document)
   end
 end

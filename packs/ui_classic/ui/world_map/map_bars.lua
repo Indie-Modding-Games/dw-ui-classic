@@ -10,6 +10,9 @@ local ToolKeys =
 -- Their own signs say which keys they are, but not which buttons of a pad.
 local ZoomKeys = { zoom_out = "map_zoom_out", zoom_in = "map_zoom_in" }
 
+-- The least room between the bottom row's boxes, in dp.
+local BarGap = 12
+
 local whole, is, show, write = map_text.whole, map_text.is, map_text.show, map_text.write
 
 local function draw_crumbs(document, level)
@@ -63,7 +66,7 @@ end
 local function hint(document, name, action, text)
   show(document, "hint-" .. name, text ~= nil)
   if text ~= nil then
-    document:get("hint-" .. name .. "-key"):set_prompt(action)
+    pad_key.set(document, "hint-" .. name .. "-key", action)
     document:get("hint-" .. name .. "-text"):set_text(text)
   end
 end
@@ -103,14 +106,35 @@ end
 
 local function draw_tools(document)
   for name, action in pairs(ToolKeys) do
-    document:get("tool-" .. name .. "-key"):set_prompt(action)
+    pad_key.set(document, "tool-" .. name .. "-key", action)
   end
   for name, action in pairs(ZoomKeys) do
-    show(document, "tool-" .. name .. "-key", ui.device() == "gamepad"):set_prompt(action)
+    show(document, "tool-" .. name .. "-key", ui.device() == "gamepad")
+    pad_key.set(document, "tool-" .. name .. "-key", action)
   end
   document:get("tool-filters"):set_class("on", is("world_map.filters_open"))
   document:get("tool-search"):set_class("on", is("world_map.search_open"))
   document:get("tool-legend"):set_class("on", is("world_map.legend_open"))
+end
+
+-- The bottom row drawn smaller when its three boxes are wider than the window.
+function map_bars.fit(document)
+  local bar = document:get("bar")
+  local _, _, room = bar:rect()
+  local size = tonumber(bar:attribute("data-size")) or 1
+  local taken = 0
+  for _, id in ipairs({ "levels", "hints", "tools" }) do
+    local _, _, width = document:get(id):rect()
+    taken = taken + (width > 0 and width + BarGap or 0)
+  end
+  if room <= 0 or taken <= 0 then
+    return
+  end
+  local wanted = string.format("%.2f", math.floor(100 * math.min(1, size * room / taken)) / 100)
+  if bar:attribute("data-size") ~= wanted then
+    bar:set_attribute("data-size", wanted)
+    bar:set_property("font-size", wanted .. "em")
+  end
 end
 
 function map_bars.draw(document)

@@ -115,6 +115,7 @@ local function draw_descriptions(document)
   local described = number("shop.described")
   local boxed = current == "description" and described >= 0
   document:get("description"):set_class("hidden", not boxed)
+  document:get("panel"):set_class("described", boxed)
   document:get("description-text"):set_text(boxed and description(described) or "")
   local listed = extras() and (current == "list" or current == "description")
   local text = listed and description(focused_row) or ""

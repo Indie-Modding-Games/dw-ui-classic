@@ -3,6 +3,8 @@
 	<title>Collections</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/key_pair.lua"></script>
+	<script src="../common/pad_key.lua"></script>
 	<script src="../common/lists.lua"></script>
 	<script src="../common/disc_art.lua"></script>
 	<script src="medals.lua"></script>

@@ -138,6 +138,7 @@ function widgets.hints(document, list)
       local second = widgets.show(document, "hint-" .. slot .. "-second", hint[4] ~= nil)
       if hint[4] then
         draw_key(second, hint[4])
+        key_pair.show_once(document, "hint-" .. slot .. "-second", hint[1], hint[4])
       end
       widgets.write(document, "hint-" .. slot .. "-text", "hint." .. hint[2], hint[3])
     end
@@ -157,7 +158,7 @@ end
 
 -- Keeps the stage as large as the window allows.
 function widgets.fit(document)
-  local _, _, width, height = document:get("scrim"):rect()
+  local width, height = screen_fit.room(document:get("scrim"))
   local transform = string.format("scale(%.4f)", math.min(width / StageWidth, height / StageHeight))
   local stage = document:get("stage")
   if width > 0 and stage:attribute("data-fit") ~= transform then

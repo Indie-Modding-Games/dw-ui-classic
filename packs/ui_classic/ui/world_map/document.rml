@@ -7,6 +7,7 @@
 	<link type="text/rcss" href="icons.rcss"/>
 	<link type="text/rcss" href="hidden.rcss"/>
 	<script src="../common/touch_input.lua"></script>
+	<script src="../common/pad_key.lua"></script>
 	<script src="map_text.lua"></script>
 	<script src="map_portraits.lua"></script>
 	<script src="map_names.lua"></script>
@@ -16,7 +17,7 @@
 	<script src="map_bars.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body safe-area="left top right bottom">
 <div id="screen">
 	<div id="chart">
 		<div class="label" id="label-0"></div>

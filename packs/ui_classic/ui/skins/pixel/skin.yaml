@@ -676,6 +676,15 @@ sprite_sheets:
       need-sleep: [324, 213, 24, 24]
       need-sleep-1: [324, 213, 24, 24]
       need-sleep-2: [324, 213, 24, 24]
+  - name: ow-sleep-small
+    image: ui/skins/pixel/assets/marks
+    palette: 0
+    original_size: [960, 258]
+    dp_per_pixel: 0.6667
+    sprites:
+      need-sleep-small: [324, 213, 24, 24]
+      need-sleep-small-1: [324, 213, 24, 24]
+      need-sleep-small-2: [324, 213, 24, 24]
   - name: ow-tired
     image: ui/skins/pixel/assets/marks
     palette: 0

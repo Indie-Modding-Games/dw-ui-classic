@@ -21,6 +21,8 @@ files["packs/*/ui/**/*.lua"] = {
     "naming", "online", "talk_wait", "carer", "text_field_prompts", "commands", "option_ids",
     "lists", "battle_widgets", "game_menu", "paged_list", "value_line", "online_screen", "tournament_screen", "coop_screen",
     "carer_level", "weather", "stages", "covered", "disc_art",
+    "key_pair",
+    "pad_key",
   },
 }
 

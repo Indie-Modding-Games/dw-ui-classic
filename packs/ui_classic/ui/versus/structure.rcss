@@ -200,7 +200,7 @@
 /* VS_renderCommandMenu: the story battle's strip at the foot of the screen, its frame's top at y 188 (182 here), from
    x 17 (1P) and 183 (2P): the last command's icon first, each one 14 pixels on and every other one 10 lower; the
    hovered one under the 22 x 22 cursor, 3 up and left of it. The frame's pieces run at half opacity, one per
-   command. */
+   command. Every skin gives each command its picture and its second frame for the blink (.icon-<name>.blink). */
 .vs-strip {
 	position: absolute;
 	left: 0;
@@ -276,9 +276,6 @@
 .vs-cursor.place-8 { left: 327dp; }
 .vs-cursor.place-9 { left: 369dp; }
 .vs-cursor.place-10 { left: 411dp; }
-
-/* Without the original's sprites each command is a small square in its technique's or order's colour. */
-.vs-cmd { background-color: #c0c0c080; }
 
 /* The clock (the STD clock: TIME.TIM's panel and STDTIM's digits) between the bars, its 1P and 2P pieces at its
    sides. */

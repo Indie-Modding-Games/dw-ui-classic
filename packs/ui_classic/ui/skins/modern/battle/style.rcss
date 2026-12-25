@@ -1231,3 +1231,119 @@
 #battle-weather.hidden, .bw-row.hidden {
 	display: none;
 }
+
+/* The cards bar's keys: the engine's drawing of each one stands on its button, whose corner strip.lua gives. */
+.command-key {
+	display: none;
+	position: absolute;
+	width: auto;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.command-key.hidden {
+	display: none;
+}
+
+#command-row.bar .command-key:not(.hidden) {
+	display: block;
+}
+
+/* A name too long for a button is the engine's drawing, alone on it. */
+#command-row.bar .command-key.key-drawn:not(.glyph-arrow) {
+	width: auto;
+	height: auto;
+	padding: 0;
+	border-width: 0;
+	background-color: transparent;
+	decorator: none;
+	transform: scale(0.6667);
+	transform-origin: left bottom;
+}
+
+/* This look's buttons carry the key themselves. */
+#fight:not(.skin-original) #command-row.bar .command-key:not(.key-drawn) {
+	display: none;
+}
+
+#fight:not(.skin-original) #command-row.bar .command.drawn-key {
+	width: 26dp;
+	overflow: hidden;
+	color: transparent;
+	white-space: nowrap;
+}
+
+#fight:not(.skin-original) #command-row.bar .command-key.key-drawn:not(.glyph-arrow) {
+	margin: 0 0 -33dp 9dp;
+}
+
+/* A side of the cross sits inside its button. */
+#fight:not(.skin-original) #command-row.bar .command-key.glyph-arrow {
+	margin: 0 0 -28dp 6dp;
+	background-color: #10161e;
+}
+
+/* The focused order's name follows the bar in every look. */
+#fight.folder #commands.bar #command-label {
+	display: inline;
+}
+
+#fight.folder #commands.bar #command-name:not(.empty) {
+	display: block;
+	position: absolute;
+	width: auto;
+	max-width: 520dp;
+	white-space: nowrap;
+	z-index: 1;
+}
+
+#fight.folder:not(.skin-original) #commands.bar #command-name {
+	margin: -4dp 0 0 0;
+	padding: 2dp 10dp;
+	color: #ffffff;
+	background-color: #10161ee0;
+	border: 1dp #f0a73a;
+	border-radius: 6dp;
+}
+
+#fight.folder:not(.skin-original) #commands.bar #command-cost:not(.hidden) {
+	display: inline;
+	margin-left: 10dp;
+	font-size: 18dp;
+	color: #6fc3ff;
+}
+
+#fight.folder:not(.skin-original) #commands.bar #command-reach:not(.hidden) {
+	display: block;
+}
+
+#fight:not(.skin-original) #command-name.on-button {
+	visibility: hidden;
+}
+
+#open-bag.no-room {
+	visibility: hidden;
+}
+
+#prompt-choose, #prompt-command, #prompt-target {
+	margin-right: 14dp;
+}
+
+#prompt-choose .key-drawn:not(.glyph-arrow) {
+	height: auto;
+	margin-right: 4dp;
+	padding: 0;
+	vertical-align: middle;
+	border-width: 0;
+	background-color: transparent;
+	decorator: none;
+}
+
+#prompt-choose.hidden, #prompt-target.hidden, #prompt-choose .hidden {
+	display: none;
+}
+
+/* The weather keeps off the Classic strip, whose names reach the left edge. */
+#fight:not(.skin-original):not(.folder) #battle-weather {
+	top: 124dp;
+}

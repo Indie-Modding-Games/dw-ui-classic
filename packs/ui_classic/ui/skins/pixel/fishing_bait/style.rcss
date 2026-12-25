@@ -32,7 +32,7 @@
 }
 
 /* The page line: «◀ Anterior   1/2   Siguiente ▶» in the small font, muted, gold arrows. The three sit on one line
-   with fixed widths; the page number is first in the document, so it moves to the middle. */
+   (common/page_line.rcss) with fixed widths. */
 #page,
 #panel #previous,
 #panel #next {
@@ -49,15 +49,11 @@
 }
 
 #page {
-	position: relative;
-	left: 180dp;
 	width: 120dp;
 	text-align: center;
 }
 
 #panel #previous {
-	position: relative;
-	left: -120dp;
 	width: 180dp;
 	padding-left: 24dp;
 	decorator: image(nb-arrow-l scale-none left center);

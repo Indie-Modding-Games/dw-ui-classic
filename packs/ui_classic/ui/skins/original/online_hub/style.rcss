@@ -1,13 +1,13 @@
-/* The «Multiplayer» hub in the original look: one of the original's windows (online/style.rcss) like the UI concept's
+/* The online adventure's hub in the original look: one of the original's windows (online/style.rcss) like the UI concept's
    versus menu: the yellow title, the player's icon, name and record over a dark cyan line, the entries as the
    original's text menu (no icons: a name at three times the font's cell, what it opens in the description grey at two
    times under it, the cursor and outline on the focused one) and the prompts under a light cyan line. */
 
 #panel {
 	width: 720dp;
-	height: 516dp;
+	height: 438dp;
 	margin-left: -360dp;
-	margin-top: -258dp;
+	margin-top: -219dp;
 	padding: 9dp 24dp 0 24dp;
 }
 

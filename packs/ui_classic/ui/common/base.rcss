@@ -78,7 +78,7 @@ button {
 /* Button glyphs (UiPrompts.hpp; apps/docs/architecture/ui.md, «Button glyphs»): element:set_prompt(action) puts
    on a prompt's element the classes of the control the device in use has for that action (glyph-key, glyph-face with
    family-letters, family-shapes or family-positions, face-south..., shape-cross...) and its parts: the label
-   (.glyph-label), the original font's character of a shape (.glyph-char, the classic skin draws it) and the drawn
+   (.glyph-label), the original font's character of a shape (.glyph-char, for a skin that keeps that font) and the drawn
    shape or position (.glyph-art, white, drawn by the engine), and for an icon the classic skin's three drawings
    (.glyph-frame). The shared look is the drawn art at the text's size; each skin styles the rest. */
 .glyph-char,
@@ -101,6 +101,44 @@ button {
 .family-positions.face-east .glyph-art { decorator: image(/glyph/modern/@east); }
 .family-positions.face-west .glyph-art { decorator: image(/glyph/modern/@west); }
 .family-positions.face-north .glyph-art { decorator: image(/glyph/modern/@north); }
+/* A key small enough for a button's corner, or an arrow: the engine's drawing of the control (set_prompt with icon)
+   instead of its name. */
+.key-drawn:not(.glyph-arrow) .glyph-label,
+.key-drawn .glyph-char,
+.key-drawn .glyph-art,
+.key-drawn .glyph-frame {
+	display: none;
+}
+
+.key-drawn:not(.glyph-arrow) .glyph-frame.frame-0 {
+	display: inline-block;
+	height: 36dp;
+}
+
+.key-drawn.family-shapes .glyph-frame.frame-0 {
+	display: none;
+}
+
+.key-drawn.family-shapes .glyph-art {
+	display: inline-block;
+}
+
+/* An arrow key and a side of the cross: a white arrow on the skin's own cap. */
+.key-drawn.glyph-arrow .glyph-label {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	overflow: hidden;
+	vertical-align: middle;
+	color: transparent;
+	font-effect: none;
+}
+
+.key-drawn.glyph-arrow-up .glyph-label { decorator: image(/glyph/modern/@up); }
+.key-drawn.glyph-arrow-down .glyph-label { decorator: image(/glyph/modern/@down); }
+.key-drawn.glyph-arrow-left .glyph-label { decorator: image(/glyph/modern/@left); }
+.key-drawn.glyph-arrow-right .glyph-label { decorator: image(/glyph/modern/@right); }
+
 /* The touch controls' own button pictures. */
 .family-touch.face-south .glyph-art { decorator: image(/ui/touch/icon_accept.png); }
 .family-touch.face-east .glyph-art { decorator: image(/ui/touch/icon_back.png); }

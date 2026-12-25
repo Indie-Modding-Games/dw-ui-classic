@@ -442,7 +442,7 @@
 	top: 176dp;
 	padding: 16dp 30dp 14dp 46dp;
 	border-width: 0;
-	background-color: transparent;
+	background-color: #181f2c;
 	text-align: left;
 	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
 		ninepatch(nb-over-outer, nb-over-inner, 1) border-box;
@@ -684,14 +684,14 @@
 #menu-vital-0-label, #menu-vital-1-label { decorator: none; }
 #vitals-box .mp .menu-vital-label { color: #7cc4ff; }
 #vitals-box .menu-vital-value {
-	top: -3dp;
+	top: 1dp;
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	line-height: 26dp;
+	line-height: 18dp;
 	color: #f2f0e1;
 }
 #vitals-box .menu-vital-bar {
-	top: 24dp;
+	top: 20dp;
 	height: 10dp;
 	padding: 2dp;
 	border: 2dp #557ea8;

@@ -4,6 +4,7 @@
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="../collections/structure.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/key_pair.lua"></script>
 	<script src="../common/carer_level.lua"></script>
 	<script src="../common/disc_art.lua"></script>
 	<script src="carer_overview.lua"></script>

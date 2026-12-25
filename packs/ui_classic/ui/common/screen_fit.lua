@@ -52,13 +52,27 @@ function screen_fit.in_panel(document)
   return document:attribute(panel_attribute) == panel_flag
 end
 
+-- How far a camera cut-out reaches in from the sides, the same for both: the screens are centred.
+local function side_of(element)
+  local left = ui.setting("safe_area.left") or 0
+  local right = ui.setting("safe_area.right") or 0
+  return math.max(left, right) / element:pixel_ratio()
+end
+
+-- The size of an element as wide as the window, less the cut-outs.
+function screen_fit.room(element)
+  local _, _, width, height = element:rect()
+  return width - 2 * side_of(element), height
+end
+
 local function fit_in_document(document, left, top, width, height)
-  local _, _, window_width, window_height = document:rect()
+  local window_width, window_height = screen_fit.room(document)
   local cap, cover = nil, nil
   if screen_fit.in_panel(document) then
     cap = panel_max_scale
     cover = { window_width * panel_cover_width_share, window_height * panel_cover_height_share }
   end
+  left = left - side_of(document)
   return screen_fit.fit(window_width, window_height, left, top, width, height, cap, cover)
 end
 

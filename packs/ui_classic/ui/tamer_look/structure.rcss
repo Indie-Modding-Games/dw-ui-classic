@@ -2,6 +2,9 @@
    slot that offers a choice, the part it wears under the slot's name, and Done last. The field stays visible behind it so
    the tamer shows each part as it is picked. */
 
+/* Over the pause menu, whose player page opens it. */
+body { z-index: 120; }
+
 #scrim.look { background-color: transparent; decorator: none; }
 #title { margin-bottom: 6dp; }
 .skin-name,

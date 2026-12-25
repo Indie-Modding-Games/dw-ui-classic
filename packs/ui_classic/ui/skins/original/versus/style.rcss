@@ -41,8 +41,6 @@
 .vs-frame.frame-right-odd { decorator: image(frame-right-odd); }
 .vs-frame.frame-right-even { decorator: image(frame-right-even); }
 
-.vs-cmd { background-color: transparent; }
-
 .vs-cmd.icon-command-1 { decorator: image(command-1 scale-none center center); }
 .vs-cmd.icon-command-1.blink { decorator: image(command-1-blink scale-none center center); }
 .vs-cmd.icon-command-2 { decorator: image(command-2 scale-none center center); }

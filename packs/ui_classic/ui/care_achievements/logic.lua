@@ -195,6 +195,7 @@ end
 local function prompts(document)
   document:get("prompt-up"):set_prompt("move_up", true)
   document:get("prompt-down"):set_prompt("move_down", true)
+  key_pair.show_once(document, "prompt-down", "move_up", "move_down")
   document:get("prompt-tab"):set_prompt("tab_next", true)
   document:get("prompt-cancel"):set_prompt("cancel", true)
   document:get("prompt-tab-label"):set_text(t(TabKeys[section_after(1)]))

@@ -23,7 +23,7 @@ local RivalHand =
 
 -- Keeps the table as large as the window allows; the cloth's picture fills what is left over.
 function table_view.fit(document)
-  local _, _, width, height = document:get("scrim"):rect()
+  local width, height = screen_fit.room(document:get("scrim"))
   local scale = math.min(width / TableWidth, height / TableHeight)
   local transform = string.format("scale(%.4f)", scale)
   local board = document:get("table")

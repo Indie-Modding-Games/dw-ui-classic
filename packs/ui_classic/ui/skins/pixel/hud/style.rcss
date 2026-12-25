@@ -250,7 +250,7 @@
 	max-width: 100%;
 	white-space: normal;
 	text-align: center;
-	padding: 2dp 8dp;
+	padding: 6dp 8dp;
 	box-sizing: border-box;
 	border-width: 0;
 	background-color: transparent;

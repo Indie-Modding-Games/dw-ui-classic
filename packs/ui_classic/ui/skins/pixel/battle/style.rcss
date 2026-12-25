@@ -69,6 +69,7 @@
 /* The hovered command's name (.cname): gold, with an ink drop; dimmed while it cannot be given (.cname.off); a
    technique's MP cost after it in the small font (.cname .mp). */
 #command-name {
+	background-color: #0a101ceb;
 	font-size: 30dp;
 	color: #efc63c;
 	font-effect: shadow(3dp 3dp #050c1a);
@@ -630,10 +631,6 @@
 .hb-tag, .fighter-tag { background-color: #efc63c; color: #050c1a; }
 .hb.targeted .hb-tag { background-color: #7cb6e2; }
 #folder-lock.locked { background-color: #efc63c; }
-#fight.folder #command-name,
-#fight.folder #command-name.problem,
-#fight.folder #command-name.reach { left: 368dp; top: 556dp; }
-
 #fight.folder #command-name.problem,
 #fight.folder #command-name.reach { border-left-color: #efc63c; background-color: #050c1ae8; }
 #command-row.grouped .command.kind-technique { color: #efc63c; }
@@ -669,3 +666,49 @@
    partner's bar numbers keep an ink rim on every side so fog cannot wash them out (P-147). */
 #finisher-word-dim { color: #5f6f82; font-effect: shadow(2dp 2dp #050c1a); }
 .partner .bar-value { font-effect: outline(2dp #050c1a); }
+
+/* The Folder battle's action bar: the strip's tiles, the order the partner follows on a bright blue one and the gold
+   cursor round the hovered one. */
+#command-row.bar .command,
+#command-row.bar .command:focus,
+#command-row.bar .command.current {
+	border: 3dp #4a79a8;
+	background-color: #0f1c33;
+}
+
+#command-row.bar .command.current,
+#command-row.bar .command.current:focus {
+	border-color: #b6e4f7;
+	background-color: #2f68b0;
+}
+
+#command-row.bar .command-key {
+	min-width: 12dp;
+	height: 24dp;
+	margin: 0 0 -16dp -12dp;
+	padding: 0 4dp 3dp 4dp;
+	border-width: 0;
+	font-size: 24dp;
+	line-height: 22dp;
+	background-color: transparent;
+}
+
+#fight.folder #commands.bar #command-name {
+	border-left-color: #efc63c;
+}
+
+#fight.folder #commands.bar #command-cost:not(.hidden) {
+	font-family: "Pixel Small";
+	color: #93a6bc;
+}
+
+#prompts {
+	font-family: "Pixel Small";
+	font-size: 22dp;
+	color: #b6e4f7;
+}
+
+#fight.folder .fighter.enemy.targeted {
+	border-color: #7cb6e2;
+	background-color: #1d3f6cf0;
+}

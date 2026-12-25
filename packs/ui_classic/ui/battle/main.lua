@@ -52,7 +52,31 @@ local function draw_bag(document, state)
   lookup(document, "open-bag"):set_class("unavailable", not state.bag.available)
 end
 
+-- Whether the strip carries a command that can be given now.
+local function can_order(command)
+  for index = 0, battle_state.command_count() - 1 do
+    local entry = battle_state.command(index)
+    if entry.command == command then
+      return entry.available
+    end
+  end
+  return false
+end
+
+local function draw_choose_key(document, id, action)
+  if pad_key.flat() then
+    set_class(document, id, "key-drawn", false)
+    pad_key.set(document, id, action)
+  else
+    battle_strip.set_key(document, id, action)
+  end
+end
+
 local function draw_prompts(document)
+  draw_choose_key(document, "prompt-left", "nav_left")
+  draw_choose_key(document, "prompt-right", "nav_right")
+  key_pair.show_once(document, "prompt-right", "nav_left", "nav_right")
+  lookup(document, "prompt-target-key"):set_prompt("battle_target")
   lookup(document, "prompt-confirm"):set_prompt("confirm")
   lookup(document, "prompt-charge"):set_prompt("confirm")
   lookup(document, "prompt-menu"):set_prompt("menu")
@@ -82,10 +106,17 @@ end
 local function draw_fight(document, state)
   -- A co-op helper gives no orders; its finisher key cheers instead (coop-combat.md).
   local helper = state.helper
+  set_class(document, "prompt-choose", "hidden", helper)
   set_class(document, "prompt-command", "hidden", helper)
   set_class(document, "prompt-cheer", "hidden", not helper)
   battle_state.fighters = battle.fighters()
   battle_state.commands = battle.commands()
+  set_class(
+    document,
+    "prompt-target",
+    "hidden",
+    helper or not can_order(battle_commands.ids.change)
+  )
   for index = 0, max_fighters - 1 do
     battle_panels.draw_fighter(document, index)
   end
@@ -208,6 +239,7 @@ on("battle.speed", draw_speed)
 function on_tick(document, seconds)
   fit_text.tick()
   battle_strip.follow_sizes(document)
+  battle_weather.keep_clear(document)
   local phase = battle_state.phase
   if phase == "end" and battle_ending.running() then
     battle_ending.tick(document, seconds)
@@ -221,6 +253,10 @@ end
 
 function on_device(document)
   draw_prompts(document)
+  if battle_strip.cards() then
+    battle_strip.draw(document)
+    battle_strip.lay_out(document)
+  end
 end
 
 function on_language(document)
@@ -273,6 +309,10 @@ local function on_fight_action(document, action)
     return true
   end
   local quick = battle_commands.actions[action]
+  -- A Classic battle has no stances: their controls only move along the strip.
+  if quick ~= nil and battle_commands.is_stance[quick] and not battle_state.folder.active then
+    return true
+  end
   if quick ~= nil then
     choose_command(quick)
     return true

@@ -62,6 +62,29 @@ local function short_of_mp(entry)
   return entry.mp_cost > 0 and (partner ~= nil and partner.mp or 0) < entry.mp_cost
 end
 
+-- A small key: its name when it is a letter or a number, a drawing when the name is longer.
+function battle_strip.set_key(document, id, action)
+  local drawn = (utf8.len(ui.prompt(action)) or 0) > 2
+  set_class(document, id, "key-drawn", drawn)
+  lookup(document, id):set_prompt(action, true)
+  return drawn
+end
+
+-- The key of a cards button on its corner. A touched button needs none.
+local function draw_key(document, index, action)
+  local id = "command-key-" .. index
+  local device = ui.device()
+  local shown = action ~= nil and device ~= "touch"
+  set_class(document, id, "hidden", not shown)
+  if not shown then
+    return
+  end
+  if painter.changed(id .. " key", device .. " " .. action .. " " .. ui.prompt(action)) then
+    local drawn = battle_strip.set_key(document, id, action)
+    lookup(document, "command-" .. index):set_class("drawn-key", drawn)
+  end
+end
+
 -- Draw one command and return its Folder block kind. Cards show bound keys from quick_actions.
 local function draw_command(document, index, count, last_kind, cards)
   local id = "command-" .. index
@@ -71,9 +94,11 @@ local function draw_command(document, index, count, last_kind, cards)
   local folder_active = battle_state.folder.active
   local kind = folder_active and command_kind(entry) or nil
   local label = command_text(entry)
-  local cap = cards and battle_commands.quick_actions[entry.command] or nil
-  if cap ~= nil then
-    label = ui.prompt(cap)
+  local action = cards and battle_commands.quick_actions[entry.command] or nil
+  local cap = action ~= nil and ui.prompt(action) or ""
+  draw_key(document, index, cap ~= "" and action or nil)
+  if cap ~= "" then
+    label = cap
   end
   painter.set_text(document, id, label)
   button:set_class("unavailable", not entry.available)
@@ -84,7 +109,7 @@ local function draw_command(document, index, count, last_kind, cards)
   button:set_class("current", entry.current)
   -- Flee is separate; bound keys appear beside their icons.
   button:set_class("flee", cards and entry.command == ids.flee)
-  button:set_class("capped", cap ~= nil)
+  button:set_class("capped", cap ~= "")
   local icon = entry.icon
   painter.set_icon(document, id, icon, entry.icon_image)
   local place, up = battle_strip.place(index, count)
@@ -100,8 +125,13 @@ local function draw_command(document, index, count, last_kind, cards)
   return kind
 end
 
+-- The Folder battle's action bar; a Classic one keeps the icon strip whatever the skin's layout.
+function battle_strip.cards()
+  return battle_state.folder.active and ui.layout("strip") == "cards"
+end
+
 function battle_strip.draw(document)
-  local cards = battle_state.folder.active and ui.layout("strip") == "cards"
+  local cards = battle_strip.cards()
   local count = battle_state.command_count()
   local last_kind = nil
   for index = 0, battle_state.max_commands - 1 do
@@ -110,7 +140,9 @@ function battle_strip.draw(document)
     local finisher = cards and entry ~= nil and entry.command == ids.finisher
     lookup(document, "command-" .. index):set_class("hidden", index >= count or finisher)
     lookup(document, "command-frame-" .. index):set_class("hidden", index >= count or cards)
-    if index < count and not finisher then
+    if index >= count or finisher then
+      draw_key(document, index, nil)
+    else
       last_kind = draw_command(document, index, count, cards and nil or last_kind, cards)
     end
   end
@@ -121,11 +153,18 @@ end
 -- Modern Folder layout keeps button ids and document order.
 local action_places = { [7] = 1, [3] = 2, [1] = 4 }
 local strip_order = {}
+-- Where the cards bar's last button ends, how far its name may go before Run, and where its middle
+-- row stands and how tall it is, from the row's left and foot.
+local bar_end = { x = 0, limit = 0, middle = 0, tall = 0 }
 -- Cached sizes trigger relayout when labels change width, including while hidden.
 local strip_sizes = nil
 
 function battle_strip.order()
   return strip_order
+end
+
+function battle_strip.bar_end()
+  return bar_end
 end
 
 local function strip_ids()
@@ -280,6 +319,9 @@ local function measure_bar_items(document, stances, slots, actions, bag, flee)
     measure(flee)
   end
   measure(bag)
+  -- A skin without the bag's entry gives it no box of its own: it measures as wide as the screen.
+  local _, _, row = lookup(document, "command-row"):rect()
+  bag.shown = bag.w < row / 2
 end
 
 local function bar_height(stances, slots, actions, bag, flee)
@@ -358,6 +400,9 @@ local function set_position(document, item)
   set_property(document, item.id, "bottom", dp(item.bottom))
   set_property(document, item.id, "top", "auto")
   set_property(document, item.id, "right", "auto")
+  local key = item.id:gsub("command%-", "command-key-")
+  set_property(document, key, "left", dp(item.x))
+  set_property(document, key, "bottom", dp(item.bottom + item.h))
 end
 
 local function lay_out_bar(document)
@@ -373,6 +418,17 @@ local function lay_out_bar(document)
     -- Keep flee at the right edge, away from the button travel path.
     flee.right, flee.bottom = 0, middle - flee.h / 2
   end
+  local _, _, row = lookup(document, "command-row"):rect()
+  local limit = row - (flee ~= nil and flee.w + tall * 0.1 or 0)
+  -- Without room before Run the bag keeps its key, which the hints name.
+  bag.shown = bag.shown and left + bag.w <= limit
+  set_class(document, bag.id, "no-room", not bag.shown)
+  bar_end = {
+    x = bag.shown and left + bag.w or left,
+    limit = limit,
+    middle = middle,
+    tall = tall,
+  }
   -- The walking order follows the bar from the left.
   strip_order = {}
   for _, item in ipairs(stances) do
@@ -384,7 +440,9 @@ local function lay_out_bar(document)
   for _, item in ipairs(slots) do
     strip_order[#strip_order + 1] = item.id
   end
-  strip_order[#strip_order + 1] = bag.id
+  if bag.shown then
+    strip_order[#strip_order + 1] = bag.id
+  end
   if flee ~= nil then
     strip_order[#strip_order + 1] = flee.id
   end
@@ -458,10 +516,7 @@ end
 function battle_strip.draw_motion(document)
   -- The bar of the cards layout stands still: it is not the original's sliding icon strip. A
   -- Classic battle keeps the icon strip and its slide whatever the layout says.
-  if
-    (battle_state.folder.active and ui.layout("strip") == "cards")
-    or ui.layout("menu") ~= "original"
-  then
+  if battle_strip.cards() or ui.layout("menu") ~= "original" then
     drop_slide(document)
     return
   end

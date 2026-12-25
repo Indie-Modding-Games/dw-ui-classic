@@ -70,6 +70,7 @@ end
 
 function on_tick(document, seconds)
   map_marks.lay(document)
+  map_bars.fit(document)
   map_panels.tick(document, seconds)
 end
 

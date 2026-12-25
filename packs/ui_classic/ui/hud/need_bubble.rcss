@@ -1,9 +1,10 @@
 /* The need bubble's own styles (the option need_bubble_style, an improvement): one look in every skin, so no skin
-   sheet styles #field-need-bubble. The script shows it instead of the skin's bubble (#field-partner-bubble, the
-   "classic" style) with the class of the style, "count-<n>" for the needs it shows (most urgent first, in slot 0) and
+   sheet styles #field-need-bubble (the modern one only moves its single pictures). The script shows it
+   instead of the skin's bubble (#field-partner-bubble, the "classic" style) with the class of the style, "count-<n>" for the needs it shows (most urgent first, in slot 0) and
    the frame classes of the skin's bubble; it opens and closes as that one does (structure.rcss). Its icons are the
    skin's need sprites at whole dp a sprite pixel (3, or 4 for the small HP and MP marks), at two thirds in the
-   small slots. Every length is whole dp:
+   small slots, by size and not by transform: only an untransformed sprite snaps to whole pixels, and off them it
+   mixes in the row of the sheet next to it. Every length is whole dp:
    tidy_pill, one pill with a slot of 56 dp per need; balloon_chips, the most urgent need in a round balloon with the
    others in a small pill at its side; thought_cloud, a round bubble per need around the most urgent one and two dots
    down to the partner instead of a tail. */
@@ -57,7 +58,7 @@
 	transform: rotate(45deg);
 }
 
-/* A slot holds one need's icon, centred: the sprite's whole 48 dp, or scaled to 32 dp in a small slot. */
+/* A slot holds one need's icon, centred: the sprite's whole 48 dp, or 32 dp in a small slot. */
 #field-need-bubble .nb-icon {
 	position: absolute;
 	left: 50%;
@@ -68,23 +69,86 @@
 	margin-top: -24dp;
 	transform-origin: 50% 50%;
 }
-#field-need-bubble .nb-slot.small .nb-icon { transform: scale(0.667, 0.667); }
-#field-need-bubble .nb-icon.hunger { decorator: image(need-hunger scale-none center center); }
-#field-need-bubble .nb-icon.toilet { decorator: image(need-toilet scale-none center center); }
-#field-need-bubble .nb-icon.tired { decorator: image(need-tired-1 scale-none center center); }
+/* Each need moves as the original's: its pictures step by step (bubble.lua gives the icon the class "step-<n>"), the
+   meal hops on each new bite, the drop swells and falls, and the three "Z" come and go. A need with one picture
+   sways by whole dp instead (the class "sway-<n>"), so its edges stay clean. The rule without a step is the picture at rest. */
+#field-need-bubble .nb-icon.hunger { decorator: image(need-hunger contain center center); }
+#field-need-bubble .nb-icon.hunger.step-1 { decorator: image(need-hunger-1 contain center -6dp); }
+#field-need-bubble .nb-icon.hunger.step-2 { decorator: image(need-hunger-1 contain center center); }
+#field-need-bubble .nb-icon.hunger.step-3 { decorator: image(need-hunger-2 contain center -6dp); }
+#field-need-bubble .nb-icon.hunger.step-4 { decorator: image(need-hunger-2 contain center center); }
+#field-need-bubble .nb-icon.hunger.step-5 { decorator: image(need-hunger-3 contain center -6dp); }
+#field-need-bubble .nb-icon.hunger.step-6 { decorator: image(need-hunger-3 contain center center); }
+#field-need-bubble .nb-icon.toilet { decorator: image(need-toilet contain center center); }
+#field-need-bubble .nb-icon.toilet.step-1, #field-need-bubble .nb-icon.toilet.step-3 { decorator: image(need-toilet-1 contain center center); }
+#field-need-bubble .nb-icon.toilet.step-2 { decorator: image(need-toilet-2 contain center center); }
+#field-need-bubble .nb-icon.tired { decorator: image(need-tired-1 contain center center); }
+#field-need-bubble .nb-icon.tired.step-0 { decorator: image(need-tired contain center -6dp); }
+#field-need-bubble .nb-icon.tired.step-1 { decorator: image(need-tired-1 contain center -6dp); }
+#field-need-bubble .nb-icon.tired.step-2 { decorator: image(need-tired-2 contain center -6dp); }
+#field-need-bubble .nb-icon.tired.step-3 { decorator: image(need-tired-3 contain center -6dp); }
+#field-need-bubble .nb-icon.tired.step-4 { decorator: image(need-tired-3 contain center -4dp); }
+#field-need-bubble .nb-icon.tired.step-5 { decorator: image(need-tired-3 contain center 0dp); }
+#field-need-bubble .nb-icon.tired.step-6 { decorator: image(need-tired-3 contain center 4dp); }
+#field-need-bubble .nb-icon.tired.step-7 { decorator: image(need-tired-3 contain center 8dp); }
 #field-need-bubble .nb-icon.sleep {
 	decorator: image(need-sleep scale-none 87.5% 75%), image(need-sleep-1 scale-none 12.5% 50%),
 		image(need-sleep-2 scale-none 62.5% 12.5%);
 }
-#field-need-bubble .nb-icon.injured { decorator: image(need-injured scale-none center center); }
-#field-need-bubble .nb-icon.sick { decorator: image(need-sick scale-none center center); }
+#field-need-bubble .nb-icon.sleep.step-1 { decorator: image(need-sleep-1 scale-none 12.5% 50%), image(need-sleep-2 scale-none 62.5% 12.5%); }
+#field-need-bubble .nb-icon.sleep.step-2 { decorator: image(need-sleep-2 scale-none 62.5% 12.5%); }
+#field-need-bubble .nb-icon.sleep.step-3 { decorator: image(need-sleep scale-none 87.5% 75%); }
+#field-need-bubble .nb-icon.sleep.step-4 { decorator: image(need-sleep scale-none 87.5% 75%), image(need-sleep-1 scale-none 12.5% 50%); }
+#field-need-bubble .nb-icon.injured { decorator: image(need-injured contain center center); }
+#field-need-bubble .nb-icon.injured.step-1, #field-need-bubble .nb-icon.injured.step-3 { decorator: image(need-injured-1 contain center center); }
+#field-need-bubble .nb-icon.injured.step-2 { decorator: image(need-injured-2 contain center center); }
+#field-need-bubble .nb-icon.sick { decorator: image(need-sick contain center center); }
+#field-need-bubble .nb-icon.sick.step-1 { decorator: image(need-sick-1 contain center center); }
+#field-need-bubble .nb-icon.evolving { decorator: image(need-evolving contain center center); }
+#field-need-bubble .nb-icon.evolving.step-0 { decorator: image(need-evolving contain center bottom); }
+#field-need-bubble .nb-icon.evolving.step-1 { decorator: image(need-evolving-1 contain center center); }
+#field-need-bubble .nb-icon.evolving.step-2 { decorator: image(need-evolving-2 contain center center); }
+#field-need-bubble .nb-icon.evolving.step-3 { decorator: image(need-evolving-3 contain center center); }
 #field-need-bubble .nb-icon.low_hp,
 #field-need-bubble .nb-icon.low_mp { padding: 2dp; box-sizing: border-box; }
 #field-need-bubble .nb-icon.scold { padding: 4dp; box-sizing: border-box; }
 #field-need-bubble .nb-icon.low_hp { decorator: image(battle-hp contain center center) content-box; }
 #field-need-bubble .nb-icon.low_mp { decorator: image(battle-mp contain center center) content-box; }
 #field-need-bubble .nb-icon.scold { decorator: image(menu-scold contain center center) content-box; }
-#field-need-bubble .nb-icon.evolving { decorator: image(need-evolving scale-none center center); }
+#field-need-bubble .nb-icon.sway-1, #field-need-bubble .nb-icon.sway-3 { margin-top: -26dp; }
+#field-need-bubble .nb-icon.sway-2 { margin-top: -27dp; }
+#field-need-bubble .nb-slot.small .nb-icon { width: 32dp; height: 32dp; margin-left: -16dp; margin-top: -16dp; }
+#field-need-bubble .nb-slot.small .nb-icon.hunger.step-1 { decorator: image(need-hunger-1 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.hunger.step-3 { decorator: image(need-hunger-2 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.hunger.step-5 { decorator: image(need-hunger-3 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-0 { decorator: image(need-tired contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-1 { decorator: image(need-tired-1 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-2 { decorator: image(need-tired-2 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-3 { decorator: image(need-tired-3 contain center -4dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-4 { decorator: image(need-tired-3 contain center -3dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-5 { decorator: image(need-tired-3 contain center 0dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-6 { decorator: image(need-tired-3 contain center 3dp); }
+#field-need-bubble .nb-slot.small .nb-icon.tired.step-7 { decorator: image(need-tired-3 contain center 5dp); }
+#field-need-bubble .nb-slot.small .nb-icon.sleep {
+	decorator: image(need-sleep-small scale-none 87.5% 75%), image(need-sleep-small-1 scale-none 12.5% 50%),
+		image(need-sleep-small-2 scale-none 62.5% 12.5%);
+}
+#field-need-bubble .nb-slot.small .nb-icon.sleep.step-1 {
+	decorator: image(need-sleep-small-1 scale-none 12.5% 50%), image(need-sleep-small-2 scale-none 62.5% 12.5%);
+}
+#field-need-bubble .nb-slot.small .nb-icon.sleep.step-2 {
+	decorator: image(need-sleep-small-2 scale-none 62.5% 12.5%);
+}
+#field-need-bubble .nb-slot.small .nb-icon.sleep.step-3 {
+	decorator: image(need-sleep-small scale-none 87.5% 75%);
+}
+#field-need-bubble .nb-slot.small .nb-icon.sleep.step-4 {
+	decorator: image(need-sleep-small scale-none 87.5% 75%), image(need-sleep-small-1 scale-none 12.5% 50%);
+}
+#field-need-bubble .nb-slot.small .nb-icon.low_hp, #field-need-bubble .nb-slot.small .nb-icon.low_mp { padding: 1dp; }
+#field-need-bubble .nb-slot.small .nb-icon.scold { padding: 3dp; }
+#field-need-bubble .nb-slot.small .nb-icon.sway-1, #field-need-bubble .nb-slot.small .nb-icon.sway-3 { margin-top: -17dp; }
+#field-need-bubble .nb-slot.small .nb-icon.sway-2 { margin-top: -18dp; }
 
 /* tidy_pill: one cream pill with an ink rim that fits the needs, slots of 56 dp 6 dp apart and 10 dp in from its
    ends (round with one need), the tail under its middle and a soft yellow card behind the most urgent need. */
