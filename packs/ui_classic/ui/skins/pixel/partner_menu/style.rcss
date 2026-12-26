@@ -381,6 +381,8 @@
 /* The carer's level in the thin window of the HUD's menu hint and the small font, the bar as the partner bars' (ink,
    blue rim, tiled fill) and the points in the muted blue, as in the carer box of the field (../care_hud/style.rcss). */
 #status-carer {
+	bottom: 4dp;
+	padding: 3dp 12dp;
 	background-color: transparent;
 	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
 	font-family: "Pixel Small";
