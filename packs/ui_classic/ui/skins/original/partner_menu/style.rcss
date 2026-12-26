@@ -1008,7 +1008,9 @@ button:focus .original-look, button.original-look:focus {
    (the skin's small plate), the bar as the status page's inset with the #32C8C8 fill and the points in
    the descriptions' grey, as in the carer box of the field (../care_hud/style.rcss). */
 #status-carer {
+	bottom: 2dp;
 	margin-left: -450dp;
+	padding: 2dp 12dp;
 	border-radius: 0;
 	background-color: #0c2031e8;
 	color: #e8f3f8;

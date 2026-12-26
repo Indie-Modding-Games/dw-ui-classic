@@ -795,9 +795,8 @@
 
 /* The options: every row in the same letters, with room for its name, and what can be pressed drawn as a plate. */
 #page-options .option .value, #page-options .option .cell { min-width: 208dp; }
-#page-options .option.kind-toggle .cell { min-width: 0; margin-right: 66dp; }
-#page-options .option.kind-toggle .arrow.less { display: none; }
-#page-options .option.kind-toggle .control { flex: 0 0 168dp; width: 168dp; }
+/* A toggle's plate stands in the lists' column; the empty side of its cell is the name's. */
+#page-options .option.kind-toggle .control { margin-left: -92dp; }
 #page-options .option:focus .label { color: #ffe58a; }
 /* Save, back to the title, quit, reset and back: plates, gold when chosen. */
 #options-quick button { margin: 0 0 0 12dp; }

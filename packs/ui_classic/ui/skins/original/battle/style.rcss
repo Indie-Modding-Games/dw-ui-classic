@@ -1870,6 +1870,7 @@
 .layout-look-ribbon #fight.long-finisher-key:not(.folder) #finisher-ready, .layout-look-ribbon #fight.finisher-crowded:not(.folder) #finisher-ready {
 	top: 48dp;
 }
+/* The row hangs whole from the left: past the window's middle a slot takes its place from a margin, so a cut-out moves it too. */
 /* On a touch screen the walking stick rests at the bottom left: the row stands beside it. */
 .layout-look-ribbon #fight.touch:not(.folder) #commands { left: 330dp; }
 .layout-look-ribbon #fight:not(.folder) #commands #command-frame-0, .layout-look-ribbon #fight:not(.folder) .command.place-0 { left: 30dp; }
@@ -1890,14 +1891,14 @@
 .layout-look-ribbon #fight:not(.folder) #command-cursor.place-7 { left: 524dp; }
 .layout-look-ribbon #fight:not(.folder) #commands #command-frame-8, .layout-look-ribbon #fight:not(.folder) .command.place-8 { left: 606dp; }
 .layout-look-ribbon #fight:not(.folder) #command-cursor.place-8 { left: 596dp; }
-.layout-look-ribbon #fight:not(.folder) #commands #command-frame-9, .layout-look-ribbon #fight:not(.folder) .command.place-9 { left: 678dp; }
-.layout-look-ribbon #fight:not(.folder) #command-cursor.place-9 { left: 668dp; }
-.layout-look-ribbon #fight:not(.folder) #commands #command-frame-10, .layout-look-ribbon #fight:not(.folder) .command.place-10 { left: 750dp; }
-.layout-look-ribbon #fight:not(.folder) #command-cursor.place-10 { left: 740dp; }
-.layout-look-ribbon #fight:not(.folder) #commands #command-frame-11, .layout-look-ribbon #fight:not(.folder) .command.place-11 { left: 822dp; }
-.layout-look-ribbon #fight:not(.folder) #command-cursor.place-11 { left: 812dp; }
-.layout-look-ribbon #fight:not(.folder) #commands #command-frame-12, .layout-look-ribbon #fight:not(.folder) .command.place-12 { left: 894dp; }
-.layout-look-ribbon #fight:not(.folder) #command-cursor.place-12 { left: 884dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-9, .layout-look-ribbon #fight:not(.folder) .command.place-9 { left: 534dp; margin-left: 144dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-9 { left: 524dp; margin-left: 144dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-10, .layout-look-ribbon #fight:not(.folder) .command.place-10 { left: 534dp; margin-left: 216dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-10 { left: 524dp; margin-left: 216dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-11, .layout-look-ribbon #fight:not(.folder) .command.place-11 { left: 534dp; margin-left: 288dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-11 { left: 524dp; margin-left: 288dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-12, .layout-look-ribbon #fight:not(.folder) .command.place-12 { left: 534dp; margin-left: 360dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-12 { left: 524dp; margin-left: 360dp; }
 .layout-look-ribbon #fight:not(.folder) .command-frame, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-left,
 .layout-look-ribbon #fight:not(.folder) .command-frame.frame-odd, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-even,
 .layout-look-ribbon #fight:not(.folder) .command-frame.frame-right-odd, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-right-even {
