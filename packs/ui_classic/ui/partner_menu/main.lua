@@ -251,8 +251,10 @@ local function fit_to_window(document)
   local left, top, width, height = panel:rect()
   local right, bottom = left + width, top + height
   local prompts_left, prompts_top, prompts_width, prompts_height = document:get("prompts"):rect()
-  -- The battle's bag shows no prompts, whose box keeps its last place while hidden.
-  if prompts_width > 0 and prompts_height > 0 and not state.in_battle() then
+  -- The battle's bag and the original's full pages show no prompts, whose box keeps its last place
+  -- while hidden: that of the window before it was resized.
+  local prompted = not state.in_battle() and not state.original_pages()
+  if prompted and prompts_width > 0 and prompts_height > 0 then
     left, top = math.min(left, prompts_left), math.min(top, prompts_top)
     right = math.max(right, prompts_left + prompts_width)
     bottom = math.max(bottom, prompts_top + prompts_height)
