@@ -61,6 +61,8 @@ h1 {
 .row.urgent .need { color: #fff371; }
 .row.idle .help { color: #888888; }
 
+#answer { margin: 6dp 12dp 0 12dp; font-size: 22dp; line-height: 24dp; color: #fff371; }
+
 #prompts {
 	margin-top: 12dp;
 	padding-top: 6dp;

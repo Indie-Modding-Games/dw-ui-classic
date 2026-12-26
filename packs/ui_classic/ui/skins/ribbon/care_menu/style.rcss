@@ -59,6 +59,8 @@ h1 {
 .row .help { font-size: 22dp; line-height: 24dp; color: #a9c4d2; }
 .row.urgent .need { color: #ffd84a; }
 
+#answer { margin: 6dp 12dp 0 12dp; font-size: 22dp; line-height: 24dp; color: #ffd84a; }
+
 #prompts {
 	margin-top: 12dp;
 	padding-top: 6dp;

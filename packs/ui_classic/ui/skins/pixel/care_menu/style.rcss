@@ -44,6 +44,8 @@ h1 {
 .row .help { font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #93a6bc; }
 .row.urgent .need { color: #ffe58a; }
 
+#answer { margin: 6dp 12dp 0 12dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #ffe58a; }
+
 #prompts {
 	border-top: 3dp #7cb6e2;
 	font-family: "Pixel Small";
