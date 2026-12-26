@@ -26,3 +26,13 @@ body #bits-box, body #description {
 /* With several pages the window ends where the description box opens: the box takes the place of the buttons' row. */
 #panel.described #prompts { display: none; }
 #list-description { line-height: 24dp; }
+
+/* The amount page: «- n / max +» and «Max» share one row. One under another, the page ran off the screen's foot. */
+#amount { position: relative; }
+#amount p { height: 39dp; padding-left: 9dp; line-height: 39dp; white-space: nowrap; }
+#amount #amount-value { width: 150dp; margin-left: 66dp; padding: 0; text-align: center; }
+#panel #amount-less, #panel #amount-more, #panel #amount-max { position: absolute; top: 78dp; height: 36dp; min-width: 42dp; padding: 0 9dp; border: 3dp #4a9fc5; text-align: center; }
+#panel #amount-less { left: 9dp; }
+#panel #amount-more { left: 225dp; }
+#panel #amount-max { right: 0; }
+#panel #amount-less:focus, #panel #amount-more:focus, #panel #amount-max:focus { border-color: #a0a000; }

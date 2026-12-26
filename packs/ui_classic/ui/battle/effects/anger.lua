@@ -43,6 +43,10 @@ function battle_anger.draw_intro(document)
   -- The HUD is already there under the banner, without the cursor or the hovered command's name.
   lookup(document, "fight"):set_class("opening", phase == "intro")
   lookup(document, "fight"):set_class("picking", battle_state.picking_stance())
+  -- Veiled, not hidden: the commands keep their boxes, so the focus and the keyboard and gamepad
+  -- navigation work on them from the first frame of the fight. A quick start goes from the marks
+  -- straight to the fight, so the veil goes with the opening too.
+  lookup(document, "fight"):set_class("veiled", battle_state.intro_step == "anger")
   if intro == nil then
     return
   end
@@ -50,7 +54,4 @@ function battle_anger.draw_intro(document)
   draw_marks(document, intro.anger, "anger-", max_anger, scale)
   draw_marks(document, intro.flee, "flee-", max_flee, scale)
   draw_banner(document, intro)
-  -- Veiled, not hidden: the commands keep their boxes, so the focus and the keyboard and gamepad
-  -- navigation work on them from the first frame of the fight.
-  lookup(document, "fight"):set_class("veiled", battle_state.intro_step == "anger")
 end
