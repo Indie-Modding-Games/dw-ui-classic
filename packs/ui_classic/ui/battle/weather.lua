@@ -34,8 +34,9 @@ end
 -- Long key hints reach the badge's corner: it leaves the corner to them.
 function battle_weather.keep_clear(document)
   local left, _, width = lookup(document, "battle-weather"):rect()
-  local hints = lookup(document, "prompts"):rect()
-  set_class(document, "battle-weather", "crowded", left + width > hints)
+  local hints, _, hints_width = lookup(document, "prompts"):rect()
+  local crowded = hints_width > 0 and left + width > hints
+  set_class(document, "battle-weather", "crowded", crowded)
 end
 
 function battle_weather.draw(document)
