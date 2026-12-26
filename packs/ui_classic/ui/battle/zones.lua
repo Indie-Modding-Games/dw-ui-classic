@@ -88,8 +88,13 @@ end
 
 -- The nearest spot for a `w` x `h` box at `x`, `y` (dp) clear of the HUD and of `placed`, found by
 -- stepping out of whatever it hits, keeping the nearest tries; where nothing is clear, the try on
--- screen that overlaps the fewest boxes. No try goes further than `reach` dp, across plus down.
+-- screen that overlaps the fewest boxes. No try goes further than `reach` dp, across plus down,
+-- from the spot, or from the edge nearest to it when it is off the window.
 local function clear_spot(hud, placed, x, y, w, h, reach)
+  if reach < math.huge then
+    x = math.max(0, math.min(x, hud.width - w))
+    y = math.max(0, math.min(y, hud.height - h))
+  end
   local function count_hits(cx, cy)
     local count = 0
     for _, boxes in ipairs({ hud.zones, placed }) do
@@ -109,11 +114,6 @@ local function clear_spot(hud, placed, x, y, w, h, reach)
   end
   local fallback, fallback_hits = { x, y }, math.huge
   local spots = { { x, y } }
-  local on_x = math.max(0, math.min(x, hud.width - w))
-  local on_y = math.max(0, math.min(y, hud.height - h))
-  if reach < math.huge and cost({ on_x, on_y }) <= reach then
-    spots = { { on_x, on_y } }
-  end
   for _ = 1, 6 do
     local next_spots = {}
     for _, spot in ipairs(spots) do
