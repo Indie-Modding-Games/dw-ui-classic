@@ -273,6 +273,17 @@ function pause_tabs.close_reset(document)
   document:get("options-reset"):focus()
 end
 
+-- The tab's options that only the developer menu lists go back to their defaults with it.
+local function reset_developer_options()
+  local entries = {}
+  for _, entry in ipairs(game_options.developer) do
+    if entry.tab == pause_tabs.tab then
+      entries[#entries + 1] = entry
+    end
+  end
+  game_options.reset(entries)
+end
+
 function pause_tabs.confirm_reset(document)
   for _, entry in ipairs(pause_tabs.shown) do
     local has_default = entry.default ~= nil and entry.setting ~= nil
@@ -280,6 +291,7 @@ function pause_tabs.confirm_reset(document)
       ui.send(entry.setting, entry.default)
     end
   end
+  reset_developer_options()
   pause_tabs.close_reset(document)
 end
 
@@ -380,6 +392,7 @@ function pause_tabs.refresh_hints(document)
   document:get("hint-cancel"):set_prompt("cancel")
   document:get("hint-change-pad-less"):set_prompt("move_left")
   document:get("hint-change-pad-more"):set_prompt("move_right")
+  key_pair.show_once(document, "hint-change-pad-more", "move_left", "move_right")
   document:get("hint-change"):set_class("pad", ui.device() == "gamepad")
   fit_hints(document)
 end
@@ -403,14 +416,17 @@ function pause_tabs.align_values()
     return
   end
   local widest = 0
+  -- A tab of numbers alone has no column, and its cells must drop the last tab's width.
+  local numbers_only = true
   for _, parts in ipairs(pause_tabs.slots) do
     if in_value_column(parts) then
+      numbers_only = false
       local _, _, width = parts.value:rect()
       widest = math.max(widest, math.ceil(width or 0))
     end
   end
   local column = pause_tabs.tab .. ":" .. widest
-  if widest == 0 or column == pause_tabs.value_column then
+  if (widest == 0 and not numbers_only) or column == pause_tabs.value_column then
     return
   end
   pause_tabs.value_column = column

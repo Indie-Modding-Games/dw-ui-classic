@@ -245,6 +245,15 @@
 	font-size: 20dp;
 }
 
+body #scrim #cup-filter .key.key-drawn {
+	height: auto;
+	padding: 0;
+	vertical-align: middle;
+	border-width: 0;
+	background-color: transparent;
+	decorator: none;
+}
+
 #filter-name {
 	margin: 0 12dp;
 	color: #f2a93b;

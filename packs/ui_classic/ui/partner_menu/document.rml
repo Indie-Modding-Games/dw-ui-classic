@@ -20,7 +20,7 @@
 	<script src="pages.lua"></script>
 	<script src="main.lua"></script>
 </head>
-<body>
+<body safe-area="left">
 	<div id="scrim">
 		<div id="panel">
 			<div id="tabs">

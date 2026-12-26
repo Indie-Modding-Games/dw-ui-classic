@@ -1285,7 +1285,7 @@ button:focus .original-look, button.original-look:focus {
 
 /* The traits page (ruleset traits): a third Digimon tab after Tech and the stats view's box, each trait in force in a
    blue window of the original's, its name in white, the form it comes from in the tabs' cyan. */
-#scrim.digimon-screen #tab-traits { left: 414dp; width: 186dp; }
+#scrim.digimon-screen #tab-traits { left: 414dp; width: auto; min-width: 186dp; padding-right: 42dp; white-space: nowrap; }
 #page-traits {
     position: relative; height: 570dp; box-sizing: border-box; padding: 63dp 27dp 0 27dp; border: 3dp transparent;
     background-color: #2d3840;

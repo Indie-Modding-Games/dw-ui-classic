@@ -6,6 +6,8 @@
 	<link type="text/rcss" href="cards.rcss"/>
 	<link type="text/rcss" href="overlays.rcss"/>
 	<link type="text/rcss" href="signs.rcss"/>
+	<script src="../common/key_pair.lua"></script>
+	<script src="../common/screen_fit.lua"></script>
 	<script src="card_face.lua"></script>
 	<script src="table_view.lua"></script>
 	<script src="turn_view.lua"></script>

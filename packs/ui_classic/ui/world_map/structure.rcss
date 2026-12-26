@@ -187,6 +187,17 @@
 	vertical-align: middle;
 }
 
+/* A pad's shapes and positions, white on the skin's own key. */
+#screen .key .glyph-char { display: none; }
+#screen .key .glyph-art { display: inline-block; width: 1.1em; height: 1.1em; margin-top: -0.15em; }
+
+/* A pad's own mark (menu, view) fills its key; a stick pushed in points down beside its name. */
+#screen .key.key-art { width: 1.9em; }
+#screen .key.key-press {
+	padding-right: 1.15em;
+	decorator: image(/glyph/modern/@down scale-down right center);
+}
+
 #screen #hint-move-arrows { padding: 0; }
 #screen #hint-move-arrows .icon { width: 1.15em; height: 1.15em; margin-top: -0.1em; }
 

@@ -3,6 +3,7 @@
 	<title>Developer menu</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/game_options.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <body>

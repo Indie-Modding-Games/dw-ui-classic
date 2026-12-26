@@ -6,9 +6,11 @@
 	<link type="text/rcss" href="structure.rcss"/>
 	<link type="text/rcss" href="views.rcss"/>
 	<link type="text/rcss" href="signs.rcss"/>
+	<script src="../common/key_pair.lua"></script>
 	<script src="../card_duel/card_face.lua"></script>
 	<script src="../common/lists.lua"></script>
 	<script src="../common/fit_text.lua"></script>
+	<script src="../common/screen_fit.lua"></script>
 <script src="widgets.lua"></script>
 	<script src="cards.lua"></script>
 	<script src="stock.lua"></script>

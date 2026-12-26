@@ -1,9 +1,9 @@
--- The «Multiplayer» hub (ui/online_hub), read and asked through the UI API's online namespace
--- (apps/docs/modding/ui-api.md): the online versus, the co-op rooms and the online profile, with
--- the profile's icon, name and versus record on top. Up and down pick an entry; cancel goes back to
--- the title menu (online_close, which shows it again on its multiplayer entry).
+-- The online adventure's hub (ui/online_hub), read and asked through the UI API's online namespace
+-- (apps/docs/modding/ui-api.md): the co-op rooms and the online profile, with the profile's icon,
+-- name and versus record on top. Up and down pick an entry; cancel goes back to the title menu
+-- (online_close, which shows it again on its multiplayer entry).
 
-local Entries = { "versus", "rooms", "profile", "back" }
+local Entries = { "rooms", "profile", "back" }
 
 local current = 1
 
@@ -33,7 +33,7 @@ local function refresh(document)
     return width
   end)
   -- Each entry's name and the line under it are squeezed into the entry, past its icon.
-  for _, entry in ipairs({ "versus", "rooms", "profile" }) do
+  for _, entry in ipairs({ "rooms", "profile" }) do
     local button = document:get("entry-" .. entry)
     for _, part in ipairs({ "name", "hint" }) do
       local text = document:get("entry-" .. entry .. "-" .. part)
@@ -59,11 +59,7 @@ function pick(_document, entry)
       current = index
     end
   end
-  if entry == "versus" then
-    -- The versus screen takes over; leaving it shows the title menu again.
-    ui.hide(document_name)
-    ui.send(commands.Versus)
-  elseif entry == "rooms" then
+  if entry == "rooms" then
     ui.hide(document_name)
     ui.show("online_rooms", true)
   elseif entry == "profile" then

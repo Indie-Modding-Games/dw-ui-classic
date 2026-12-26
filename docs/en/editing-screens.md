@@ -78,6 +78,9 @@ which swaps it for the drawing that stands in for it when there is one. The draw
 side, a dark outline, three or four tones and the light from the upper left; check a new one at its size on the
 screen, not only enlarged.
 
+An empty `<div class="icon">` of a screen gets its size and picture from each skin. `checks/tests/test_skin_icons.py`
+fails when one skin draws it and another does not, and when two orders of a versus match look the same in a skin.
+
 A skin says which drawings each screen shows with the layout option `icons` in its `skin.yaml`: smooth ones (without
 the option), `pixel` art, or the disc's pictures (`original`). Scripts never ask which skin is on. A new screen that
 uses `disc_art` needs its line in the original and the pixel skins.

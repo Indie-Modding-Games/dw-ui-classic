@@ -7,7 +7,8 @@
 --
 -- Two layouts of the same entries, as the skin lays them out (ui.layout("menu")):
 -- - The modern one: play (a new game), continue (greyed and skipped unless the game publishes
---   save.can_continue), online versus, the multiplayer hub (ui/online_hub), options, quit.
+--   save.can_continue), the online battles (versus), the online adventure's hub (ui/online_hub),
+--   options, quit.
 -- - The original's (menu: original), the original's title screen (main.c: main):
 --   - "boot": the "Press Start" screen (runLandingScreen), when the game says so (title.boot).
 --     It fades in from black, its line blinks, and Start fades it out (40 frames each).
@@ -279,7 +280,7 @@ function open_versus()
   ui.send(commands.Versus)
 end
 
--- The «Multiplayer» hub (ui/online_hub: the online versus, the co-op rooms, the online profile):
+-- The online adventure's hub (ui/online_hub: the co-op rooms and the online profile):
 -- this menu hides while the online screens are open, and the game shows it again, on this entry,
 -- when the player leaves them (online_close).
 function open_coop(_document)

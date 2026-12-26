@@ -1,0 +1,28 @@
+/* The page buttons of a list on one line, the page number between them, so a list with several pages is one line taller
+   than a list with one. The skins give the look; a button's label is squeezed into its half. */
+
+.page-line {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	width: 100%;
+}
+
+.page-line .page-turn {
+	display: block;
+	flex: 1 1 0;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.page-line .page-turn.forward { text-align: right; }
+
+.page-line #page {
+	display: block;
+	flex: 0 0 auto;
+	width: 96dp;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.page-line .page-turn.hidden, .page-line #page.hidden { display: none; }

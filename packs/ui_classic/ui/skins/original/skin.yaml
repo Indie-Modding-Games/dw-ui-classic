@@ -214,7 +214,7 @@ layout:
   world_map: {look: original}
   pause_menu: {menu: original, box: original, vitals: bars, font: original, icons: original}
   partner_menu: {menu: original, box: original, pages: original, values: boxes, icons: original}
-  battle: {menu: original, strip: cards, hp_bar: short, end_skip: row}
+  battle: {menu: original, strip: cards, hp_bar: short, end_skip: row, pad_keys: drawn}
   main_menu: {menu: original, picture: original}
   # The slot list as a box per slot with its save inside, five at a time (save_slots/style.rcss).
   save_slots: {menu: original, picture: original, list: boxes}
@@ -231,7 +231,7 @@ layout:
   bird_transport: {icons: original}
   card_shop: {icons: original}
   care_achievements: {icons: original}
-  collections: {icons: original}
+  collections: {icons: original, pad_keys: drawn}
   coop_trade: {icons: original}
   curling_hud: {icons: original}
   discard_menu: {icons: original}
@@ -387,6 +387,13 @@ sprite_sheets:
     sprites:
       mark-up: [0, 0, 11, 12]
       mark-down: [16, 0, 11, 12]
+  # The danger mark, in pixels as big as the original's.
+  - name: danger
+    image: ui/skins/original/assets/danger
+    palette: 0
+    dp_per_pixel: 3
+    sprites:
+      danger-devil: [0, 0, 12, 12]
   # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
   # same layout.
   - name: card-duel-art
@@ -1343,6 +1350,15 @@ sprite_sheets:
       need-sleep: [128, 48, 8, 8]
       need-sleep-1: [152, 16, 8, 8]
       need-sleep-2: [144, 16, 8, 8]
+  - name: ow-sleep-small
+    image: texture/etcdat/feel_ef
+    palette: 2
+    original_size: [256, 64]
+    dp_per_pixel: 2
+    sprites:
+      need-sleep-small: [128, 48, 8, 8]
+      need-sleep-small-1: [152, 16, 8, 8]
+      need-sleep-small-2: [144, 16, 8, 8]
   # The evolution bubble (bubble.c: CONDITION_SPRITES[9], CONDITION_ICON_EVOLVING, with the CLUT of row 0x1E2):
   # its four frames (CONDITION_EVOLVING_FRAMES, u 0x80 + 16 per frame); the first has only the bottom half
   # (v 0xB8, height 8).

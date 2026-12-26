@@ -2,6 +2,8 @@
 <head>
 	<title>Battle</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
+	<script src="../common/key_pair.lua"></script>
+	<script src="../common/pad_key.lua"></script>
 	<script src="../common/hud_digits.lua"></script>
 	<script src="../common/fit_text.lua"></script>
 	<script src="../common/battle/widgets.lua"></script>
@@ -24,7 +26,7 @@
 	<script src="ending/boxes.lua"></script>
 	<script src="main.lua"></script>
 </head>
-<body>
+<body safe-area="left top right bottom">
 	<div id="hp-bars">
 		<div id="hb-3" class="hb hidden"><div id="hb-3-frame" class="hb-frame"></div><div id="hb-3-value" class="hb-value"><div id="hd-3-0" class="dd hidden"></div><div id="hd-3-1" class="dd hidden"></div><div id="hd-3-2" class="dd hidden"></div><div id="hd-3-3" class="dd hidden"></div></div><div id="hb-3-fill" class="hb-fill"><div id="hb-3-s0" class="hb-segment hidden"></div><div id="hb-3-s1" class="hb-segment hidden"></div><div id="hb-3-s2" class="hb-segment hidden"></div></div><div id="hb-3-line" class="hb-line"></div><span id="hb-3-tag" class="hb-tag hidden"></span></div>
 		<div id="hb-2" class="hb hidden"><div id="hb-2-frame" class="hb-frame"></div><div id="hb-2-value" class="hb-value"><div id="hd-2-0" class="dd hidden"></div><div id="hd-2-1" class="dd hidden"></div><div id="hd-2-2" class="dd hidden"></div><div id="hd-2-3" class="dd hidden"></div></div><div id="hb-2-fill" class="hb-fill"><div id="hb-2-s0" class="hb-segment hidden"></div><div id="hb-2-s1" class="hb-segment hidden"></div><div id="hb-2-s2" class="hb-segment hidden"></div></div><div id="hb-2-line" class="hb-line"></div><span id="hb-2-tag" class="hb-tag hidden"></span></div>
@@ -107,6 +109,19 @@
 			<button id="command-11" class="command original-look hidden" onclick="choose(11)"></button>
 			<button id="command-12" class="command original-look hidden" onclick="choose(12)"></button>
 				<button id="open-bag" class="command bag-button" onclick="open_bag()" text-key="battle.bag.open"></button>
+				<span id="command-key-0" class="command-key key hidden"></span>
+				<span id="command-key-1" class="command-key key hidden"></span>
+				<span id="command-key-2" class="command-key key hidden"></span>
+				<span id="command-key-3" class="command-key key hidden"></span>
+				<span id="command-key-4" class="command-key key hidden"></span>
+				<span id="command-key-5" class="command-key key hidden"></span>
+				<span id="command-key-6" class="command-key key hidden"></span>
+				<span id="command-key-7" class="command-key key hidden"></span>
+				<span id="command-key-8" class="command-key key hidden"></span>
+				<span id="command-key-9" class="command-key key hidden"></span>
+				<span id="command-key-10" class="command-key key hidden"></span>
+				<span id="command-key-11" class="command-key key hidden"></span>
+				<span id="command-key-12" class="command-key key hidden"></span>
 			</div>
 			<div id="command-cursor" class="hidden"></div>
 			<p id="command-name" class="original-look"><span id="command-label"></span><span id="command-cost" class="hidden"></span><span id="command-reach" class="hidden"></span><span id="command-problem" class="hidden"></span></p>
@@ -187,7 +202,9 @@
 		<div id="speed-plate" class="hidden"><span text-key="battle.fast"></span></div>
 
 		<div id="prompts">
+			<span class="prompt" id="prompt-choose"><span class="key" id="prompt-left"></span><span class="key" id="prompt-right"></span><span text-key="battle.prompt.choose"></span></span>
 			<span class="prompt" id="prompt-command"><span class="key" id="prompt-confirm"></span><span text-key="battle.prompt.command"></span></span>
+			<span class="prompt" id="prompt-target"><span class="key" id="prompt-target-key"></span><span text-key="battle.folder.target"></span></span>
 			<span class="prompt" id="prompt-bag"><span class="key" id="prompt-menu"></span><span text-key="battle.prompt.bag"></span></span>
 			<span class="prompt hidden" id="prompt-cheer"><span class="key" id="prompt-cheer-key"></span><span text-key="battle.prompt.cheer"></span></span>
 		</div>

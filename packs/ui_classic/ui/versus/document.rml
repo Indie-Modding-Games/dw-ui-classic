@@ -7,7 +7,7 @@
 	<script src="../common/battle/widgets.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body safe-area="left top right bottom">
 	<!-- A battle on its arena (apps/game/src/versus_arena.hpp), as the original's versus screen draws it (vs_hud.c):
 	     each side's bars, finisher letters, command name and command strip, and the clock between them. -->
 	<div id="hud" class="hidden">

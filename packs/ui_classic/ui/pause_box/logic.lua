@@ -1,13 +1,19 @@
 -- The pause box (utils2.c: handlePause): the box itself is the document's. Under it the engine
--- names the key that opens the game's options from the pause (apps/docs/modules/apps/game.md,
--- «Opciones en partida»), on the device in use: the keyboard's Escape, the pad's Select.
+-- names the key that goes on and, where the options can open, theirs, on the device in use
+-- (apps/docs/modules/apps/game.md, «In-game options»).
+
+local options_open = true
 
 local function refresh_hint(document)
-  local hint = document:get("hint-row")
-  hint:set_prompt_text(t("pause_menu.settings_hint", { key = "{prompt:settings}" }))
+  local resume = "{prompt:pause} " .. t("pause_menu.continue")
+  document:get("hint-resume"):set_prompt_text(resume)
+  local options = t("pause_menu.settings_hint", { key = "{prompt:settings}" })
+  document:get("hint-options"):set_prompt_text(options_open and options or "")
+  document:get("hint-options"):set_class("hidden", not options_open)
 end
 
-function on_show(document)
+function on_show(document, arguments)
+  options_open = arguments == nil or arguments.options ~= false
   refresh_hint(document)
 end
 

@@ -12,6 +12,8 @@ local lookup, set_class, set_property = painter.lookup, painter.set_class, paint
 -- Four fighters with up to 8 numbers each, of up to 4 digits (entity_text.c: ENTITY_TEXT_DATA).
 local max_numbers = 32
 local number_digits = 4
+-- A number belongs to its fighter: it steps two digits aside at most to clear the HUD.
+local number_reach = 48
 
 local function draw_icon(document, index, icon)
   local icon_id = "di-" .. index
@@ -46,8 +48,17 @@ local function draw_number(document, index, shown, hud, placed)
   local arrows = shown.advantage == 0 and 0 or (math.abs(shown.advantage) > 1 and 2 or 1)
   local width = icon_width + #tostring(shown.value or "") * 24 + arrows * 24
   local dx, dy = shown.dx * 3, shown.dy * 3
-  local top, left =
-    battle_zones.clear_of_hud(hud, shown.x, shown.y, dx - icon_width, dy, width, 24, placed)
+  local top, left = battle_zones.clear_of_hud(
+    hud,
+    shown.x,
+    shown.y,
+    dx - icon_width,
+    dy,
+    width,
+    24,
+    placed,
+    number_reach
+  )
   set_property(document, id, "left", left .. "%")
   set_property(document, id, "top", top .. "%")
   set_property(document, id, "transform", "translate(" .. dx .. "dp, " .. dy .. "dp)")

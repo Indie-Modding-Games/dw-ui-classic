@@ -17,15 +17,61 @@ local function strip_focused(document)
   return false
 end
 
+-- How far the bar's cursor stands off the button it goes round, and the name off the last button.
+local cursor_margin = 6
+local name_gap = 24
+
+-- The button of the cards bar with the focus, the bag's included, or nil.
+local function bar_button(document)
+  for _, id in ipairs(battle_strip.order()) do
+    local button = lookup(document, id)
+    if button:has_focus() then
+      return button
+    end
+  end
+  return nil
+end
+
+local function dp(value)
+  return string.format("%.0fdp", value)
+end
+
+-- The cards bar's cursor goes round the focused button, whatever its size.
+local function draw_bar_cursor(document, fighting)
+  local button = bar_button(document)
+  set_class(document, "command-cursor", "hidden", button == nil or not fighting)
+  if button == nil then
+    return
+  end
+  local left, top, width, height = button:rect()
+  local from_left, from_top = lookup(document, "commands"):rect()
+  local places = {
+    left = left - from_left - cursor_margin,
+    top = top - from_top - cursor_margin,
+    width = width + cursor_margin * 2,
+    height = height + cursor_margin * 2,
+  }
+  for property, value in pairs(places) do
+    set_property(document, "command-cursor", property, dp(value))
+  end
+end
+
+-- The Classic strip's cursor stands by its place's class.
+local function drop_bar_cursor(document)
+  for _, property in ipairs({ "left", "top", "width", "height" }) do
+    if painter.kept("command-cursor " .. property) ~= nil then
+      painter.changed("command-cursor " .. property, nil)
+      lookup(document, "command-cursor"):remove_property(property)
+    end
+  end
+end
+
 -- The cursor round the hovered icon, and its blink; nothing while the battle opens. The game says
 -- when the hovered icon shows its second frame (packages/screens: command_menu.hpp).
 function battle_cursor.draw(document)
-  local cursor = lookup(document, "command-cursor")
   local count = battle_state.command_count()
   local blink_on = battle.strip().blink
-  -- The cards bar's buttons show their own focus: the icon strip's cursor sprite stays hidden, in
-  -- a Folder battle only (a Classic one keeps the icon strip and its cursor).
-  local cards = battle_state.folder.active and ui.layout("strip") == "cards"
+  local cards = battle_strip.cards()
   local hovered = nil
   for index = 0, count - 1 do
     local button = lookup(document, "command-" .. index)
@@ -36,12 +82,18 @@ function battle_cursor.draw(document)
     end
   end
   local fighting = battle_state.phase == "fight" or battle_state.picking_stance()
-  cursor:set_class("hidden", cards or hovered == nil or not fighting)
-  if hovered ~= nil and not cards then
+  set_class(document, "command-cursor", "on-bar", cards)
+  if cards then
+    draw_bar_cursor(document, fighting)
+    return
+  end
+  drop_bar_cursor(document)
+  set_class(document, "command-cursor", "hidden", hovered == nil or not fighting)
+  if hovered ~= nil then
     local place, up = battle_strip.place(hovered, count)
     painter.swap_class(document, "command-cursor", "frame", place)
-    cursor:set_class("up", up)
-    cursor:set_class("down", not up)
+    set_class(document, "command-cursor", "up", up)
+    set_class(document, "command-cursor", "down", not up)
   end
 end
 
@@ -73,6 +125,9 @@ local function focused_name(document)
       shown.reach = battle_state.folder.active and reach_text(entry) or ""
     end
   end
+  if battle_strip.cards() and lookup(document, "open-bag"):has_focus() then
+    shown.name = text("battle.bag.open")
+  end
   return shown
 end
 
@@ -102,16 +157,57 @@ local function place_name(document)
   end
 end
 
+-- The cards bar's name follows its last button, on the middle row's line, or under it when it does
+-- not fit before Run.
+local function place_bar_name(document)
+  local from_left, from_top = lookup(document, "commands"):rect()
+  local left, top, _, height = lookup(document, "command-row"):rect()
+  local _, _, _, line = lookup(document, "command-label"):rect()
+  local _, _, width, tall = lookup(document, "command-name"):rect()
+  local _, hints = lookup(document, "prompts"):rect()
+  local bar_end = battle_strip.bar_end()
+  local x = left + bar_end.x + name_gap
+  local y = top + height - bar_end.middle - line / 2
+  if x + width > left + bar_end.limit then
+    x = math.max(left, left + bar_end.limit - width)
+    y = math.min(y + (bar_end.tall + line) / 2 + cursor_margin, hints - tall)
+  end
+  set_property(document, "command-name", "left", dp(x - from_left))
+  set_property(document, "command-name", "top", dp(y - from_top))
+end
+
+-- Whether the focused button's own words already say all that the name would: a button with a key
+-- on it does not. A look that draws icons shows the name all the same.
+local function named_on_button(document, shown)
+  if shown.problem ~= "" or shown.reach ~= "" then
+    return false
+  end
+  if not battle_strip.cards() then
+    return shown.cost == 0
+  end
+  local button = bar_button(document)
+  return button ~= nil and not button:has_class("capped")
+end
+
+local function drop_name_place(document)
+  for _, property in ipairs({ "left", "top" }) do
+    if painter.kept("command-name " .. property) ~= nil then
+      painter.changed("command-name " .. property, nil)
+      lookup(document, "command-name"):remove_property(property)
+    end
+  end
+end
+
 -- The name of the focused command under the row, as the original names the hovered icon, and a
 -- technique's MP cost (#command-cost), then its Folder reach; class short while it cannot be given
 -- now.
 function battle_cursor.draw_name(document)
   local shown = focused_name(document)
   local problem, reach = shown.problem, shown.reach
-  -- A text strip already names the focused button; an icon strip or the cards bar needs the name
-  -- under the row.
-  local icons = ui.layout("strip") == "icons"
-  local named = icons or (battle_state.folder.active and ui.layout("strip") == "cards")
+  -- A text strip already names the focused button; icons and keys need the name beside them.
+  local strip = ui.layout("strip")
+  local folder = battle_state.folder.active
+  local named = strip ~= "text"
   lookup(document, "command-label"):set_text(named and shown.name or "")
   draw_line(
     document,
@@ -127,13 +223,13 @@ function battle_cursor.draw_name(document)
   local label = named and shown.name or ""
   local empty = label == "" and shown.cost == 0 and problem == "" and reach == ""
   set_class(document, "command-name", "empty", empty)
-  -- The cards bar's sheet places the name in its own card at the bar's foot; the per-button place
-  -- would ride over the Guard button below the middle row.
-  if battle_state.folder.active and ui.layout("strip") == "cards" then
-    return
-  end
-  if (problem ~= "" or reach ~= "" or named) and battle_state.folder.active and not icons then
+  set_class(document, "command-name", "on-button", named_on_button(document, shown))
+  if battle_strip.cards() then
+    place_bar_name(document)
+  elseif folder and not named and not empty then
     place_name(document)
+  else
+    drop_name_place(document)
   end
 end
 

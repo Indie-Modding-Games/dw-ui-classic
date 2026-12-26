@@ -330,13 +330,20 @@ layout:
   world_map: {look: devvago}
   pause_menu: {menu: original, tabs: minimal, medals: profile}
   partner_menu: {pages: compact, pool: current}
-  battle: {strip: cards}
+  battle: {strip: cards, pad_keys: drawn}
+  collections: {pad_keys: drawn}
   main_menu: {menu: original}
   save_slots: {menu: original}
   new_game_rules: {menu: original}
 # One sheet per image and palette: the original picks each sprite's palette when drawing it. Rectangles in pixels of the
 # original (the decompilation's); the x4 copy of ui_original multiplies them by itself.
 sprite_sheets:
+  # The danger mark, in the drawing of the need cards.
+  - name: danger
+    image: ui/skins/devvago/assets/danger
+    dp_per_pixel: 0.25
+    sprites:
+      danger-devil: [0, 0, 128, 128]
   # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
   # same layout.
   - name: card-duel-art
@@ -1185,6 +1192,14 @@ sprite_sheets:
       need-sleep: [648, 426, 48, 48]
       need-sleep-1: [648, 426, 48, 48]
       need-sleep-2: [648, 426, 48, 48]
+  - name: ow-sleep-small
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.3333
+    sprites:
+      need-sleep-small: [648, 426, 48, 48]
+      need-sleep-small-1: [648, 426, 48, 48]
+      need-sleep-small-2: [648, 426, 48, 48]
   - name: ow-tired
     image: ui/skins/devvago/assets/marks
     original_size: [1920, 516]

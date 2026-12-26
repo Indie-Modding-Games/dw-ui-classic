@@ -308,6 +308,19 @@ body {
 	font-weight: bold;
 }
 
+/* This look has one picture for a need, so in the shared bubble it moves up and down on the steps of the others'
+   pictures (ui/hud/need_bubble.rcss). */
+#field-need-bubble .nb-icon.toilet.step-1, #field-need-bubble .nb-icon.toilet.step-3,
+#field-need-bubble .nb-icon.injured.step-1, #field-need-bubble .nb-icon.injured.step-3,
+#field-need-bubble .nb-icon.evolving.step-1, #field-need-bubble .nb-icon.sick.step-1 { margin-top: -26dp; }
+#field-need-bubble .nb-icon.toilet.step-2, #field-need-bubble .nb-icon.injured.step-2,
+#field-need-bubble .nb-icon.evolving.step-2 { margin-top: -27dp; }
+#field-need-bubble .small .nb-icon.toilet.step-1, #field-need-bubble .small .nb-icon.toilet.step-3,
+#field-need-bubble .small .nb-icon.injured.step-1, #field-need-bubble .small .nb-icon.injured.step-3,
+#field-need-bubble .small .nb-icon.evolving.step-1, #field-need-bubble .small .nb-icon.sick.step-1 { margin-top: -17dp; }
+#field-need-bubble .small .nb-icon.toilet.step-2, #field-need-bubble .small .nb-icon.injured.step-2,
+#field-need-bubble .small .nb-icon.evolving.step-2 { margin-top: -18dp; }
+
 /* The needs panel already shows every need, so this skin leaves out the bubble over the partner. */
 #field-partner-bubble {
 	display: none;
@@ -454,6 +467,13 @@ body {
 
 #care-badge:hover {
 	background-color: #1c2633;
+}
+
+/* The danger mark over a wild monster's head. */
+.field-danger .icon {
+	width: 32dp;
+	height: 32dp;
+	decorator: image(danger-devil);
 }
 
 /* A care alert's mark in the bubble (the option care_bubbles): the look's bold face in a red that reads on the white

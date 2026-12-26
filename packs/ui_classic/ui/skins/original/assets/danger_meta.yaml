@@ -1,0 +1,10 @@
+# The danger mark in this look's big pixels. The palettes keep it indexed when the pack is cooked, so the game draws its pixels sharp at any
+# size; the second is a copy, since one palette alone would not.
+mode: indexed8
+width: 12
+height: 12
+png: indexed
+png_palette: 0
+palettes:
+- "0000 1443 4cab 6530 18ba 1df5 7e58 535d 1b5f 7fff"
+- "0000 1443 4cab 6530 18ba 1df5 7e58 535d 1b5f 7fff"

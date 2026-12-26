@@ -1,4 +1,4 @@
-/* The «Multiplayer» hub whatever the skin: one panel in the middle of the window (kept inside it by
+/* The online adventure's hub whatever the skin: one panel in the middle of the window (kept inside it by
    common/screen_fit.lua) with the title, the player's card (icon, name, versus record) and the entries, each a name
    with a line under it saying what it opens. The skins give the look (ui/skins/<id>/online_hub/); the plain colours
    here are the fallback of a skin without a sheet for it. */
@@ -17,9 +17,9 @@
 	left: 50%;
 	top: 50%;
 	width: 680dp;
-	height: 540dp;
+	height: 466dp;
 	margin-left: -340dp;
-	margin-top: -270dp;
+	margin-top: -233dp;
 	box-sizing: border-box;
 	padding: 16dp 24dp;
 	border: 2dp #5c91bd;
@@ -116,7 +116,6 @@
 	height: 44dp;
 }
 
-#entry-versus .entry-icon { decorator: image(online-swords contain); }
 #entry-rooms .entry-icon { decorator: image(online-tree contain); }
 #entry-profile .entry-icon { decorator: image(online-egg contain); }
 

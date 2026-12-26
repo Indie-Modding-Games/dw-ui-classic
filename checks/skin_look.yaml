@@ -99,7 +99,6 @@ allow:
   - {sheet: item_keeper/structure.rcss, selector: ".title-bar", skins: [devvago], reason: baseline}
   - {sheet: lives_box/structure.rcss, selector: "body #box.outline", skins: [devvago, original, pixel], reason: baseline}
   - {sheet: new_game_randomizer/structure.rcss, selector: "#panel #presets .preset.selected", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: online_hub/structure.rcss, selector: "#entry-versus .entry-icon", skins: [devvago], reason: baseline}
   - {sheet: online_profile/structure.rcss, selector: "#toast", skins: [original, pixel], reason: baseline}
   - {sheet: online_room/structure.rcss, selector: "#toast.warning", skins: [original, pixel], reason: baseline}
   - {sheet: online_room/structure.rcss, selector: ".member.waiting .avatar", skins: [devvago], reason: baseline}

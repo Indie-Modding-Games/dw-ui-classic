@@ -31,6 +31,13 @@ local function draw_row(document, id, keys)
   lookup(document, "bw-" .. id .. "-names"):set_text(names_of(keys))
 end
 
+-- Long key hints reach the badge's corner: it leaves the corner to them.
+function battle_weather.keep_clear(document)
+  local left, _, width = lookup(document, "battle-weather"):rect()
+  local hints = lookup(document, "prompts"):rect()
+  set_class(document, "battle-weather", "crowded", left + width > hints)
+end
+
 function battle_weather.draw(document)
   local shown = weather.battle()
   set_class(document, "battle-weather", "hidden", shown.kind == "")

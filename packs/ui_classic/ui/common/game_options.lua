@@ -6,7 +6,8 @@
 -- Each entry: id, setting (the option's name), label, default, values, texts, range, tab, help,
 -- help_prompt and original, as the descriptors of ui/api/options.lua, classic and retail: the value
 -- each style gives an option of the style group (nil outside it), and shown: whether the content it
--- switches is installed.
+-- switches is installed. game_options.developer holds the same entries for the options that only
+-- the hidden developer menu lists.
 --
 -- The menu never changes a setting itself: it asks with options.set and shows what the game
 -- publishes back.
@@ -14,9 +15,8 @@
 -- The rows whose id is not the option's name with dashes.
 local row_ids = { minimap = "show-minimap" }
 
-game_options = {}
-for _, option in ipairs(options.list()) do
-  game_options[#game_options + 1] = {
+local function entry_of(option)
+  return {
     id = row_ids[option.name] or string.gsub(option.name, "_", "-"),
     setting = option.name,
     label = option.label_key,
@@ -35,6 +35,17 @@ for _, option in ipairs(options.list()) do
     end,
   }
 end
+
+local function entries_of(list)
+  local entries = {}
+  for index, option in ipairs(list) do
+    entries[index] = entry_of(option)
+  end
+  return entries
+end
+
+game_options = entries_of(options.list())
+game_options.developer = entries_of(options.list("developer"))
 
 -- The value an entry a script adds to the list itself (not an option of the UI API) has now, with
 -- the same rules as options.get: what the game published, or the entry's default.
@@ -108,4 +119,13 @@ function game_options.kind(option)
     return "range"
   end
   return option.values ~= nil and "list" or "toggle"
+end
+
+-- Asks the game for the default of every entry that has another value.
+function game_options.reset(entries)
+  for _, option in ipairs(entries) do
+    if option.default ~= nil and game_options.value(option) ~= option.default then
+      ask(option, option.default)
+    end
+  end
 end

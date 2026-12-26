@@ -85,8 +85,8 @@ end
 
 -- The nearest spot for a `w` x `h` box at `x`, `y` (dp) clear of the HUD and of `placed`, found by
 -- stepping out of whatever it hits, keeping the nearest tries; where nothing is clear, the try on
--- screen that overlaps the fewest boxes.
-local function clear_spot(hud, placed, x, y, w, h)
+-- screen that overlaps the fewest boxes. No try goes further than `reach` dp, across plus down.
+local function clear_spot(hud, placed, x, y, w, h, reach)
   local function count_hits(cx, cy)
     local count = 0
     for _, boxes in ipairs({ hud.zones, placed }) do
@@ -106,6 +106,11 @@ local function clear_spot(hud, placed, x, y, w, h)
   end
   local fallback, fallback_hits = { x, y }, math.huge
   local spots = { { x, y } }
+  local on_x = math.max(0, math.min(x, hud.width - w))
+  local on_y = math.max(0, math.min(y, hud.height - h))
+  if reach < math.huge and cost({ on_x, on_y }) <= reach then
+    spots = { { on_x, on_y } }
+  end
   for _ = 1, 6 do
     local next_spots = {}
     for _, spot in ipairs(spots) do
@@ -126,7 +131,9 @@ local function clear_spot(hud, placed, x, y, w, h)
     end)
     spots = {}
     for index = 1, math.min(#next_spots, 16) do
-      spots[index] = next_spots[index]
+      if cost(next_spots[index]) <= reach then
+        spots[index] = next_spots[index]
+      end
     end
   end
   return fallback[1], fallback[2]
@@ -134,8 +141,9 @@ end
 
 -- An anchor in percent of the window, moved to the nearest spot clear of the HUD and of the boxes
 -- already `placed` (then added to them); the thing spans `dx`..`dx + w` and `dy`..`dy + h` dp from
--- it. Returns top, then left.
-function battle_zones.clear_of_hud(hud, x_percent, y_percent, dx, dy, w, h, placed)
+-- it. With `reach` it moves no further than that many dp and stays there even over the HUD, for a
+-- thing that has to be read next to its anchor. Returns top, then left.
+function battle_zones.clear_of_hud(hud, x_percent, y_percent, dx, dy, w, h, placed, reach)
   if hud.width <= 0 or hud.height <= 0 then
     return y_percent, x_percent
   end
@@ -145,7 +153,8 @@ function battle_zones.clear_of_hud(hud, x_percent, y_percent, dx, dy, w, h, plac
     x_percent * hud.width / 100 + dx,
     y_percent * hud.height / 100 + dy,
     w,
-    h
+    h,
+    reach or math.huge
   )
   if placed then
     placed[#placed + 1] = { left = x, top = y, right = x + w, bottom = y + h }

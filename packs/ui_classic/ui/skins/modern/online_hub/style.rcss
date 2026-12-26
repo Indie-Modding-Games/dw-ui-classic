@@ -1,4 +1,4 @@
-/* The «Multiplayer» hub in the modern look: the pause menu's slate panel (../pause_menu/style.rcss) with rounded
+/* The online adventure's hub in the modern look: the pause menu's slate panel (../pause_menu/style.rcss) with rounded
    corners and a hairline border, the bold title over a hairline divider, the player's card as an inset, the entries as
    rows that the focus tints amber with an amber bar at their left edge, and the prompts at the panel's foot. Sizes on
    the look's type scale (../theme.rcss): 30dp title, 22dp entries and name, 18dp hints and prompts.

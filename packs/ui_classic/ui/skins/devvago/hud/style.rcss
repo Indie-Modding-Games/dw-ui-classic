@@ -280,6 +280,13 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 #field-gauge-0 .icon { decorator: image(card-icon-hunger); }
 #field-gauge-1 .icon { decorator: image(card-icon-toilet); }
 
+/* The danger mark over a wild monster's head. */
+.field-danger .icon {
+	width: 32dp;
+	height: 32dp;
+	decorator: image(danger-devil);
+}
+
 #field-status .field-gauge .tube,
 #field-status .field-meter .tube {
 	display: block;

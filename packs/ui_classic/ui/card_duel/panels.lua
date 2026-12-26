@@ -109,6 +109,7 @@ local function draw_info(document)
   show(document, "info-turn", count > 1)
   document:get("info-left-key"):set_prompt("nav_left")
   document:get("info-right-key"):set_prompt("nav_right")
+  key_pair.show_once(document, "info-right-key", "nav_left", "nav_right")
   document:get("info-count"):set_text(number("card_duel.detail.index") + 1 .. "/" .. count)
   document:get("info-close-key"):set_prompt("card_menu")
   return true

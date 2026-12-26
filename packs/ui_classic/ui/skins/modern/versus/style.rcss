@@ -15,3 +15,37 @@
 	align-self: flex-start;
 	margin-top: 180dp;
 }
+
+/* The icons of the HP and MP bars in the match. */
+.hp .vs-icon { decorator: image(battle-hp contain center center); }
+.mp .vs-icon { decorator: image(battle-mp contain center center); }
+
+/* The orders of the strip, and their second frame for the blink. */
+.vs-cmd.icon-command-1 { decorator: image(versus-command-1 contain center center); }
+.vs-cmd.icon-command-1.blink { decorator: image(versus-command-1-blink contain center center); }
+.vs-cmd.icon-command-2 { decorator: image(versus-command-2 contain center center); }
+.vs-cmd.icon-command-2.blink { decorator: image(versus-command-2-blink contain center center); }
+.vs-cmd.icon-command-3 { decorator: image(versus-command-3 contain center center); }
+.vs-cmd.icon-command-3.blink { decorator: image(versus-command-3-blink contain center center); }
+.vs-cmd.icon-command-4 { decorator: image(versus-command-4 contain center center); }
+.vs-cmd.icon-command-4.blink { decorator: image(versus-command-4-blink contain center center); }
+.vs-cmd.icon-command-5 { decorator: image(versus-command-5 contain center center); }
+.vs-cmd.icon-command-5.blink { decorator: image(versus-command-5-blink contain center center); }
+.vs-cmd.icon-command-6 { decorator: image(versus-command-6 contain center center); }
+.vs-cmd.icon-command-6.blink { decorator: image(versus-command-6-blink contain center center); }
+.vs-cmd.icon-command-7 { decorator: image(versus-command-7 contain center center); }
+.vs-cmd.icon-command-7.blink { decorator: image(versus-command-7-blink contain center center); }
+.vs-cmd.icon-special-0 { decorator: image(versus-special-0 contain center center); }
+.vs-cmd.icon-special-0.blink { decorator: image(versus-special-0-blink contain center center); }
+.vs-cmd.icon-special-1 { decorator: image(versus-special-1 contain center center); }
+.vs-cmd.icon-special-1.blink { decorator: image(versus-special-1-blink contain center center); }
+.vs-cmd.icon-special-2 { decorator: image(versus-special-2 contain center center); }
+.vs-cmd.icon-special-2.blink { decorator: image(versus-special-2-blink contain center center); }
+.vs-cmd.icon-special-3 { decorator: image(versus-special-3 contain center center); }
+.vs-cmd.icon-special-3.blink { decorator: image(versus-special-3-blink contain center center); }
+.vs-cmd.icon-special-4 { decorator: image(versus-special-4 contain center center); }
+.vs-cmd.icon-special-4.blink { decorator: image(versus-special-4-blink contain center center); }
+.vs-cmd.icon-special-5 { decorator: image(versus-special-5 contain center center); }
+.vs-cmd.icon-special-5.blink { decorator: image(versus-special-5-blink contain center center); }
+.vs-cmd.icon-special-6 { decorator: image(versus-special-6 contain center center); }
+.vs-cmd.icon-special-6.blink { decorator: image(versus-special-6-blink contain center center); }

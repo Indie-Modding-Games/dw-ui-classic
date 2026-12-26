@@ -80,6 +80,10 @@ El aspecto original muestra las imágenes pequeñas del disco del jugador. Los d
 píxeles reales por lado, contorno oscuro, tres o cuatro tonos y la luz desde arriba a la izquierda; revisa cada uno
 nuevo al tamaño que tiene en la pantalla, no solo ampliado.
 
+Un `<div class="icon">` vacío de una pantalla recibe su tamaño y su dibujo de cada aspecto.
+`checks/tests/test_skin_icons.py` falla cuando un aspecto lo dibuja y otro no, y cuando dos órdenes de un combate versus se ven
+iguales en un aspecto.
+
 Un aspecto dice qué dibujos muestra cada pantalla con la opción de disposición `icons` de su `skin.yaml`: suaves (sin la
 opción), pixel art (`pixel`) o las imágenes del disco (`original`). Los scripts nunca preguntan qué aspecto está puesto.
 Una pantalla nueva que use `disc_art` necesita su línea en los aspectos original y pixel.

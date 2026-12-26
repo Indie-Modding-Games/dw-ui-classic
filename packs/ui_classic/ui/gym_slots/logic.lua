@@ -44,6 +44,7 @@ local function place_outline(document, shown)
   outline:set_property("left", "50%")
   outline:set_property("margin-left", string.format("%ddp", x * dp))
   outline:set_property("top", string.format("%ddp", (middle_y + y) * dp))
+  outline:set_property("margin-top", string.format("%.1fpx", ui.setting("safe_area.top") or 0))
   outline:set_property("width", string.format("%ddp", w * dp))
   outline:set_property("height", string.format("%ddp", h * dp))
 end

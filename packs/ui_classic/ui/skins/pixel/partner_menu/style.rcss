@@ -448,7 +448,7 @@
 /* ---- Traits (ruleset traits) ---- */
 
 /* A third tab after Tech, the window with its gold brackets, the heading plate and a sunk inset per trait. */
-#scrim #tabs #tab-traits { left: 414dp; width: 192dp; }
+#scrim #tabs #tab-traits { left: 414dp; width: auto; min-width: 192dp; padding: 0 21dp; white-space: nowrap; }
 #tab-traits.hidden { display: none; }
 #page-traits {
 	background-color: transparent;

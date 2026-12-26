@@ -45,6 +45,7 @@ end
 local function prompts(document)
   document:get("prompt-left"):set_prompt("left")
   document:get("prompt-right"):set_prompt("right")
+  key_pair.show_once(document, "prompt-right", "left", "right")
   document:get("prompt-confirm"):set_prompt("confirm")
 end
 

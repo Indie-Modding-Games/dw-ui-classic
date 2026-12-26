@@ -147,19 +147,17 @@ end
 -- What a row holds, in two lines.
 local function row_lines(row)
   if row ~= nil and row.entry ~= nil then
-    return slot_texts.entry_lines(row, boxed())
+    return slot_texts.entry_lines(row)
   elseif row ~= nil then
     return { t(mode() == "new" and "save.slots.original.in_use" or "save.slots.empty"), "" }
   end
   return { "", "" }
 end
 
--- A slot's box in the classic look: its number, and an old autosave named in full.
+-- A slot's box in the classic look: its number. An autosave's summary names it, and the two would
+-- lie over each other.
 local function box_label(row)
-  if row.kind == "autosave" then
-    return t("save.slots.autosave", { number = row.number })
-  end
-  return tostring(row.number)
+  return row.kind == "autosave" and "" or tostring(row.number)
 end
 
 local function draw_box_summary(document, slot, row)

@@ -65,8 +65,8 @@ local function label_of(entry)
 end
 
 -- The detail lines of a row with a save (one of logic.lua's rows): its partner, mode and place,
--- or what the slot is; `boxed` when the row's box names an old autosave already.
-local function entry_lines(row, boxed)
+-- or what the slot is.
+local function entry_lines(row)
   local state = field(row.entry, "state")
   if state == "empty" then
     return { t("save.slots.empty"), "" }
@@ -85,8 +85,8 @@ local function entry_lines(row, boxed)
   if variant ~= "" then
     lines[1] = lines[1] .. "  -  " .. variant
   end
-  -- An old autosave's short row label ("CONTINUE OLD 1") is named in full here; its box names it.
-  if row.kind == "autosave" and not boxed then
+  -- An autosave's short row label ("CONTINUE AUTO 1") is named in full here.
+  if row.kind == "autosave" then
     lines[1] = t("save.slots.autosave", { number = row.number }) .. "  " .. lines[1]
   end
   return lines

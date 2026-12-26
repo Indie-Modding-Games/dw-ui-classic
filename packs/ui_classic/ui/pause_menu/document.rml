@@ -3,6 +3,7 @@
 	<title>Pause menu</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/key_pair.lua"></script>
 	<script src="../common/disc_art.lua"></script>
 	<script src="../common/ui_skin_choice.lua"></script>
 	<script src="../common/original_box.lua"></script>

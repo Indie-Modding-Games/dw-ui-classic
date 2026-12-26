@@ -21,6 +21,15 @@ local function named(name, key, number)
   return (string.gsub(t(key), "{number}", tostring(count)))
 end
 
+-- The original's map names are centred with spaces on its banner; in a sentence or a list they go
+-- without them.
+local function zone_name(key)
+  if type(key) ~= "string" or key == "" then
+    return ""
+  end
+  return (string.match(t(key), "^%s*(.-)%s*$"))
+end
+
 -- One tag: "tag" with coop_hud.tag.*, or "tag-<n>" with coop_hud.tag.<n>.* (a room of up to four
 -- has a tag over each of the other three players).
 local function draw_one_tag(document, id, prefix)
@@ -131,8 +140,7 @@ local function draw_notice(document)
     ui.setting("coop_hud.notice.name_key"),
     ui.setting("coop_hud.notice.number")
   )
-  local zone_key = ui.setting("coop_hud.notice.zone_key")
-  local zone = type(zone_key) == "string" and zone_key ~= "" and t(zone_key) or ""
+  local zone = zone_name(ui.setting("coop_hud.notice.zone_key"))
   -- A function as the replacement keeps a "%" in a player's name as it is.
   local text = string.gsub(t(key), "{name}", function()
     return who
@@ -159,10 +167,7 @@ local function draw_away(document)
           ui.setting(prefix .. "number")
         )
       )
-      local zone_key = ui.setting(prefix .. "zone_key")
-      document
-        :get("away-" .. n .. "-zone")
-        :set_text(type(zone_key) == "string" and zone_key ~= "" and t(zone_key) or "")
+      document:get("away-" .. n .. "-zone"):set_text(zone_name(ui.setting(prefix .. "zone_key")))
     end
   end
   document:get("away"):set_class("hidden", not any)
