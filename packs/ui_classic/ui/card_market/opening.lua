@@ -143,6 +143,12 @@ local function draw_progress(document, pack)
   widgets.fill(document, "gave-bar", 1, total > 0 and (after - before) / total * 100 or 0)
 end
 
+-- The key that puts the chosen card in the deck the duels play, for a card a deck may have.
+local function deck_hint()
+  local fits = widgets.flag("deck") and cards.figure(cards.cursor(), "in_deck") >= 0
+  return fits and { "menu", "deck" } or nil
+end
+
 function opening.draw_opened(document)
   local pack, count = widgets.chosen_pack(), cards.count()
   for slot = 0, count - 1 do
@@ -185,7 +191,7 @@ function opening.draw_opened(document)
     at > 0 and (widgets.flag("luck.featured_sure") and "luck.sure" or "luck.open")
   )
   rack.hints(document, {
-    count = 4,
+    count = 5,
     { "nav_left", "choose", nil, "nav_right" },
     rack.confirm_hint({
       "confirm",
@@ -193,6 +199,7 @@ function opening.draw_opened(document)
       { price = widgets.thousands(widgets.number("amount.0.price")) },
     }),
     { "card_look", "look" },
+    deck_hint(),
     { "cancel", "shop" },
   })
 end
@@ -298,9 +305,11 @@ function opening.draw_haul(document)
     owned = widgets.number("album.owned"),
     total = widgets.number("album.total"),
   })
-  widgets.hints(document, {
+  rack.hints(document, {
+    count = 5,
     { "nav_left", "choose", nil, "nav_right" },
     { "card_look", "look" },
+    deck_hint(),
     { "confirm", "next" },
     { "cancel", "shop" },
   })

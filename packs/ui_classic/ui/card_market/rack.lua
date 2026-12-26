@@ -196,7 +196,15 @@ function rack.draw_amounts(document, id)
   end
 end
 
-local Notes = { "no_money", "empty_spares", "won_only", "no_stock", "no_points", "exchanged" }
+local Notes = {
+  "no_money",
+  "empty_spares",
+  "won_only",
+  "no_stock",
+  "no_points",
+  "exchanged",
+  "in_deck",
+}
 
 function rack.draw_note(document)
   local note = widgets.text("note")

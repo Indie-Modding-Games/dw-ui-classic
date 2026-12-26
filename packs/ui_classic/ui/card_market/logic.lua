@@ -23,6 +23,7 @@ local Views =
   { "buy", "pack", "odds", "opening", "opened", "haul", "sell", "album", "card", "complete" }
 local Stages = { "sealed", "torn", "backs", "shown" }
 local Tabs = { "buy", "sell", "album" }
+local OpenedViews = { "opened", "haul" }
 
 local Draw = {
   buy = rack.draw,
@@ -105,10 +106,14 @@ function on_tick(document)
   fit_text.tick()
 end
 
--- What a button asks for. While a pack opens, menu skips and card_redraw turns the cards; anywhere
--- else menu is the view's second button, for on a pad card_redraw also turns the tabs.
+-- What a button asks for. While a pack opens, menu skips and card_redraw turns the cards; over what
+-- it gave, menu puts the chosen card in the deck; anywhere else menu is the view's second button,
+-- for on a pad card_redraw also turns the tabs.
 local function asked(action)
   local view = widgets.text("view")
+  if action == "menu" and lists.index_of(OpenedViews, view) then
+    return "deck"
+  end
   if view ~= "opening" and action == "menu" then
     return "all"
   end
@@ -116,6 +121,14 @@ local function asked(action)
     return nil
   end
   return Actions[action]
+end
+
+-- A click on a key at the foot does what the key does.
+function press_hint(slot)
+  local command = asked(widgets.hint_action(slot))
+  if command then
+    press(command)
+  end
 end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.

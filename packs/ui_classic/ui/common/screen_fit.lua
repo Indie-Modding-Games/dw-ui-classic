@@ -106,3 +106,15 @@ end
 function screen_fit.clear(element)
   write(element, "none")
 end
+
+-- Keeps the #stage of a screen, laid out for `width` by `height` dp and centred in its #scrim, as
+-- large as the window allows.
+function screen_fit.stage(document, width, height)
+  local room_width, room_height = screen_fit.room(document:get("scrim"))
+  local transform = string.format("scale(%.4f)", math.min(room_width / width, room_height / height))
+  local stage = document:get("stage")
+  if room_width > 0 and stage:attribute("data-fit") ~= transform then
+    stage:set_attribute("data-fit", transform)
+    stage:set_property("transform", transform)
+  end
+end

@@ -1,0 +1,25 @@
+/* The deck builder's colours that mean something in every skin: the five types, the attacks' signs, the bar of a deck
+   that is whole and what it lacks. */
+
+.dot-0 { background-color: #ff7a4a; }
+.dot-1 { background-color: #6cb2ff; }
+.dot-2 { background-color: #7fe06a; }
+.dot-3 { background-color: #b99bea; }
+.dot-4 { background-color: #ffd85a; }
+.dot-5 { background-color: #dfe6ee; }
+.type-0 { color: #ff9d7a; }
+.type-1 { color: #8cc4ff; }
+.type-2 { color: #9be58a; }
+.type-3 { color: #c9b0f2; }
+.type-4 { color: #ffe07a; }
+
+.sign-0 { decorator: image(cd-sign-0); }
+.sign-1 { decorator: image(cd-sign-1); }
+.sign-2 { decorator: image(cd-sign-2); }
+.page.up .arrow { decorator: image(/ui/card_market/art/arrow_up.png contain); }
+.page.down .arrow { decorator: image(/ui/card_market/art/arrow_down.png contain); }
+
+#deck-fill { decorator: horizontal-gradient(#f2a93b #ffe08a); }
+#deck.ready #deck-fill { decorator: horizontal-gradient(#4fb85a #a8ec8a); }
+#fault { color: #ffd685; }
+#stage #fault.ready { color: #a8ec8a; }

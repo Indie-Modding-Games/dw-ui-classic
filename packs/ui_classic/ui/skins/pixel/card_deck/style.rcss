@@ -1,0 +1,56 @@
+/* The deck builder in the pixel look: navy windows with the double light-blue line and the gold brackets, the key caps
+   of the skin, and the gold row on what is chosen. */
+
+#scrim { color: #f2f0e1; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+#stage .window { border: 3dp transparent; background-color: transparent; decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+#stage .window.flat { decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+#stage #hints { border: 2.7dp #557ea8; background-color: #101a29; decorator: none; }
+#stage .rule { border-color: #4a79a8; }
+.gold, .head { color: #efc63c; }
+.mut { color: #93a6bc; }
+.soft { color: #cfd8e2; }
+.lab { color: #b6e4f7; }
+#title { color: #efc63c; }
+
+/* The letters: whole steps of their grid at 720 and 1440 lines, and at 1080 and 2160 (below) the larger ones of the
+   design, which are whole there. */
+#stage .head, #stage .body { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 24dp; }
+#stage .big { font-family: "Pixel Body"; font-size: 30dp; font-weight: normal; line-height: 36dp; }
+#stage .small { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 20dp; }
+#stage .original-condensed { font-family: "Pixel Body"; }
+#stage .small.original-condensed, #stage .small .original-condensed { font-family: "Pixel Small"; }
+#stage .card, #stage .lost { font-family: "Pixel Small"; }
+
+.choice { border: 2.7dp #4a79a8; background-color: #101a29; }
+.choice.on { border-color: #efc63c; background-color: #3a3320; color: #efc63c; }
+.choice.off, .tile.off { color: #7488a0; }
+#chosen-end { bottom: 10dp; }
+.choice.chosen { border-color: #ffffff; }
+.chip { margin: 0; }
+.tab.used { border-bottom-color: #efc63c; }
+.dot { border-radius: 0; }
+.tag span { border: 1.3dp #efc63c; color: #efc63c; }
+.tile { border: 1.3dp #4a79a8; background-color: #101a29; }
+.bar { border-color: #557ea8; background-color: #050c1a; }
+#track { border: 1.3dp #4a79a8; background-color: #050c1a; }
+#thumb { background-color: #efc63c; }
+.place .pill span { border: 1.3dp #557ea8; border-radius: 0; background-color: #101a29; color: #f2f0e1; }
+.place .pill.lit span { border-color: #efc63c; background-color: #3a3320; color: #efc63c; }
+.place .sheet { border-color: #557ea8; background-color: #1d3350; }
+.place .lost { border: 2dp #557ea8; background-color: #101a29; color: #93a6bc; }
+.place.focused .lost { border-color: #efc63c; }
+#stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
+#stage #note { border: 2.7dp #efc63c; background-color: #101a29; color: #efc63c; }
+#name-box.bare { color: #7488a0; }
+#name-caret { color: #efc63c; }
+
+@media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; }
+}
+@media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
+	#stage .head, #stage .body { font-size: 20dp; }
+	#stage .small, #stage .key { font-size: 17.333dp; }
+	#stage .big { font-size: 40dp; }
+}

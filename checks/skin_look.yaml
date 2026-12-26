@@ -16,6 +16,9 @@ allow:
   - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
+  - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
+  - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel], reason: "darkens the screen behind the builder"}
+  - {sheet: card_deck/structure.rcss, selector: "#veil", skins: [devvago, original, pixel], reason: "darkens the builder behind its windows"}
   - {sheet: card_duel/cards.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the printed cards and their backs, from each skin's own pictures"}
   - {sheet: card_duel/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the skin's own pictures and the colours that mean something, the same in every skin"}
   - {sheet: card_market/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the packs' pictures and the colours of the sets and rarities, the same in every skin"}
@@ -25,6 +28,7 @@ allow:
   - {sheet: card_market/structure.rcss, selector: ".card.lacking .art", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
   - {sheet: card_market/structure.rcss, selector: ".card.lacking .frame", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
   - {sheet: card_market/views.rcss, selector: ".set-row:not(.whole) .face-down", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
+  - {sheet: common/key_caps.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the arrows and the pad's marks drawn on the skin's own key"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-north .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-south .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}

@@ -3,15 +3,18 @@
 	<title>Card packs</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="../card_duel/cards.rcss"/>
+	<link type="text/rcss" href="../common/key_caps.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
 	<link type="text/rcss" href="views.rcss"/>
 	<link type="text/rcss" href="signs.rcss"/>
 	<script src="../common/key_pair.lua"></script>
+	<script src="../common/pad_key.lua"></script>
+	<script src="../common/key_cap.lua"></script>
 	<script src="../card_duel/card_face.lua"></script>
 	<script src="../common/lists.lua"></script>
 	<script src="../common/fit_text.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
-<script src="widgets.lua"></script>
+	<script src="widgets.lua"></script>
 	<script src="cards.lua"></script>
 	<script src="stock.lua"></script>
 	<script src="rack.lua"></script>
@@ -243,7 +246,7 @@
 			<div class="window" id="money"><div id="money-bits" class="body ink"><div class="icon bits"></div><span id="money-bits-text"></span></div><div id="money-points" class="body ink"><div class="icon points"></div><span id="money-points-text"></span></div></div>
 			<div id="tabs"><span class="key" id="tab-previous"></span><div class="tab body" id="tab-0" onclick="press('tab:0')" text-key="card_market.tab.buy"></div><div class="tab body" id="tab-1" onclick="press('tab:1')" text-key="card_market.tab.sell"></div><div class="tab body" id="tab-2" onclick="press('tab:2')" text-key="card_market.tab.album"></div><span class="key" id="tab-next"></span></div>
 			<div class="note body" id="note"></div>
-			<div class="window flat" id="hints"><div class="hint small" id="hint-0"><span class="key" id="hint-0-key"></span><span class="key" id="hint-0-second"></span><span id="hint-0-text"></span></div><div class="hint small" id="hint-1"><span class="key" id="hint-1-key"></span><span class="key" id="hint-1-second"></span><span id="hint-1-text"></span></div><div class="hint small" id="hint-2"><span class="key" id="hint-2-key"></span><span class="key" id="hint-2-second"></span><span id="hint-2-text"></span></div><div class="hint small" id="hint-3"><span class="key" id="hint-3-key"></span><span class="key" id="hint-3-second"></span><span id="hint-3-text"></span></div><div class="hint small" id="hint-4"><span class="key" id="hint-4-key"></span><span class="key" id="hint-4-second"></span><span id="hint-4-text"></span></div><div class="hint small" id="hint-5"><span class="key" id="hint-5-key"></span><span class="key" id="hint-5-second"></span><span id="hint-5-text"></span></div></div>
+			<div class="window flat" id="hints"><div class="hint small" id="hint-0" onclick="press_hint(0)"><span class="key" id="hint-0-key"></span><span class="key" id="hint-0-second"></span><span id="hint-0-text"></span></div><div class="hint small" id="hint-1" onclick="press_hint(1)"><span class="key" id="hint-1-key"></span><span class="key" id="hint-1-second"></span><span id="hint-1-text"></span></div><div class="hint small" id="hint-2" onclick="press_hint(2)"><span class="key" id="hint-2-key"></span><span class="key" id="hint-2-second"></span><span id="hint-2-text"></span></div><div class="hint small" id="hint-3" onclick="press_hint(3)"><span class="key" id="hint-3-key"></span><span class="key" id="hint-3-second"></span><span id="hint-3-text"></span></div><div class="hint small" id="hint-4" onclick="press_hint(4)"><span class="key" id="hint-4-key"></span><span class="key" id="hint-4-second"></span><span id="hint-4-text"></span></div><div class="hint small" id="hint-5" onclick="press_hint(5)"><span class="key" id="hint-5-key"></span><span class="key" id="hint-5-second"></span><span id="hint-5-text"></span></div></div>
 		</div>
 	</div>
 </body>

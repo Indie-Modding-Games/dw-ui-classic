@@ -180,7 +180,13 @@ files["packs/*/ui/card_duel/*.lua"] = {
 -- The card pack shop's views (ui/card_market/), which draw through the duel's cards.
 files["packs/*/ui/card_market/*.lua"] = {
   globals = { "album", "cards", "inside", "opening", "rack", "widgets" },
-  read_globals = { "card_face" },
+  read_globals = { "card_face", "key_cap" },
+}
+
+-- The deck builder's parts (ui/card_deck/), which draw through the duel's cards.
+files["packs/*/ui/card_deck/*.lua"] = {
+  globals = { "board", "collection", "deck", "picked", "windows" },
+  read_globals = { "card_face", "key_cap" },
 }
 
 files["packs/*/ui/main_menu/*.lua"] = {

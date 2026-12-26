@@ -130,6 +130,8 @@ screens:
     styles: [ui/skins/modern/card_duel/style]
   card_market:
     styles: [ui/skins/modern/card_market/style]
+  card_deck:
+    styles: [ui/skins/modern/card_deck/style]
   # The care menu (key C): the pause menu's panel and rows.
   care_menu:
     styles: [ui/skins/modern/care_menu/style]

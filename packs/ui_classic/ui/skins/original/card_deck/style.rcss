@@ -1,0 +1,48 @@
+/* The deck builder in the original look: the original's grey windows with their light-blue line and round corners, its
+   font in the heading yellow and the ink grey, and the selector's yellow on what is chosen. */
+
+#scrim { color: #d0d0d0; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; }
+#stage .window { border: 3dp #90d9fa; border-radius: 8dp; background-color: #1d262ee8; }
+#stage .rule { border-color: #7a8490; }
+.gold, .head { color: #fff371; }
+.mut { color: #b2b2b2; }
+.soft { color: #d0d0d0; }
+.lab { color: #a3a8ff; }
+#title { color: #fff371; }
+
+/* The original's font grows by whole steps of its 11 pixels; what is smaller takes the small pixel font, whose larger
+   size is whole at 1080 and 2160 lines (below). */
+#stage .head, #stage .body, #stage .big { font-family: original-look; font-size: 22dp; font-weight: normal; line-height: 24dp; }
+#stage .big { line-height: 34dp; }
+#stage .small { font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 20dp; }
+#stage .small.original-condensed, #stage .small .original-condensed { font-family: "Pixel Small"; }
+#stage .card, #stage .lost { font-family: "Pixel Small"; }
+
+.choice { border: 2dp #5a6a78; border-radius: 3dp; background-color: #10161d; }
+.choice.on { border-color: #c8c800; background-color: #4a4e60; color: #ffffff; }
+.choice.off, .tile.off { color: #8e8e8e; }
+.choice.chosen { border-color: #fff371; }
+.chip { margin: 0; }
+.tab.used { border-bottom-color: #fff371; }
+.dot { border-radius: 3dp; }
+.tag span { border: 1dp #c8c800; border-radius: 3dp; color: #fff371; }
+.tile { border: 1dp #5a6a78; border-radius: 3dp; background-color: #10161d; }
+.bar { border-color: #9aa4ae; background-color: #0a0d12; }
+#track { border: 1dp #5a6a78; background-color: #0a0d12; }
+#thumb { background-color: #c8c800; }
+.place .pill span { border: 1dp #6f9fb8; border-radius: 5dp; background-color: #10161d; color: #d0d0d0; }
+.place .pill.lit span { border-color: #e0e000; background-color: #4a4e60; color: #fff371; }
+.place .sheet { border-color: #90a4b0; background-color: #1d262e; }
+.place .lost { border: 2dp #6f9fb8; background-color: #10161d; color: #b2b2b2; }
+.place.focused .lost { border-color: #e0e000; }
+#stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; border: 2dp #90b9f0; border-radius: 3dp; background-color: #2a3446; color: #e4e4e4; font-family: "Pixel Small"; font-size: 13dp; line-height: 20dp; }
+#stage #note { border: 2dp #e0e000; border-radius: 5dp; background-color: #10161d; color: #fff371; }
+#name-box.bare { color: #8e8e8e; }
+#name-caret { color: #fff371; }
+
+@media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
+	#stage .small, #stage .key { font-size: 17.333dp; }
+}
+@media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
+	#stage .small, #stage .key { font-size: 17.333dp; }
+}
