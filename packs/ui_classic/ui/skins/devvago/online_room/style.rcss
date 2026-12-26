@@ -28,7 +28,7 @@
 	margin-bottom: 12dp;
 	border: 2dp #397ca4;
 	background-color: #061321;
-	decorator: image(/ui/skins/devvago/assets/hero_title cover center center);
+	decorator: image(/ui/main_menu/scenery/logo.png contain center center);
 }
 
 /* A short row keeps its label and value on one line; the room's name and the host's get a line of their own
@@ -95,7 +95,7 @@
 	height: 200dp;
 	border: 2dp #397ca4;
 	background-color: #061321;
-	decorator: image(/ui/skins/devvago/assets/hero_title cover center center);
+	decorator: image(/ui/main_menu/scenery/logo.png contain center center);
 }
 
 #mode-card-name { margin: 10dp 0 6dp 0; font-size: 30dp; line-height: 40dp; color: #fff371; }
@@ -214,4 +214,4 @@
 #toast.warning .toast-mark { color: #ffd51e; }
 
 /* The room's cover shows whole, not cut through its title (D-239). */
-.scene { height: 64dp; decorator: image(/ui/skins/devvago/assets/hero_title contain center center); }
+.scene { height: 64dp; decorator: image(/ui/main_menu/scenery/logo.png contain center center); }

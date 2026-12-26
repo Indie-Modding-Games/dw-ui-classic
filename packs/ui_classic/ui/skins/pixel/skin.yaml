@@ -172,6 +172,7 @@ layout:
   world_map: {look: pixel}
   main_menu: {picture: modern}
   save_slots: {picture: modern, list: rows}
+  new_game_mode: {picture: modern}
   new_game_rules: {picture: modern}
   save_machine: {heading: always}
   # Several needs at once share one pill; the vitals keep their window under the menu; the
