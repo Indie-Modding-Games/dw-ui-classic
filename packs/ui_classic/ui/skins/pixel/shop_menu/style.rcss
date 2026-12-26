@@ -65,7 +65,7 @@ body #description {
 
 /* A row (sh-buy): the price in its muted column (shop_menu/structure.rcss), gold on the cursor. */
 #list .row .row-price {
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 #list .row:focus .row-price {
@@ -88,7 +88,7 @@ body #description {
 
 #empty {
 	padding: 6dp 0 0 10dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 /* The page line: «◀ Anterior   1/2   Siguiente ▶» in the small font, muted, gold arrows. The three sit on one line
@@ -105,7 +105,7 @@ body #description {
 	font-family: "Pixel Small";
 	font-size: 26dp;
 	line-height: 34dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 #page {

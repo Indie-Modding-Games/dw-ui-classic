@@ -20,6 +20,8 @@ local Boxes = { info = { rows = 8, runs = 4 }, talk = { rows = 4, runs = 6 } }
 local number, text = tournament_screen.number, tournament_screen.text
 
 local function draw_grid(document)
+  local chosen_column = number("tournament_schedule.column", 0)
+  local chosen_row = number("tournament_schedule.row", 0)
   for column = 0, Days - 1 do
     document:get("day-" .. column):set_text(text("tournament_schedule.day." .. column))
     for row = 0, Rows - 1 do
@@ -30,17 +32,12 @@ local function draw_grid(document)
       for _, name in ipairs({ "closed", "open", "overlevel" }) do
         cell:set_class(name, state == name)
       end
+      cell:set_class("chosen", column == chosen_column and row == chosen_row)
     end
   end
   local cursor = document:get("cursor")
-  cursor:set_property(
-    "left",
-    string.format("%ddp", 21 + ColumnDp * number("tournament_schedule.column", 0))
-  )
-  cursor:set_property(
-    "top",
-    string.format("%ddp", 75 + RowDp * number("tournament_schedule.row", 0))
-  )
+  cursor:set_property("left", string.format("%ddp", 21 + ColumnDp * chosen_column))
+  cursor:set_property("top", string.format("%ddp", 75 + RowDp * chosen_row))
 end
 
 local function draw_box(document, name)

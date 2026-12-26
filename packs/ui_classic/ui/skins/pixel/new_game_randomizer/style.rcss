@@ -15,7 +15,7 @@
 	padding: 4dp 18dp;
 	border-width: 0;
 	line-height: 30dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 #panel #presets .preset.selected {

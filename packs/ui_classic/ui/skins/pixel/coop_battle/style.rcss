@@ -1,3 +1,8 @@
+#panel button:hover,
+#panel button:focus {
+	border-color: #e8d048;
+}
+
 #panel {
 	border: 3dp transparent;
 	border-radius: 0;

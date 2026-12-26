@@ -3,15 +3,51 @@
    original's separators in the window's blues, bars with the concept's fills and the bag's rows with a gold outline.
    The layout is the original skin's; only where the mockup moves a box is a position set here. */
 
+/* The places of the pages, on the original's 320 x 240 screen. */
+#scrim.item-screen.large-bag #bag-scrollbar { background-color: #123047; }
+#scrim.item-screen #options button { color: #a9c4d2; }
+#scrim.item-screen #options button.unavailable { color: #717171; }
+#page-tech { height: 552dp; background-color: transparent; decorator: ninepatch(nb-half-outer, nb-half-inner, 1) border-box; }
+#final-heading { top: 219dp; }
+#final-columns { top: 237dp; }
+#tech-row-0 { top: 66dp; }
+#tech-row-1 { top: 111dp; }
+#tech-row-2 { top: 156dp; }
+#tech-row-3 { top: 267dp; }
+#tech-change, #tech-change:focus, #tech-cancel { left: 57dp; width: 810dp; height: 36dp; padding: 0; font-size: 36dp; }
+#tech-change { top: 339dp; }
+#tech-cancel { top: 381dp; }
+#tech-message { left: 57dp; top: 474dp; width: 900dp; }
+#tech-help-page { width: 1010dp; height: 552dp; }
+#tech-help-title { top: 18dp; }
+#tech-help-select { top: 69dp; }
+#tech-help-cancel { top: 162dp; }
+.legend-cell-2 { background-color: #4e606e; }
+.legend-cell-3 { background-color: #000000; }
+.legend-cell-4 { background-color: #000000; }
+#tech-help-legend-0 { top: 267dp; }
+#tech-help-legend-1 { top: 315dp; }
+#tech-help-legend-2 { top: 363dp; }
+#tech-help-legend-3 { top: 411dp; }
+#tech-help-legend-4 { top: 459dp; }
+#tech-help-legend-5 { top: 507dp; }
+#tech-help-cursor { top: 504dp; }
+#scrim.digimon-screen .tab, #scrim.digimon-screen .tab:focus { top: 0; }
+#scrim.digimon-screen #tab-status { left: 0; }
+#page-tech { height: 570dp; }
+#status-type { width: 36dp; }
+#partner-portrait { width: 960dp; height: 720dp; }
+#partner-portrait { width: 480dp; height: 360dp; }
+.layout-values-boxes #scrim.status-extras #status-condition #tiredness-row { top: -42dp; }
+#tech-change:focus { left: 48dp; top: 336dp; width: auto; padding: 0 6dp; }
+
 /* The window (orig.css .obox.brk) for each page and box. */
-#page-status,
 #page-tech,
 #bag-grid,
 #bag-description,
 #scrim.item-screen #bag-description {
 	background-color: transparent;
-	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
-		ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
+	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
 }
 
 /* The boxes laid over the bag (options, order, confirmation: .obox.over). */
@@ -78,22 +114,11 @@
 #scrim #page-status #profile-heading,
 #scrim #page-status #condition-heading,
 #scrim #page-status #parameter-heading {
-	width: auto;
-	height: 34dp;
 	box-sizing: border-box;
 	padding: 0 14dp;
 	border: 3dp #8cc6ec;
-	decorator: vertical-gradient(#23272f #1c2028);
-	font-family: "Pixel Body";
-	font-size: 30dp;
-	line-height: 28dp;
-	color: #efc63c;
 	white-space: nowrap;
 }
-
-#scrim #page-status #profile-heading { left: 21dp; top: 12dp; }
-#scrim #page-status #condition-heading { left: 21dp; top: 219dp; }
-#scrim #page-status #parameter-heading { left: 405dp; top: 219dp; }
 
 /* The separators: the window's light blue between two ink lines (orig.css .osep). */
 #status-horizontal span,
@@ -109,64 +134,21 @@
 }
 
 /* The field labels (.fl): the small font in light blue, right-aligned before their insets. */
-#scrim #page-status #status-name-label,
-#scrim #page-status #status-species-label,
-#scrim #page-status #status-age-label,
-#scrim #page-status #status-weight-label,
-#scrim #page-status #status-mistakes-label,
-#scrim #page-status #status-battles-label,
-#scrim #page-status #status-food-label,
 #scrim #page-status #status-timers .timer-label {
 	decorator: none;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	color: #b6e4f7;
 }
 
-#scrim #page-status #status-species-label { left: 15dp; width: 96dp; }
-
 /* The insets (orig.css .oinset): a dark well, its top and left in ink, its right and bottom in the rim's blue. */
-#status-name,
-.line-value,
-#status-mistakes-value,
-#status-battles-value,
-#status-timers .timer-value,
-#status-active.active-hours {
+.line-value {
 	border-color: #050a14 #4c6a8c #4c6a8c #050a14;
 	background-color: #0b1322;
 	font-size: 30dp;
 	color: #f2f0e1;
 }
 
-#status-timers .timer-value {
-	font-size: 26dp;
-	font-family: "Pixel Small";
-}
-
 /* ESPECIAL, TIPO and ACTIVO (.mk.lbl1x): the 15 font in capitals, pink, green and light blue. */
-#scrim #page-status #status-special-heading,
-#scrim #page-status #status-type-heading,
-#scrim #page-status #status-active-heading {
-	decorator: none;
-	font-family: "Pixel Body";
-	font-size: 15dp;
-	text-transform: uppercase;
-}
-
-#scrim #page-status #status-special-heading { color: #f08ac0; }
-#scrim #page-status #status-type-heading { color: #7fd67a; }
-#scrim #page-status #status-active-heading { color: #b6e4f7; }
-
-#status-active {
-	font-size: 30dp;
-	color: #f2f0e1;
-}
 
 /* Lives: the word in cream and the concept's pixel hearts. */
-#scrim #page-status #status-life-label {
-	font-size: 30dp;
-	color: #f2f0e1;
-}
 
 .life-fill { decorator: image(px-heart-36 scale-none center center); }
 .life-outline { decorator: image(px-heart-36-empty scale-none center center); }
@@ -181,13 +163,6 @@
 
 #scrim #page-status .status-native-happiness { display: none; }
 
-#status-condition .meter,
-#scrim.status-text #status-condition .meter {
-	border: 3dp #4c6a8c;
-	background-color: #1d3a66;
-	decorator: none;
-}
-
 #status-condition .meter .fill,
 #status-condition .meter .fill.high {
 	background-color: transparent;
@@ -197,11 +172,6 @@
 #status-condition #meter-2-fill {
 	top: 3dp;
 	height: 18dp;
-	decorator: vertical-gradient(#ecec8a #c8c83c);
-}
-
-#status-condition #tiredness-fill {
-	decorator: vertical-gradient(#90c8f0 #0080d0);
 }
 
 #scrim.status-extras #status-condition .value {
@@ -235,9 +205,6 @@
 	background-color: transparent;
 	decorator: image(nb-fill-st);
 }
-
-#status-parameters #pool-0-fill { decorator: image(nb-fill-hp); }
-#status-parameters #pool-1-fill { decorator: image(nb-fill-mp); }
 
 /* ---- Techniques (143-149) ---- */
 
@@ -280,28 +247,11 @@
 	color: #f2f0e1;
 }
 
-#tech-help {
-	border-color: #050c1a;
-	background-color: #323280;
-}
-
-#tech-help .tech-help-line {
-	border-color: #b6e4f7;
-}
-
 .tech-help-hint {
 	font-size: 30dp;
 }
 
-#tech-message {
-	font-family: "Pixel Body";
-	font-size: 15dp;
-	color: #ffe58a;
-}
-
-#scrim.tech-editing #tech-message {
-	font-size: 15dp;
-}
+#tech-message, #scrim.tech-editing #tech-message { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #ffe58a; }
 
 /* ---- Bag (150-160) ---- */
 
@@ -327,14 +277,10 @@
 	background-color: transparent;
 }
 
-#scrim .slot.item-field .slot-name,
-#scrim.item-screen .slot.item-field .slot-name { color: #30d0d0; }
-#scrim .slot.item-battle .slot-name,
-#scrim.item-screen .slot.item-battle .slot-name { color: #ff6aa0; }
-#scrim .slot.item-shared .slot-name,
-#scrim.item-screen .slot.item-shared .slot-name { color: #5fe86a; }
-#scrim .slot.favorite .slot-name,
-#scrim.item-screen .slot.favorite .slot-name { color: #ffd040; }
+#scrim .slot.item-field .slot-name, #scrim.item-screen .slot.item-field .slot-name { color: #30d0d0; }
+#scrim .slot.item-battle .slot-name, #scrim.item-screen .slot.item-battle .slot-name { color: #ff6aa0; }
+#scrim .slot.item-shared .slot-name, #scrim.item-screen .slot.item-shared .slot-name { color: #5fe86a; }
+#scrim .slot.favorite .slot-name, #scrim.item-screen .slot.favorite .slot-name { color: #ffd040; }
 .slot.dimmed .slot-name { color: #828282; }
 
 .slot.favorite .fav-mark {
@@ -482,17 +428,13 @@
 #scrim #page-traits #traits-empty { font-family: "Pixel Body"; font-size: 30dp; color: #8cc6ec; }
 
 /* The liked and disliked weather, right of the tabs, in a navy box with the window's rim. */
-#status-weather { border: 2dp #7cb6e2; background-color: #0a101ceb; }
 #status-weather .sw-mark.up { decorator: image(mark-up contain center center); image-color: #7cf0a0; }
 #status-weather .sw-mark.down { decorator: image(mark-down contain center center); image-color: #ff7a7a; }
 
-
 /* The partner's stage: a square tag in Pixel Small at the portrait area's top left, in the stage's colours
    (theme.rcss). */
-#status-stage { padding: 0 6dp; border-width: 2dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
 
 /* This look's Condition heading is a wider text plate: the stage tag starts 6dp after it instead of under it. */
-#status-stage, #scrim.status-text #status-stage { left: 263dp; }
 
 /* The focused Change Techniques line with the gold ▶ and row line round its text (P-134). */
 #tech-change:focus {
@@ -501,15 +443,12 @@
 }
 
 /* Only the text column names: the original look's grey label sprites no longer show behind them (P-132). */
-#scrim #page-tech .tech-columns .tech-power,
-#scrim #page-tech .tech-columns .tech-mp,
-#scrim #page-tech .tech-columns .tech-range,
-#scrim #page-tech .tech-columns .tech-effect { decorator: none; height: auto; }
+#scrim #page-tech .tech-columns .tech-power, #scrim #page-tech .tech-columns .tech-mp, #scrim #page-tech .tech-columns .tech-range,
+#scrim #page-tech .tech-columns .tech-effect {
+	decorator: none; height: auto;
+}
 
 /* Air between the care labels and their bars: the bars start 12dp further right and end where they did (P-129). */
-#scrim #page-status #status-condition .meter { left: 171dp; width: 141dp; }
-#scrim.status-extras #page-status #status-condition .meter { width: 72dp; }
-#scrim.status-text.status-extras #page-status #status-condition .meter { width: 57dp; }
 
 /* A battle bag with nothing of the filtered kind: the single window holding the note and the Bits keeps this look's
    bracketed box, with the Bits in gold (P-148). */
@@ -520,65 +459,242 @@
 }
 #scrim.battle-bag.bag-filter-empty #bag-money { color: #efc63c; }
 
-/* The technique grid and its data panel in this look instead of the original's sprites and purple windows: the
-   element names in Pixel Small light blue, the column numbers tinted to match, the panel and Tech help in the
-   bracketed navy box with text labels (P-135). The panel sits 12dp higher and ends clear of the page's bottom
-   bracket (P-136). */
+/* The technique grid with the chosen one's data, the message and the help beside it (P-135). */
+#scrim #page-tech .tech-separator { width: 1004dp; }
+#scrim #page-tech .tech-separator span { width: 100%; }
+#techs-heading { left: 21dp; }
+#scrim.tech-editing #techs-heading { top: 199dp; }
+#scrim #page-tech #tech-picker { left: 166dp; top: 243dp; }
 #scrim #page-tech .tech-category {
-	width: 90dp;
+	left: -154dp;
+	width: 146dp;
 	height: 30dp;
 	decorator: none;
 	font-family: "Pixel Small";
 	font-size: 26dp;
 	line-height: 30dp;
+	text-align: right;
 	color: #b6e4f7;
 	white-space: nowrap;
 }
-#scrim #page-tech .tech-category.category-left { left: -96dp; text-align: right; }
-#scrim #page-tech .tech-category.category-right { left: 435dp; text-align: left; }
+#scrim #page-tech .tech-category.category-right,
+#tech-help .tech-help-line, #tech-help-arrow,
+#tech-info .info-corner, #tech-info .info-colon, #tech-info #tech-info-heading { display: none; }
 #scrim #page-tech .tech-column { image-color: #b6e4f7; }
-#tech-help,
-#tech-info #tech-info-name,
-#tech-info #tech-info-stats {
-	border-color: transparent;
+#scrim #page-tech #tech-info { left: 616dp; top: 222dp; width: 370dp; height: 226dp; }
+#scrim #page-tech #tech-info #tech-info-stats {
+	left: 0;
+	top: 0;
+	width: 370dp;
+	height: 226dp;
+	border-width: 0;
 	background-color: transparent;
-	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
-		ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
+	decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
 }
-#tech-help .tech-help-line { border-width: 0; }
-#tech-info .info-corner,
-#tech-info .info-colon { display: none; }
-#tech-info #tech-info-heading {
-	top: 246dp;
-	width: auto;
-	height: 30dp;
-	padding: 0 9dp;
-	decorator: none;
-	background-color: #181f2c;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 30dp;
+#scrim #page-tech #tech-info #tech-info-stats #tech-info-name {
+	left: 9dp;
+	top: 9dp;
+	width: 352dp;
+	height: 48dp;
+	padding: 0 15dp;
+	border-width: 0;
+	border-bottom: 3dp #7cb6e2;
+	background-color: transparent;
+	font-size: 30dp;
+	line-height: 45dp;
 	color: #efc63c;
-	white-space: nowrap;
+	decorator: none;
 }
-#tech-info .info-label {
-	width: 120dp;
-	height: 30dp;
+#scrim #page-tech #tech-info .info-label {
+	left: 24dp;
+	width: 200dp;
+	height: 36dp;
 	decorator: none;
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	line-height: 30dp;
+	line-height: 36dp;
 	color: #b6e4f7;
 	white-space: nowrap;
 }
-#tech-info #tech-info-name { top: 255dp; }
-#tech-info #tech-info-stats { top: 324dp; height: 216dp; }
-#tech-info #tech-info-stats #tech-info-name { top: -72dp; }
-#tech-info .info-power { top: 12dp; }
-#tech-info .info-mp { top: 60dp; }
-#tech-info .info-range { top: 108dp; }
-#tech-info .info-effect { top: 156dp; }
-#tech-message { font-family: "Pixel Small"; font-size: 26dp; }
-#tech-info .info-value { font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #f2f0e1; }
-#tech-info .info-value.info-power,
-#tech-info .info-value.info-mp { font-family: "Pixel Body"; font-size: 30dp; }
+#scrim #page-tech #tech-info .info-value {
+	left: 224dp;
+	width: 116dp;
+	height: 36dp;
+	font-size: 30dp;
+	line-height: 36dp;
+	text-align: right;
+	color: #f2f0e1;
+}
+#scrim #page-tech #tech-info .info-power { top: 66dp; }
+#scrim #page-tech #tech-info .info-mp { top: 103dp; }
+#scrim #page-tech #tech-info .info-range { top: 140dp; }
+#scrim #page-tech #tech-info .info-effect { top: 177dp; }
+#scrim.tech-editing #tech-message { left: 620dp; top: 454dp; width: 366dp; }
+#tech-help {
+	left: 616dp;
+	top: 516dp;
+	width: 370dp;
+	height: 40dp;
+	border-width: 0;
+	background-color: transparent;
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 38dp;
+	text-align: right;
+	white-space: nowrap;
+	color: #c4d2de;
+	decorator: none;
+}
+#scrim #page-tech #tech-help-first, #scrim #page-tech #tech-help-second { position: static; display: inline; margin: 0 8dp 0 0; }
+/* The page's keys as the other prompts' caps. */
+#scrim #page-tech .tech-action-symbol, #scrim #page-tech #tech-help-key, #scrim #page-tech #tech-help-cancel-key {
+	display: inline-block;
+	min-width: 18dp;
+	height: 30dp;
+	padding: 0 6dp 4dp 6dp;
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	text-align: center;
+	color: #f2f0e1;
+	decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box;
+}
+#scrim #page-tech #tech-help-key { position: static; margin: 0; vertical-align: middle; }
+
+/* The status page: three plates, each label over its field, and every bar, name and number on one line. */
+#scrim.digimon-screen #panel { top: 26dp; width: 1020dp; margin-left: -510dp; }
+#scrim #panel #page-status, #scrim.status-extras #panel #page-status { height: 616dp; border-width: 0; background-color: transparent; decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+/* The three cards. The original's two rules carry the lower ones. */
+#scrim #page-status .status-decoration span { display: none; }
+#scrim #panel #page-status #status-horizontal { left: 16dp; top: 16dp; width: 988dp; height: 188dp; box-sizing: border-box; border: 3dp #3f5f82; background-color: #151d2bf0; decorator: none; }
+#scrim #panel #page-status #status-vertical { left: 16dp; top: 212dp; width: 408dp; height: 388dp; box-sizing: border-box; border: 3dp #3f5f82; background-color: #151d2bf0; decorator: none; }
+#scrim #panel #page-status #status-parameters { left: 432dp; top: 212dp; width: 572dp; height: 388dp; margin: 0; box-sizing: border-box; border: 3dp #3f5f82; background-color: #151d2bf0; decorator: none; }
+#scrim #panel #page-status #profile-heading, #scrim #panel #page-status #condition-heading, #scrim #panel #page-status #parameter-heading { height: 36dp; width: 330dp; font-family: "Pixel Body"; font-size: 30dp; line-height: 36dp; color: #efc63c; decorator: none; }
+#scrim #panel #page-status #profile-heading { left: 34dp; top: 24dp; }
+#scrim #panel #page-status #condition-heading { left: 34dp; top: 220dp; width: 220dp; }
+#scrim #panel #page-status #parameter-heading { left: 450dp; top: 220dp; }
+/* The lines only hold their parts: each part is placed on the page. */
+#scrim #panel #page-status #status-head, #scrim #panel #page-status .status-line, #scrim #panel #page-status #status-battles, #scrim #panel #page-status #status-mistakes { position: absolute; left: 0; top: 0; width: 1020dp; height: 0; margin: 0; }
+#scrim #panel #page-status #status-food-line.hidden { display: none; }
+#scrim #panel #page-status #status-name-label, #scrim #panel #page-status #status-species-label, #scrim #panel #page-status #status-food-label,
+#scrim #panel #page-status #status-active-heading, #scrim #panel #page-status #status-age-label, #scrim #panel #page-status #status-weight-label,
+#scrim #panel #page-status #status-battles-label, #scrim #panel #page-status #status-mistakes-label, #scrim #panel #page-status #status-special-heading,
+#scrim #panel #page-status #status-type-heading {
+	position: absolute; display: block; height: 24dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 24dp; text-align: left;
+	color: #b6e4f7; white-space: nowrap; decorator: none;
+}
+#scrim #panel #page-status #status-name, #scrim #panel #page-status #status-species, #scrim #panel #page-status #status-food,
+#scrim #panel #page-status #status-active, #scrim #panel #page-status #status-age, #scrim #panel #page-status #status-weight,
+#scrim #panel #page-status #status-battles-value, #scrim #panel #page-status #status-mistakes-value {
+	position: absolute; display: block; height: 42dp; box-sizing: border-box; margin: 0; padding: 0 12dp; font-family: "Pixel Body";
+	font-size: 30dp; line-height: 42dp; text-align: left; color: #f2f0e1; white-space: nowrap; overflow: hidden; border-width: 0;
+	background-color: transparent; border: 3dp #050a14; border-right-color: #4c6a8c; border-bottom-color: #4c6a8c; background-color: #0b1322;
+	decorator: none;
+}
+#scrim #panel #page-status #status-name-label { left: 34dp; top: 62dp; width: 230dp; }
+#scrim #panel #page-status #status-name { left: 34dp; top: 86dp; width: 236dp; }
+#scrim #panel #page-status #status-species-label { left: 282dp; top: 62dp; width: 250dp; }
+#scrim #panel #page-status #status-species { left: 282dp; top: 86dp; width: 260dp; }
+#scrim #panel #page-status #status-food-label { left: 554dp; top: 62dp; width: 260dp; }
+#scrim #panel #page-status #status-food { left: 554dp; top: 86dp; width: 256dp; }
+#scrim #panel #page-status #status-active-heading { left: 822dp; top: 62dp; width: 160dp; }
+#scrim #panel #page-status #status-active { left: 822dp; top: 86dp; width: 164dp; text-align: center; }
+#scrim #panel #page-status #status-age-label { left: 34dp; top: 130dp; width: 112dp; }
+#scrim #panel #page-status #status-age { left: 34dp; top: 154dp; width: 112dp; text-align: center; }
+#scrim #panel #page-status #status-weight-label { left: 158dp; top: 130dp; width: 112dp; }
+#scrim #panel #page-status #status-weight { left: 158dp; top: 154dp; width: 112dp; text-align: center; }
+#scrim #panel #page-status #status-battles-label { left: 282dp; top: 130dp; width: 124dp; }
+#scrim #panel #page-status #status-battles-value { left: 282dp; top: 154dp; width: 124dp; text-align: center; }
+#scrim #panel #page-status #status-mistakes-label { left: 418dp; top: 130dp; width: 124dp; }
+#scrim #panel #page-status #status-mistakes-value { left: 418dp; top: 154dp; width: 124dp; text-align: center; }
+#scrim #panel #page-status #status-special-heading { left: 554dp; top: 130dp; width: 200dp; }
+#scrim #panel #page-status #status-specials { left: 554dp; top: 157dp; width: 150dp; height: 36dp; }
+#scrim #panel #page-status .status-special { width: 36dp; margin-right: 8dp; }
+#scrim #panel #page-status #status-type-heading { left: 822dp; top: 130dp; width: 160dp; }
+#scrim #panel #page-status #status-type { left: 822dp; top: 157dp; }
+/* The condition: the partner on its own plate, its hearts and marks beside it, the four meters under both. */
+#scrim #panel #page-status #partner-portrait-clip { left: 34dp; top: 262dp; width: 172dp; height: 158dp; background-color: transparent; border: 3dp #050a14; border-right-color: #4c6a8c; border-bottom-color: #4c6a8c; background-color: #0b1322; decorator: none; }
+#scrim #panel #page-status #partner-portrait { left: -60dp; top: -150dp; }
+#scrim #panel #page-status #status-stage { left: 222dp; top: 262dp; padding: 0 9dp; border-width: 2dp; border-radius: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; }
+#scrim #panel #page-status #status-life-label { left: 222dp; top: 300dp; width: 180dp; height: 24dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 24dp; color: #b6e4f7; }
+#scrim #panel #page-status #status-life-hearts { left: 222dp; top: 327dp; }
+#scrim #panel #page-status #conditions { left: 222dp; top: 376dp; width: 190dp; height: 36dp; }
+#scrim #panel #page-status #status-condition { left: 34dp; top: 432dp; width: 372dp; }
+#scrim #panel #page-status #status-condition .bar-row { position: absolute; left: 0; width: 372dp; height: 36dp; }
+#scrim #panel #page-status #status-condition .bar-row:nth-child(1) { top: 0; }
+#scrim #panel #page-status #status-condition .bar-row:nth-child(2) { top: 40dp; }
+#scrim #panel #page-status #status-condition #tiredness-row { top: 80dp; }
+#scrim #panel #page-status #status-condition .bar-row:nth-child(3) { top: 120dp; }
+#scrim #panel #page-status #status-condition .label { left: 0; top: 0; width: 172dp; height: 36dp; padding: 0 0 0 42dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 36dp; color: #f2f0e1; white-space: nowrap; }
+#scrim #panel #page-status #status-condition .meter { left: 172dp; top: 9dp; width: 132dp; height: 18dp; border-width: 0; padding: 0; background-color: transparent; overflow: hidden; border: 3dp #4c6a8c; background-color: #0b1322; decorator: none; }
+#scrim #panel #page-status #status-condition .meter .fill { left: 3dp; top: 3dp; height: 12dp; max-width: 126dp; background-color: transparent; }
+#scrim #panel #page-status #status-condition .value { left: 308dp; top: 0; width: 64dp; height: 36dp; padding: 0; border-width: 0; background-color: transparent; font-family: "Pixel Body"; font-size: 30dp; line-height: 36dp; text-align: right; color: #f2f0e1; }
+#scrim #panel #page-status #tiredness-fill { decorator: image(nb-fill-bl); }
+#scrim #panel #page-status #meter-2-fill { decorator: image(nb-fill-gd); }
+/* The parameters: icon, name, bar and number on one line; the two clocks of its life at the foot. */
+#scrim #panel #page-status #status-parameters .bar-row { position: absolute; left: 18dp; width: 536dp; height: 40dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(1) { top: 50dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(2) { top: 92dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(3) { top: 134dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(4) { top: 176dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(5) { top: 218dp; }
+#scrim #panel #page-status #status-parameters .bar-row:nth-child(6) { top: 260dp; }
+#scrim #panel #page-status #status-parameters .label { left: 0; top: 0; width: 130dp; height: 40dp; padding-left: 44dp; font-family: "Pixel Body"; font-size: 30dp; line-height: 40dp; color: #f2f0e1; white-space: nowrap; }
+#scrim #panel #page-status #status-parameters .bar { left: 136dp; top: 10dp; width: 216dp; height: 20dp; box-sizing: border-box; padding: 0; border-width: 0; background-color: transparent; border: 3dp #4c6a8c; background-color: #0b1322; decorator: none; }
+#scrim #panel #page-status #status-parameters .fill { margin: 3dp 0 0 3dp; height: 14dp; max-width: 210dp; background-color: transparent; decorator: image(nb-fill-st); }
+#scrim #panel #page-status #status-parameters .value { left: 360dp; top: 0; width: 80dp; font-family: "Pixel Body"; font-size: 30dp; line-height: 40dp; text-align: right; color: #f2f0e1; }
+#scrim #panel #page-status #status-parameters .pool .value { left: 360dp; width: 80dp; }
+#scrim #panel #page-status #status-parameters .pool-slash { display: block; left: 440dp; top: 0; width: 24dp; line-height: 40dp; color: #b6e4f7; text-align: center; }
+#scrim #panel #page-status #status-parameters .pool-max { left: 460dp; top: 0; width: 76dp; line-height: 40dp; color: #b6e4f7; text-align: right; }
+#scrim #panel #page-status #status-timers { left: 450dp; top: 526dp; width: 536dp; height: 66dp; }
+#scrim #panel #page-status #status-timers .timer-line { left: 0; top: 0; width: 262dp; height: 66dp; }
+#scrim #panel #page-status #status-timers #status-evolution { left: 274dp; }
+#scrim #panel #page-status #status-timers .timer-label { width: 262dp; height: 24dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 24dp; text-align: left; color: #b6e4f7; }
+#scrim #panel #page-status #status-timers .timer-value { top: 24dp; width: 262dp; height: 40dp; padding: 0 12dp; border-width: 0; background-color: transparent; border: 3dp #050a14; border-right-color: #4c6a8c; border-bottom-color: #4c6a8c; background-color: #0b1322; decorator: none; font-family: "Pixel Body"; font-size: 30dp; line-height: 40dp; text-align: left; color: #f2f0e1; }
+/* The weather it likes and dislikes: a plate of the same make over the page's right corner. */
+#scrim #panel #page-status #status-weather { right: 20dp; top: -44dp; width: 172dp; height: 42dp; background-color: transparent; border: 2dp #7cb6e2; background-color: #0a101ceb; decorator: none; }
+#scrim #panel #page-status #status-weather .sw-row { height: 36dp; margin: 4dp 9dp 0 9dp; }
+/* The cards come after the portrait in the page, so what lies on them is lifted. */
+#scrim #panel #page-status #partner-portrait-clip, #scrim #panel #page-status #profile-heading, #scrim #panel #page-status #condition-heading, #scrim #panel #page-status #parameter-heading { z-index: 1; }
+#scrim #panel #page-status #status-stage, #scrim #panel #page-status #conditions { z-index: 2; }
+/* Air between a value field and the label of the next row. */
+#scrim #panel #page-status #status-name, #scrim #panel #page-status #status-species, #scrim #panel #page-status #status-food, #scrim #panel #page-status #status-active, #scrim #panel #page-status #status-age, #scrim #panel #page-status #status-weight, #scrim #panel #page-status #status-battles-value, #scrim #panel #page-status #status-mistakes-value { height: 38dp; line-height: 38dp; }
+#scrim #panel #page-status #status-age-label, #scrim #panel #page-status #status-weight-label, #scrim #panel #page-status #status-battles-label, #scrim #panel #page-status #status-mistakes-label, #scrim #panel #page-status #status-special-heading, #scrim #panel #page-status #status-type-heading { top: 132dp; }
+#scrim #panel #page-status #status-age, #scrim #panel #page-status #status-weight, #scrim #panel #page-status #status-battles-value, #scrim #panel #page-status #status-mistakes-value { top: 156dp; }
+#scrim #panel #page-status #status-specials, #scrim #panel #page-status #status-type { top: 158dp; }
+/* Happiness and discipline read as one straight bar: the first tone is its first half, the second tone goes on from there. */
+#scrim #panel #page-status #meter-0-fill, #scrim #panel #page-status #meter-0-high, #scrim #panel #page-status #meter-1-fill, #scrim #panel #page-status #meter-1-high { transform: scaleX(0.5); transform-origin: 0 0; }
+#scrim #panel #page-status #status-condition #meter-0-high, #scrim #panel #page-status #status-condition #meter-1-high { left: 66dp; }
+#scrim #panel #page-status #status-condition .label { width: 182dp; }
+#scrim #panel #page-status #status-condition .meter { left: 184dp; width: 120dp; }
+#scrim #panel #page-status #status-condition .meter .fill { max-width: 114dp; }
+#scrim #panel #page-status #status-condition #meter-0-high, #scrim #panel #page-status #status-condition #meter-1-high { left: 60dp; }
+/* Room for Greek and Dutch names before their bars. */
+#scrim #panel #page-status #status-condition .label { width: 196dp; }
+#scrim #panel #page-status #status-condition .meter { left: 198dp; width: 106dp; }
+#scrim #panel #page-status #status-condition .meter .fill { max-width: 100dp; }
+#scrim #panel #page-status #status-condition #meter-0-high, #scrim #panel #page-status #status-condition #meter-1-high { left: 53dp; }
+#scrim #panel #page-status #status-parameters .label { width: 154dp; }
+#scrim #panel #page-status #status-parameters .bar { left: 158dp; width: 194dp; }
+#scrim #panel #page-status #status-parameters .fill { max-width: 188dp; }
+/* What pixel's own pieces need on that grid. */
+#scrim.digimon-screen #tabs { margin-left: 26dp; }
+#scrim #panel #page-status #status-weather { top: -50dp; }
+#scrim #panel #page-status .meter .fill { top: 0; height: 12dp; left: 0; }
+#scrim #panel #page-status #status-condition .meter .fill { max-width: 100dp; }
+#scrim #panel #page-status #status-parameters .fill { margin: 0; }
+#scrim #panel #page-status #status-parameters .label { color: #efc63c; padding-left: 42dp; }
+#scrim #panel #page-status #profile-heading, #scrim #panel #page-status #condition-heading, #scrim #panel #page-status #parameter-heading { width: auto; }
+#scrim #panel #page-status #status-special-heading, #scrim #panel #page-status #status-type-heading, #scrim #panel #page-status #status-active-heading { text-transform: none; }
+/* Happiness runs from -100 to 100 and its number is written as it is: the dark tone is the way up to 0, the bright one the number. */
+#scrim #panel #page-status #status-condition #meter-0-fill { transform: none; max-width: 100dp; decorator: vertical-gradient(#6a3358 #4a2140); }
+#scrim #panel #page-status #status-condition #meter-0-high { transform: none; left: 0; max-width: 100dp; decorator: vertical-gradient(#ffb3dc #e2459a); }
+#scrim #panel #page-status #status-condition #meter-1-fill, #scrim #panel #page-status #status-condition #meter-1-high { decorator: vertical-gradient(#9fe4ff #3a8fe0); }
+#scrim #panel #page-status #status-condition #meter-1-high { left: 50dp; }
+/* The values sit inside their frame, tails included. */
+#scrim #panel #page-status #status-name, #scrim #panel #page-status #status-species, #scrim #panel #page-status #status-food, #scrim #panel #page-status #status-active, #scrim #panel #page-status #status-age, #scrim #panel #page-status #status-weight, #scrim #panel #page-status #status-battles-value, #scrim #panel #page-status #status-mistakes-value { line-height: 28dp; }
+#scrim #panel #page-status #status-timers .timer-value { line-height: 32dp; }
+#scrim #panel #page-status #status-parameters #pool-0-fill { decorator: image(nb-fill-hp); }
+#scrim #panel #page-status #status-parameters #pool-1-fill { decorator: image(nb-fill-mp); }
+#scrim #panel #page-status #status-stage { line-height: 28dp; padding: 0 8dp; }
+@media (max-aspect-ratio: 3/2) { #scrim.digimon-screen #panel { transform: scale(0.92); transform-origin: 50% 0; } }

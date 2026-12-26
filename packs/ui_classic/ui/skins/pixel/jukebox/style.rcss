@@ -45,11 +45,8 @@ body #window {
 }
 
 /* Long titles stop before the playing arrow: the row does not clip its placed children. */
-.name {
-	width: 510dp;
-	height: 42dp;
-	overflow: hidden;
-}
+/* A long title takes the small letters before it is squeezed (common/fit_text.lua). */
+.name.original-condensed { font-family: "Pixel Small"; font-size: 26dp; }
 
 body .row.playing {
 	color: #f2f0e1;

@@ -208,11 +208,23 @@ function pause_actions.page(document, action)
   return nil
 end
 
+-- The ribbon's six commands on one row; up and down go to the plates over them (fish, the carer).
+local function ribbon_step(index, count)
+  local commands = 6
+  if index > commands then
+    return index - commands
+  end
+  return count > commands and commands + math.min(index, count - commands) or index
+end
+
 -- game_menu.c: tickGameMenu: rows of three; left and right go round the whole list, up and down by
 -- a row, round from the first row to the last one that has the column.
 local function grid_step(index, count, action)
   if action == "left" or action == "right" then
     return (index - 1 + (action == "left" and -1 or 1)) % count + 1
+  end
+  if ui.layout("look") == "ribbon" then
+    return ribbon_step(index, count)
   end
   local rows = math.floor((count + 2) / 3) * 3
   if action == "up" then

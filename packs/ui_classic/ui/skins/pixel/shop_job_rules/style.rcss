@@ -5,6 +5,10 @@
    line at their left, and the close button as a prompt: key cap and label. This sheet goes over the original skin's,
    so it sets again every property that one gives the panel. */
 
+#rules-close:focus {
+	border-color: #ffc21a;
+}
+
 #panel.rules-panel {
 	padding-top: 10dp;
 	padding-bottom: 10dp;

@@ -40,6 +40,7 @@
 .place .lost { border: 2dp #557ea8; background-color: #101a29; color: #93a6bc; }
 .place.focused .lost { border-color: #efc63c; }
 #stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
+body .key { decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box; }
 #stage #note { border: 2.7dp #efc63c; background-color: #101a29; color: #efc63c; }
 #name-box.bare { color: #7488a0; }
 #name-caret { color: #efc63c; }

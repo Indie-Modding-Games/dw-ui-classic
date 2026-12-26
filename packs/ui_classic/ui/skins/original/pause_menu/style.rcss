@@ -1,15 +1,6 @@
-/* The pause menu in the original look: one of the original's boxes over the field, which stays undimmed.
-
-   The box (ui.c: renderUIBoxBorder; capture field_pause_start and menu_main): a light cyan rim (#90D9FA, the right
-   side's inner line the darker #4A9FC5), the rounded corner sprites of SYSTEM_W, and the fill #2D3840 at half
-   opacity (the box's semi-transparent mode). The original draws each side as three or four 1-pixel lines, black, cyan,
-   black; RCSS without shaders gives an element one border colour per side, so the black lines are left out. A
-   documented limit of this skin.
-
-   Placement: the original's menu box (game_menu.c: renderGameMenu) is centred and 40 pixels from the top. Its 132
-   pixels hold six icons with their names in small capitals; the main page here is that box, 132 pixels wide (396dp),
-   headed by the Year/Day line. The six field commands occupy three columns and two rows, with their FI_INFO icons
-   above their labels. Engine settings live under Player instead of occupying the field grid. */
+/* The pause menu in the original look: a ribbon at the foot of the screen over the undimmed field, the commands in one
+   row with the chosen one on gold, headed by the year and day line. The player pages and the options open in a window
+   of their own. The icons are FI_INFO's. */
 
 #scrim {
 	background-color: transparent;
@@ -25,9 +16,8 @@
 	padding: 6dp 9dp 9dp 9dp;
 	border-radius: 0;
 	border: 3dp transparent;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 #panel.on-main {
@@ -44,28 +34,22 @@
 #panel.on-main #title-date {
 	display: block;
 	position: absolute;
-	top: 0;
-	left: 0;
-	width: 390dp;
-	height: 66dp;
 	margin: 0;
-	padding: 0;
 	border: 0;
-	line-height: 36dp;
 }
 
 #title, #title-date {
 	font-size: 33dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 	margin: 0 0 6dp 0;
 	padding: 0 12dp 3dp 12dp;
-	border-bottom: 3dp #90d9fa;
+	border-bottom: 3dp #33c1e2;
 }
 
 .option .value {
 	font-weight: normal;
-	color: #fff371;
+	color: #ffffff;
 }
 
 /* The settings pages (the engine's own, the original has none): a row is its label and its value on one line, 12
@@ -83,109 +67,104 @@
 
 .back {
 	margin-top: 6dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
-/* The options page (the engine's own; the original has none), drawn with the original's parts: the box higher up and
-   wider, the PLAYER page's folder tabs over its top edge (the same sprites, the shown one lit), rows of 12 pixels with
-   the value in the heading yellow, a switch's Sí/No in a 1-pixel frame (cyan while on), a list's value between the
-   battle's arrows turned sideways, a number as a cyan bar in a frame and its digits, and the description in the grey
-   of the original's descriptions, at 22dp (twice the font's cell, one of its two sharp sizes). The list scrolls only
-   past what a 1280x720 window leaves it (the game tab's twelve rows, a larger UI scale, a mod's options), with a cyan
-   bar. No motion: the original has none. */
-#panel.on-options { top: 72dp; width: 980dp; margin-left: -490dp; }
+/* The options page (the engine's own; the original has none): the tabs over the window's top edge, rows of 12 pixels
+   with the chosen one on a gold plate, a switch's Sí/No in a frame that fills while it is on, a list's value between
+   two arrows, a number as a bar and its digits, and the description at 22dp. The list scrolls by whole rows. */
+#panel.on-options { top: 76dp; width: 980dp; margin-left: -490dp; }
 #panel.on-options #title { display: none; }
 #page-options { position: relative; }
-#menu-tabs { position: absolute; left: 3dp; top: -54dp; right: 3dp; height: 48dp; display: flex; flex-direction: row; align-items: flex-start; }
-.option-tab { position: relative; flex: 1 1 0; height: 45dp; margin: 0 3dp 0 0; color: #288ad0; font-size: 33dp; text-align: center; }
-.option-tab.selected { height: 48dp; color: #243640; }
-.option-tab-left, .option-tab-middle, .option-tab-right { position: absolute; display: block; top: 0; height: 100%; image-color: #646464; }
-.option-tab-left { left: 0; width: 21dp; decorator: image(digimon-tab-left-idle); }
-.option-tab-middle { left: 21dp; right: 21dp; decorator: image(digimon-tab-middle-idle); }
-.option-tab-right { right: 0; width: 21dp; decorator: image(digimon-tab-right-idle); }
-.selected .option-tab-left { decorator: image(digimon-tab-left-active); image-color: #ffffff; }
-.selected .option-tab-middle { decorator: image(digimon-tab-middle-active); image-color: #ffffff; }
-.selected .option-tab-right { decorator: image(digimon-tab-right-active); image-color: #ffffff; }
-.option-tab-label { position: relative; top: 6dp; white-space: nowrap; }
-/* The original font does not shrink, so the four folders take the whole width and the tab keys sit just outside it. */
+#menu-tabs { position: absolute; left: 12dp; top: -58dp; right: 12dp; height: 52dp; display: flex; flex-direction: row; align-items: flex-start; }
+.layout-look-ribbon .option-tab {
+	position: relative; flex: 1 1 0; height: 52dp; margin: 0 4dp 0 0; font-size: 33dp; text-align: center; color: #a9cfe0;
+	decorator: ninepatch(rb-tab-outer, rb-tab-inner, 1) border-box;
+}
+.layout-look-ribbon .option-tab.selected { height: 58dp; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
+.layout-look-ribbon .option-tab-left, .layout-look-ribbon .option-tab-middle, .layout-look-ribbon .option-tab-right { display: none; }
+.option-tab-label { position: relative; top: 9dp; white-space: nowrap; }
+/* The four tabs take the whole width and their keys sit just outside it. */
 .tab-key { position: absolute; top: 9dp; }
 #tabs-previous-key { left: -48dp; }
 #tabs-next-key { right: -48dp; margin-right: 0; }
 /* A 4:3 window (or a larger UI scale) leaves the page 960dp: the box narrows to fit it with a margin, the folders take
    its whole width without the tab keys beside them (the keys under the list name them, and a click on a folder picks
    it), and the values' minimum width leaves the labels the rest. */
-@media (max-width: 1060dp) {
-	#panel.on-options { width: 916dp; margin-left: -470dp; }
-	.tab-key { display: none; }
-	#page-options .option .value { min-width: 200dp; }
-	#page-options .option .cell { min-width: 200dp; }
-}
-/* Over the title the page covers the title's picture: a darker box keeps the rows readable. */
-#panel.on-options.at-title { background-color: #2d3840e8; }
 /* The game's own actions (Save, back to title, quit) lead the page: one line at the box's top, at its right. */
 #options-quick { display: flex; flex-direction: row; justify-content: flex-end; margin-bottom: 3dp; }
-#options-quick button { display: inline-block; margin: 0 0 0 24dp; padding: 0 6dp; font-size: 22dp; }
+#options-quick button { display: inline-block; font-size: 22dp; }
+.layout-look-ribbon #options-quick button { margin: 0 0 3dp 12dp; padding: 0 12dp; }
+.layout-look-ribbon #options-quick button:not(:focus), .layout-look-ribbon #option-actions button:not(:focus), .layout-look-ribbon #reset-buttons button:not(:focus) {
+	decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box;
+}
 #option-list { max-height: 324dp; overflow-y: auto; }
 #option-list scrollbarvertical { width: 6dp; margin-left: 6dp; }
-#option-list scrollbarvertical slidertrack { background-color: #2d3840; }
-#option-list scrollbarvertical sliderbar { min-height: 24dp; background-color: #90d9fa; }
+#option-list scrollbarvertical slidertrack { background-color: #0c2031; }
+#option-list scrollbarvertical sliderbar { min-height: 24dp; background-color: #33c1e2; }
 /* A larger UI scale also leaves the page less than the 720dp it is laid out for (115 % on a 16:10 window leaves 626dp,
    130 % on a 16:9 one 554dp): the box moves up to just under its folders and the list scrolls in fewer rows, so the
    description and the actions under it stay in the window. */
-@media (max-height: 700dp) {
-	#panel.on-options { top: 60dp; }
-	#option-list { max-height: 252dp; }
-}
-@media (max-height: 600dp) {
-	#option-list { max-height: 192dp; }
-}
-@media (max-height: 520dp) {
-	#option-list { max-height: 102dp; }
-}
 #page-options button.option { display: flex; align-items: center; height: 30dp; line-height: 30dp; }
 #page-options .option .label { flex: 1 1 auto; }
 #page-options .option .control { display: flex; align-items: center; }
-#page-options .option .value { float: none; min-width: 240dp; text-align: center; }
-#page-options .option .cell { min-width: 240dp; }
+#page-options .option .value { float: none; min-width: 204dp; text-align: center; }
+#page-options .option .cell { min-width: 204dp; }
 #page-options .option.kind-range .cell { min-width: 0; }
-#page-options .option.kind-toggle .value { min-width: 78dp; height: 24dp; padding: 0 6dp; border: 3dp #4a5a64; line-height: 24dp; color: #b2b2b2; }
-#page-options .option.kind-toggle .value.on { border-color: #90d9fa; color: #fff371; }
-#page-options .option .arrow { width: 36dp; height: 30dp; image-color: #90d9fa; }
+#page-options .option.kind-toggle .value { min-width: 78dp; height: 24dp; padding: 0 6dp; border: 3dp #2b7f9f; line-height: 24dp; color: #a9c4d2; }
+#page-options .option.kind-toggle .value.on { border-color: #33c1e2; color: #ffffff; }
+.layout-look-ribbon #page-options .option.kind-toggle .value.on { background-color: #1b5f7d; }
+#page-options .option .arrow { width: 36dp; height: 30dp; image-color: #33c1e2; }
 #page-options .option .arrow.less { decorator: image(battle-up-arrow scale-none center center); transform: rotate(-90deg); }
 #page-options .option .arrow.more { decorator: image(battle-up-arrow scale-none center center); transform: rotate(90deg); }
 #page-options .option .arrow.at-end { image-color: #4a5a64; }
-#page-options .option .bar { width: 150dp; height: 18dp; margin: 0 9dp; border: 3dp #4a9fc5; background-color: #00000080; }
-#page-options .option .bar .fill { display: block; height: 18dp; background-color: #90d9fa; }
+#page-options .option .bar { width: 150dp; height: 18dp; margin: 0 9dp; border: 3dp #1b8fb4; background-color: #00000080; }
+#page-options .option .bar .fill { display: block; height: 18dp; background-color: #33c1e2; }
+/* On the gold plate everything of the row is dark. */
+.layout-look-ribbon #page-options .option:focus .value, .layout-look-ribbon #page-options .option.kind-toggle:focus .value,
+.layout-look-ribbon #page-options .option.kind-toggle:focus .value.on, .layout-look-ribbon #page-options .option.style-head:focus .label,
+.layout-look-ribbon #page-minimap .option:focus .value {
+	color: #2b1c00;
+}
+.layout-look-ribbon #page-options .option.kind-toggle:focus .value { border-color: #2b1c00; }
+.layout-look-ribbon #page-options .option.kind-toggle:focus .value.on { background-color: #ffffff60; }
+.layout-look-ribbon #page-options .option:focus .arrow { image-color: #3a2a10; }
+.layout-look-ribbon #page-options .option:focus .bar { border-color: #2b1c00; }
 #page-options .option.kind-range .value { width: 66dp; min-width: 66dp; text-align: right; padding-right: 6dp; }
 /* The description panel takes as many lines as the focused row's description wraps to (four at most in either language
    with the original font), three at least so most rows do not move the actions under it; the list above is 48dp
    shorter than it was with two fixed lines, so a four-line description still leaves the page inside the window. */
-#option-info { display: flex; align-items: flex-start; height: auto; min-height: 81dp; margin-top: 6dp; padding: 6dp 9dp 0 9dp; border-top: 3dp #90d9fa; font-size: 22dp; line-height: 27dp; color: #b2b2b2; }
-#option-tag { flex: 0 0 auto; margin-right: 12dp; padding: 0 6dp; border: 3dp #4a5a64; line-height: 21dp; color: #b2b2b2; white-space: nowrap; }
+#option-info { display: flex; align-items: flex-start; height: auto; min-height: 81dp; margin-top: 6dp; padding: 6dp 9dp 0 9dp; border-top: 3dp #33c1e2; font-size: 22dp; line-height: 27dp; color: #a9c4d2; }
+#option-tag { flex: 0 0 auto; margin-right: 12dp; padding: 0 6dp; border: 3dp #2b7f9f; line-height: 21dp; color: #a9c4d2; white-space: nowrap; }
 #option-help { flex: 1 1 0; }
-#option-tag.improvement { border-color: #90d9fa; color: #fff371; }
+#option-tag.improvement { border-color: #33c1e2; color: #ffd84a; }
 #option-tag.locked { border-color: #a06a4a; color: #f0b090; }
 /* The foot is one line: the actions at the left, the key hints in the rest of it. */
-#option-foot { display: flex; align-items: center; margin-top: 6dp; padding-top: 6dp; border-top: 3dp #90d9fa; }
+#option-foot { display: flex; align-items: center; margin-top: 6dp; padding-top: 6dp; border-top: 3dp #33c1e2; }
 #option-actions { flex: 0 0 auto; }
 #option-actions button { display: inline-block; margin: 0 12dp 0 0; }
-#options-hints { flex: 1 1 0; margin-top: 0; font-size: 22dp; color: #b2b2b2; text-align: right; }
+.layout-look-ribbon #option-actions button { font-size: 22dp; }
+#options-hints { flex: 1 1 0; margin-top: 0; font-size: 22dp; color: #a9c4d2; text-align: right; }
 #options-hints .hint { margin-left: 12dp; white-space: nowrap; }
 #options-hints .key { margin-right: 3dp; }
+body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #06263a; }
+/* Names and values in the same letters, small enough for the long ones. */
+.layout-look-ribbon #page-options .option .label, .layout-look-ribbon #page-options .option .value { font-size: 22dp; }
+.layout-look-ribbon #page-options .option:not(.kind-range) .cell, .layout-look-ribbon #page-options .option.kind-list .value { min-width: 168dp; }
+.layout-look-ribbon #page-options .original-condensed { font-family: original-look; }
 /* The reset's question: one of the original's boxes over the list. */
-#reset-confirm { position: absolute; left: 90dp; right: 90dp; top: 90dp; padding: 18dp; border: 3dp transparent; background-color: #2d3840f0; text-align: center;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box; }
-#reset-question { color: #fff371; }
-#reset-note { margin: 6dp 0 12dp 0; font-size: 22dp; color: #b2b2b2; }
+#reset-confirm { position: absolute; left: 90dp; right: 90dp; top: 90dp; padding: 18dp; border: 3dp transparent; background-color: transparent; text-align: center;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+#reset-question { color: #ffd84a; }
+#reset-note { margin: 6dp 0 12dp 0; font-size: 22dp; color: #a9c4d2; }
 #reset-buttons button { display: inline-block; margin: 0 12dp; }
 
 #prompts {
 	margin-top: 12dp;
 	padding-top: 6dp;
-	border-top: 3dp #90d9fa;
+	border-top: 3dp #33c1e2;
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 #page-main button {
@@ -199,8 +178,6 @@
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: 390dp;
-	height: 324dp;
 	display: block;
 }
 
@@ -244,7 +221,7 @@
 	font-size: 15dp;
 	line-height: 24dp;
 	text-align: center;
-	color: #d6d6d6;
+	color: #e8f3f8;
 }
 
 .menu-item { decorator: image(menu-item scale-none center center); }
@@ -274,36 +251,28 @@
 .use-menu-art .menu-fish-label { decorator: image(menu-label-fish scale-none center center); }
 
 /* Unavailable commands remain selectable as in the original; their handlers reject them. */
-#panel.on-main #sleep.unavailable, #panel.on-main #fish.unavailable,
-#panel.on-main #praise.unavailable, #panel.on-main #scold.unavailable {
+#panel.on-main #sleep.unavailable,
+#panel.on-main #fish.unavailable,
+#panel.on-main #praise.unavailable,
+#panel.on-main #scold.unavailable {
 	focus: auto;
 	tab-index: auto;
 }
 
-.player-line { color: #fff371; padding: 6dp 12dp; }
-.player-value { color: #d6d6d6; }
+.player-line { color: #ffd84a; padding: 6dp 12dp; }
+.player-value { color: #e8f3f8; }
 
 /* Field stage: 132 × 110 original pixels (149 with the top row of Fish and Carer).
    The six regular icons start at (20,31), (56,31), (91,31), then y=71.
    Coordinates below account for the panel's one-pixel RCSS border. */
 
 #panel.on-main.has-top-row { height: 441dp; }
-
-#panel.on-main #open-items { left: 45dp; top: 81dp; }
-#panel.on-main #open-partner { left: 153dp; top: 81dp; }
-#panel.on-main #open-player { left: 258dp; top: 81dp; }
-#panel.on-main #praise { left: 45dp; top: 201dp; }
-#panel.on-main #scold { left: 153dp; top: 201dp; }
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
-#panel.on-main #fish { left: 45dp; top: 81dp; }
 /* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels, beside Fish
    in the top row or in Fish's place, its name in text, which the original's label sheet never had. */
-#panel.on-main #open-carer { left: 45dp; top: 81dp; }
-#panel.on-main.has-fishing #open-carer { left: 153dp; }
 .menu-carer { decorator: image(/ui/items/poop_kit.png contain center center); }
 #panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
-#panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
-#panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 201dp; }
+#panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #e8f3f8; decorator: none; }
 #panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
 #panel.on-main.use-menu-art .menu-item-label { left: 9dp; width: 72dp; }
 #panel.on-main.use-menu-art .menu-digimon-label { left: 3dp; width: 84dp; }
@@ -323,8 +292,9 @@
 /* Keep the selection frame bright even when the command is unavailable. */
 #panel.on-main .field-menu-focus { position: absolute; left: 0; top: 0; width: 87dp; height: 78dp; }
 #panel.on-main .field-entry:focus .field-menu-focus { display: block; }
-#panel.on-main #sleep.unavailable, #panel.on-main #fish.unavailable,
-#panel.on-main #praise.unavailable, #panel.on-main #scold.unavailable { opacity: 1; }
+#panel.on-main #sleep.unavailable, #panel.on-main #fish.unavailable, #panel.on-main #praise.unavailable, #panel.on-main #scold.unavailable {
+	opacity: 1;
+}
 #panel.on-main .unavailable .field-menu-icon, #panel.on-main .unavailable .menu-label { opacity: 0.45; }
 
 /* The selection frame uses the same three small sprites as the original (game_menu.c: renderTriangleCursor, FI_INFO
@@ -345,7 +315,6 @@
 .cursor-bl { left: 0; top: 66dp; transform: scaleY(-1); }
 .cursor-br { left: 75dp; top: 66dp; transform: scale(-1, -1); }
 
-
 #field-year-label, #field-day-label, #field-year-unit, #field-day-unit { position: absolute; top: 18dp; font-size: 33dp; line-height: 36dp; }
 #field-year-label { left: 15dp; }
 #field-day-label { left: 213dp; }
@@ -359,31 +328,18 @@
 #panel.on-main #field-season {
 	display: block;
 	position: absolute;
-	top: -54dp;
-	left: 105dp;
 	width: auto;
-	min-width: 168dp;
-	padding: 0 3dp;
 	white-space: nowrap;
-	letter-spacing: -2dp;
-	height: 42dp;
 	border: 3dp transparent;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	font-size: 30dp;
-	line-height: 42dp;
 	text-align: center;
-	color: #fff371;
 }
-#field-season, #panel.on-main #field-season.hidden { display: none; }
-#panel.on-main #title-date.date-units { padding: 15dp 0 0 15dp; white-space: nowrap; }
+#field-season { display: none; }
 #title-date.date-units #field-year-label, #title-date.date-units #field-day-label, #title-date.date-units #field-year-unit, #title-date.date-units #field-day-unit, #title-date.date-units #field-year-digits, #title-date.date-units #field-day-digits { position: relative; left: 0; top: 0; display: inline-block; vertical-align: top; }
 #title-date.date-units #field-year-label, #title-date.date-units #field-day-label, #title-date.date-units #field-year-unit, #title-date.date-units #field-day-unit { top: 3dp; }
 #title-date.date-units #field-year-label, #title-date.date-units #field-day-label { margin-right: 6dp; }
 #title-date.date-units #field-year-unit { margin-right: 30dp; }
 #panel.on-main #title-date.date-units .hidden { display: none; }
-#field-date-separator { position: absolute; left: 9dp; top: 60dp; width: 372dp; height: 3dp; background-color: #90d9fa; border-top: 3dp #020202; border-bottom: 3dp #020202; }
+#field-date-separator { position: absolute; left: 9dp; top: 60dp; width: 372dp; height: 3dp; background-color: #33c1e2; border-top: 3dp #04101b; border-bottom: 3dp #04101b; }
 .digit-0 { decorator: image(menu-digit-0 scale-none center center); }
 .digit-1 { decorator: image(menu-digit-1 scale-none center center); }
 .digit-2 { decorator: image(menu-digit-2 scale-none center center); }
@@ -396,10 +352,10 @@
 .digit-9 { decorator: image(menu-digit-9 scale-none center center); }
 
 /* The title follows the actual tamer level (renderPlayerInfoView), from the local disc's table. */
-.player-rank { display: block; clear: both; margin-top: 3dp; text-align: right; color: #d6d6d6; }
+.player-rank { display: block; clear: both; margin-top: 3dp; text-align: right; color: #e8f3f8; }
 
 /* renderPlayerInfoView: a 300x190 box; one native pixel is 3dp. */
-#panel.on-player { top: 93dp; width: 900dp; height: 570dp; margin-left: -450dp; padding: 0; box-sizing: border-box; background-color: #2d3840; }
+#panel.on-player { top: 93dp; width: 900dp; height: 570dp; margin-left: -450dp; padding: 0; box-sizing: border-box; background-color: #0c2031; }
 #panel.on-player #title, #panel.on-player #title-date, #panel.on-player #prompts, #panel.on-player #player-tools { display: none; }
 #panel.on-player #page-player { position: relative; height: 564dp; padding: 0; margin: 0; }
 #panel.on-player .player-native { display: block; }
@@ -407,23 +363,23 @@
 /* The original's four tabs (Player and Chart 74 pixels, Med. and Card 50, a pixel apart) hold its short English words.
    With the City tab that dwe adds and the longer Spanish ones, the five share the box's width instead: each as wide
    as its word and a 5-pixel margin, the space left shared out evenly, a pixel apart, the word centred. */
-#player-tabs { position: absolute; left: 12dp; top: -48dp; width: 870dp; height: 48dp; }
+#player-tabs { position: absolute; left: 12dp; top: -52dp; width: 870dp; height: 52dp; }
 #panel.on-player #player-tabs.player-native { display: flex; flex-direction: row; align-items: flex-start; }
-#panel.on-player .player-tab, #panel.on-player .player-tab:focus, #panel.on-player .player-tab:disabled { position: relative; flex: 1 1 auto; height: 45dp; padding: 0 15dp; margin: 0 3dp 0 0; border-width: 0; box-sizing: border-box; background-color: transparent; opacity: 1; color: #288ad0; font-size: 36dp; text-align: center; }
+#panel.on-player .player-tab, #panel.on-player .player-tab:focus, #panel.on-player .player-tab:disabled {
+	position: relative; flex: 1 1 auto; height: 52dp; padding: 0 15dp; margin: 0 4dp 0 0; border-width: 0; box-sizing: border-box; background-color: transparent;
+	opacity: 1; font-size: 33dp; text-align: center; color: #a9cfe0; decorator: none;
+}
+.layout-look-ribbon #panel.on-player .player-tab, .layout-look-ribbon #panel.on-player .player-tab:focus {
+	decorator: ninepatch(rb-tab-outer, rb-tab-inner, 1) border-box;
+}
+.layout-look-ribbon #panel.on-player .player-tab.selected, .layout-look-ribbon #panel.on-player .player-tab.selected:focus {
+	height: 58dp; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box;
+}
+.layout-look-ribbon .player-tab-left, .layout-look-ribbon .player-tab-middle, .layout-look-ribbon .player-tab-right { display: none; }
 #panel.on-player #player-tab-city { margin-right: 0; }
-#panel.on-player .player-tab.selected { height: 48dp; color: #243640; }
-/* renderMenuTab: an idle tab is the same texture shaded to 0x32/0x80 of its colour (renderRectPolyFT4 flag 1), not
-   faded into what lies behind it. */
-.player-tab-left, .player-tab-middle, .player-tab-right { position: absolute; display: block; top: 0; height: 100%; image-color: #646464; }
-.player-tab-left { left: 0; width: 21dp; decorator: image(digimon-tab-left-idle); }
-.player-tab-middle { left: 21dp; right: 21dp; decorator: image(digimon-tab-middle-idle); }
-.player-tab-right { right: 0; width: 21dp; decorator: image(digimon-tab-right-idle); }
-.selected .player-tab-left { decorator: image(digimon-tab-left-active); image-color: #ffffff; }
-.selected .player-tab-middle { decorator: image(digimon-tab-middle-active); image-color: #ffffff; }
-.selected .player-tab-right { decorator: image(digimon-tab-right-active); image-color: #ffffff; }
 .player-tab-label { position: relative; top: 9dp; white-space: nowrap; }
-#panel.on-player .player-line { position: absolute; margin: 0; padding: 0; height: 36dp; line-height: 36dp; font-size: 36dp; color: #fff371; }
-#panel.on-player .player-value { position: absolute; top: -3dp; float: none; color: #d6d6d6; }
+#panel.on-player .player-line { position: absolute; margin: 0; padding: 0; height: 36dp; line-height: 36dp; font-size: 36dp; color: #ffd84a; }
+#panel.on-player .player-value { position: absolute; top: -3dp; float: none; color: #e8f3f8; }
 /* The label ends 6dp before the name's box (the original's NAME begins 25 pixels in, and longer labels, Spanish
    "Nombre", grow to the left); the name keeps its place in the box. */
 #player-name-line { left: 0; top: 21dp; width: 183dp; text-align: right; }
@@ -439,7 +395,7 @@
 #player-items-line-label { left: 336dp; top: 438dp; }
 #player-medals-line { left: 336dp; top: 498dp; }
 /* game_menu.c: renderInsetBox (renderPlayerInfoView). */
-.player-inset { position: absolute; height: 45dp; box-sizing: border-box; border: 3dp #020202; border-right-color: #6987a0; border-bottom-color: #6987a0; background-color: #354b5c; }
+.player-inset { position: absolute; height: 45dp; box-sizing: border-box; border: 3dp #04101b; border-right-color: #2b7f9f; border-bottom-color: #2b7f9f; background-color: #123047; }
 #player-name-box { left: 189dp; top: 18dp; width: 228dp; }
 /* A name longer than the original's six letters (the engine's long names, up to twelve) widens the box by a letter's
    12 pixels each. */
@@ -454,8 +410,8 @@
 #panel.on-player .player-item-box { top: 426dp; width: 57dp; height: 57dp; }
 #player-item-box-0 { left: 600dp; } #player-item-box-1 { left: 660dp; } #player-item-box-2 { left: 720dp; } #player-item-box-3 { left: 780dp; }
 .player-separator, .player-separator span { position: absolute; }
-.player-separator span { display: block; background-color: #020202; }
-.player-separator .rule-light { background-color: #6987a0; }
+.player-separator span { display: block; background-color: #04101b; }
+.player-separator .rule-light { background-color: #2b7f9f; }
 #player-header-line { left: 6dp; top: 69dp; width: 885dp; height: 9dp; }
 #player-header-line span { height: 3dp; }
 #player-header-line .rule-first { left: 3dp; right: 3dp; top: 0; }
@@ -477,7 +433,7 @@
 #player-portrait-clip { position: absolute; left: 0; top: 75dp; width: 306dp; height: 492dp; overflow: hidden; pointer-events: none; }
 #player-portrait { position: absolute; left: -33dp; top: -171dp; width: 960dp; height: 720dp; pointer-events: none; }
 /* Tab opens the engine's utilities separately; they are not part of the original profile. */
-#panel.on-player.player-tools-open { top: 120dp; width: 552dp; height: auto; margin-left: -276dp; padding: 6dp 9dp 9dp 9dp; box-sizing: content-box; background-color: #2d384080; }
+#panel.on-player.player-tools-open { top: 120dp; width: 552dp; height: auto; margin-left: -276dp; padding: 6dp 9dp 9dp 9dp; box-sizing: content-box; background-color: #0c2031e8; }
 #panel.on-player.player-tools-open #title, #panel.on-player.player-tools-open #prompts, #panel.on-player.player-tools-open #player-tools { display: block; }
 #panel.on-player.player-tools-open #page-player { height: auto; }
 #panel.on-player.player-tools-open #player-tabs, #panel.on-player.player-tools-open #player-profile { display: none; }
@@ -487,7 +443,7 @@
 #panel.on-player.player-chart #player-chart { display: block; }
 #panel.on-player.player-tools-open #player-chart { display: none; }
 #panel.on-player .player-tab.unavailable { focus: none; tab-index: none; }
-.chart-stage { position: absolute; top: 21dp; height: 480dp; box-sizing: border-box; border: 3dp #bebebe; }
+.chart-stage { position: absolute; top: 21dp; height: 480dp; box-sizing: border-box; border: 3dp #e8f3f8; }
 .chart-stage.stage-0 { left: 30dp; width: 105dp; }
 .chart-stage.stage-1 { left: 141dp; width: 105dp; }
 .chart-stage.stage-2 { left: 252dp; width: 105dp; height: 531dp; }
@@ -517,9 +473,9 @@
 .chart-arrow { width: 36dp; decorator: image(battle-up-arrow scale-none center center); }
 #chart-less { left: 63dp; }
 #chart-more { left: 177dp; transform: scaleY(-1); }
-#chart-page { left: 99dp; width: 78dp; font-size: 36dp; line-height: 36dp; color: #d6d6d6; text-align: center; white-space: nowrap; }
+#chart-page { left: 99dp; width: 78dp; font-size: 36dp; line-height: 36dp; color: #e8f3f8; text-align: center; white-space: nowrap; }
 #player-chart.chart-paged .chart-arrow, #player-chart.chart-paged #chart-page { display: block; }
-#panel.on-player .chart-cell, #panel.on-player .chart-cell:focus { position: absolute; width: 57dp; height: 57dp; margin: 0; padding: 0; border: 3dp #bebebe; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
+#panel.on-player .chart-cell, #panel.on-player .chart-cell:focus { position: absolute; width: 57dp; height: 57dp; margin: 0; padding: 0; border: 3dp #e8f3f8; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
 #panel.on-player .chart-cell.hidden, .chart-icon.hidden { display: none; }
 .chart-icon { display: block; width: 48dp; height: 48dp; pointer-events: none; }
 #chart-cursor { position: absolute; width: 72dp; height: 60dp; pointer-events: none; }
@@ -528,11 +484,11 @@
 #panel.on-player.chart-detail-open #player-chart { display: none; }
 #panel.on-player.chart-detail-open #chart-detail { display: block; }
 #panel.on-player #chart-detail { display: none; position: absolute; left: 0; top: 0; width: 894dp; height: 564dp; }
-.chart-detail-cell { position: absolute; width: 57dp; height: 57dp; padding: 0; border: 3dp #bebebe; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
+.chart-detail-cell { position: absolute; width: 57dp; height: 57dp; padding: 0; border: 3dp #e8f3f8; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
 .chart-detail-cell.hidden, .chart-detail-line.hidden { display: none; }
 .chart-detail-line { position: absolute; height: 3dp; transform-origin: 0dp 0dp; pointer-events: none; }
-#chart-detail-tree, #chart-detail-level, #chart-detail-name { position: absolute; font-size: 36dp; line-height: 36dp; color: #d6d6d6; white-space: nowrap; }
-#chart-detail-tree { left: 387dp; top: 21dp; color: #fff371; }
+#chart-detail-tree, #chart-detail-level, #chart-detail-name { position: absolute; font-size: 36dp; line-height: 36dp; color: #e8f3f8; white-space: nowrap; }
+#chart-detail-tree { left: 387dp; top: 21dp; color: #ffd84a; }
 #chart-detail-level { left: 81dp; top: 432dp; width: 324dp; text-align: center; }
 #chart-detail-name { left: 45dp; top: 486dp; width: 396dp; text-align: center; }
 
@@ -542,8 +498,8 @@
    cursor over the targets; ticks and crosses are two bars each. */
 #panel.on-player #chart-req { left: 51dp; top: 33dp; width: 294dp; height: 399dp; padding: 6dp 6dp; }
 #panel.on-player #chart-req.hidden, .chart-req-row.hidden, .chart-req-mark.hidden, #chart-detail-cursor.hidden { display: none; }
-.chart-req-row { position: relative; display: block; height: 22dp; line-height: 22dp; font-size: 22dp; color: #d6d6d6; white-space: nowrap; }
-.chart-req-row.title { color: #fff371; }
+.chart-req-row { position: relative; display: block; height: 22dp; line-height: 22dp; font-size: 22dp; color: #e8f3f8; white-space: nowrap; }
+.chart-req-row.title { color: #ffd84a; }
 .chart-req-mark { position: absolute; left: 0; top: 2dp; width: 18dp; height: 18dp; }
 .chart-req-mark span { position: absolute; display: block; height: 3dp; transform-origin: 0dp 0dp; }
 .chart-req-mark.met span { background-color: #84f084; }
@@ -572,11 +528,11 @@
 #panel.on-player.player-medals #player-profile, #panel.on-player.player-medals #player-chart { display: none; }
 #panel.on-player.player-medals #player-medals-view { display: block; }
 #panel.on-player.player-tools-open #player-medals-view { display: none; }
-#medals-title { position: absolute; left: 285dp; top: 21dp; width: 324dp; font-size: 36dp; line-height: 36dp; text-align: center; color: #fff371; }
+#medals-title { position: absolute; left: 285dp; top: 21dp; width: 324dp; font-size: 36dp; line-height: 36dp; text-align: center; color: #ffd84a; }
 .medals-rule { position: absolute; left: 6dp; width: 885dp; height: 9dp; }
-.medals-rule span { position: absolute; height: 3dp; background-color: #020202; }
+.medals-rule span { position: absolute; height: 3dp; background-color: #04101b; }
 .medals-rule .first { left: 3dp; right: 3dp; top: 0; }
-.medals-rule .light { left: 0; right: 0; top: 3dp; background-color: #90d9fa; }
+.medals-rule .light { left: 0; right: 0; top: 3dp; background-color: #33c1e2; }
 .medals-rule .last { left: 3dp; right: 3dp; top: 6dp; }
 #medals-rule-header { top: 63dp; }
 #medals-rule-middle { top: 306dp; }
@@ -603,26 +559,20 @@
 #panel.on-player.player-cards #player-profile, #panel.on-player.player-cards #player-chart, #panel.on-player.player-cards #player-medals-view { display: none; }
 #panel.on-player.player-cards #player-cards-view { display: block; }
 #panel.on-player.player-tools-open #player-cards-view { display: none; }
-#cards-title { position: absolute; left: 339dp; top: 24dp; width: 216dp; font-size: 36dp; line-height: 36dp; text-align: center; color: #fff371; white-space: nowrap; }
-/* The pages' Select and Cancel prompts, where the original draws its pad glyphs (blue and green) and words: here the
-   key of the device in use in the glyph's colour, the two prompts one after the other and ending at the panel's
-   right edge, since a key's name is wider than a glyph. */
-.page-prompts { position: absolute; height: 36dp; font-size: 36dp; color: #d6d6d6; white-space: nowrap; }
-.page-prompt { display: inline-block; margin-right: 54dp; }
+#cards-title { position: absolute; left: 339dp; top: 24dp; width: 216dp; font-size: 36dp; line-height: 36dp; text-align: center; color: #ffd84a; white-space: nowrap; }
+/* The pages' Select and Cancel prompts: the key of the device in use as a cap and its word, ending at the panel's right
+   edge. The chart's stay right of the rookie column, which reaches down past them. */
+.page-prompts { position: absolute; height: 36dp; font-size: 22dp; line-height: 36dp; color: #e8f3f8; white-space: nowrap; }
+.page-prompt { display: inline-block; margin-right: 24dp; }
 .page-prompt:last-child { margin-right: 0; }
-.prompt-key { color: #90a8f8; margin-right: 6dp; }
-.prompt-key.cancel-key { color: #3cff3c; }
-/* The chart's prompts stay right of the rookie column, which reaches down past them: a key's name is wider than the
-   original's pad glyph, so this row is drawn a pixel tighter, closer together and nearer the edge, the key's colour
-   alone setting it off from its word: «Espacio Elegir Ctrl Cancelar» clears the column of the chart with the Mega
-   box too. */
-#chart-prompts { right: 9dp; top: 516dp; letter-spacing: -3dp; }
-#chart-prompts .page-prompt { margin-right: 12dp; }
-#chart-prompts .page-prompt:last-child { margin-right: 0; }
-#chart-prompts .prompt-key { margin-right: 0; }
+.prompt-key {
+	display: inline-block; margin-right: 6dp; padding: 0 9dp; line-height: 26dp; color: #06263a;
+	decorator: ninepatch(rb-key-outer, rb-key-inner, 1) border-box;
+}
+#chart-prompts { right: 21dp; top: 516dp; }
 #medals-prompts { right: 30dp; top: 519dp; }
 #cards-prompts { right: 30dp; top: 513dp; }
-.card-cell { position: absolute; width: 57dp; height: 57dp; box-sizing: border-box; border: 3dp #3c3c3c; border-top-color: #bebebe; border-left-color: #bebebe; background-color: #696969; }
+.card-cell { position: absolute; width: 57dp; height: 57dp; box-sizing: border-box; border: 3dp #3c3c3c; border-top-color: #e8f3f8; border-left-color: #e8f3f8; background-color: #696969; }
 #cards-cursor { position: absolute; width: 72dp; height: 60dp; pointer-events: none; }
 #cards-cursor.hidden { display: none; }
 
@@ -637,20 +587,20 @@
    off each end of the row (13 at the right, past the fourth sprite's 4-pixel overhang) with the page's number under
    the right one. */
 .player-tool-img { left: 1dp; top: 1dp; width: 48dp; height: 48dp; }
-#panel.on-player .player-tool-gauge { position: absolute; top: 486dp; width: 57dp; height: 24dp; line-height: 24dp; font-size: 22dp; text-align: center; color: #d6d6d6; }
+#panel.on-player .player-tool-gauge { position: absolute; top: 486dp; width: 57dp; height: 24dp; line-height: 24dp; font-size: 22dp; text-align: center; color: #e8f3f8; }
 #panel.on-player .player-tool-gauge.full { color: #ff8a6a; }
 #player-tool-gauge-0 { left: 600dp; } #player-tool-gauge-1 { left: 660dp; } #player-tool-gauge-2 { left: 720dp; } #player-tool-gauge-3 { left: 780dp; }
-#panel.on-player .player-tools-arrow { position: absolute; top: 436dp; width: 24dp; height: 36dp; padding: 0; border: 0; background-color: transparent; image-color: #90d9fa; }
-#panel.on-player .player-tools-arrow:hover { image-color: #fff371; }
+#panel.on-player .player-tools-arrow { position: absolute; top: 436dp; width: 24dp; height: 36dp; padding: 0; border: 0; background-color: transparent; image-color: #33c1e2; }
+#panel.on-player .player-tools-arrow:hover { image-color: #ffd84a; }
 #panel.on-player .player-tools-arrow.unavailable { image-color: #4a5a64; }
 #player-tools-prev { left: 567dp; decorator: image(battle-up-arrow contain center center); transform: rotate(-90deg); }
 #player-tools-next { left: 850dp; decorator: image(battle-up-arrow contain center center); transform: rotate(90deg); }
-#panel.on-player #player-tools-page { position: absolute; top: 489dp; left: 790dp; width: 80dp; height: 24dp; line-height: 24dp; font-size: 24dp; text-align: right; color: #d6d6d6; }
+#panel.on-player #player-tools-page { position: absolute; top: 489dp; left: 790dp; width: 80dp; height: 24dp; line-height: 24dp; font-size: 24dp; text-align: right; color: #e8f3f8; }
 
 /* renderMedalView: a held medal has no dark cover; the selected one's name in the box at (56, 111) of the page and its
    three lines from (23, 127), 13 pixels apart. */
 .medal-cell.held .medal-shadow { display: none; }
-.medal-text { position: absolute; height: 36dp; font-size: 36dp; line-height: 36dp; color: #d6d6d6; white-space: nowrap; }
+.medal-text { position: absolute; height: 36dp; font-size: 36dp; line-height: 36dp; color: #e8f3f8; white-space: nowrap; }
 #medal-name { left: 168dp; top: 333dp; }
 .medal-line { left: 69dp; }
 #medal-line-0 { top: 381dp; } #medal-line-1 { top: 420dp; } #medal-line-2 { top: 459dp; }
@@ -662,7 +612,7 @@
 #card-detail { position: absolute; left: 222dp; top: 15dp; width: 450dp; height: 540dp; box-sizing: border-box; z-index: 5; }
 #card-detail-image { position: absolute; left: -3dp; top: -6dp; width: 450dp; height: 540dp; }
 #card-count-box { position: absolute; left: 669dp; top: 471dp; width: 162dp; height: 72dp; box-sizing: border-box; z-index: 6; }
-#card-count { position: absolute; left: 42dp; top: 15dp; font-size: 36dp; line-height: 36dp; color: #d6d6d6; }
+#card-count { position: absolute; left: 42dp; top: 15dp; font-size: 36dp; line-height: 36dp; color: #e8f3f8; }
 
 /* The City tab (a dwe addition, apps/docs/modules/apps/screens.md): the prosperity and the residents over a rule like the medals
    chart's; a cell for each species that can join, in rows of 12 across the box, filled with the colour of its level's
@@ -671,26 +621,28 @@
    grey silhouette (`&tone=grey`) while it is missing; a yellow frame round the selected cell; its name and points in a
    box below. */
 #panel.on-player #player-city-view { position: relative; height: 564dp; }
-#panel.on-player.player-city #player-profile, #panel.on-player.player-city #player-chart,
-#panel.on-player.player-city #player-medals-view, #panel.on-player.player-city #player-cards-view { display: none; }
+#panel.on-player.player-city #player-profile, #panel.on-player.player-city #player-chart, #panel.on-player.player-city #player-medals-view,
+#panel.on-player.player-city #player-cards-view {
+	display: none;
+}
 #panel.on-player.player-tools-open #player-city-view { display: none; }
 #panel.on-player #player-city { display: none; }
 #city-prosperity-label, #city-residents-label, #city-residents, #city-name, #city-points { position: absolute; height: 36dp; font-size: 36dp; line-height: 36dp; white-space: nowrap; }
-#city-prosperity-label { left: 24dp; top: 21dp; color: #fff371; }
+#city-prosperity-label { left: 24dp; top: 21dp; color: #ffd84a; }
 #city-prosperity-box { left: 306dp; top: 12dp; width: 108dp; }
-#city-prosperity { position: absolute; left: 0; top: 0; width: 93dp; height: 36dp; font-size: 36dp; line-height: 36dp; text-align: right; color: #d6d6d6; }
-#city-residents-label { left: 450dp; top: 21dp; width: 276dp; text-align: right; color: #fff371; }
-#city-residents { left: 738dp; top: 21dp; width: 132dp; text-align: right; color: #d6d6d6; }
+#city-prosperity { position: absolute; left: 0; top: 0; width: 93dp; height: 36dp; font-size: 36dp; line-height: 36dp; text-align: right; color: #e8f3f8; }
+#city-residents-label { left: 450dp; top: 21dp; width: 276dp; text-align: right; color: #ffd84a; }
+#city-residents { left: 738dp; top: 21dp; width: 132dp; text-align: right; color: #e8f3f8; }
 #city-rule { top: 69dp; }
 #city-grid { position: absolute; left: 10dp; top: 84dp; width: 884dp; }
-#panel.on-player .city-cell, #panel.on-player .city-cell:focus { position: relative; float: left; width: 70dp; height: 70dp; margin: 0 3dp 3dp 0; padding: 0; border: 3dp #bebebe; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
+#panel.on-player .city-cell, #panel.on-player .city-cell:focus { position: relative; float: left; width: 70dp; height: 70dp; margin: 0 3dp 3dp 0; padding: 0; border: 3dp #e8f3f8; border-right-color: #3c3c3c; border-bottom-color: #3c3c3c; box-sizing: border-box; background-color: #878787; }
 #panel.on-player .city-cell.level-3 { border-color: #5082c8; border-right-color: #0a375f; border-bottom-color: #0a375f; background-color: #0f5082; }
 #panel.on-player .city-cell.level-4 { border-color: #5aaf6e; border-right-color: #005a28; border-bottom-color: #005a28; background-color: #008741; }
 #panel.on-player .city-cell.level-5 { border-color: #d29669; border-right-color: #78411e; border-bottom-color: #78411e; background-color: #af642d; }
 .city-icon { position: absolute; left: 0; top: 0; width: 64dp; height: 64dp; pointer-events: none; }
 #city-cursor { position: absolute; width: 76dp; height: 76dp; border: 3dp #ffdc3c; box-sizing: border-box; pointer-events: none; }
 #city-name-box { left: 12dp; top: 456dp; width: 870dp; height: 45dp; }
-#city-name { left: 30dp; top: 462dp; width: 600dp; color: #d6d6d6; }
+#city-name { left: 30dp; top: 462dp; width: 600dp; color: #e8f3f8; }
 #city-points { left: 708dp; top: 462dp; width: 156dp; text-align: right; color: #3cff3c; }
 #city-prompts { right: 30dp; top: 513dp; }
 
@@ -698,26 +650,13 @@
    icons, current/max in the menu's grey and a bar of the status page's. */
 #panel.on-main #vitals-box {
 	position: absolute;
-	left: 0;
-	top: 330dp;
-	width: 390dp;
-	height: 96dp;
 	margin: 0;
 	padding: 0;
 	border-radius: 0;
-	border: 3dp transparent;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
-#panel.on-main.has-top-row #vitals-box { top: 447dp; }
 #vitals-box .menu-vital { display: block; position: absolute; left: 18dp; width: 348dp; height: 39dp; }
-#menu-vital-0 { top: 6dp; }
-#menu-vital-1 { top: 45dp; }
 #vitals-box .menu-vital-label { position: absolute; left: 0; top: 3dp; width: 33dp; height: 33dp; font-size: 0; color: transparent; }
-#menu-vital-0-label { decorator: image(stat-hp scale-none left center); }
-#menu-vital-1-label { decorator: image(stat-mp scale-none left center); }
-#vitals-box .menu-vital-value { position: absolute; right: 0; top: 0; width: 240dp; font-size: 22dp; line-height: 24dp; color: #d6d6d6; }
+#vitals-box .menu-vital-value { position: absolute; right: 0; top: 0; width: 240dp; font-size: 22dp; line-height: 24dp; color: #e8f3f8; }
 #vitals-box .menu-vital-bar {
 	position: absolute;
 	left: 45dp;
@@ -726,10 +665,10 @@
 	width: auto;
 	height: 9dp;
 	margin: 0;
-	border: 3dp #020202;
-	border-right-color: #6987a0;
-	border-bottom-color: #6987a0;
-	background-color: #354b5c;
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
 }
 #vitals-box .menu-vital-fill { height: 6dp; background-color: #32c8c8; }
 
@@ -737,20 +676,22 @@
    rows of the page's inset boxes, the original's yellow on the levels reached and grey on the rest, the current one
    framed in the cursor's yellow. */
 #panel.on-player #player-perks-view { position: relative; height: 564dp; }
-#panel.on-player.player-perks #player-profile, #panel.on-player.player-perks #player-chart,
-#panel.on-player.player-perks #player-medals-view, #panel.on-player.player-perks #player-cards-view { display: none; }
+#panel.on-player.player-perks #player-profile, #panel.on-player.player-perks #player-chart, #panel.on-player.player-perks #player-medals-view,
+#panel.on-player.player-perks #player-cards-view {
+	display: none;
+}
 #panel.on-player.player-tools-open #player-perks-view, #panel.on-player #player-perks { display: none; }
 #panel.on-player.has-perks .player-tab, #panel.on-player.has-perks .player-tab:focus, #panel.on-player.has-perks .player-tab:disabled { flex: 0 0 auto; width: 142dp; padding: 0; }
-#panel #player-perks-view #perks-level-label { position: absolute; left: 24dp; top: 21dp; height: 36dp; font-size: 36dp; line-height: 36dp; white-space: nowrap; color: #fff371; }
-#panel #player-perks-view #perks-level-box { left: 306dp; top: 12dp; width: 108dp; border: 3dp #020202; border-right-color: #6987a0; border-bottom-color: #6987a0; background-color: #354b5c; }
-#panel #player-perks-view #perks-level { position: absolute; left: 0; top: 0; width: 93dp; height: 36dp; font-size: 36dp; line-height: 36dp; text-align: right; font-weight: normal; color: #d6d6d6; }
+#panel #player-perks-view #perks-level-label { position: absolute; left: 24dp; top: 21dp; height: 36dp; font-size: 36dp; line-height: 36dp; white-space: nowrap; color: #ffd84a; }
+#panel #player-perks-view #perks-level-box { left: 306dp; top: 12dp; width: 108dp; border: 3dp #04101b; border-right-color: #2b7f9f; border-bottom-color: #2b7f9f; background-color: #123047; }
+#panel #player-perks-view #perks-level { position: absolute; left: 0; top: 0; width: 93dp; height: 36dp; font-size: 36dp; line-height: 36dp; text-align: right; font-weight: normal; color: #e8f3f8; }
 #perks-rule { top: 69dp; }
 #panel #player-perks-view #perks-list { position: absolute; left: 12dp; top: 87dp; width: 870dp; border: 0dp; }
-#panel #player-perks-view .perk-row { position: relative; height: 45dp; margin-bottom: 2dp; box-sizing: border-box; border: 3dp #020202; border-right-color: #6987a0; border-bottom-color: #6987a0; background-color: #354b5c; font-size: 30dp; line-height: 39dp; color: #8c8c8c; }
-#panel #player-perks-view .perk-row.reached { background-color: #354b5c; color: #d6d6d6; }
+#panel #player-perks-view .perk-row { position: relative; height: 45dp; margin-bottom: 2dp; box-sizing: border-box; border: 3dp #04101b; border-right-color: #2b7f9f; border-bottom-color: #2b7f9f; background-color: #123047; font-size: 30dp; line-height: 39dp; color: #8c8c8c; }
+#panel #player-perks-view .perk-row.reached { background-color: #123047; color: #e8f3f8; }
 #panel #player-perks-view .perk-row.current { border-color: #ffdc3c; }
 #panel #player-perks-view .perk-level { position: absolute; left: 12dp; top: 0; width: 120dp; font-weight: normal; white-space: nowrap; }
-#panel #player-perks-view .perk-row.reached .perk-level { color: #fff371; }
+#panel #player-perks-view .perk-row.reached .perk-level { color: #ffd84a; }
 #panel #player-perks-view .perk-text { position: absolute; left: 138dp; top: 0; width: 714dp; white-space: nowrap; }
 
 /* The HP/MP box measures the panel's 390dp with its border inside, so its right edge lines up with the icons' box
@@ -764,10 +705,6 @@
    panel's left edge is the screen's 94 and its top 40. */
 .layout-vitals-bars #panel.on-main #vitals-box,
 .layout-vitals-bars #panel.on-main.has-top-row #vitals-box {
-	left: 303dp;
-	top: -75dp;
-	width: 312dp;
-	height: 60dp;
 	border: 0;
 	background-color: transparent;
 	decorator: none;
@@ -804,36 +741,235 @@
 #prompts { white-space: normal; }
 #prompts .prompt { display: inline-block; margin-right: 15dp; white-space: nowrap; }
 
-/* The chart's keys framed in the look's cyan square with 6dp before their action (O-105). */
-#chart-prompts .prompt-key { padding: 0 6dp; border: 3dp #90d9fa; margin-right: 6dp; letter-spacing: 0; }
-
 /* With no resident under the cursor the name strip shows the prosperity in grey, not an empty box (O-106). */
-#city-footer.idle #city-name { visibility: visible; color: #b2b2b2; }
+#city-footer.idle #city-name { visibility: visible; color: #a9c4d2; }
 /* The modern list's tool strip: this skin draws the tools in its own slots. */
 #player-tools-line { display: none; }
 
 /* The style group and the column beside the list (structure.rcss). */
-#page-options .option.style-head .label { color: #fff371; }
-#page-options .option.style-row .label { border-left-color: #4a9fc5; }
+#page-options .option.style-head .label { color: #ffd84a; }
+#page-options .option.style-row .label { border-left-color: #1b8fb4; }
 #page-options .option.style-row:focus .label { border-left-color: transparent; }
-@media (min-width: 1200dp) and (min-height: 700dp) {
-	#scrim #panel.on-options:not(.touch) { width: 1126dp; margin-left: -575dp; }
-	#scrim #panel.on-options:not(.touch) #option-main { height: 420dp; margin-bottom: 6dp; }
-	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 330dp; margin-bottom: 0dp; }
-	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 75dp; }
-	#scrim #panel.on-options:not(.touch) #option-list { width: 660dp; }
-	#scrim #panel.on-options:not(.touch) #option-side { width: 446dp; }
-}
-.style-picture { width: 440dp; height: 153dp; border: 3dp #4a9fc5; }
+.style-picture { width: 440dp; height: 153dp; border: 3dp #1b8fb4; }
 #picture-retail { margin-top: 12dp; }
 .picture-map { width: 440dp; height: 155dp; margin-top: -1dp; }
 .picture-items { box-sizing: border-box; height: 153dp; padding: 24dp 16dp 0 16dp; }
 .picture-items img { width: 48dp; height: 48dp; }
 .style-picture { border-radius: 0; }
-.style-picture.in-use { border-color: #fff371; }
-.picture-name { border-radius: 0; padding: 0 9dp; background-color: #2d3840d0; font-size: 22dp; line-height: 27dp; color: #ffffff; }
-.in-use .picture-name { color: #fff371; }
-#side-info { border-radius: 0; background-color: transparent; padding: 3dp 0 0 18dp; border-left: 3dp #90d9fa; font-size: 22dp; line-height: 27dp; color: #e6e6e6; }
-#side-tag { border-radius: 0; background-color: transparent; font-size: 22dp; font-weight: normal; margin-bottom: 9dp; padding: 0 6dp; border: 3dp #4a5a64; line-height: 21dp; color: #b2b2b2; }
-#side-tag.improvement { background-color: transparent; border-color: #90d9fa; color: #fff371; }
+.style-picture.in-use { border-color: #ffd84a; }
+.picture-name { border-radius: 0; padding: 0 9dp; background-color: #0c2031e8; font-size: 22dp; line-height: 27dp; color: #ffffff; }
+.in-use .picture-name { color: #ffd84a; }
+#side-info { border-radius: 0; background-color: transparent; font-size: 22dp; color: #e8f3f8; }
+.layout-look-ribbon #side-info { padding: 14dp 18dp 0 18dp; border: 0; line-height: 30dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box; }
+#side-tag { border-radius: 0; background-color: transparent; font-size: 22dp; font-weight: normal; margin-bottom: 9dp; padding: 0 6dp; border: 3dp #2b7f9f; line-height: 21dp; color: #a9c4d2; }
+#side-tag.improvement { background-color: transparent; border-color: #33c1e2; color: #ffd84a; }
 #side-tag.locked { background-color: transparent; border-color: #a06a4a; color: #f0b090; }
+
+/* Direction B, "the device": a ribbon at the foot of the screen leaves the field in sight. Cut corners, filled title plates,
+   a gold plate with dark text for what is chosen. Type: 33dp for titles and values, 22dp for labels. */
+.layout-look-ribbon #panel.on-main, .layout-look-ribbon #panel.on-main.has-top-row {
+	top: 438dp; width: 1200dp; height: 262dp; margin-left: -600dp; border-width: 0; background-color: transparent;
+	decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
+}
+/* On a touch screen the accept and back buttons take the bottom corner: the ribbon stands over them. */
+.layout-look-ribbon #panel.on-main.touch, .layout-look-ribbon #panel.on-main.touch.has-top-row { top: 258dp; }
+/* The title plate: the date and the season in one filled band at the window's cut corner. */
+.layout-look-ribbon #panel.on-main #title-date, .layout-look-ribbon #panel.on-main #title-date.date-units {
+	left: 11dp; top: 11dp; width: 560dp; height: 44dp; padding: 0 0 0 36dp; box-sizing: border-box; font-size: 33dp; line-height: 44dp;
+	white-space: nowrap; color: #06263a; decorator: ninepatch(rb-head-outer, rb-head-inner, 1) border-box;
+}
+.layout-look-ribbon #panel.on-main #title-date #field-year-label, .layout-look-ribbon #panel.on-main #title-date #field-day-label,
+.layout-look-ribbon #panel.on-main #title-date #field-year-unit, .layout-look-ribbon #panel.on-main #title-date #field-day-unit,
+.layout-look-ribbon #panel.on-main #title-date #field-day-digits {
+	position: static; display: inline-block; height: 44dp; line-height: 44dp; font-size: 33dp; margin: 0 9dp 0 0;
+}
+.layout-look-ribbon #panel.on-main #title-date #field-year-digits {
+	position: static; display: inline-block; height: 44dp; line-height: 44dp; font-size: 33dp; margin: 0 9dp 0 0; margin-right: 30dp;
+}
+.layout-look-ribbon #panel.on-main #title-date .hidden,
+.layout-look-ribbon #panel.on-main #title-date .date-digit.hidden,
+.layout-look-ribbon #panel.on-main #field-date-separator,
+.layout-look-ribbon #panel.on-main #field-season.hidden {
+	display: none;
+}
+.layout-look-ribbon #panel.on-main #title-date .date-digit {
+	width: auto; height: 44dp; margin: 0; font-size: 33dp; line-height: 44dp; color: #06263a; decorator: none; vertical-align: top;
+}
+.layout-look-ribbon #panel.on-main #field-season {
+	left: auto; right: 24dp; top: 0; min-width: 0; height: 44dp; padding: 0; border-width: 0; background-color: transparent; decorator: none;
+	letter-spacing: 0; font-size: 33dp; line-height: 44dp; color: #06263a;
+}
+/* HP and MP on the same line, at the right. */
+.layout-look-ribbon #panel.on-main #vitals-box, .layout-look-ribbon #panel.on-main.has-top-row #vitals-box {
+	left: 590dp; top: 14dp; width: 590dp; height: 40dp;
+}
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital { top: 0; left: 0; width: 288dp; height: 40dp; decorator: none; }
+.layout-look-ribbon #panel.on-main #vitals-box #menu-vital-1 { left: 302dp; }
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-label { left: 0; top: 2dp; width: 36dp; height: 36dp; }
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-digits { display: none; }
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-value {
+	display: block; left: 164dp; right: 0; top: 0; width: 122dp; text-align: right; font-size: 22dp; line-height: 40dp; color: #ffffff;
+}
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-bar {
+	left: 42dp; top: 11dp; width: 140dp; height: 18dp; box-sizing: border-box; padding: 3dp;
+	decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-fill { height: 12dp; border-width: 0; background-color: transparent; }
+.layout-look-ribbon #panel.on-main #menu-vital-0-fill { decorator: ninepatch(rb-fill-hp-outer, rb-fill-hp-inner, 1) border-box; }
+.layout-look-ribbon #panel.on-main #menu-vital-1-fill { decorator: ninepatch(rb-fill-mp-outer, rb-fill-mp-inner, 1) border-box; }
+/* Six plates in a row (eight with Fish and Carer). */
+.layout-look-ribbon #panel.on-main #page-main { width: 1200dp; height: 262dp; }
+.layout-look-ribbon #panel.on-main #page-main .field-entry {
+	top: 66dp; width: 188dp; height: 176dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box;
+}
+.layout-look-ribbon #panel.on-main #page-main .field-entry.hidden { display: none; }
+.layout-look-ribbon #panel.on-main .field-menu-icon {
+	left: 48dp; top: 24dp; width: 92dp; height: 92dp; padding: 0; border-width: 0; box-sizing: border-box;
+}
+.layout-look-ribbon #panel.on-main .menu-fish { height: 92dp; padding: 0; decorator: image(menu-fish contain center center); }
+.layout-look-ribbon #panel.on-main .menu-carer { height: 80dp; padding: 0; }
+.layout-look-ribbon #panel.on-main .menu-item { decorator: image(menu-item contain center center); }
+.layout-look-ribbon #panel.on-main .menu-digimon { decorator: image(menu-digimon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-player { decorator: image(menu-player contain center center); }
+.layout-look-ribbon #panel.on-main .menu-praise { decorator: image(menu-praise contain center center); }
+.layout-look-ribbon #panel.on-main .menu-scold { decorator: image(menu-scold contain center center); }
+.layout-look-ribbon #panel.on-main .menu-sleep { decorator: image(menu-sleep contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-item { decorator: image(menu-item-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-digimon { decorator: image(menu-digimon-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-player { decorator: image(menu-player-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-active contain center center); }
+.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-fish { decorator: image(menu-fish-active contain center center); }
+.layout-look-ribbon #panel.on-main .menu-label, .layout-look-ribbon #panel.on-main.use-menu-art .menu-label {
+	left: 6dp; top: 130dp; width: 176dp; height: 33dp; margin: 0; font-size: 22dp; line-height: 33dp; text-transform: none; color: #ffffff;
+	decorator: none;
+}
+.layout-look-ribbon #panel.on-main #page-main #open-items { left: 20dp; top: 66dp; }
+.layout-look-ribbon #panel.on-main #page-main #open-partner { left: 214dp; top: 66dp; }
+.layout-look-ribbon #panel.on-main #page-main #open-player { left: 408dp; top: 66dp; }
+.layout-look-ribbon #panel.on-main #page-main #praise { left: 602dp; top: 66dp; }
+.layout-look-ribbon #panel.on-main #page-main #scold { left: 796dp; top: 66dp; }
+.layout-look-ribbon #panel.on-main #page-main #sleep { left: 990dp; top: 66dp; }
+/* The chosen plate lifts and turns gold; its name is dark on it. */
+.layout-look-ribbon #panel.on-main .cursor-part { display: none; }
+.layout-look-ribbon #panel.on-main .field-entry .field-menu-focus {
+	display: none; left: -9dp; top: -9dp; width: 206dp; height: 194dp; decorator: ninepatch(rb-focus-outer, rb-focus-inner, 1) border-box;
+}
+.layout-look-ribbon #panel.on-main .field-entry:focus .field-menu-focus { display: block; }
+.layout-look-ribbon #panel.on-main #page-main .field-entry:focus .menu-label { color: #2b1c00; }
+@keyframes rb-lift { 0% { transform: translateY(8dp); } 100% { transform: translateY(0dp); } }
+.layout-look-ribbon #panel.on-main .field-entry:focus .field-menu-icon { animation: 0.14s cubic-out rb-lift; }
+.layout-look-ribbon #panel.on-main .unavailable .field-menu-icon { opacity: 0.5; }
+.layout-look-ribbon #panel.on-main .unavailable .menu-label { opacity: 1; color: #9db8c6; }
+.layout-look-ribbon #panel.on-main #title-date > * { vertical-align: top; }
+/* Fish and Carer stand on two low plates over the ribbon, one step up from the six. */
+.layout-look-ribbon #panel.on-main #page-main #fish, .layout-look-ribbon #panel.on-main #page-main #open-carer {
+	left: 20dp; top: -66dp; width: 230dp; height: 60dp;
+}
+.layout-look-ribbon #panel.on-main.has-fishing #page-main #open-carer { left: 256dp; }
+.layout-look-ribbon #panel.on-main #fish .field-menu-icon, .layout-look-ribbon #panel.on-main #open-carer .field-menu-icon {
+	left: 12dp; top: 8dp; width: 44dp; height: 44dp;
+}
+.layout-look-ribbon #panel.on-main #fish .menu-label, .layout-look-ribbon #panel.on-main #open-carer .menu-label {
+	left: 64dp; top: 13dp; width: 156dp; text-align: left;
+}
+.layout-look-ribbon #panel.on-main #fish .field-menu-focus, .layout-look-ribbon #panel.on-main #open-carer .field-menu-focus {
+	width: 248dp; height: 78dp;
+}
+/* A 16:10 or 4:3 window: the same ribbon, narrower. */
+@media (max-width: 1060dp) {
+	#panel.on-options { width: 916dp; margin-left: -470dp; }
+	.tab-key { display: none; }
+	#page-options .option .value { min-width: 200dp; }
+	#page-options .option .cell { min-width: 200dp; }
+}
+@media (max-height: 700dp) {
+	#panel.on-options { top: 60dp; }
+	#option-list { max-height: 252dp; }
+}
+@media (max-height: 600dp) {
+	#option-list { max-height: 180dp; }
+}
+@media (max-height: 520dp) {
+	#option-list { max-height: 108dp; }
+}
+@media (min-width: 1200dp) and (min-height: 700dp) {
+	#scrim #panel.on-options:not(.touch) { width: 1126dp; margin-left: -575dp; }
+	#scrim #panel.on-options:not(.touch) #option-main { height: 432dp; margin-bottom: 6dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 324dp; margin-bottom: 6dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 75dp; }
+	#scrim #panel.on-options:not(.touch) #option-list { width: 660dp; }
+	#scrim #panel.on-options:not(.touch) #option-side { width: 446dp; }
+}
+@media (min-height: 701dp) {
+	#scrim #panel.touch.on-options { top: 4%; }
+	#scrim #panel.touch.on-options #option-list { max-height: 360dp; }
+}
+/* A long phone: the options stand clear of the touch buttons at the right. */
+@media (min-aspect-ratio: 19/10) {
+	#scrim #panel.touch.on-options { left: 14%; }
+}
+@media (max-aspect-ratio: 17/10) {
+	.layout-look-ribbon #panel.on-main, .layout-look-ribbon #panel.on-main.has-top-row { width: 940dp; margin-left: -470dp; }
+	.layout-look-ribbon #panel.on-main #page-main {
+		width: 940dp;
+	}
+	.layout-look-ribbon #panel.on-main #title-date, .layout-look-ribbon #panel.on-main #title-date.date-units { width: 440dp; padding-left: 24dp; }
+	.layout-look-ribbon #panel.on-main #title-date #field-year-digits {
+		margin-right: 12dp;
+	}
+	.layout-look-ribbon #panel.on-main #vitals-box, .layout-look-ribbon #panel.on-main.has-top-row #vitals-box { left: 462dp; width: 460dp; }
+	.layout-look-ribbon #panel.on-main #vitals-box .menu-vital {
+		width: 226dp;
+	}
+	.layout-look-ribbon #panel.on-main #vitals-box #menu-vital-1 {
+		left: 234dp;
+	}
+	.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-value { left: 104dp; width: 120dp; }
+	.layout-look-ribbon #panel.on-main #vitals-box .menu-vital-bar {
+		width: 72dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main .field-entry {
+		width: 146dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main .field-menu-icon {
+		left: 27dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main .menu-label {
+		width: 134dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main .field-entry .field-menu-focus {
+		width: 164dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-items {
+		left: 20dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-partner {
+		left: 171dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-player {
+		left: 322dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #praise {
+		left: 473dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #scold {
+		left: 624dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #sleep {
+		left: 775dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon,
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon {
+		left: 12dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #fish .menu-label,
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label {
+		width: 156dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus,
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus {
+		width: 248dp;
+	}
+}

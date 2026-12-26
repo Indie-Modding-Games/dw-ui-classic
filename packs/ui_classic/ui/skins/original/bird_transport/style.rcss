@@ -3,20 +3,19 @@
 
 body #window, body #talk, body #bits-box {
 	border: 3dp transparent;
-	background-color: #2d3840b8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
-.row, #talk, #bits-box { font-family: original-look; color: #d0d0d0; }
+.row, #talk, #bits-box { font-family: original-look; color: #e8f3f8; }
 .row, #talk { font-family: original-look-dialogue; }
 body .row.unaffordable { color: #e03028; }
-body #speaker { color: #f8f800; }
-body #speaker.player { color: #d0d0d0; }
+body #speaker { color: #ffd84a; }
+body #speaker.player { color: #e8f3f8; }
 
 /* The column labels: the original's pictures of the English words while the language is English (the engine's
    use-menu-art class), the list_labels texts in the original's ink in any other. */
-.label { font-family: original-look; color: #d0d0d0; font-size: 15dp; line-height: 21dp; white-space: nowrap; }
+.label { font-family: original-look; color: #e8f3f8; font-size: 22dp; line-height: 24dp; white-space: nowrap; }
 .use-menu-art .label-place { decorator: image(keeper-place-label scale-none left top); color: transparent; }
 .use-menu-art .label-point { decorator: image(keeper-point-label scale-none left top); color: transparent; }
 
@@ -28,6 +27,6 @@ body #speaker.player { color: #d0d0d0; }
 
 /* The list's box a little denser so Birdramon's flames behind it don't swallow the red names (O-194), and the price
    column moved right so a long place name keeps a gap before it (O-195). */
-body #window { background-color: #2d3840c0; }
+body #window { background-color: #0c2031e8; }
 .name { width: 498dp; }
 .cost { left: 510dp; }

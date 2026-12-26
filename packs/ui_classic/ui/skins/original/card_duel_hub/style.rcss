@@ -24,7 +24,7 @@
 	color: #d0d0d0;
 }
 
-.hub-button:focus { color: #fff371; }
+.hub-button:focus { color: #2b1c00; }
 
 #prompts {
 	left: 12dp;

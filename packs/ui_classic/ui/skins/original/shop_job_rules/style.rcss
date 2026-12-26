@@ -31,54 +31,54 @@
 }
 
 #rules-head {
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 }
 
 #rules-title {
 	font-size: 33dp;
 	line-height: 33dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #rules-goal, #rules-original {
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 .rules-tier {
 	border-left-width: 6dp;
 	border-radius: 0;
-	background-color: #1c262c;
-	color: #d0d0d0;
+	background-color: #0a1a29;
+	color: #e8f3f8;
 }
 
 #rules-pay-lowest { border-left-color: #e05890; }
 #rules-pay-better { border-left-color: #0080d0; }
-#rules-pay-bonus { border-left-color: #fff371; }
+#rules-pay-bonus { border-left-color: #ffd84a; }
 
 .rules-tier.main {
 	font-weight: normal;
-	color: #fff371;
-	border-left-color: #d0d0d0;
+	color: #ffd84a;
+	border-left-color: #e8f3f8;
 	background-color: #000000;
 }
 
 #rules-characters-title {
 	font-size: 22dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 .rules-character, #rules-prices, #rules-faces-text, #rules-talk, #rules-dismiss {
-	border-left: 3dp #4a9fc5;
+	border-left: 3dp #1b8fb4;
 	font-size: 22dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #rules-faces {
 	border-radius: 0;
-	background-color: #1c262c;
+	background-color: #0a1a29;
 }
 
 .rules-face {
@@ -87,23 +87,23 @@
 }
 
 .rules-face.face-delighted span, .rules-face.face-pleased span { color: #60d060; }
-.rules-face.face-doubtful span { color: #f8f800; }
+.rules-face.face-doubtful span { color: #ffd84a; }
 .rules-face.face-annoyed span { color: #f09028; }
 .rules-face.face-furious span { color: #e03028; }
 
 #rules-foot {
-	border-top: 3dp #4a9fc5;
+	border-top: 3dp #1b8fb4;
 }
 
 #rules-close {
 	padding: 0 15dp;
 	margin: 0;
-	border: 3dp #4a9fc5;
+	border: 3dp #1b8fb4;
 	border-radius: 0;
-	background-color: #1c262c;
+	background-color: #0a1a29;
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #rules-close .key {
@@ -112,12 +112,13 @@
 }
 
 #rules-close:hover {
-	background-color: #1c262c;
-	color: #d0d0d0;
+	background-color: #0a1a29;
+	color: #e8f3f8;
 }
 
-#rules-close:focus {
-	border-color: #a0a000;
-	background-color: #1c262c;
-	color: #d0d0d0;
+.layout-look-ribbon #rules-close:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }

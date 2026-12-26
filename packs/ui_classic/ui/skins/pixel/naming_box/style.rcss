@@ -23,8 +23,9 @@ body .button.selected {
 	border-color: transparent;
 }
 
-#prompts {
+body #prompts {
 	border-top-width: 0;
+	font-size: 26dp;
 }
 
 body #name-box {
@@ -42,7 +43,7 @@ body #typing {
 	font-family: "Pixel Small";
 	font-size: 26dp;
 	line-height: 27dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 body #panel.touch .button {

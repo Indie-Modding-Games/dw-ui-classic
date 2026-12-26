@@ -100,6 +100,7 @@ local function draw_screens(document)
   local fight = lookup(document, "fight")
   fight:set_class("hidden", phase ~= "fight" and phase ~= "intro" and not strip_after)
   fight:set_class("after", strip_after)
+  fight:set_class(touch_input.layout_class, touch_input.active())
   lookup(document, "end"):set_class("hidden", phase ~= "end")
 end
 

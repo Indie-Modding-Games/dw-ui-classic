@@ -28,6 +28,7 @@ local function draw_menu(document)
       :get("row-" .. row)
       :set_class("unaffordable", shown and not ui.setting(prefix .. "affordable"))
   end
+  game_menu.mark_chosen(document, "row-", Rows, number("bird.cursor"))
   document:get("cursor"):set_property("top", string.format("%ddp", 54 + 54 * number("bird.cursor")))
 end
 

@@ -70,9 +70,6 @@ body .row.stuck {
 	color: #f2f0e1;
 }
 
-#prompts .prompt { display: inline; padding-right: 0; background-color: transparent; }
-#prompts .prompt.hidden { display: none; }
-
 /* The «is it OK?» box (312,297 336 x 126): the question, then the two answers on one line. */
 body #confirm {
 	border: 3dp transparent;

@@ -3,6 +3,14 @@
    avatars, the host's crown and green ready ticks, the gold Start button, the code chip and the notice. The layout
    stays the screen's (ui/online_room/structure.rcss). */
 
+.room-button:focus {
+	background-color: #0a1b2bf0;
+}
+
+.room-button.unavailable:focus {
+	color: #7a8590;
+}
+
 #scrim {
 	background-color: #08141c;
 	decorator: image(/ui/skins/pixel/assets/online_back.png cover center center);
@@ -39,11 +47,14 @@
 #sample-badge { font-family: "Pixel Small"; font-size: 26dp; color: #050c1a; }
 
 /* The room's card. */
-#info-box { height: 478dp; padding: 14dp 16dp; }
+#info-box { height: 460dp; padding: 14dp 16dp; }
 .scene { height: 80dp; background-color: #10223a; decorator: image(nb-on-island cover center center); }
 .info-row { height: 38dp; line-height: 36dp; font-family: "Pixel Small"; font-size: 26dp; border-bottom-color: #26364d; }
-.info-label { width: 140dp; font-size: 22dp; color: #b6e4f7; }
-.info-value { left: 140dp; width: 208dp; font-size: 26dp; }
+/* The label takes its own width and the value the rest, against the right edge. */
+.info-row:not(.hidden) { display: flex; }
+.info-row { width: 346dp; }
+.info-label { flex: 0 0 auto; width: auto; font-size: 22dp; color: #b6e4f7; }
+.info-value { flex: 1 1 0; position: relative; left: 0; width: auto; margin-left: 10dp; text-align: right; font-size: 26dp; }
 .accent { color: #efc63c; }
 
 /* The tabs over the modes and the players. */
@@ -62,8 +73,9 @@
 #modes-box { padding: 60dp 20dp 12dp 48dp; }
 
 .mode-row {
-	width: 486dp;
-	margin-left: -34dp;
+	width: 440dp;
+	height: 70dp;
+	margin: 0 0 6dp -34dp;
 	border: 3dp transparent;
 	border-left-width: 34dp;
 	padding-left: 70dp;
@@ -80,12 +92,13 @@
 .mode-row.unavailable { color: #5f6f82; }
 .mode-row.unavailable .mode-icon { opacity: 0.4; }
 /* The name over its few words, on two lines. */
-.mode-name { display: block; width: 360dp; font-size: 30dp; line-height: 30dp; padding-top: 4dp; }
-.mode-text { display: block; width: 360dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 24dp; padding-top: 0;
+.mode-name { display: block; width: 328dp; font-size: 30dp; line-height: 30dp; padding-top: 4dp; }
+.mode-text { display: block; width: 328dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 24dp; padding-top: 0;
 	white-space: nowrap; color: #b6e4f7; opacity: 1; }
 .mode-row.unavailable .mode-text { color: #5f6f82; }
 
 .mode-icon {
+	display: block;
 	left: 12dp;
 	top: 12dp;
 	width: 44dp;
@@ -189,8 +202,8 @@
 #start.action-ready .button-icon { width: 22dp; decorator: image(online-check contain center center); }
 #start.unavailable .button-icon { opacity: 0.4; }
 
-#start { width: 284dp; }
-#code-chip { left: 660dp; width: 224dp; padding: 0 8dp; font-family: "Pixel Small"; font-size: 26dp; }
+#start { width: 256dp; }
+#code-chip { left: 660dp; width: 212dp; padding: 0 8dp; font-family: "Pixel Small"; font-size: 26dp; }
 .chip-code { margin-left: 6dp; color: #efc63c; letter-spacing: 1dp; }
 
 .chip-icon {
@@ -201,26 +214,21 @@
 	decorator: image(online-copy contain center center);
 }
 
-/* Two lines of notice beside the prompts. */
-#toast { left: 420dp; top: 552dp; width: 812dp; height: 70dp; padding: 7dp 16dp 4dp 56dp; }
-.toast-icon { top: 20dp; }
-.toast-icon { border: 0; border-radius: 0; decorator: image(online-info contain center center); }
+/* The notice across the room, then the prompts along the bottom. */
+#toast { left: 0; top: 540dp; width: 1232dp; height: 68dp; padding: 7dp 16dp 4dp 18dp; }
+.toast-icon { top: 18dp; border: 0; border-radius: 0; decorator: image(online-info contain center center); }
 #toast-text { font-family: "Pixel Small"; font-size: 22dp; line-height: 24dp; }
 
 #prompts {
-	top: 556dp;
-	width: 404dp;
-	height: 84dp;
-	padding: 4dp 10dp;
+	top: 614dp;
+	min-height: 48dp;
+	padding: 4dp 18dp;
 	font-family: "Pixel Small";
 	font-size: 22dp;
-	line-height: 36dp;
+	line-height: 34dp;
 	white-space: normal;
 }
-.prompt { margin-right: 8dp; }
-
-/* The rows end at the window's inner edge, so no thin scroll bar shows for them (P-234). */
-.mode-row { width: 462dp; }
+.prompt { margin-right: 14dp; }
 
 /* Gold only for the focus: the own row keeps a light-blue frame with its name in gold, and Start at rest is a key cap
    with gold text; the gold fill comes with the focus (P-235). */

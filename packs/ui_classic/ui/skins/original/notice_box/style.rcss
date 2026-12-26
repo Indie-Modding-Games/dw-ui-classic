@@ -7,13 +7,6 @@
    screen's centre, 5 pixels right of the box's left side and 3 below its top, where the speech box's first row starts
    too, but 12 pixels apart, not the speech box's 13. */
 
-/* The box's fill is UI_BOX_COLORS 0, black, at half (createAnimatedUIBox color 0 with feature 2, a semi-transparent
-   GsBOXF): the field shows through at half its light (capture of the sickness notice: 0.46 of it), darker than the
-   speech box's. */
-body #box {
-	background-color: #00000080;
-}
-
 body .row {
 	height: 36dp;
 	line-height: 36dp;

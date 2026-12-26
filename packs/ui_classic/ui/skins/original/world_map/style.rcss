@@ -15,24 +15,22 @@
 	decorator: none;
 }
 
-#edge-line { border: 2dp #90d9fa; }
+#edge-line { border: 2dp #33c1e2; }
 
 .box {
 	color: #f2f2ea;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d3840e8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 .plate {
 	color: #f2f2ea;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d3840e8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 .label {
@@ -47,7 +45,7 @@
 #clock-sky { image-color: #ffd84a; }
 .plate-note { color: #f2f2ea; }
 
-#screen .key { border: 2dp #90d9fa; color: #f6e25a; background-color: #24272a; }
+#screen .key { border: 2dp #33c1e2; color: #ffd84a; background-color: #0a1826; }
 
 /* The window's own lines are 12dp thick. */
 #screen .box, #screen .plate { padding: 12dp 16dp; }
@@ -58,10 +56,10 @@
 .level { color: #b6bcbf; background-color: transparent; border-radius: 0; }
 .tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 0; }
 .act {
-	border: 2dp #90d9fa;
+	border: 2dp #33c1e2;
 	border-radius: 0;
 	color: #f2f2ea;
-	background-color: #24272a;
+	background-color: #0a1826;
 }
 
 /* What is chosen, or under the pointer. */
@@ -71,37 +69,37 @@
 .result.focus, .result:hover,
 .letter.focus, .letter:hover,
 .way:hover, .mate.picked, .mate:hover, .act:hover {
-	color: #24272a;
-	background-color: #f6e25a;
+	color: #0a1826;
+	background-color: #ffd84a;
 }
 .filter.focus { background-color: #f8f800; }
 
 .icon { image-color: #f2f2ea; }
 .tool.on > .icon, .tool:hover > .icon,
-.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #24272a; }
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #0a1826; }
 .service > .icon { image-color: #f8f800; }
 #route > .flag, #goal > .flag { image-color: #ff7a5c; }
 
 .side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #b6bcbf; }
 .on > .count, .focus > .count, .filter:hover > .count,
-.focus > .side, .result:hover > .side, .way:hover > .side { color: #24272a; }
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #0a1826; }
 
-#search-line { border: 2dp #90d9fa; border-radius: 0; background-color: #24272a; }
+#search-line { border: 2dp #33c1e2; border-radius: 0; background-color: #0a1826; }
 #card-bar { background-color: #15181a; border-radius: 0; }
-#card-fill { background-color: #f6e25a; }
+#card-fill { background-color: #ffd84a; }
 
 .badge { border: 1dp #ffffff50; background-color: #20262b; }
 .badge .icon { image-color: #ffffff; }
-.badge.found { border-color: #24272a; background-color: #f6e25a; }
-.badge.found .icon { image-color: #24272a; }
+.badge.found { border-color: #0a1826; background-color: #ffd84a; }
+.badge.found .icon { image-color: #0a1826; }
 
-.pin { image-color: #f6e25a; }
+.pin { image-color: #ffd84a; }
 .friend .pin { image-color: #7fe0a0; }
-.friend.picked .pin { image-color: #f6e25a; }
+.friend.picked .pin { image-color: #ffd84a; }
 .friend.fighting .pin { image-color: #ff7a5c; }
-.face, .mate-face { border: 1dp #20262b; background-color: #24272a; }
+.face, .mate-face { border: 1dp #20262b; background-color: #0a1826; }
 .mate-face { border: 2dp #7fe0a0; }
-#me-dot { image-color: #f6e25a; }
+#me-dot { image-color: #ffd84a; }
 .letter, .mate-letter { color: #ffffff; }
 
 .line, .dash { border-color: #2a2620; background-color: #f6e9bd; }
@@ -111,5 +109,5 @@
 .dot { background-color: #20262b; }
 .dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
 .dot .icon { background-color: transparent; }
-.dot.next { background-color: #f6e25a; }
+.dot.next { background-color: #ffd84a; }
 .dot.unvisited .core { background-color: #8d99ab; }

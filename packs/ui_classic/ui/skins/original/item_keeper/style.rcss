@@ -3,25 +3,24 @@
 
 body .window, body #talk, body #description {
 	border: 3dp transparent;
-	background-color: #2d3840b8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 body #description {
-	background-color: #2d3840;
+	background-color: #0c2031;
 }
 
 /* The column labels: the original's pictures of the English words while the language is English (the engine's
    use-menu-art class), the list_labels texts in the original's ink in any other. */
-.label { font-family: original-look; color: #d0d0d0; font-size: 15dp; line-height: 21dp; white-space: nowrap; }
+.label { font-family: original-look; color: #e8f3f8; font-size: 22dp; line-height: 24dp; white-space: nowrap; }
 .use-menu-art .label-menu { decorator: image(keeper-menu-label scale-none left top); color: transparent; }
 .use-menu-art .label-count { decorator: image(keeper-count-label scale-none left top); color: transparent; }
 
-.title, .row, #talk, #description { font-family: original-look; color: #d0d0d0; }
+.title, .row, #talk, #description { font-family: original-look; color: #e8f3f8; }
 .row, #talk { font-family: original-look-dialogue; }
 body .row.stuck { color: #e03028; }
-body #speaker { color: #f8f800; }
+body #speaker { color: #ffd84a; }
 
 /* The rows keep the original's size: the modern look this skin extends gives its own lists 22dp
    (../../modern/original_lists/style.rcss). */
@@ -31,3 +30,12 @@ body #speaker { color: #f8f800; }
 
 /* The MENU picture at its whole 20 x 7 pixels, not cut to the width of the hidden word (O-190). */
 .use-menu-art .label-menu { width: 60dp; height: 21dp; }
+
+/* The window the player is in has its title on a filled plate. */
+.layout-look-ribbon .window.active .title-bar { background-color: #33c1e2; }
+.layout-look-ribbon .window.active .title { color: #06263a; }
+
+/* The window the player is not in shows its place in a dark plate. */
+.layout-look-ribbon .window:not(.active) .cursor { decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }
+.layout-look-ribbon .window:not(.active) .row.chosen { color: #e8f3f8; }
+.layout-look-ribbon .window:not(.active) .row.chosen.stuck { color: #ff6a50; }

@@ -489,9 +489,6 @@
 /* A cup match's strip (std_main.c: STD_addCommandMenu, STD_renderCommandMenu) stands at lines 68 to 100 from the
    middle, 168 lines under the field battle's, and names the hovered command 14 lines over its top instead of under
    it (STD_renderMoveName). commands/strip.lua sets the class from the edges the game sends. */
-#commands.match {
-	top: 504dp;
-}
 
 #commands.match #command-name {
 	top: 0dp;
@@ -672,23 +669,22 @@
 #charge {
 	border-radius: 0;
 	border: 3dp transparent;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 #charge-title {
 	font-size: 33dp;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #charge .bar {
 	height: 9dp;
 	border-radius: 0;
-	border: 3dp #020202;
-	border-right-color: #6987a0;
-	border-bottom-color: #6987a0;
-	background-color: #354b5c;
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
 }
 
 #charge .fill {
@@ -698,7 +694,7 @@
 
 .charge-hint {
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 /* A tournament match's clock (std_main.c: STD_renderCounterDigits(-13, -97, 2, STD_TIMER, 3)), in pixels from the
@@ -944,13 +940,8 @@
 #end-skip {
 	display: block;
 	position: absolute;
-	right: 0;
-	top: -27dp;
 	margin: 0;
-	font-size: 14dp;
 	white-space: nowrap;
-	color: #ffffff;
-	font-effect: shadow(2dp 2dp #000000);
 }
 
 #end-skip.hidden {
@@ -972,7 +963,7 @@
 	font-size: 33dp;
 	line-height: 36dp;
 	text-align: center;
-	color: #d6d6d6;
+	color: #e8f3f8;
 	font-effect: none;
 }
 .layout-end_skip-row #end-boxes.with-skip #bits { height: 156dp; }
@@ -992,7 +983,7 @@
 	font-size: 36dp;
 	line-height: 42dp;
 	text-align: center;
-	color: #fff371;
+	color: #ffd84a;
 	font-effect: shadow(3dp 3dp #000000);
 }
 
@@ -1014,10 +1005,9 @@
 	padding: 0;
 	border-radius: 0;
 	border: 3dp transparent;
-	background-color: #00000080;
+	background-color: transparent;
 	box-sizing: border-box;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 /* The rows start 9 pixels into the box (battle_ui.c: handleBattleEndBox), the border's 3dp included. */
@@ -1052,7 +1042,7 @@
 	position: absolute;
 	left: 30dp;
 	top: 0;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 .gain-stat {
@@ -1158,7 +1148,7 @@
 }
 
 #balance-label, #balance-value {
-	color: #d6d6d6;
+	color: #e8f3f8;
 }
 
 #balance {
@@ -1166,7 +1156,7 @@
 	height: 93dp;
 	font-size: 33dp;
 	line-height: 36dp;
-	background-color: #293942;
+	background-color: #0e2438;
 }
 
 #end-boxes.with-text #balance {
@@ -1214,7 +1204,7 @@
 }
 
 .end-name {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
@@ -1234,8 +1224,6 @@
 /* Over the modern look's label: no box, no padding, no text. */
 .pm {
 	position: absolute;
-	width: 0;
-	height: 0;
 	padding: 0;
 	border-radius: 0;
 	background-color: #00000000;
@@ -1667,10 +1655,10 @@
 #command-row.grouped .command.kind-technique { color: #fff371; }
 #command-row.grouped .command.kind-stance { border: 2dp #505050; background-color: #303030; }
 #command-row.grouped .command.kind-stance.current { border: 2dp #90d9fa; background-color: #3a6a90; color: #ffffff; }
-#command-row.grouped .command.kind-technique:focus,
-#command-row.grouped .command.kind-stance:focus { border-color: #e8d048; background-color: #e8d048; color: #101010; }
-#command-row.grouped .command.short,
-#command-row.grouped .command.short:focus { color: #e03028; background-color: #2a2228; }
+#command-row.grouped .command.kind-technique:focus, #command-row.grouped .command.kind-stance:focus {
+	border-color: #e8d048; background-color: #e8d048; color: #101010;
+}
+#command-row.grouped .command.short, #command-row.grouped .command.short:focus { color: #e03028; background-color: #2a2228; }
 
 /* The field's weather (battle/weather.lua): the original has none; a corner badge at the bottom left, opposite the key
    hints, with the hints' black box and the original-look text. */
@@ -1734,7 +1722,7 @@
 
 #command-row.bar .command.current,
 #command-row.bar .command.current:focus {
-	border-color: #90d9fa;
+	border-color: #33c1e2;
 	background-color: #2f6c98;
 }
 
@@ -1785,3 +1773,172 @@
 	border: 3dp #90d9fa;
 	background-color: #1c4a6cf0;
 }
+
+/* Direction B, "the device": the partner's plate at the top right, the commands in a row at the foot at the left with the chosen one's
+   name on a light plate over them, the key hints opposite. */
+.layout-look-ribbon #fight:not(.folder) #partner-panel {
+	right: 24dp; top: 20dp; width: 430dp; height: 138dp; decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #partner-panel .fighter { position: absolute; left: 0; top: 0; width: 430dp; height: 138dp; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .bar-row {
+	position: absolute; left: 22dp; top: 16dp; width: 386dp; height: 36dp; margin: 0; decorator: none;
+}
+.layout-look-ribbon #fight:not(.folder) #fighter-0 #fighter-0-mp-row { top: 54dp; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .bar-label { left: 0; top: 1dp; width: 33dp; height: 33dp; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .bar {
+	left: 44dp; top: 8dp; width: 250dp; height: 20dp; decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .fill {
+	margin: 3dp 0 0 3dp; max-width: 244dp; height: 14dp; border-width: 0; background-color: transparent;
+}
+.layout-look-ribbon #fight:not(.folder) #fighter-0-hp-fill { decorator: ninepatch(rb-fill-hp-outer, rb-fill-hp-inner, 1) border-box; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0-mp-fill { decorator: ninepatch(rb-fill-mp-outer, rb-fill-mp-inner, 1) border-box; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .bar-digits { display: none; }
+.layout-look-ribbon #fight:not(.folder) #fighter-0 .bar-value {
+	display: block; position: absolute; left: 298dp; top: 0; width: 88dp; margin: 0; font-size: 33dp; line-height: 36dp; text-align: right;
+	color: #ffffff;
+}
+/* The end's results stand in the middle: the plate gives them its left side. */
+.layout-look-ribbon #fight.after:not(.folder) #partner-panel { width: 344dp; height: 106dp; }
+.layout-look-ribbon #fight.after:not(.folder) #fighter-0 .bar-row { width: 300dp; }
+.layout-look-ribbon #fight.after:not(.folder) #fighter-0 .bar { width: 164dp; }
+.layout-look-ribbon #fight.after:not(.folder) #fighter-0 .fill { max-width: 158dp; }
+.layout-look-ribbon #fight.after:not(.folder) #fighter-0 .bar-value { left: 212dp; }
+
+.layout-look-ribbon #fight.with-allies:not(.folder) #command-label { padding: 0; background-color: transparent; }
+
+/* Each co-op ally on a smaller plate of its own under the partner's. */
+.layout-look-ribbon #fight:not(.folder) #allies { right: 24dp; top: 160dp; width: 330dp; }
+.layout-look-ribbon #fight.bag-open:not(.folder) #allies { top: 380dp; }
+.layout-look-ribbon #fight:not(.folder) .ally {
+	box-sizing: border-box; width: 330dp; margin: 0; padding: 12dp 24dp 12dp 24dp;
+	border-width: 0; background-color: transparent; decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) .ally.throw-target { decorator: ninepatch(rb-focus-outer, rb-focus-inner, 1) border-box; }
+.layout-look-ribbon #fight:not(.folder) .ally .fighter-head { display: block; height: 27dp; margin: 0 0 4dp 0; padding: 0; background-color: transparent; }
+.layout-look-ribbon #fight:not(.folder) .ally .fighter-name, .layout-look-ribbon #fight:not(.folder) .ally .ally-order, .layout-look-ribbon #fight:not(.folder) .ally .ally-revive {
+	font-size: 22dp; line-height: 27dp; font-effect: none;
+}
+.layout-look-ribbon #fight:not(.folder) .ally .ally-order { color: #8fd3ee; }
+.layout-look-ribbon #fight:not(.folder) .ally .ally-revive { color: #ffd84a; }
+.layout-look-ribbon #fight:not(.folder) .ally.throw-target .fighter-name, .layout-look-ribbon #fight:not(.folder) .ally.throw-target .ally-order { color: #2b1c00; }
+.layout-look-ribbon #fight:not(.folder) .ally .bar-row { width: 282dp; height: 27dp; margin: 0; decorator: none; }
+.layout-look-ribbon #fight:not(.folder) .ally .bar-label { left: 0; top: 2dp; width: 22dp; height: 22dp; }
+.layout-look-ribbon #fight:not(.folder) .ally .bar {
+	left: 32dp; top: 7dp; width: 180dp; height: 14dp; decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) .ally .fill {
+	margin: 3dp 0 0 3dp; max-width: 174dp; height: 8dp; border-width: 0; background-color: transparent;
+}
+.layout-look-ribbon #fight:not(.folder) .ally .hp .fill { decorator: ninepatch(rb-fill-hp-outer, rb-fill-hp-inner, 1) border-box; }
+.layout-look-ribbon #fight:not(.folder) .ally .mp .fill { decorator: ninepatch(rb-fill-mp-outer, rb-fill-mp-inner, 1) border-box; }
+.layout-look-ribbon #fight:not(.folder) .ally .bar-digits { display: none; }
+.layout-look-ribbon #fight:not(.folder) .ally .bar-value {
+	display: block; position: absolute; left: 218dp; top: 0; width: 64dp; margin: 0; font-size: 22dp; line-height: 27dp;
+	text-align: right; color: #ffffff;
+}
+.layout-look-ribbon #fight:not(.folder) .ally.throw-target .bar-value { color: #2b1c00; }
+.layout-look-ribbon #fight:not(.folder) #finisher { left: 22dp; top: 92dp; width: 386dp; height: 30dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-word {
+	left: 0; top: 0; width: 150dp; height: 30dp; font-size: 22dp; line-height: 30dp; color: #ffd84a;
+}
+.layout-look-ribbon #fight:not(.folder) #finisher-word-dim { color: #6f93a6; }
+.layout-look-ribbon #fight:not(.folder) #finisher-segments { left: 150dp; top: 0; width: 236dp; height: 30dp; }
+.layout-look-ribbon #fight:not(.folder) .segment, .layout-look-ribbon #fight:not(.folder) .segment.extra {
+	top: 7dp; height: 16dp; decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #finisher-0 { left: 0dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-1 { left: 29dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-2 { left: 58dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-3 { left: 87dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-4 { left: 116dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-5 { left: 145dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-6 { left: 174dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) #finisher-7 { left: 203dp; width: 25dp; }
+.layout-look-ribbon #fight:not(.folder) .segment.filled,
+.layout-look-ribbon #fight:not(.folder) #finisher.ready .segment {
+	decorator: ninepatch(rb-fill-bad-outer, rb-fill-bad-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #finisher-ready {
+	right: 0; top: 50dp; box-sizing: border-box; height: 42dp; padding: 0 15dp; background-color: transparent;
+	decorator: ninepatch(rb-focus-outer, rb-focus-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #finisher.ready #finisher-ready { display: flex; align-items: center; }
+.layout-look-ribbon #fight:not(.folder) #finisher-push {
+	width: auto; min-width: 0; margin-left: 6dp; decorator: none; font-size: 26dp; color: #2b1c00;
+}
+.layout-look-ribbon #fight.long-finisher-key:not(.folder) #finisher-ready, .layout-look-ribbon #fight.finisher-crowded:not(.folder) #finisher-ready {
+	top: 48dp;
+}
+/* On a touch screen the walking stick rests at the bottom left: the row stands beside it. */
+.layout-look-ribbon #fight.touch:not(.folder) #commands { left: 330dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-0, .layout-look-ribbon #fight:not(.folder) .command.place-0 { left: 30dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-0 { left: 20dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-1, .layout-look-ribbon #fight:not(.folder) .command.place-1 { left: 102dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-1 { left: 92dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-2, .layout-look-ribbon #fight:not(.folder) .command.place-2 { left: 174dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-2 { left: 164dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-3, .layout-look-ribbon #fight:not(.folder) .command.place-3 { left: 246dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-3 { left: 236dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-4, .layout-look-ribbon #fight:not(.folder) .command.place-4 { left: 318dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-4 { left: 308dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-5, .layout-look-ribbon #fight:not(.folder) .command.place-5 { left: 390dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-5 { left: 380dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-6, .layout-look-ribbon #fight:not(.folder) .command.place-6 { left: 462dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-6 { left: 452dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-7, .layout-look-ribbon #fight:not(.folder) .command.place-7 { left: 534dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-7 { left: 524dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-8, .layout-look-ribbon #fight:not(.folder) .command.place-8 { left: 606dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-8 { left: 596dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-9, .layout-look-ribbon #fight:not(.folder) .command.place-9 { left: 678dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-9 { left: 668dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-10, .layout-look-ribbon #fight:not(.folder) .command.place-10 { left: 750dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-10 { left: 740dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-11, .layout-look-ribbon #fight:not(.folder) .command.place-11 { left: 822dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-11 { left: 812dp; }
+.layout-look-ribbon #fight:not(.folder) #commands #command-frame-12, .layout-look-ribbon #fight:not(.folder) .command.place-12 { left: 894dp; }
+.layout-look-ribbon #fight:not(.folder) #command-cursor.place-12 { left: 884dp; }
+.layout-look-ribbon #fight:not(.folder) .command-frame, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-left,
+.layout-look-ribbon #fight:not(.folder) .command-frame.frame-odd, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-even,
+.layout-look-ribbon #fight:not(.folder) .command-frame.frame-right-odd, .layout-look-ribbon #fight:not(.folder) .command-frame.frame-right-even {
+	top: 596dp; width: 66dp; height: 66dp; opacity: 1; decorator: ninepatch(rb-slot-outer, rb-slot-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) .command { top: 596dp; width: 66dp; height: 66dp; z-index: 2; }
+.layout-look-ribbon #fight:not(.folder) .command:focus, .layout-look-ribbon #fight:not(.folder) .command.current,
+.layout-look-ribbon #fight:not(.folder) .command.down {
+	top: 596dp; width: 66dp; height: 66dp;
+}
+.layout-look-ribbon #fight:not(.folder) .command.no-icon, .layout-look-ribbon #fight:not(.folder) .command.no-icon:focus {
+	left: auto; right: 34dp; top: 112dp; width: 200dp; height: 36dp;
+}
+.layout-look-ribbon #fight:not(.folder) #command-cursor, .layout-look-ribbon #fight:not(.folder) #command-cursor.down {
+	top: 586dp; width: 86dp; height: 86dp; decorator: ninepatch(rb-focus-outer, rb-focus-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #command-name {
+	left: 30dp; top: 534dp; height: 44dp; padding: 0 30dp 0 40dp; font-size: 33dp; line-height: 44dp; color: #06263a; font-effect: none;
+	background-color: transparent; decorator: ninepatch(rb-head-outer, rb-head-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #battle-weather {
+	height: 40dp; padding: 0 14dp; background-color: transparent; decorator: ninepatch(rb-slot-outer, rb-slot-inner, 1) border-box; left: 24dp;
+	top: 20dp; bottom: auto;
+}
+.layout-look-ribbon #fight:not(.folder) .command.unavailable { opacity: 0.35; }
+.layout-look-ribbon #hp-bars .hb-frame, .layout-look-ribbon #hp-bars.always .hb-frame {
+	border-width: 0; decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #hp-bars .hb-line, .layout-look-ribbon #hp-bars.always .hb-line { background-color: #33c1e2; }
+.layout-look-ribbon #fight:not(.folder) #prompts {
+	right: 24dp; bottom: 16dp; height: 40dp; padding: 0 14dp; font-size: 22dp; line-height: 40dp; color: #ffffff; background-color: transparent;
+	decorator: ninepatch(rb-slot-outer, rb-slot-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) #prompts .key {
+	height: 28dp; line-height: 28dp; padding: 0 9dp; margin: 0 6dp 0 12dp; border-width: 0; font-size: 22dp; color: #06263a;
+	decorator: ninepatch(rb-key-outer, rb-key-inner, 1) border-box;
+}
+.layout-look-ribbon #fight:not(.folder) .bw-row, .layout-look-ribbon #fight:not(.folder) #bw-icon { height: 40dp; line-height: 40dp; }
+.layout-look-ribbon #fight:not(.folder) .bw-names { font-size: 22dp; color: #ffffff; }
+/* The gold plate lies under the icon of the chosen command; the finisher answers on the gauge, so it takes no slot. */
+.layout-look-ribbon #fight:not(.folder) .command-frame.bare { decorator: none; }
+/* A cup match keeps the row at the foot too. */
+.layout-look-ribbon #commands.match { top: 0; }
+.layout-look-ribbon #fight:not(.folder).veiled .command-frame { opacity: 0; }

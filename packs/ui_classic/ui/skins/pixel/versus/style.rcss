@@ -87,7 +87,7 @@
 	font-family: "Pixel Small";
 	font-size: 26dp;
 	line-height: 28dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 .warning {

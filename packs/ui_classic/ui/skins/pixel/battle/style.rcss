@@ -3,6 +3,10 @@
    Only the look changes. The damage digits, the banner, the anger marks and the countdown badge keep the original's
    sprites (field_numbers loads this sheet too and keeps its digits). */
 
+/* The places of the fight's pieces. */
+#commands.match { top: 504dp; }
+#end-skip { right: 0; top: -27dp; font-size: 14dp; color: #ffffff; font-effect: shadow(2dp 2dp #000000); }
+
 /* ------------------------------------------------------------------------------------------------------------------
    The strip (fight.html .strip, .cmd): one thin box round the icons, each icon on a navy tile with a blue rim, the
    hovered one inside a gold rim. The frame's pieces draw the box: top and bottom lines, the ends close it. */

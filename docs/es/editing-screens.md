@@ -107,6 +107,10 @@ hoja, el selector, los aspectos y algunos elementos. `checks/skin_look.yaml` lis
 en algunos aspectos (un icono, el mapa); las entradas con razón `baseline` son deuda vieja por reestilizar. `--all`
 imprime también los hallazgos listados.
 
+Un look puede quedarse en un solo aspecto de una familia: `original` pone `look: ribbon` en el `layout` de su menú de
+pausa, las páginas del compañero y el combate, y `pixel`, que lo extiende, pone `look: window`. Las reglas de
+`original` que empiezan por `.layout-look-ribbon` no llegan así a `pixel`; la comprobación también lee esas opciones.
+
 ## Comprobaciones
 
 El CI (`.github/workflows/ci.yml`) corre en cada push y pull request:

@@ -58,6 +58,14 @@ class SkinLookTests(unittest.TestCase):
             status = skin_look.check(self.root, LIST, False)
         return status, output.getvalue()
 
+    def test_a_rule_under_the_skins_own_layout_restyles(self):
+        rows = ".layout-look-ribbon .row { color: #ffee00; }\n"
+        self.skin("classic", "base", "#panel { background-color: #202020; }\n#title { color: #ffff00; }\n" + rows)
+        self.assertEqual(self.check()[0], 1)
+        path = self.root / UI / "skins/classic/skin.yaml"
+        path.write_text(path.read_text(encoding="utf-8") + "layout:\n  menu: {look: ribbon}\n", encoding="utf-8")
+        self.assertEqual(self.check()[0], 0)
+
     def test_a_generic_rule_the_skin_does_not_restyle_fails_naming_the_rule_and_the_element(self):
         status, output = self.check()
         self.assertEqual(status, 1)

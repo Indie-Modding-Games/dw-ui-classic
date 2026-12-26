@@ -12,6 +12,9 @@ local function draw_care(document)
 end
 
 local function draw_prompts(document)
+  if ui.layout("look") then
+    document:get("scrim"):set_class(touch_input.layout_class, touch_input.active())
+  end
   document:get("prompt-confirm"):set_prompt("confirm")
   document:get("prompt-cancel"):set_prompt("cancel")
   -- The tech page's Change Techniques and Cancel name the key of the device in use (a PC game: the

@@ -3,6 +3,10 @@
    the rows as the cup list's with the ▶ and the outline on the one under the cursor, a held one in gold and a
    locked one in the window's dim blue-grey. */
 
+body #scrim #ach-list .ach-row.cursor {
+	border-top: 3dp #a9c4d2;
+}
+
 body #scrim #title .collection-tab {
 	width: 230dp;
 }

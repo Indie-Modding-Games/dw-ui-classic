@@ -3,6 +3,10 @@
    window's blue, the name in a sunk field (.pin), the gold four corners on the medal under the cursor (theme.rcss), the ▶ and the
    outline on the cup row, and the prompts as key caps. */
 
+body #scrim #cup-list .cup-row.cursor {
+	border-top: 3dp #a9c4d2;
+}
+
 body #scrim #panel {
 	border-width: 0;
 	background-color: #0a1220d0;

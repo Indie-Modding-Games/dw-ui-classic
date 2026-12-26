@@ -3,17 +3,17 @@
 
 body #title, body #grid, body #info, body #talk, body #pack-cups {
 	border: 3dp transparent;
-	background-color: #2d3840b8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
-#frame { font-family: original-look; color: #d0d0d0; }
-body .vline, body .hline { background-color: #90d9fa; }
+#frame { font-family: original-look; color: #e8f3f8; }
+body .vline, body .hline { background-color: #33c1e2; }
 
-body .text-row.selected .run {
-	background-color: #525a63;
-	border-top: 3dp #b5b5b5;
+body.layout-look-ribbon .text-row.selected .run {
+	background-color: #ffd84a;
+	border-top: 3dp #ffeb9a;
+	color: #2b1c00;
 }
 
 /* The days and their cups in a black rim, so the red ones read over the bright counter behind the grid (O-200). */

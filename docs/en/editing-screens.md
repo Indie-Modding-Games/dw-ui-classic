@@ -103,6 +103,10 @@ must be overridden by the skin with a rule as specific or more. A failure names 
 and some of the elements. `checks/skin_look.yaml` lists the generic rules that are right under some skins (an icon,
 the map); entries whose reason is `baseline` are old debt to restyle. `--all` prints the listed findings too.
 
+A look can be scoped to one skin of a family: `original` sets `look: ribbon` in the `layout` of its pause menu, partner
+pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `original` that start with
+`.layout-look-ribbon` then stay out of `pixel`; the check reads those options too.
+
 ## Checks
 
 The CI (`.github/workflows/ci.yml`) runs on every push and pull request:

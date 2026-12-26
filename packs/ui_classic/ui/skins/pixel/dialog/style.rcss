@@ -35,7 +35,7 @@
 #file {
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	color: #93a6bc;
+	color: #c4d2de;
 	padding: 0 0 6dp 12dp;
 }
 

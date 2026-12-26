@@ -50,6 +50,7 @@ local function draw_menu(document, phase)
       :get("row-" .. row)
       :set_class("traded", shown and ui.setting(prefix .. "traded") == true)
   end
+  game_menu.mark_chosen(document, "row-", Rows, picking and 0 or cursor)
   document
     :get("cursor")
     :set_property("top", string.format("%ddp", 75 + 54 * (picking and 0 or cursor)))

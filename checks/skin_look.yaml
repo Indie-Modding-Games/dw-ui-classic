@@ -12,9 +12,7 @@ allow:
   - {sheet: bird_transport/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
   - {sheet: card_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
   - {sheet: trade_menu/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
-  - {sheet: discard_menu/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_common.c)"}
   - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
-  - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
   - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel], reason: "darkens the screen behind the builder"}
@@ -76,8 +74,6 @@ allow:
   - {sheet: collections/structure.rcss, selector: "#scrim #medal-grid .medal-cell.locked .medal-picture", skins: [devvago], reason: baseline}
   - {sheet: collections/structure.rcss, selector: ".added-mark", skins: [devvago], reason: baseline}
   - {sheet: common/base.rcss, selector: "#scrim #status-timers #status-lifetime-value.life-short", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: coop_battle/structure.rcss, selector: "#close:focus", skins: [original], reason: baseline}
-  - {sheet: coop_battle/structure.rcss, selector: "#close:hover", skins: [original], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row", skins: [devvago], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row.item-battle .name", skins: [devvago], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row.item-shared .name", skins: [devvago], reason: baseline}

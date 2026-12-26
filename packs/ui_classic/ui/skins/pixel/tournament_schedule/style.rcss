@@ -3,6 +3,10 @@
    each cup's class as a badge (gold when you can enter, grey when closed, red when your partner is above its
    class), the four corners round the focused cell. */
 
+body .text-row.selected .run {
+	border-top: 3dp #a9c4d2;
+}
+
 body #title,
 body #grid,
 body #info,

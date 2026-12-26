@@ -16,37 +16,36 @@
 	font-weight: normal;
 	font-size: 22dp;
 	line-height: 26dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #293942f0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 #haggle-head {
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 }
 
 #haggle-title {
 	font-size: 33dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #haggle-summary {
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 #haggle-tally {
 	font-weight: normal;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #haggle-next {
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #haggle-rules, #haggle-actions button {
@@ -57,14 +56,14 @@
 	background-color: transparent;
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #haggle-actions button {
 	margin-right: 18dp;
 	padding: 0 15dp;
-	border-color: #4a9fc5;
-	background-color: #1c262c;
+	border-color: #1b8fb4;
+	background-color: #0a1a29;
 }
 
 #haggle-rules .key {
@@ -75,36 +74,33 @@
 /* The original has no pointer highlight. */
 #haggle-rules:hover, #haggle-actions button:hover {
 	background-color: transparent;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #haggle-actions button:hover {
-	background-color: #1c262c;
+	background-color: #0a1a29;
 }
 
-#haggle-rules:focus, #haggle-actions button:focus {
-	border-color: #a0a000;
+.layout-look-ribbon #haggle-rules:focus, .layout-look-ribbon #haggle-actions button:focus {
+	border-color: transparent;
 	background-color: transparent;
-	color: #d0d0d0;
-}
-
-#haggle-actions button:focus {
-	background-color: #1c262c;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
 #haggle-talk.disabled, #haggle-talk.disabled:hover {
-	color: #707070;
+	color: #7f97a4;
 }
 
 /* The customer's card and the item: dark insets edged in the box's dark cyan. */
 #haggle-customer, #haggle-item {
-	border: 3dp #4a9fc5;
+	border: 3dp #1b8fb4;
 	border-radius: 0;
-	background-color: #1c262c;
+	background-color: #0a1a29;
 }
 
 #haggle-portrait {
-	border: 3dp #90d9fa;
+	border: 3dp #33c1e2;
 	border-radius: 0;
 	background-color: #000000;
 }
@@ -114,17 +110,17 @@
 	font-size: 22dp;
 	line-height: 26dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #haggle-character, #haggle-regular, #haggle-patience-label, #haggle-history-title, #haggle-history {
 	font-size: 22dp;
 	line-height: 24dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 #haggle-history-title {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #haggle-mood, #haggle-reaction {
@@ -136,7 +132,7 @@
 #haggle-mood {
 	border-radius: 0;
 	background-color: #000000;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #haggle-mood.mood-cheerful { color: #60d060; }
@@ -149,7 +145,7 @@
 }
 
 #haggle-reaction.face-delighted, #haggle-reaction.face-pleased { color: #60d060; }
-#haggle-reaction.face-doubtful { color: #f8f800; }
+#haggle-reaction.face-doubtful { color: #ffd84a; }
 #haggle-reaction.face-annoyed { color: #f09028; }
 #haggle-reaction.face-furious { color: #e03028; }
 
@@ -157,27 +153,27 @@
 .pip {
 	width: 12dp;
 	height: 12dp;
-	border: 3dp #90d9fa;
+	border: 3dp #33c1e2;
 	border-radius: 0;
 	background-color: #000000;
 	decorator: none;
 }
 
 .pip.on {
-	border-color: #90d9fa;
-	background-color: #fff371;
+	border-color: #33c1e2;
+	background-color: #ffd84a;
 }
 
 #haggle-wants {
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #haggle-no-offers {
-	color: #707070;
+	color: #7f97a4;
 }
 
-.haggle-offer .offer-text { color: #d0d0d0; }
-.haggle-offer.face-doubtful .offer-text { color: #f8f800; }
+.haggle-offer .offer-text { color: #e8f3f8; }
+.haggle-offer.face-doubtful .offer-text { color: #ffd84a; }
 .haggle-offer.face-annoyed .offer-text { color: #f09028; }
 .haggle-offer.face-furious .offer-text { color: #e03028; }
 
@@ -186,8 +182,8 @@
 	height: 27dp;
 	line-height: 24dp;
 	font-size: 22dp;
-	color: #fff371;
-	border-bottom: 3dp #4a9fc5;
+	color: #ffd84a;
+	border-bottom: 3dp #1b8fb4;
 }
 
 .haggle-row {
@@ -199,23 +195,24 @@
 	border-radius: 0;
 	background-color: transparent;
 	font-size: 22dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 	decorator: none;
 }
 
 .haggle-row:hover {
 	background-color: transparent;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-.haggle-row:focus {
-	border-color: #a0a000;
-	background-color: #a0a00026;
-	color: #ffffff;
+.layout-look-ribbon .haggle-row:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
 .haggle-row .row-price { font-weight: normal; }
-.haggle-row.regular .row-price { color: #fff371; }
+.haggle-row.regular .row-price { color: #ffd84a; }
 
 .row-meter {
 	top: 9dp;
@@ -237,10 +234,13 @@
 .haggle-row .row-chance { font-weight: normal; }
 .haggle-row.chance-0 .row-chance, .haggle-row.chance-1 .row-chance, .haggle-row.chance-2 .row-chance { color: #e03028; }
 .haggle-row.chance-3 .row-chance, .haggle-row.chance-4 .row-chance { color: #f09028; }
-.haggle-row.chance-5 .row-chance, .haggle-row.chance-6 .row-chance, .haggle-row.chance-7 .row-chance { color: #f8f800; }
+.haggle-row.chance-5 .row-chance, .haggle-row.chance-6 .row-chance, .haggle-row.chance-7 .row-chance { color: #ffd84a; }
 .haggle-row.chance-8 .row-chance, .haggle-row.chance-9 .row-chance, .haggle-row.chance-10 .row-chance { color: #60d060; }
 
 /* A price refused before: greyed out. */
 .haggle-row.offered, .haggle-row.offered .row-price, .haggle-row.offered .row-adds,
-.haggle-row.offered .row-chance { color: #707070; }
+.haggle-row.offered .row-chance { color: #7f97a4; }
 .haggle-row.offered .row-meter-fill { background-color: #404040; }
+
+.layout-look-ribbon .haggle-row:focus .row-price, .layout-look-ribbon .haggle-row:focus .row-adds,
+.layout-look-ribbon .haggle-row:focus .row-chance { color: #2b1c00; }
