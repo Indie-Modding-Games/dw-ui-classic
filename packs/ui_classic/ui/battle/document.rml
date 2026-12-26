@@ -3,6 +3,7 @@
 	<title>Battle</title>
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<script src="../common/key_pair.lua"></script>
+	<script src="../common/touch_input.lua"></script>
 	<script src="../common/pad_key.lua"></script>
 	<script src="../common/hud_digits.lua"></script>
 	<script src="../common/fit_text.lua"></script>

@@ -113,6 +113,8 @@ local function draw_command(document, index, count, last_kind, cards)
   local icon = entry.icon
   painter.set_icon(document, id, icon, entry.icon_image)
   local place, up = battle_strip.place(index, count)
+  -- The strip runs backwards, so a command stands on the frame of its place.
+  lookup(document, "command-frame-" .. place:match("%d+")):set_class("bare", icon == "")
   painter.swap_class(document, id, "frame", not cards and icon ~= "" and place or nil)
   button:set_class("up", not cards and icon ~= "" and up)
   button:set_class("down", not cards and icon ~= "" and not up)

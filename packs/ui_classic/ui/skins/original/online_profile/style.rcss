@@ -20,7 +20,7 @@
 #profile-head {
 	height: 81dp;
 	margin-bottom: 9dp;
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 }
 
 #head-icon {
@@ -36,7 +36,7 @@
 	width: 360dp;
 	font-size: 33dp;
 	line-height: 42dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #head-record {
@@ -44,7 +44,7 @@
 	width: 230dp;
 	font-size: 33dp;
 	line-height: 42dp;
-	color: #fff371;
+	color: #ffd84a;
 	overflow: hidden;
 }
 
@@ -63,7 +63,7 @@
 
 .row-label {
 	width: 207dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -71,20 +71,20 @@
 	width: 440dp;
 	height: 39dp;
 	padding: 0 9dp;
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 	line-height: 36dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-#name-field.editing #name-box { border-bottom-color: #fff371; }
-#name-caret { color: #fff371; }
-.default-name #name-value { color: #b2b2b2; opacity: 1; }
+#name-field.editing #name-box { border-bottom-color: #ffd84a; }
+#name-caret { color: #ffd84a; }
+.default-name #name-value { color: #a9c4d2; opacity: 1; }
 
 #name-hint {
 	margin: 3dp 0 6dp 216dp;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -100,8 +100,8 @@
 	vertical-align: top;
 }
 
-.icon-choice.selected { border-color: #4a9fc5; }
-.icon-choice:focus { border-color: #a0a000; background-color: transparent; }
+.icon-choice.selected { border-color: #1b8fb4; }
+.icon-choice:focus { border-color: #ffc21a; background-color: transparent; }
 
 .icon-choice .profile-icon {
 	width: 42dp;
@@ -113,7 +113,7 @@
 	top: 57dp;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -125,19 +125,19 @@
 	height: 39dp;
 	padding: 0 9dp;
 	border: 0;
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 	line-height: 36dp;
 	text-align: left;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-#relay-value.on { color: #fff371; border-bottom-color: #fff371; }
+#relay-value.on { color: #ffd84a; border-bottom-color: #ffd84a; }
 
 #relay-hint {
 	margin: 3dp 0 3dp 216dp;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -146,20 +146,20 @@
 .record-label {
 	margin-right: 9dp;
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
 .record-value {
 	width: 81dp;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #saved-note {
 	margin: 6dp 0 0 36dp;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -191,5 +191,5 @@
 	right: 12dp;
 	bottom: 6dp;
 	padding: 9dp 18dp 0 18dp;
-	border-top: 3dp #90d9fa;
+	border-top: 3dp #33c1e2;
 }

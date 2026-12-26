@@ -178,28 +178,39 @@ layout:
   # partner's care numbers keep their percent signs the enemies' bars their 55 pixels
   # and the end boxes their skip prompt over the corner; the opening's choices keep the outline round the words; the
   # slot list keeps a row per slot. Its own fonts leave out the original's font choice.
-  hud: {bubbles: capsule, icons: pixel}
-  pause_menu: {vitals: box, font: own, icons: pixel}
-  partner_menu: {values: plain, icons: pixel}
-  battle: {hp_bar: long, end_skip: corner}
-  story_textbox: {choice_bar: text}
-  bird_transport: {icons: pixel}
-  card_shop: {icons: pixel}
-  care_achievements: {icons: pixel}
-  collections: {icons: pixel}
-  coop_trade: {icons: pixel}
-  curling_hud: {icons: pixel}
-  discard_menu: {icons: pixel}
+  hud: {look: window, bubbles: capsule, icons: pixel}
+  pause_menu: {look: window, vitals: box, font: own, icons: pixel}
+  partner_menu: {look: window, values: plain, icons: pixel}
+  battle: {look: window, hp_bar: long, end_skip: corner}
+  story_textbox: {look: window, choice_bar: text}
+  bird_transport: {look: window, icons: pixel}
+  card_shop: {look: window, icons: pixel}
+  care_achievements: {look: window, icons: pixel}
+  collections: {look: window, icons: pixel}
+  coop_trade: {look: window, icons: pixel}
+  curling_hud: {look: window, icons: pixel}
+  discard_menu: {look: window, icons: pixel}
   egg_box: {icons: pixel}
   gym_slots: {icons: pixel}
-  item_keeper: {icons: pixel}
-  jukebox: {icons: pixel}
-  lives_box: {icons: pixel}
-  merit_shop: {icons: pixel}
+  item_keeper: {look: window, icons: pixel}
+  jukebox: {look: window, icons: pixel}
+  lives_box: {look: window, icons: pixel}
+  merit_shop: {look: window, icons: pixel}
   money_box: {icons: pixel}
-  shop_haggle: {icons: pixel}
-  shop_job_rules: {icons: pixel}
-  trade_menu: {icons: pixel}
+  shop_haggle: {look: window, icons: pixel}
+  shop_job_rules: {look: window, icons: pixel}
+  trade_menu: {look: window, icons: pixel}
+  tournament_schedule: {look: window}
+  coop_duel: {look: window}
+  coop_battle: {look: window}
+  care_menu: {look: window}
+  online_hub: {look: window}
+  online_status: {look: window}
+  online_profile: {look: window}
+  online_room: {look: window}
+  online_rooms: {look: window}
+  field_item_notice: {look: window}
+  award_notice: {look: window}
 sprite_sheets:
   # The card duel's table (tools/art/make_card_table.py, which prints these lines); every look's has the
   # same layout.

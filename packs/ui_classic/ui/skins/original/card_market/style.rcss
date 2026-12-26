@@ -37,6 +37,8 @@
 .tab { padding: 5dp 14dp 0 14dp; border: 2dp #6a8aa0; border-bottom-width: 0; border-radius: 7dp 7dp 0 0; background-color: #10161de8; color: #a0a0a0; }
 .tab.on { border-color: #90d9fa; background-color: #1d262e; color: #fff371; }
 #stage .key { height: 25dp; min-width: 25dp; margin: 0 5dp 0 0; padding: 0 6dp; border: 2dp #90b9f0; border-radius: 3dp; background-color: #2a3446; color: #e4e4e4; font-family: "Pixel Small"; font-size: 13dp; line-height: 20dp; }
+/* No light cap under these keys, but the drawn arrows stay (key_caps.rcss). */
+body .key { decorator: none; }
 #stage #tabs .key { margin: 0 5dp 8dp 5dp; }
 #note { border: 2dp #e0e000; border-radius: 5dp; background-color: #10161d; color: #fff371; }
 

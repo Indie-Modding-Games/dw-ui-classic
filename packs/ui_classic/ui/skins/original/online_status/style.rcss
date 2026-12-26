@@ -29,16 +29,16 @@
 	width: 12dp;
 	height: 12dp;
 	margin: 0 12dp 0 0;
-	background-color: #4a9fc5;
+	background-color: #1b8fb4;
 }
 
-.dot.lit { background-color: #fff371; }
+.dot.lit { background-color: #ffd84a; }
 
 #status-text {
 	padding-left: 12dp;
 	font-size: 33dp;
 	line-height: 39dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 .closed #status-text { color: #ffb070; }
@@ -48,7 +48,7 @@
 	padding-left: 12dp;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -72,5 +72,5 @@
 	right: 12dp;
 	bottom: 6dp;
 	padding: 9dp 18dp 0 18dp;
-	border-top: 3dp #90d9fa;
+	border-top: 3dp #33c1e2;
 }

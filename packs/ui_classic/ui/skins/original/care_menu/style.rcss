@@ -1,8 +1,6 @@
-/* The care menu in the original look: the pause menu's box (../pause_menu/style.rcss) over the undimmed field, its
-   fill darker than the menu's half so the descriptions read over any ground, the heading in the headings' yellow over
-   a cyan line, the needs as plain rows with the original's 1-pixel selector, the explanation in the descriptions' grey
-   at 22dp (twice the font's cell), the urgent mark in the warning red of the original's lists and the prompts under a
-   cyan line, as the pause menu's. */
+/* The care menu in the original look: the pause menu's window (../pause_menu/style.rcss) over the undimmed field, the
+   heading in yellow over a cyan line, the needs as rows with the chosen one on the gold plate, the explanation in the
+   descriptions' colour, the urgent mark in the warning red and the prompts under a cyan line. */
 
 body {
 	background-color: transparent;
@@ -16,27 +14,26 @@ body {
 	padding: 6dp 9dp 9dp 9dp;
 	border-radius: 0;
 	border: 3dp transparent;
-	background-color: #2d3840c0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-size: 33dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 h1 {
 	font-size: 33dp;
 	font-weight: normal;
 	text-align: left;
-	color: #fff371;
+	color: #ffd84a;
 	margin: 0 0 6dp 0;
 	padding: 0 12dp 3dp 12dp;
-	border-bottom: 3dp #90d9fa;
+	border-bottom: 3dp #33c1e2;
 }
 
 #empty {
 	text-align: left;
 	margin: 6dp 12dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	font-size: 22dp;
 }
 
@@ -48,27 +45,31 @@ h1 {
 	border-radius: 0;
 	background-color: transparent;
 	line-height: 33dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-.row:focus, .row:hover {
-	border-color: #a0a000;
+.layout-look-ribbon .row:focus, .layout-look-ribbon .row:hover {
+	border-color: transparent;
 	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
-.row .mark { font-size: 22dp; color: #e03028; }
-.row .help { font-size: 22dp; line-height: 24dp; color: #b2b2b2; }
-.row.urgent .need { color: #fff371; }
-.row.idle .help { color: #888888; }
+.row .mark { font-size: 22dp; color: #ff6a50; }
+.row .help { font-size: 22dp; line-height: 24dp; color: #a9c4d2; }
+.row.urgent .need { color: #ffd84a; }
 
 #prompts {
 	margin-top: 12dp;
 	padding-top: 6dp;
-	border-top: 3dp #90d9fa;
+	border-top: 3dp #33c1e2;
 	font-size: 22dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
-/* The idle needs' explanations brighter over the grass, and the focused row's in the active grey (O-120, O-122). */
-.row.idle .help { color: #a0a0a0; }
-.row:focus .help, .row.idle:focus .help { color: #b2b2b2; }
+/* The idle needs' explanations brighter over the grass, and the focused row's dark on its gold plate (O-120, O-122). */
+.row.idle .help { color: #a9c4d2; }
+.layout-look-ribbon .row:focus .help, .layout-look-ribbon .row:hover .help, .layout-look-ribbon .row.idle:focus .help,
+.layout-look-ribbon .row.idle:hover .help, .layout-look-ribbon .row.urgent:focus .need,
+.layout-look-ribbon .row.urgent:hover .need { color: #2b1c00; }
+.layout-look-ribbon .row:focus .mark, .layout-look-ribbon .row:hover .mark { color: #a00c04; }

@@ -5,10 +5,9 @@
 #notice {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	color: #d0d0d0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	color: #e8f3f8;
 }
 
 .tag {
@@ -32,16 +31,15 @@
 @media (max-width: 560dp) {
 	#notice { font-size: 22dp; line-height: 28dp; }
 }
-.tag .trade { color: #fff371; }
-.tag .training, .away-zone { color: #90d9fa; }
+.tag .trade { color: #ffd84a; }
+.tag .training, .away-zone { color: #33c1e2; }
 .away-row {
 	padding: 2dp 12dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-size: 22dp;
 	line-height: 28dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }

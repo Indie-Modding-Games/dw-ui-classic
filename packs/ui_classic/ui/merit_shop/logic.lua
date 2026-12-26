@@ -32,6 +32,7 @@ local function draw_list(document)
   -- State class "empty" on #window: no cards to trade; a skin may show #empty-note instead of
   -- the cursor.
   document:get("window"):set_class("empty", number("merit_shop.held") == 0)
+  game_menu.mark_chosen(document, "row-", Rows, number("merit_shop.cursor"))
   document
     :get("cursor")
     :set_property("top", string.format("%ddp", 48 + 54 * number("merit_shop.cursor")))

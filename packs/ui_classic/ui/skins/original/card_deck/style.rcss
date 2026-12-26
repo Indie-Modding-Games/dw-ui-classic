@@ -36,6 +36,8 @@
 .place .lost { border: 2dp #6f9fb8; background-color: #10161d; color: #b2b2b2; }
 .place.focused .lost { border-color: #e0e000; }
 #stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; border: 2dp #90b9f0; border-radius: 3dp; background-color: #2a3446; color: #e4e4e4; font-family: "Pixel Small"; font-size: 13dp; line-height: 20dp; }
+/* No light cap under these keys, but the drawn arrows stay (key_caps.rcss). */
+body .key { decorator: none; }
 #stage #note { border: 2dp #e0e000; border-radius: 5dp; background-color: #10161d; color: #fff371; }
 #name-box.bare { color: #8e8e8e; }
 #name-caret { color: #fff371; }

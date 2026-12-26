@@ -42,6 +42,13 @@ function game_menu.mark_phase(element, names, phase)
   end
 end
 
+-- State class "chosen" on the row under a list's cursor, for a skin that inks its text to match.
+function game_menu.mark_chosen(document, id, rows, chosen)
+  for row = 0, rows - 1 do
+    document:get(id .. row):set_class("chosen", row == chosen)
+  end
+end
+
 -- renderItemMenuScrollBar: the thumb of a list of total items shown rows at a time from top, on a
 -- track of track dp.
 function game_menu.draw_thumb(thumb, total, top, rows, track)

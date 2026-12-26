@@ -23,6 +23,7 @@ local function draw_list(document)
     document:get("row-" .. row):set_class("stuck", shown and not ui.setting(prefix .. "choosable"))
     game_menu.draw_icon(document:get("icon-" .. row), prefix, shown)
   end
+  game_menu.mark_chosen(document, "row-", Rows, number("discard.cursor"))
   document
     :get("cursor")
     :set_property("top", string.format("%ddp", 48 + 54 * number("discard.cursor")))

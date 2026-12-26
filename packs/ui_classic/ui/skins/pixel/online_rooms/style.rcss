@@ -3,6 +3,10 @@
    ping bars, the device in the corner and key caps on the prompts. The layout stays the screen's
    (ui/online_rooms/structure.rcss). */
 
+.room-row:focus {
+	color: #e8f3f8;
+}
+
 #scrim {
 	background-color: #08141c;
 	decorator: image(/ui/skins/pixel/assets/online_back.png cover center center);

@@ -5,15 +5,14 @@
 	padding: 9dp 18dp 12dp 18dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	background-color: #2d3840e8;
-	color: #d0d0d0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
+	color: #e8f3f8;
 }
 
-#title { font-size: 33dp; line-height: 36dp; color: #fff371; }
-#reason, #details { font-size: 22dp; line-height: 27dp; color: #d0d0d0; }
-#reason, #details { color: #b2b2b2; }
+#title { font-size: 33dp; line-height: 36dp; color: #ffd84a; }
+#reason, #details { font-size: 22dp; line-height: 27dp; color: #e8f3f8; }
+#reason, #details { color: #a9c4d2; }
 
 /* The notice starts right of the HUD's clock instead of over it, still centred (O-41). */
 #box { left: 240dp; right: 240dp; }

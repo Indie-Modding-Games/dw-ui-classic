@@ -4,15 +4,14 @@
 	bottom: 100dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
 	font-size: 22dp;
 	line-height: 28dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-#track { background-color: #303030; }
-#fill { background-color: #e8d048; }
+#track { background-color: #04101b; }
+#fill { background-color: #ffd84a; }
 #fill.danger { background-color: #e04030; }

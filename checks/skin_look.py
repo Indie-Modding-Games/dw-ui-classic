@@ -46,6 +46,7 @@ class Skin:
     theme: list[str]
     screens: dict[str, list[str]]
     classes: dict[str, dict[str, list[str]]]
+    layout: dict[str, dict[str, str]]  # each screen's options, which its body carries as layout-<option>-<value>
 
 
 @dataclass(frozen=True)
@@ -90,7 +91,8 @@ def load_skins(ui: Path) -> dict[str, Skin]:
                    if isinstance(entry, dict)}
         classes = {name: dict(entry) for name, entry in (data.get("document_classes") or {}).items()}
         skin_id = str(data.get("id", path.parent.name))
-        skins[skin_id] = Skin(skin_id, data.get("extends"), list(data.get("theme") or []), screens, classes)
+        skins[skin_id] = Skin(skin_id, data.get("extends"), list(data.get("theme") or []), screens, classes,
+                               data.get("layout") or {})
     return skins
 
 
@@ -121,6 +123,13 @@ class Audit:
 
     def sheets_of(self, skins: list[Skin], screen: str) -> list[Path]:
         return [self.sheet(skin.id, asset) for skin in skins for asset in skin.theme + skin.screens.get(screen, [])]
+
+    @staticmethod
+    def body_classes(chain: list[Skin], screen: str) -> set[str]:
+        options: dict[str, str] = {}
+        for skin in chain:
+            options |= skin.layout.get(screen) or {}
+        return {f"layout-{option}-{value}" for option, value in options.items()}
 
     def matches(self, rules: list[Rule], element: Element):
         keys = element.keys()
@@ -175,6 +184,8 @@ class Audit:
             generic = [path for path in documents + self.sheets_of(base, screen) if path not in own]
             for element in parsed.elements:
                 element.extra = {c for skin in chain for c in (skin.classes.get(screen) or {}).get(element.id or "", [])}
+                if element.tag == "body":
+                    element.extra |= self.body_classes(chain, screen)
             generic_rules = [rule for path in generic for rule in self.rules(path)]
             own_rules = [rule for path in own for rule in self.rules(path)]
             hidden = self.hidden(parsed.elements, generic_rules + own_rules)

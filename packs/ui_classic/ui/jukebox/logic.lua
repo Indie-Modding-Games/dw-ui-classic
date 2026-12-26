@@ -8,6 +8,8 @@
 local Rows = 6
 -- renderItemMenuScrollBar: the track is 90 original pixels (3dp each).
 local ThumbTrack = 270
+-- From a name's left edge to the end of the chosen row's plate.
+local NameRoom = 510
 
 local number, text, lines_of = game_menu.number, game_menu.text, game_menu.lines_of
 
@@ -25,7 +27,11 @@ local function draw_list(document)
     document
       :get("row-" .. row)
       :set_class("playing", shown and not not ui.setting(prefix .. "playing"))
+    if ui.layout("look") then
+      fit_text.fit(document:get("name-" .. row), nil, NameRoom)
+    end
   end
+  game_menu.mark_chosen(document, "row-", Rows, number("jukebox.cursor"))
   document
     :get("cursor")
     :set_property("top", string.format("%ddp", 51 + 54 * number("jukebox.cursor")))
@@ -59,6 +65,10 @@ end
 
 function on_show(document)
   refresh(document)
+end
+
+function on_tick()
+  fit_text.tick()
 end
 
 function on_setting(document, name)

@@ -20,8 +20,8 @@
 	padding: 0 12dp;
 	font-size: 22dp;
 	line-height: 36dp;
-	color: #1d262e;
-	background-color: #fff371;
+	color: #0a1b2b;
+	background-color: #ffd84a;
 }
 
 /* The list. */
@@ -36,8 +36,8 @@
 	height: 39dp;
 	font-size: 22dp;
 	line-height: 39dp;
-	color: #fff371;
-	border-bottom: 3dp #4a9fc5;
+	color: #ffd84a;
+	border-bottom: 3dp #1b8fb4;
 }
 
 #list-head span,
@@ -50,7 +50,7 @@
 /* The columns, in the row's padding box (after the cursor's 27dp), and the heading's over them. */
 /* The name at three times the font's cell, the rest at two (the players' column as wide as its heading). */
 .room-row .col-name { left: 51dp; width: 306dp; }
-.room-row .col-mode { left: 366dp; width: 126dp; font-size: 22dp; color: #b2b2b2; }
+.room-row .col-mode { left: 366dp; width: 126dp; font-size: 22dp; color: #a9c4d2; }
 .room-row .col-players { left: 498dp; width: 150dp; font-size: 22dp; }
 .room-row .col-ping { left: 654dp; width: 60dp; }
 #list-head .col-name { left: 78dp; width: 306dp; }
@@ -95,7 +95,7 @@
 .ping .bar-2 { left: 21dp; height: 15dp; }
 .ping .bar-3 { left: 33dp; height: 21dp; }
 .ping .bar-4 { left: 45dp; height: 27dp; }
-.ping .bar { background-color: #2d3840; }
+.ping .bar { background-color: #0c2031; }
 
 #list-message {
 	left: 9dp;
@@ -103,8 +103,8 @@
 	width: 747dp;
 }
 
-#list-message-text { font-size: 33dp; line-height: 39dp; color: #d0d0d0; margin-bottom: 12dp; }
-#list-message-hint { font-size: 22dp; line-height: 27dp; color: #b2b2b2; }
+#list-message-text { font-size: 33dp; line-height: 39dp; color: #e8f3f8; margin-bottom: 12dp; }
+#list-message-hint { font-size: 22dp; line-height: 27dp; color: #a9c4d2; }
 
 /* The scroll bar: the battle's arrow (BI_IN) up and turned down, a cyan thumb in a dark track. */
 #scroll {
@@ -119,7 +119,7 @@
 	height: 36dp;
 	border-width: 0;
 	background-color: transparent;
-	image-color: #90d9fa;
+	image-color: #33c1e2;
 	decorator: image(battle-up-arrow scale-none center center);
 }
 
@@ -131,12 +131,12 @@
 	top: 42dp;
 	width: 12dp;
 	height: 276dp;
-	background-color: #2d3840;
+	background-color: #0c2031;
 }
 
 #scroll-thumb {
 	width: 12dp;
-	background-color: #90d9fa;
+	background-color: #33c1e2;
 }
 
 /* The right column. */
@@ -154,49 +154,49 @@
 	margin: 0 0 9dp 0;
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #fff371;
+	color: #ffd84a;
 	overflow: hidden;
 }
 
-/* A field: a dark well in the darker cyan, the theme's outline when focused, yellow while typing. */
+/* A field: a dark well in the darker cyan, gold round it when focused, yellow while typing. */
 .field {
 	height: 54dp;
 	padding: 0 12dp;
 	font-size: 22dp;
 	line-height: 48dp;
-	border: 3dp #4a9fc5;
-	background-color: #0b1014;
+	border: 3dp #1b8fb4;
+	background-color: #06111c;
 	overflow: hidden;
 }
 
-.field:focus { border-color: #a0a000; background-color: #0b1014; }
-.field.editing { border-color: #fff371; }
+.field:focus { border-color: #ffc21a; background-color: #06111c; }
+.field.editing { border-color: #ffd84a; }
 .field-icon { display: none; }
-.field-text { color: #d0d0d0; }
+.field-text { color: #e8f3f8; }
 .field-text.placeholder { color: #7a8590; }
-.caret { color: #fff371; }
+.caret { color: #ffd84a; }
 
 .cell {
 	width: 39dp;
 	margin: 0 6dp;
 	font-size: 33dp;
 	line-height: 42dp;
-	border-bottom: 3dp #90d9fa;
+	border-bottom: 3dp #33c1e2;
 }
 
-.cell.current { border-bottom-color: #fff371; color: #fff371; }
+.cell.current { border-bottom-color: #ffd84a; color: #ffd84a; }
 
 .hint {
 	margin: 6dp 0 0 0;
 	height: 48dp;
 	font-size: 22dp;
 	line-height: 24dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	white-space: normal;
 	overflow: hidden;
 }
 
-/* The room actions: text rows with the cursor and outline. */
+/* The room actions: text rows, the chosen one on gold. */
 .action {
 	height: 42dp;
 	margin: 6dp 0 0 0;
@@ -219,9 +219,8 @@
 	padding: 12dp 15dp 9dp 15dp;
 	line-height: 30dp;
 	border: 3dp transparent;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 #toast {
@@ -238,11 +237,11 @@
 	top: 150dp;
 	width: 680dp;
 	padding: 12dp 24dp 15dp 24dp;
-	background-color: #1d262efa;
+	background-color: #0a1b2bfa;
 }
 
-.dialog-title { margin: 0 0 9dp 0; font-size: 33dp; line-height: 39dp; color: #fff371; }
-.dialog-text { margin: 0 0 9dp 0; font-size: 22dp; line-height: 27dp; color: #d0d0d0; }
+.dialog-title { margin: 0 0 9dp 0; font-size: 33dp; line-height: 39dp; color: #ffd84a; }
+.dialog-text { margin: 0 0 9dp 0; font-size: 22dp; line-height: 27dp; color: #e8f3f8; }
 
 .dialog-option {
 	margin: 3dp 0;
@@ -253,7 +252,7 @@
 }
 
 .option-name { display: block; width: auto; white-space: nowrap; }
-.option-hint { display: block; font-size: 22dp; line-height: 27dp; color: #b2b2b2; opacity: 1; }
+.option-hint { display: block; font-size: 22dp; line-height: 27dp; color: #a9c4d2; opacity: 1; }
 
 /* 9dp between the room's icon and its name (O-238), and a wider name column so "Saturday adventure" fits, Mode and
    Players narrower to its right (O-240). */

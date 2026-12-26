@@ -1,0 +1,37 @@
+/* The lists of the shops, the keepers and the story's item menus, and the choices in their speech boxes: the chosen row
+   is a solid gold plate with dark text, the scroll bar a cyan thumb on a dark field. The screens keep their places and
+   sizes (each one's structure.rcss). */
+
+.layout-look-ribbon #cursor, .layout-look-ribbon .cursor, .layout-look-ribbon .cell-cursor,
+.layout-look-ribbon .answer.selected {
+	border-color: transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+.layout-look-ribbon .row.chosen, .layout-look-ribbon .cell.chosen, .layout-look-ribbon .answer.selected,
+.layout-look-ribbon .row.chosen .give, .layout-look-ribbon .row.chosen .mark {
+	color: #2b1c00;
+	font-effect: none;
+}
+
+/* What the row cannot do stays red on the gold. */
+.layout-look-ribbon .row.chosen.stuck, .layout-look-ribbon .row.chosen.unaffordable,
+.layout-look-ribbon .row.chosen.missing .give, .layout-look-ribbon .cell.chosen.closed {
+	color: #a00c04;
+}
+
+.layout-look-ribbon .talk-row.selected .run {
+	border-top: 3dp #ffeb9a;
+	background-color: #ffd84a;
+	color: #2b1c00;
+}
+
+.layout-look-ribbon .scrollbar {
+	border-color: #1b8fb4;
+	background-color: #0c2031;
+}
+
+.layout-look-ribbon .thumb {
+	background-color: #33c1e2;
+}

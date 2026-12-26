@@ -2,6 +2,15 @@
    brackets, the column titles in light blue over a light-blue rule, the gold row on the focused item, the pixel
    fonts. */
 
+.column {
+	border: 2dp #505860;
+}
+
+button.row:hover,
+button.row:focus {
+	border-color: #f8f800;
+}
+
 .box {
 	border: 3dp transparent;
 	background-color: transparent;

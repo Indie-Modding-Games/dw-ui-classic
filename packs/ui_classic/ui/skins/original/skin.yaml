@@ -62,19 +62,19 @@ screens:
   versus:
     styles: [ui/skins/original/pause_menu/style, ui/skins/original/versus/style]
   item_keeper:
-    styles: [ui/skins/original/item_keeper/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/item_keeper/style]
   # The menu to pick an item from the bag (discarding one with a full bag): the keeper's boxes and labels.
   discard_menu:
-    styles: [ui/skins/original/discard_menu/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/discard_menu/style]
   # The jukebox: the original's boxes and the number and title labels of the list.
   jukebox:
-    styles: [ui/skins/original/jukebox/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/jukebox/style]
   # The medals and cups a pack adds: a sheet of the player pages, as the Medals Chart page.
   collections:
     styles: [ui/skins/original/collections/sheet, ui/skins/original/collections/style]
   # The tournament sign-up: the original's boxes and the choice bar.
   tournament_schedule:
-    styles: [ui/skins/original/tournament_schedule/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/tournament_schedule/style]
   # The cup's bracket: without names or round, like the original in English.
   tournament_bracket:
     styles: [ui/skins/original/tournament_bracket/style]
@@ -84,10 +84,10 @@ screens:
     styles: [ui/skins/original/tournament_match/style]
   # The item trade: the original's boxes.
   trade_menu:
-    styles: [ui/skins/original/trade_menu/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/trade_menu/style]
   # The bird transport: the original's boxes and the PLACE and POINT labels.
   bird_transport:
-    styles: [ui/skins/original/bird_transport/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/bird_transport/style]
   # The world map (M key, a dwe improvement): the skin's own boxes and colours.
   world_map:
     styles: [ui/skins/original/world_map/style]
@@ -96,10 +96,10 @@ screens:
     styles: [ui/skins/original/money_box/style]
   # The card shop: the keeper's boxes and labels, and the card of each rarity.
   card_shop:
-    styles: [ui/skins/original/card_shop/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/card_shop/style]
   # The merit exchange: the boxes, the lists' labels and the card of each rarity.
   merit_shop:
-    styles: [ui/skins/original/merit_shop/style]
+    styles: [ui/skins/original/lists/style, ui/skins/original/merit_shop/style]
   # The shop job's counter and rules (an engine improvement; the original has neither): an opaque box of the
   # original, with its font, its yellow for titles and its selector outline on the focused row.
   shop_haggle:
@@ -214,9 +214,9 @@ screens:
 # apps/docs/architecture/ui.md#skins): each screen's arrangement and its boxes that grow from a gray outline.
 layout:
   world_map: {look: original}
-  pause_menu: {menu: original, box: original, vitals: bars, font: original, icons: original}
-  partner_menu: {menu: original, box: original, pages: original, values: boxes, icons: original}
-  battle: {menu: original, strip: cards, hp_bar: short, end_skip: row, pad_keys: drawn}
+  pause_menu: {look: ribbon, menu: original, box: original, vitals: bars, font: original, icons: original}
+  partner_menu: {look: ribbon, menu: original, box: original, pages: original, values: boxes, icons: original}
+  battle: {look: ribbon, menu: original, strip: cards, hp_bar: short, end_skip: row, pad_keys: drawn}
   main_menu: {menu: original, picture: original}
   # The slot list as a box per slot with its save inside, five at a time (save_slots/style.rcss).
   save_slots: {menu: original, picture: original, list: boxes}
@@ -224,28 +224,38 @@ layout:
   new_game_mode: {picture: original}
   new_game_randomizer: {picture: original}
   egg_box: {box: original, icons: original}
-  field_item_notice: {box: original}
+  field_item_notice: {look: ribbon, box: original}
   # The field status bars fill in little squares (the pips class below is only their style); several needs at once
   # show each in a round balloon of its own (hud/style.rcss).
-  hud: {bars: pips, bubbles: rings, icons: original}
+  hud: {look: ribbon, bars: pips, bubbles: rings, icons: original}
   # The opening's questions mark the choice with a bar as wide as the widest option (story_textbox/style.rcss).
-  story_textbox: {choice_bar: wide}
-  bird_transport: {icons: original}
-  card_shop: {icons: original}
-  care_achievements: {icons: original}
-  collections: {icons: original, pad_keys: drawn}
-  coop_trade: {icons: original}
-  curling_hud: {icons: original}
-  discard_menu: {icons: original}
+  story_textbox: {look: ribbon, choice_bar: wide}
+  bird_transport: {look: ribbon, icons: original}
+  card_shop: {look: ribbon, icons: original}
+  care_achievements: {look: ribbon, icons: original}
+  collections: {look: ribbon, icons: original, pad_keys: drawn}
+  coop_trade: {look: ribbon, icons: original}
+  curling_hud: {look: ribbon, icons: original}
+  discard_menu: {look: ribbon, icons: original}
   gym_slots: {icons: original}
-  item_keeper: {icons: original}
-  jukebox: {icons: original}
-  lives_box: {icons: original}
-  merit_shop: {icons: original}
+  item_keeper: {look: ribbon, icons: original}
+  jukebox: {look: ribbon, icons: original}
+  lives_box: {look: ribbon, icons: original}
+  merit_shop: {look: ribbon, icons: original}
   money_box: {icons: original}
-  shop_haggle: {icons: original}
-  shop_job_rules: {icons: original}
-  trade_menu: {icons: original}
+  shop_haggle: {look: ribbon, icons: original}
+  shop_job_rules: {look: ribbon, icons: original}
+  trade_menu: {look: ribbon, icons: original}
+  tournament_schedule: {look: ribbon}
+  coop_duel: {look: ribbon}
+  coop_battle: {look: ribbon}
+  care_menu: {look: ribbon}
+  online_hub: {look: ribbon}
+  online_status: {look: ribbon}
+  online_profile: {look: ribbon}
+  online_room: {look: ribbon}
+  online_rooms: {look: ribbon}
+  award_notice: {look: ribbon}
 # The field status bars fill in little squares, 25 per bar (partner_impl.c: renderStatusBars).
 document_classes:
   # Style only: title-original and slots-original are read by the cover's and the slot list's sheets (the
@@ -375,6 +385,53 @@ document_classes:
 # One sheet per image and palette: the original picks each sprite's palette when drawing it. Rectangles in pixels of the
 # original (the decompilation's); the x4 copy of ui_original multiplies them by itself.
 sprite_sheets:
+  # The windows, plates, tabs, key caps and bars of this look (theme.rcss), 2 pixels per dp.
+  - name: rb-frames
+    image: ui/skins/original/assets/frames
+    dp_per_pixel: 0.5
+    downscale: smooth
+    sprites:
+      rb-win-outer: [4, 4, 172, 220]
+      rb-win-inner: [66, 66, 48, 96]
+      rb-head-outer: [184, 4, 112, 88]
+      rb-head-inner: [228, 44, 48, 8]
+      rb-card-outer: [304, 4, 80, 96]
+      rb-card-inner: [332, 44, 24, 16]
+      rb-field-outer: [392, 4, 48, 64]
+      rb-field-inner: [404, 28, 24, 16]
+      rb-focus-outer: [448, 4, 116, 140]
+      rb-focus-inner: [494, 54, 24, 40]
+      rb-key-outer: [572, 4, 44, 60]
+      rb-key-inner: [586, 26, 16, 16]
+      rb-tab-outer: [624, 4, 112, 84]
+      rb-tab-inner: [668, 44, 48, 24]
+      rb-tab-on-outer: [744, 4, 112, 84]
+      rb-tab-on-inner: [788, 44, 48, 24]
+      rb-bar-outer: [864, 4, 48, 36]
+      rb-bar-inner: [878, 18, 20, 8]
+      rb-fill-hp-outer: [920, 4, 16, 28]
+      rb-fill-hp-inner: [924, 14, 8, 8]
+      rb-fill-mp-outer: [944, 4, 16, 28]
+      rb-fill-mp-inner: [948, 14, 8, 8]
+      rb-fill-st-outer: [968, 4, 16, 28]
+      rb-fill-st-inner: [972, 14, 8, 8]
+      rb-fill-happy-outer: [992, 4, 16, 28]
+      rb-fill-happy-inner: [996, 14, 8, 8]
+      rb-fill-tired-outer: [4, 232, 16, 28]
+      rb-fill-tired-inner: [8, 242, 8, 8]
+      rb-fill-bad-outer: [28, 232, 16, 28]
+      rb-fill-bad-inner: [32, 242, 8, 8]
+      rb-fill-en-outer: [52, 232, 16, 28]
+      rb-fill-en-inner: [56, 242, 8, 8]
+      rb-slot-outer: [76, 232, 96, 96]
+      rb-slot-inner: [114, 270, 20, 20]
+      rb-line: [180, 232, 64, 6]
+      rb-box-outer: [252, 232, 96, 112]
+      rb-box-inner: [290, 270, 20, 36]
+      rb-row-outer: [356, 232, 48, 64]
+      rb-row-inner: [374, 258, 12, 12]
+      rb-plate-outer: [412, 232, 48, 64]
+      rb-plate-inner: [430, 258, 12, 12]
   # The online icons and the arrows in this look's own big pixels.
   - name: online-icons
     image: ui/skins/original/assets/online_icons
@@ -759,12 +816,6 @@ sprite_sheets:
       tech-info-tr: [124, 16, 4, 4]
       tech-info-bl: [120, 20, 4, 4]
       tech-info-br: [124, 20, 4, 4]
-      digimon-tab-left-active: [212, 12, 7, 16]
-      digimon-tab-left-idle: [212, 12, 7, 15]
-      digimon-tab-middle-active: [226, 12, 4, 16]
-      digimon-tab-middle-idle: [226, 12, 4, 15]
-      digimon-tab-right-active: [219, 12, 7, 16]
-      digimon-tab-right-idle: [219, 12, 7, 15]
       tech-category-0: [0, 24, 20, 10]
       tech-category-1: [20, 24, 20, 10]
       tech-category-2: [40, 24, 20, 10]
@@ -1436,14 +1487,3 @@ sprite_sheets:
     dp_per_pixel: 3
     sprites:
       boot-wide: [0, 0, 428, 206]
-  # The online screens' cursor and selector outline (an addition, drawn for this pack: the original's menus mark the
-  # focused row with the outline only): a 5 x 9 pixel arrow in the heading yellow 2 pixels in from its 9-pixel cell,
-  # and the outline's 1-pixel line in #A0A000 (main_menu.c: renderInitialMenu) as a nine-patch, 3 dp per pixel, round
-  # a hole large enough that stretching it smears no yellow inwards.
-  - name: ow-online-cursor
-    image: ui/skins/original/online/cursor
-    dp_per_pixel: 1
-    sprites:
-      online-cursor: [0, 0, 27, 27]
-      online-outline-outer: [0, 32, 240, 96]
-      online-outline-inner: [3, 35, 234, 90]

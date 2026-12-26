@@ -11,7 +11,7 @@
 	font-weight: normal;
 	font-size: 22dp;
 }
-.label { font-size: 19dp; }
+.label { font-size: 22dp; }
 .cell:hover { border-color: #9fe6ff; background-color: #31515f; }
 .cell:active { border-color: #ffffff; background-color: #3cc6f2; color: #0b1420; }
 .cell.soon, .cell.soon:hover, .cell.soon:active { border-color: #2d6076; background-color: #1a252d; color: #7f98a6; }

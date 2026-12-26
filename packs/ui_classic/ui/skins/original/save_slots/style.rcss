@@ -44,8 +44,7 @@
 	margin-left: 0;
 	padding: 12dp 18dp 15dp 18dp;
 	background-color: transparent;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -92,13 +91,12 @@
 	border: 3dp transparent;
 	line-height: 36dp;
 	white-space: nowrap;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
 #detail-line-2 {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 /* The detail box as wide as the slot list, so the two right edges line up (O-16). */
@@ -129,8 +127,7 @@
 	font-weight: normal;
 	line-height: 30dp;
 	white-space: nowrap;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -147,8 +144,7 @@
 	border: 3dp transparent;
 	line-height: 36dp;
 	text-align: left;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -170,7 +166,7 @@
 }
 
 .layout-list-boxes #panel.slots-original .slot-info.focused {
-	border-color: #a0a000;
+	border-color: #ffc21a;
 }
 
 .layout-list-boxes #panel.slots-original #no-save,
@@ -179,7 +175,7 @@
 }
 
 .layout-list-boxes #panel.slots-original #no-save:focus {
-	border-color: #a0a000;
+	border-color: #ffc21a;
 }
 
 .layout-list-boxes #more-up,

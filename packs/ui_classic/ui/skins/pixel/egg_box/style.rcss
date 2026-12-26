@@ -10,7 +10,7 @@
 .egg-name {
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 .egg:focus .egg-name {

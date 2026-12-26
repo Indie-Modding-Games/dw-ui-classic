@@ -39,7 +39,6 @@ body {
 #field-clock {
 	display: block;
 	position: absolute;
-	left: 69dp;
 	top: 78dp;
 	width: 156dp;
 	height: 156dp;
@@ -340,6 +339,33 @@ body {
 .field-gauge.hunger .icon { decorator: image(status-condition-hungry); }
 .field-gauge.toilet .icon { decorator: image(status-condition-toilet); }
 .field-gauge.tired .icon { decorator: image(status-condition-tired); }
+
+/* The bars in the look's own tray and fills, 12dp tall. */
+.layout-look-ribbon #field-status .field-meter, .layout-look-ribbon #field-status .field-gauge {
+	decorator: ninepatch(rb-bar-outer, rb-bar-inner, 1) border-box;
+}
+.layout-look-ribbon #field-status .field-meter .bar, .layout-look-ribbon #field-status .field-gauge .bar {
+	left: 45dp;
+	top: 5dp;
+	width: 116dp;
+	height: 14dp;
+	border-width: 0;
+	background-color: transparent;
+}
+.layout-look-ribbon #field-status .field-meter .overall {
+	top: 0;
+	height: 14dp;
+	border-width: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-fill-happy-outer, rb-fill-happy-inner, 1) border-box;
+}
+.layout-look-ribbon #field-status .field-gauge .bar { decorator: ninepatch(rb-fill-en-outer, rb-fill-en-inner, 1) border-box; }
+.layout-look-ribbon #field-status .field-gauge .fill, .layout-look-ribbon #field-status .field-gauge .fill.high {
+	top: 0;
+	height: 14dp;
+	border-width: 0;
+	background-color: #0c2031;
+}
 
 /* The danger mark over a wild monster's head. */
 .field-danger .icon {
@@ -817,7 +843,7 @@ body {
 	margin-top: -18dp;
 	line-height: 36dp;
 	font-size: 33dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
@@ -842,40 +868,39 @@ body {
 	padding: 7dp 4dp 5dp 4dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
 	font-weight: normal;
-	background-color: #000000c0;
-	font-size: 18dp;
-	line-height: 22dp;
-	color: #d0d0d0;
+	background-color: transparent;
+	font-size: 22dp;
+	line-height: 24dp;
+	color: #e8f3f8;
 	white-space: normal;
 }
 
 #minimap-frame {
-	decorator: minimap-disc(original #000000a8 #90d9fa #00000000 3dp 0dp);
+	decorator: minimap-disc(original #000000a8 #33c1e2 #00000000 3dp 0dp);
 }
 
 /* The north mark on a black badge with the ring's light cyan round it, drawn over the ring as the modern skin's is:
    bare, the letter's foot lay across the ring's stripes. */
 #minimap-north {
 	top: 2dp;
-	width: 26dp;
+	width: 32dp;
 	height: 26dp;
-	margin-left: -13dp;
+	margin-left: -16dp;
 	border-radius: 13dp;
-	border: 1dp #90d9fa;
+	border: 1dp #33c1e2;
 	background-color: #000000;
 	font-family: original-look;
-	font-size: 18dp;
+	font-size: 22dp;
 	font-weight: normal;
 	line-height: 26dp;
-	color: #fff371;
+	color: #ffd84a;
 }
 
-#minimap-player { image-color: #fff371; }
-#minimap-partner { image-color: #90d9fa; }
+#minimap-player { image-color: #ffd84a; }
+#minimap-partner { image-color: #33c1e2; }
 /* The enemies (the option minimap_enemies): small orange-red dots, the modern skin's size. */
 #minimap-enemies .enemy {
 	width: 10dp;
@@ -900,12 +925,11 @@ body {
 	padding: 1dp 10dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
 	font-weight: normal;
-	background-color: #000000;
-	font-size: 20dp;
+	background-color: transparent;
+	font-size: 22dp;
 	line-height: 24dp;
 }
 
@@ -928,11 +952,11 @@ body {
 	font-size: 22dp;
 	line-height: 30dp;
 	border: 3dp transparent;
-	background-color: #2d384080;
+	background-color: #0c2031e8;
 }
 
 #menu-button:hover {
-	background-color: #2d3840c0;
+	background-color: #0c2031e8;
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
@@ -949,22 +973,21 @@ body {
 	padding: 6dp 15dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #000000c0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
 	font-size: 22dp;
 	line-height: 24dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #shop-job-title {
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #shop-job-customers {
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 /* The rules' button: the help key's cap (theme.rcss .key) and a "?", outlined as the selector under the pointer. */
@@ -979,7 +1002,7 @@ body {
 	font-size: 22dp;
 	font-weight: normal;
 	line-height: 24dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #shop-job-rules .key {
@@ -988,10 +1011,11 @@ body {
 	line-height: 18dp;
 }
 
-#shop-job-rules:hover, #shop-job-rules:focus {
-	border-color: #a0a000;
+.layout-look-ribbon #shop-job-rules:hover, .layout-look-ribbon #shop-job-rules:focus {
+	border-color: transparent;
 	background-color: transparent;
-	color: #d0d0d0;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
 #shop-job-bar {
@@ -1008,15 +1032,15 @@ body {
 }
 
 #shop-job-fill.tier-better { border-top-color: #90c8f0; background-color: #0080d0; }
-#shop-job-fill.tier-joins { border-top-color: #ffffff; background-color: #d0d0d0; }
-#shop-job-fill.tier-bonus { border-top-color: #fffbc0; background-color: #fff371; }
+#shop-job-fill.tier-joins { border-top-color: #ffffff; background-color: #e8f3f8; }
+#shop-job-fill.tier-bonus { border-top-color: #fffbc0; background-color: #ffd84a; }
 
 .shop-job-mark {
 	top: -3dp;
 	bottom: -3dp;
 	width: 3dp;
 	margin-left: -1dp;
-	background-color: #fff371;
+	background-color: #ffd84a;
 }
 
 .shop-job-mark.main {
@@ -1028,22 +1052,22 @@ body {
 }
 
 #shop-job-mark-bonus {
-	background-color: #fff371;
+	background-color: #ffd84a;
 }
 
 .shop-job-mark-label {
 	font-size: 22dp;
 	line-height: 24dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 #shop-job-mark-join .shop-job-mark-label {
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #shop-job-mark-bonus .shop-job-mark-label {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #shop-job-foot {
@@ -1054,15 +1078,15 @@ body {
 
 #shop-job-tally {
 	font-weight: normal;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #shop-job-next {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 #shop-job.joins #shop-job-next, #shop-job.bonus #shop-job-next {
-	color: #fff371;
+	color: #ffd84a;
 }
 
 /* The farm bubble (ui/hud/structure.rcss) in the partner's need balloon, with the Meat's icon where a need's picture
@@ -1082,7 +1106,7 @@ body {
 }
 
 /* The care menu's badge (ui/hud/structure.rcss) as the menu hint below it (#menu-button): the same half-filled box,
-   the original-look font at twice its cells, its text in the warning red of the original's lists. */
+   the original-look font at twice its cells, its text in a light warning red. */
 #care-badge {
 	left: 30dp;
 	top: auto;
@@ -1090,14 +1114,14 @@ body {
 	padding: 0 9dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d384080;
+	background-color: #0c2031e8;
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #e03028;
+	color: #ff8a78;
 }
 
 #care-badge:hover {
-	background-color: #2d3840c0;
+	background-color: #0c2031e8;
 }
 
 /* A care alert's mark in the bubble (the option care_bubbles): the original-look font at its 33dp in the warning red
@@ -1109,4 +1133,4 @@ body {
 	color: #e03028;
 }
 
-[data-fan] #fan-date { font-family: original-look; font-weight: normal; font-size: 44dp; color: #fff371; }
+[data-fan] #fan-date { font-family: original-look; font-weight: normal; font-size: 44dp; color: #ffd84a; }

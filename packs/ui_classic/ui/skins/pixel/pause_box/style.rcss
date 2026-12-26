@@ -27,3 +27,4 @@ body #box {
 
 /* The hint's window centred under the Pause window, at least as wide, without the original look's own box (P-60). */
 #hint-row { border-width: 0; background-color: transparent; }
+#hint .key { color: #ffffff; }

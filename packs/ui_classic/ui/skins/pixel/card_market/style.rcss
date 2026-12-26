@@ -38,6 +38,7 @@
 .tab { padding: 6dp 20dp 0 20dp; background-color: transparent; color: #93a6bc; decorator: ninepatch(nb-tab-outer, nb-tab-inner, 0.5); }
 .tab.on { color: #efc63c; decorator: ninepatch(nb-tab-on-outer, nb-tab-on-inner, 0.5); }
 #stage .key { height: 25dp; min-width: 25dp; margin: 0 5dp 0 0; padding: 0 6dp; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
+body .key { decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box; }
 #stage #tabs .key { margin: 0 5dp 8dp 5dp; }
 #note { border: 2.7dp #efc63c; background-color: #101a29; color: #efc63c; }
 

@@ -43,6 +43,7 @@ local function draw_list(document)
     end
     set_rarity(document:get("rarity-" .. row), rarity)
   end
+  game_menu.mark_chosen(document, "row-", Rows, number("card_shop.cursor"))
   document
     :get("cursor")
     :set_property("top", string.format("%ddp", 48 + 54 * number("card_shop.cursor")))

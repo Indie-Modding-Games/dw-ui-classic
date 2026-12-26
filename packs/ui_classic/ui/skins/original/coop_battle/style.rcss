@@ -3,30 +3,31 @@
 #panel {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	color: #d0d0d0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	color: #e8f3f8;
 	font-size: 22dp;
 	line-height: 28dp;
 }
 
 #title {
-	color: #e8d048;
+	color: #ffd84a;
 	font-size: 22dp;
 }
 
 #panel button {
-	border: 2dp #808080;
+	border: 3dp #2b7f9f;
 	border-radius: 0;
-	background-color: #283038;
-	color: #d0d0d0;
+	background-color: #123047;
+	color: #e8f3f8;
 }
 
-#panel button:hover,
-#panel button:focus {
-	border-color: #e8d048;
+.layout-look-ribbon #panel button:hover, .layout-look-ribbon #panel button:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 #phase {
-	color: #b2b2b2;
+	color: #a9c4d2;
 }

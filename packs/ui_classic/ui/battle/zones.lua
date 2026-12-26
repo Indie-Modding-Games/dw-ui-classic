@@ -52,6 +52,9 @@ function battle_zones.hud(document)
   for _, id in ipairs(reserved_zones) do
     add(id)
   end
+  if ui.layout("look") then
+    add("battle-weather")
+  end
   for index = 0, battle_state.command_count() - 1 do
     add("command-" .. index)
   end

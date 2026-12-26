@@ -43,7 +43,6 @@ h1 {
 .row .mark { font-family: "Pixel Small"; font-size: 26dp; color: #e2483d; }
 .row .help { font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #93a6bc; }
 .row.urgent .need { color: #ffe58a; }
-.row.idle .help { color: #5f6f82; }
 
 #prompts {
 	border-top: 3dp #7cb6e2;
@@ -55,5 +54,5 @@ h1 {
 /* The explanations readable: muted blue at rest, cream on the focused row (P-110); the keys clear of the gold
    bracket (P-111). */
 .row.idle .help { color: #93a6bc; }
-.row:focus .help { color: #f2f0e1; }
+.row:focus .help, .row.idle:focus .help { color: #f2f0e1; }
 #panel { padding-bottom: 21dp; padding-right: 27dp; }

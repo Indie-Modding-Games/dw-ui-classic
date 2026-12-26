@@ -18,7 +18,7 @@ body #panel {
 	margin-left: -435dp;
 	padding: 0;
 	box-sizing: border-box;
-	background-color: #2d3840;
+	background-color: #0c2031;
 }
 
 body #title {
@@ -29,7 +29,7 @@ body #title {
 	padding: 0;
 	border-width: 0;
 	line-height: 39dp;
-	color: #fff371;
+	color: #ffd84a;
 }
 
 body #whose {
@@ -105,7 +105,8 @@ body #prompts {
 	position: absolute;
 	left: 0;
 	top: 414dp;
-	width: 447dp;
+	width: 531dp;
+	font-size: 22dp;
 	margin: 0;
 	padding: 0;
 	border-width: 0;
@@ -114,17 +115,17 @@ body #prompts {
 	white-space: nowrap;
 }
 
+/* The name box 177 pixels wide (531dp), so the typing hint keeps to one line under the cursor (O-80). */
 body #name-box {
 	top: 540dp;
-	width: 447dp;
+	width: 531dp;
 	height: 126dp;
 	margin-left: -435dp;
 	padding: 0;
 	box-sizing: border-box;
 	border: 3dp transparent;
-	background-color: #2d3840;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 body #name {
@@ -155,20 +156,17 @@ body #typing {
 	margin: 0;
 	font-size: 22dp;
 	line-height: 26dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 }
 
 body #panel.touch .button {
-	border: 3dp #90d9fa;
+	border: 3dp #33c1e2;
 	border-radius: 0;
-	background-color: #2d3840f0;
-	color: #d0d0d0;
+	background-color: #0c2031f0;
+	color: #e8f3f8;
 }
 body #name-box.touch {
-	border: 3dp #90d9fa;
+	border: 3dp #33c1e2;
 	border-radius: 0;
-	background-color: #2d3840f0;
+	background-color: #0c2031f0;
 }
-
-/* The name box 177 pixels wide (531dp), so the typing hint keeps to one line under the cursor (O-80). */
-body #name-box { width: 531dp; }

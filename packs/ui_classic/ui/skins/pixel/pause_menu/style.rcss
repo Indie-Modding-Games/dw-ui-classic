@@ -2,26 +2,41 @@
    the gold brackets, the «Año / Día» header in gold and cream over a blue line, the concept's icons in the 3 x 2
    grid under small capitals and the gold four-corner cursor (.ocur). */
 
-/* ---------------------------------------------------------------------------------------------------------------
-   Main page (mockup 161-165: .pm at 282,120 on the stage, 396 x 324, .obox.half.brk). */
+#player-tabs {
+	top: -48dp;
+	height: 48dp;
+}
 
+/* The main page: a 540 x 330 window with the date over the six entries, three to a row. */
 #panel.on-main {
+	width: 540dp;
+	height: 330dp;
+	margin-left: -273dp;
 	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
 		ninepatch(nb-half-outer, nb-half-inner, 1) border-box;
 }
-
-#panel.on-main #title-date {
-	border-width: 0;
-	color: #efc63c;
-}
+#panel.on-main.has-top-row { height: 450dp; }
+#panel.on-main #page-main { width: 540dp; height: 330dp; }
+#panel.on-main #title-date { top: 0; left: 0; width: 540dp; height: 66dp; padding: 0; border-width: 0; line-height: 36dp; color: #efc63c; }
+#panel.on-main #title-date.date-units { padding: 15dp 0 0 24dp; white-space: nowrap; }
 
 /* The season above the box (the Seasons option, an engine improvement), on a small half-filled plate. */
 #panel.on-main #field-season {
-	border-width: 0;
-	background-color: transparent;
-	decorator: ninepatch(nb-half-outer, nb-half-inner, 1) border-box;
+	top: -46dp;
+	left: 180dp;
+	min-width: 168dp;
+	height: 40dp;
+	box-sizing: border-box;
+	padding: 0 12dp;
+	border: 3dp #7cb6e2;
+	background-color: #181f2c;
+	decorator: none;
+	font-size: 30dp;
+	line-height: 34dp;
+	letter-spacing: 0;
 	color: #efc63c;
 }
+#panel.on-main #field-season.hidden { display: none; }
 
 #field-year-label,
 #field-day-label,
@@ -39,6 +54,11 @@
 	font-size: 30dp;
 	line-height: 36dp;
 }
+
+#field-year-label { left: 24dp; }
+#field-year-digits { left: 144dp; }
+#field-day-label { left: 312dp; }
+#field-day-digits { left: 426dp; }
 
 /* The date in the body font, cream, instead of the original's digit pictures. */
 .date-digit {
@@ -58,40 +78,33 @@
 	margin-left: 6dp;
 }
 
-/* .osep.h: the blue line between two ink ones, 372 wide at 9,57. */
+/* The blue line between two ink ones. */
 #field-date-separator {
+	width: 522dp;
 	top: 54dp;
 	background-color: #7cb6e2;
 	border-top: 3dp #050c1a;
 	border-bottom: 3dp #050c1a;
 }
 
-/* The entries (.ent 87 x 105 at 42/150/255, 78/198): the icon 60 across centred on 43,39, the label in the small
-   capitals (.lbl1x, 15dp) under it, gold on the focused one. */
+/* The entries: the icon 60 across and its name under it in the small font, gold on the focused one. */
 #panel.on-main #page-main .field-entry,
 #panel.on-main #page-main .field-entry:focus {
-	width: 87dp;
+	width: 168dp;
+	height: 114dp;
 	decorator: none;
 }
 
-#panel.on-main #open-items { left: 42dp; top: 78dp; }
-#panel.on-main #open-partner { left: 150dp; top: 78dp; }
-#panel.on-main #open-player { left: 255dp; top: 78dp; }
-#panel.on-main #praise { left: 42dp; top: 198dp; }
-#panel.on-main #scold { left: 150dp; top: 198dp; }
-#panel.on-main #sleep { left: 255dp; top: 198dp; }
-#panel.on-main #fish { left: 42dp; top: 78dp; }
-#panel.on-main #open-carer { left: 42dp; top: 78dp; }
-#panel.on-main.has-fishing #open-carer { left: 150dp; }
-#panel.on-main.has-top-row #open-items,
-#panel.on-main.has-top-row #open-partner,
-#panel.on-main.has-top-row #open-player { top: 198dp; }
-#panel.on-main.has-top-row #praise,
-#panel.on-main.has-top-row #scold,
-#panel.on-main.has-top-row #sleep { top: 318dp; }
+#panel.on-main #open-items, #panel.on-main #praise, #panel.on-main #fish, #panel.on-main #open-carer { left: 12dp; }
+#panel.on-main #open-partner, #panel.on-main #scold, #panel.on-main.has-fishing #open-carer { left: 186dp; }
+#panel.on-main #open-player, #panel.on-main #sleep { left: 360dp; }
+#panel.on-main #open-items, #panel.on-main #open-partner, #panel.on-main #open-player, #panel.on-main #fish, #panel.on-main #open-carer { top: 75dp; }
+#panel.on-main #praise, #panel.on-main #scold, #panel.on-main #sleep,
+#panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 198dp; }
+#panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
 
 #panel.on-main .field-menu-icon {
-	left: 13dp;
+	left: 54dp;
 	top: 9dp;
 	width: 60dp;
 	height: 60dp;
@@ -99,48 +112,30 @@
 	border-width: 0;
 }
 
-.menu-item,
-#panel.on-main.icon-flash .field-entry:focus .menu-item { decorator: image(menu-item-icon contain); }
-#open-partner .field-menu-icon,
-#panel.on-main.icon-flash #open-partner:focus .field-menu-icon { decorator: image(menu-partner-icon contain); }
-.menu-player,
-#panel.on-main.icon-flash .field-entry:focus .menu-player { decorator: image(menu-player-icon contain); }
-.menu-praise,
-#panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-icon contain); }
-.menu-scold,
-#panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-icon contain); }
-.menu-sleep,
-#panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-icon contain); }
+.menu-item, #panel.on-main.icon-flash .field-entry:focus .menu-item { decorator: image(menu-item-icon contain); }
+#open-partner .field-menu-icon, #panel.on-main.icon-flash #open-partner:focus .field-menu-icon { decorator: image(menu-partner-icon contain); }
+.menu-player, #panel.on-main.icon-flash .field-entry:focus .menu-player { decorator: image(menu-player-icon contain); }
+.menu-praise, #panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-icon contain); }
+.menu-scold, #panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-icon contain); }
+.menu-sleep, #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-icon contain); }
 #panel.on-main .menu-fish { height: 60dp; padding: 0; }
 #panel.on-main .menu-carer { height: 60dp; padding: 0; decorator: image(menu-carer-icon contain); }
 
-#panel.on-main .menu-label {
-	top: 84dp;
-	left: -2dp;
-	width: 88dp;
-	white-space: nowrap;
-	font-family: "Pixel Body";
-	font-size: 15dp;
-	line-height: 15dp;
-	color: #d6d6d6;
-}
-
-#panel.on-main .field-entry:focus .menu-label {
-	color: #efc63c;
-}
-
-/* In English the original paints its word pictures over the labels (.use-menu-art); the new look writes the words. */
-#panel.on-main.use-menu-art .menu-label {
-	left: -12dp;
-	width: 111dp;
-	height: 15dp;
+#panel.on-main .menu-label, #panel.on-main.use-menu-art .menu-label {
+	top: 82dp;
+	left: 0;
+	width: 168dp;
+	height: 30dp;
 	margin: 0;
-	line-height: 15dp;
-	color: #d6d6d6;
+	white-space: nowrap;
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	color: #e4e8ee;
 	decorator: none;
 }
 
-#panel.on-main.use-menu-art .field-entry:focus .menu-label {
+#panel.on-main .field-entry:focus .menu-label, #panel.on-main.use-menu-art .field-entry:focus .menu-label {
 	color: #efc63c;
 }
 
@@ -150,6 +145,7 @@
 }
 
 #panel.on-main .field-menu-focus {
+	left: 41dp;
 	width: 87dp;
 	height: 78dp;
 }
@@ -162,8 +158,7 @@
 #panel.on-settings {
 	padding: 12dp 24dp 10dp 44dp;
 	background-color: transparent;
-	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
-		ninepatch(nb-half-outer, nb-half-inner, 1) border-box;
+	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-half-outer, nb-half-inner, 1) border-box;
 }
 
 #panel.on-player.player-tools-open #title,
@@ -215,6 +210,8 @@
 	padding: 14dp 24dp 12dp 40dp;
 }
 
+#panel.on-options.at-title { background-color: #0c2031e8; }
+
 #menu-tabs {
 	left: 17dp;
 	top: -49dp;
@@ -225,6 +222,8 @@
 
 .option-tab,
 .option-tab.selected {
+	position: relative;
+	text-align: center;
 	flex: 0 0 auto;
 	height: 46dp;
 	margin: 0 20dp 0 0;
@@ -256,8 +255,8 @@
 }
 
 #options-quick {
-	height: 30dp;
-	margin: 0 34dp 0 0;
+	height: 34dp;
+	margin: -4dp 30dp 4dp 0;
 }
 
 #options-quick button {
@@ -285,13 +284,8 @@
 }
 
 #page-options button.option {
-	height: 29dp;
-	line-height: 29dp;
-	margin: 0 30dp 0 -26dp;
-	padding: 0 12dp;
-	border-width: 0;
-	border-left-width: 26dp;
-	color: #f2f0e1;
+	height: 29dp; line-height: 29dp; margin: 0 30dp 0 -26dp; padding: 0 12dp; border-width: 0; border-left-width: 26dp; color: #f2f0e1;
+	margin-right: 12dp; font-family: "Pixel Small"; font-size: 26dp;
 }
 
 /* A label too long for its row. */
@@ -301,31 +295,20 @@
 	decorator: image(nb-cursor scale-none left center) border-box, ninepatch(nb-row-outer, nb-row-inner, 1) padding-box;
 }
 
-#page-options .option .value {
-	min-width: 250dp;
-	color: #efc63c;
-}
+#page-options .option .value { min-width: 250dp; color: #efc63c; font-family: "Pixel Small"; font-size: 26dp; }
 
 #page-options .option .cell { min-width: 250dp; }
 #page-options .option.kind-range .cell { min-width: 0; }
 
 #page-options .option.kind-toggle .value {
-	min-width: 84dp;
-	width: 84dp;
-	height: 30dp;
-	padding: 0;
-	box-sizing: border-box;
-	border: 3dp #4a5a64;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 24dp;
-	color: #5f6f82;
+	padding: 0; box-sizing: border-box; font-family: "Pixel Small"; font-size: 26dp; width: 76dp; min-width: 76dp; height: 25dp;
+	border: 2dp #56697c; background-color: #0b1322; line-height: 21dp; color: #a9b8c8;
 }
 
 #page-options .option.kind-toggle .value.on {
-	border-color: #b6e4f7;
-	background-color: #7cb6e21a;
-	color: #efc63c;
+	border-color: #7cb6e2;
+	background-color: #1b3a5c;
+	color: #ffd95a;
 }
 
 #page-options .option .arrow,
@@ -358,8 +341,8 @@
 
 #page-options .option.kind-range .value {
 	width: 46dp;
-	min-width: 46dp;
 	padding-right: 0;
+	min-width: 46dp;
 }
 
 #option-list scrollbarvertical { width: 12dp; margin-left: 6dp; }
@@ -376,7 +359,7 @@
 	font-family: "Pixel Small";
 	font-size: 26dp;
 	line-height: 26dp;
-	color: #93a6bc;
+	color: #dfe7ee;
 }
 
 #option-tag {
@@ -397,27 +380,16 @@
 }
 
 /* Two lines here, as the mockup: the actions, then the key hints under them. */
-#option-foot {
-	display: block;
-	margin: 0 30dp 0 -16dp;
-	padding: 4dp 12dp 0 12dp;
-	border-top: 3dp #7cb6e2;
-}
+#option-foot { display: block; margin: 0 30dp 0 -16dp; padding: 4dp 12dp 0 12dp; border-top: 3dp #7cb6e2; padding-top: 8dp; }
 
 #option-actions button,
 #option-actions button.back {
-	margin: 0 46dp 0 0;
 	padding: 0 10dp;
 	color: #f2f0e1;
+	margin: 0 12dp 0 0;
 }
 
-#options-hints {
-	margin: 6dp 0 0 -20dp;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	color: #f2f0e1;
-	text-align: left;
-}
+#options-hints { margin: 6dp 0 0 -20dp; font-family: "Pixel Small"; font-size: 26dp; text-align: left; margin-left: -4dp; color: #c4d2de; }
 
 #options-hints .hint {
 	margin: 0 24dp 0 0;
@@ -578,6 +550,7 @@
 
 /* The chart's row: the original draws it tighter to clear its rookie column; the new look's caps need the gaps. */
 #chart-prompts {
+	right: 21dp;
 	letter-spacing: 0;
 }
 
@@ -658,19 +631,25 @@
 	transform: none;
 }
 
-/* The partner's HP and MP (vitals.lua) under the menu's window, in the battle's partner bars (../battle/style.rcss):
-   a window of the look, each value's cap in the small font and its colour, the bar in its ink and blue rim with the
-   tiled fill and the value in the small font. The place is the original skin's, a step lower to clear the gold
-   bracket. */
+/* The partner's HP and MP (vitals.lua) under the menu's window: a window of the look with a line for each, its cap,
+   the bar and the figures. */
 #panel.on-main #vitals-box {
-	top: 339dp;
+	left: 0;
+	top: 342dp;
+	width: 546dp;
+	height: 108dp;
+	border: 3dp transparent;
 	background-color: transparent;
 	decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
 }
+#panel.on-main.has-top-row #vitals-box { top: 462dp; }
+#vitals-box .menu-vital { left: 18dp; width: 498dp; height: 32dp; }
+#menu-vital-0 { top: 13dp; }
+#menu-vital-1 { top: 51dp; }
 #vitals-box .menu-vital-label {
-	left: -3dp;
-	top: 4dp;
-	width: 40dp;
+	left: 0;
+	top: 0;
+	width: 46dp;
 	height: 28dp;
 	border: 2dp #7cb6e2;
 	background-color: #050c1a;
@@ -681,29 +660,33 @@
 	text-align: center;
 	color: #8fe08a;
 }
-#menu-vital-0-label, #menu-vital-1-label { decorator: none; }
 #vitals-box .mp .menu-vital-label { color: #7cc4ff; }
 #vitals-box .menu-vital-value {
+	left: 338dp;
 	top: 1dp;
+	width: 160dp;
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	line-height: 18dp;
+	line-height: 30dp;
+	text-align: right;
 	color: #f2f0e1;
 }
 #vitals-box .menu-vital-bar {
-	top: 20dp;
-	height: 10dp;
+	left: 62dp;
+	right: auto;
+	top: 7dp;
+	width: 256dp;
+	height: 14dp;
 	padding: 2dp;
 	border: 2dp #557ea8;
 	background-color: #050c1a;
 }
 #vitals-box .menu-vital-fill {
-	height: 10dp;
+	height: 14dp;
 	background-color: transparent;
 	decorator: image(nb-strip-hp fill);
 }
 #vitals-box .mp .menu-vital-fill { decorator: image(nb-strip-mp fill); }
-#panel.on-main.has-top-row #vitals-box { top: 456dp; }
 
 /* The Perks tab (player level perks): the original's rows as the concept's sunk fields (.pin), the gold label and
    levels reached, the cream perks reached, the rest in the window's dim blue, the current one rimmed in gold. */
@@ -796,17 +779,6 @@
 #page-options .option.style-head .label { color: #efc63c; }
 #page-options .option.style-row .label { border-left-color: #4a79a8; }
 #page-options .option.style-row:focus .label { border-left-color: transparent; }
-@media (min-width: 1200dp) and (min-height: 700dp) {
-	#scrim #panel.on-options:not(.touch) { width: 1086dp; margin-left: -575dp; }
-	#scrim #panel.on-options:not(.touch) #menu-tabs { left: 34dp; width: 1040dp; }
-	#scrim #panel.on-options:not(.touch) #menu-tabs .option-tab { flex: 1 1 0; width: auto; }
-	#scrim #panel.on-options:not(.touch) .tab-key { display: inline-block; }
-	#scrim #panel.on-options:not(.touch) #option-main { height: 435dp; margin-bottom: 14dp; }
-	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 348dp; margin-bottom: 4dp; }
-	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 86dp; }
-	#scrim #panel.on-options:not(.touch) #option-list { width: 616dp; }
-	#scrim #panel.on-options:not(.touch) #option-side { width: 470dp; }
-}
 .style-picture { width: 464dp; height: 162dp; border: 3dp #4a79a8; }
 #picture-retail { margin-top: 12dp; }
 .picture-map { width: 464dp; height: 164dp; margin-top: -1dp; }
@@ -820,3 +792,32 @@
 #side-tag { border-radius: 0; background-color: transparent; font-size: 26dp; font-weight: normal; margin-bottom: 12dp; padding: 0 8dp; border: 3dp #4a5a64; line-height: 30dp; color: #93a6bc; }
 #side-tag.improvement { background-color: transparent; border-color: #a97c1c; color: #efc63c; }
 #side-tag.locked { background-color: transparent; border-color: #a0503c; color: #f08a6a; }
+
+/* The options: every row in the same letters, with room for its name, and what can be pressed drawn as a plate. */
+#page-options .option .value, #page-options .option .cell { min-width: 208dp; }
+#page-options .option.kind-toggle .cell { min-width: 0; margin-right: 66dp; }
+#page-options .option.kind-toggle .arrow.less { display: none; }
+#page-options .option.kind-toggle .control { flex: 0 0 168dp; width: 168dp; }
+#page-options .option:focus .label { color: #ffe58a; }
+/* Save, back to the title, quit, reset and back: plates, gold when chosen. */
+#options-quick button { margin: 0 0 0 12dp; }
+#options-quick button, #option-actions button, #option-actions button.back {
+	padding: 0 14dp; height: 28dp; border: 3dp #050a14; border-top-color: #6f9cc4; border-left-color: #6f9cc4;
+	background-color: #22344c; font-family: "Pixel Small"; font-size: 26dp; line-height: 27dp; color: #f2f0e1; decorator: none;
+}
+#options-quick button:focus, #option-actions button:focus, #option-actions button.back:focus {
+	border-color: #6b4c08; border-top-color: #ffe58a; border-left-color: #ffe58a; background-color: #b9821a; color: #ffffff; decorator: none;
+}
+/* On a touch screen the row's mark keeps its gutter inside the window. */
+#scrim #panel.touch.on-options { padding-left: 36dp; }
+@media (min-width: 1200dp) and (min-height: 700dp) {
+	#scrim #panel.on-options:not(.touch) { width: 1086dp; margin-left: -575dp; }
+	#scrim #panel.on-options:not(.touch) #menu-tabs { left: 34dp; width: 1040dp; }
+	#scrim #panel.on-options:not(.touch) #menu-tabs .option-tab { flex: 1 1 0; width: auto; }
+	#scrim #panel.on-options:not(.touch) .tab-key { display: inline-block; }
+	#scrim #panel.on-options:not(.touch) #option-main { height: 435dp; margin-bottom: 14dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-main { height: 348dp; margin-bottom: 4dp; }
+	#scrim #panel.on-options.style-pictures:not(.touch) #option-info { min-height: 86dp; }
+	#scrim #panel.on-options:not(.touch) #option-list { width: 616dp; }
+	#scrim #panel.on-options:not(.touch) #option-side { width: 470dp; }
+}

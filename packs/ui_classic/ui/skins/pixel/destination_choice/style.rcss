@@ -31,7 +31,7 @@
 
 #stay {
 	margin-top: 6dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 .place:focus,
@@ -48,7 +48,7 @@
 }
 
 #stay:focus {
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 /* The page count centred between the places and the page turns (dc-paged). */

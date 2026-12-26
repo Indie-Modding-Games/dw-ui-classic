@@ -19,7 +19,7 @@
 #player-card {
 	height: 78dp;
 	margin-bottom: 9dp;
-	border-bottom: 3dp #4a9fc5;
+	border-bottom: 3dp #1b8fb4;
 }
 
 #player-icon {
@@ -34,7 +34,7 @@
 	top: 0;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 }
 
@@ -44,7 +44,7 @@
 	width: 360dp;
 	font-size: 33dp;
 	line-height: 39dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #player-record {
@@ -52,7 +52,7 @@
 	width: 220dp;
 	font-size: 33dp;
 	line-height: 39dp;
-	color: #fff371;
+	color: #ffd84a;
 	overflow: hidden;
 }
 
@@ -84,7 +84,7 @@
 .entry-hint {
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #b2b2b2;
+	color: #a9c4d2;
 	opacity: 1;
 	overflow: hidden;
 }
@@ -94,5 +94,5 @@
 	right: 12dp;
 	bottom: 6dp;
 	padding: 9dp 12dp 0 12dp;
-	border-top: 3dp #90d9fa;
+	border-top: 3dp #33c1e2;
 }

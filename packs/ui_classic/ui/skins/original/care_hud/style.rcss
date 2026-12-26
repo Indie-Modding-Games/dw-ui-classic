@@ -1,22 +1,21 @@
-/* The poop cleanup's HUD in the original look: the action prompt and the carer box as the field's menu hint (a box
-   half filled with #2D3840, the original-look font at twice its cells), the carer bar as the status page's inset with
-   the #32C8C8 fill, the points in the headings' yellow (lost ones in the warning red) and the notices in one of the
-   original's boxes at the top, in its ink. */
+/* The poop cleanup's HUD in the original look: the action prompt and the carer box as the field's menu hint, the carer
+   bar as the status page's, the points in the headings' yellow (lost ones in the warning red) and the notices in a
+   window at the top. */
 
 #prompt {
 	padding: 0 9dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d384080;
+	background-color: #0c2031e8;
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #prompt-key {
 	padding: 0 6dp;
 	margin-right: 6dp;
-	border: 3dp #90d9fa;
+	border: 3dp #33c1e2;
 }
 
 /* The carer box sits over the field's meters, five rows with need_meters (the last one's top 219dp up), not on
@@ -28,24 +27,24 @@
 	padding: 3dp 9dp 9dp 9dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d384080;
+	background-color: #0c2031e8;
 	font-size: 22dp;
 	line-height: 27dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-#popup { color: #fff371; }
-#popup.lost { color: #e03028; }
-#level-score { color: #b2b2b2; }
+#popup { color: #ffd84a; }
+#popup.lost { color: #ff8a78; }
+#level-score { color: #a9c4d2; }
 
 #bar {
 	height: 9dp;
 	margin-top: 3dp;
 	border-radius: 0;
-	border: 3dp #020202;
-	border-right-color: #6987a0;
-	border-bottom-color: #6987a0;
-	background-color: #354b5c;
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
 }
 
 #bar-fill { height: 9dp; border-radius: 0; background-color: #32c8c8; }
@@ -55,15 +54,14 @@
 	padding: 9dp 18dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	background-color: #2d3840c0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
 	font-size: 33dp;
 	line-height: 36dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 /* The hint's arrow as the menus' blue triangle, the headings' yellow toward a bin; the bag pops in that yellow. */
-#hint-glyph { decorator: image(battle-up-arrow contain center center); image-color: #90d9fa; transform: rotate(90deg); }
-#hint.to-bin #hint-glyph { image-color: #fff371; }
-#carer.pop #bag-text { color: #fff371; }
+#hint-glyph { decorator: image(battle-up-arrow contain center center); image-color: #33c1e2; transform: rotate(90deg); }
+#hint.to-bin #hint-glyph { image-color: #ffd84a; }
+#carer.pop #bag-text { color: #ffd84a; }

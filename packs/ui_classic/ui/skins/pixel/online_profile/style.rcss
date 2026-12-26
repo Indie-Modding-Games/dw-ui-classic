@@ -2,6 +2,13 @@
    chosen row and icon, the name on a light-blue underline, and key caps on the prompts. The layout stays the screen's
    (ui/online_profile/structure.rcss), larger for this skin's fonts. */
 
+#profile-back:focus,
+#name-field:focus,
+#relay-field:focus {
+	border-color: transparent;
+	background-color: transparent;
+}
+
 #scrim {
 	background-color: #08141c;
 	decorator: image(/ui/skins/pixel/assets/online_back.png cover center center);

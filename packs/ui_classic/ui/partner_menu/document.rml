@@ -9,6 +9,7 @@
 	<script src="../common/bag_slot.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
 	<script src="../common/fit_text.lua"></script>
+	<script src="../common/touch_input.lua"></script>
 	<script src="../common/stages.lua"></script>
 	<script src="state.lua"></script>
 	<script src="meters.lua"></script>

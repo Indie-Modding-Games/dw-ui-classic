@@ -1,13 +1,6 @@
-/* The title screen in the original look (main.c: main; main_menu.c). Every box is the original's menu box
-   (main_menu.c: renderMenuBox): the light cyan rim of renderUIBoxBorder (#90D9FA, the right side's inner line the
-   darker #4A9FC5), its rounded corner sprites, and a fill that the original shades from four corners (#000070,
-   #000050, #000030, #000010); a gradient from top to bottom of the corners' averages (#000060 to #000020) stands in
-   for it, since a four-corner gradient needs shaders the UI does not have. Text is the original's: #d0d0d0, greyed
-   at half (#686868, the 0x40 of renderText's colours against 0x80), values in yellow (#fff371), the cursor a 1-pixel
-   #A0A000 outline (renderMenuSelector).
-
-   Positions are the original's pixels times 3dp inside the 4:3 picture, which is 960dp wide in the middle of a
-   1280dp screen: x in dp is 160 + 3x, y is 3y. */
+/* The title screen in the original look (main.c: main; main_menu.c): every box a window of the skin, the chosen row on
+   the gold plate, values in yellow. Positions are the original's pixels times 3dp inside the 4:3 picture, which is
+   960dp wide in the middle of a 1280dp screen: x in dp is 160 + 3x, y is 3y. */
 
 /* The title image (TITLE2, 320 x 240) behind every box keeps its 4:3 proportions in the middle, on black. */
 #scrim {
@@ -114,8 +107,7 @@
 	border: 3dp transparent;
 	border-radius: 0;
 	background-color: transparent;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -152,8 +144,7 @@
 	flex-direction: column;
 	padding: 18dp 24dp 21dp 24dp;
 	border: 3dp transparent;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -204,8 +195,7 @@
 #battle-heading, #battle-message, #battle-answers {
 	box-sizing: border-box;
 	border: 3dp transparent;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box,
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box,
 		vertical-gradient(#000060 #000020);
 }
 
@@ -267,14 +257,13 @@
 #language-box.compact .language-row { margin: 0 6dp; padding: 3dp 6dp; font-size: 22dp; }
 #language-box.compact .flag { width: 48dp; height: 32dp; margin-right: 18dp; }
 
-/* More than eleven languages (two columns, structure.rcss): the bitmap font draws only at whole multiples, so the names
-   stay at two (22dp) with their letters a pixel closer, the box takes the 4:3 picture's whole width less a margin and
-   the flags are the dense ones, so that "BAHASA INDONESIA" and "PORTUGUÊS (BRASIL)" stay inside half the box. */
+/* More than eleven languages (two columns, structure.rcss): the box takes the 4:3 picture's whole width less a margin
+   and the flags are the dense ones, so that "BAHASA INDONESIA" and "PORTUGUÊS (BRASIL)" stay inside half the box. */
 #language-box.compact.columns {
 	width: 940dp;
 	margin-left: -470dp;
-	padding-left: 6dp;
-	padding-right: 6dp;
+	padding-left: 15dp;
+	padding-right: 15dp;
 }
 
 #language-box.compact.columns .language-row {
@@ -282,7 +271,6 @@
 	margin: 0;
 	padding: 3dp 2dp;
 	font-size: 22dp;
-	letter-spacing: -2dp;
 }
 
 #language-box.compact.columns .flag {

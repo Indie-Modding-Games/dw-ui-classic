@@ -21,7 +21,7 @@
 	border-top: 3dp #7cb6e2;
 	font-family: "Pixel Small";
 	font-size: 26dp;
-	color: #93a6bc;
+	color: #c4d2de;
 }
 
 .prompt {
@@ -37,4 +37,11 @@
 button.dimmed:focus,
 button:disabled {
 	color: #5f6f82;
+}
+
+/* What is pressed and is not a line of the list: a plate, gold when chosen like the lines. */
+#rules-start:not(:focus), #start:not(:focus), #paste:not(:focus), #reseed:not(:focus), #no-save:not(:focus), .page-turn:not(:focus),
+.look-done:not(:focus), button.back:not(:focus) {
+	color: #f2f0e1;
+	decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box;
 }

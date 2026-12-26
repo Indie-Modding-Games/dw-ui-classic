@@ -1,19 +1,16 @@
-/* The story's textboxes in the original look: the original's box (ui.c: renderUIBoxBorder) as the pause menu's, a
-   light cyan rim (#90D9FA, the right side #4A9FC5), the corner sprites and the fill #2D3840, at 72% rather than the
-   original's half so the text reads over any field (capture cp09-arrival-first-dialog). A selection's row is marked
-   by the original's grey bar (script_textbox.c: renderDialogueSelectionCursor, renderSelectionCursor; capture
-   cp02-q1-choice-yes): #525A63 with a light top line (#B5B5B5), not by a square. */
+/* The story's textboxes in the original look: the original's box (ui.c: renderUIBoxBorder) as the pause menu's, the
+   window of theme.rcss. A selection's row is marked where the original draws its bar (script_textbox.c:
+   renderDialogueSelectionCursor, renderSelectionCursor; capture cp02-q1-choice-yes), in solid gold with dark text. */
 
 body #box {
 	border: 3dp transparent;
-	background-color: #2d3840b8;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 /* The opening's questions are over a black screen: the box is opaque there (capture cp01-jijimon-first-line). */
 body #box.top {
-	background-color: #2d3840;
+	background-color: #0c2031;
 }
 
 body .row.selected .cursor {
@@ -31,14 +28,15 @@ body .row {
 	position: relative;
 }
 
-body .row.barred .bar {
+body.layout-look-ribbon .row.barred .bar {
 	display: block;
 	position: absolute;
 	left: -3dp;
 	top: -3dp;
 	height: 39dp;
-	background-color: #525a63;
-	border-top: 3dp #b5b5b5;
+	min-width: 225dp;
+	background-color: #ffd84a;
+	border-top: 3dp #ffeb9a;
 	z-index: -1;
 }
 
@@ -46,12 +44,16 @@ body .row.barred .bar {
    and 8 pixels more, at least 84 pixels. */
 .layout-choice_bar-wide .row.wide-bar .bar {
 	padding-right: 24dp;
-	min-width: 225dp;
 }
 
-body .row.selected .run {
-	background-color: #525a63;
-	border-top: 3dp #b5b5b5;
+body.layout-look-ribbon .row.selected .run {
+	background-color: #ffd84a;
+	border-top: 3dp #ffeb9a;
+}
+
+body.layout-look-ribbon .row.selected,
+body.layout-look-ribbon .row.selected .run {
+	color: #2b1c00;
 }
 
 body .row.barred .run {

@@ -33,6 +33,7 @@ local function draw_list(document, side)
   end
   local cursor = document:get(side .. "-cursor")
   cursor:set_class("hidden", total == 0)
+  game_menu.mark_chosen(document, side .. "-row-", Rows, number(list .. ".cursor"))
   cursor:set_property("top", string.format("%.2fdp", 102 + 57.75 * number(list .. ".cursor")))
   game_menu.draw_thumb(document:get(side .. "-thumb"), total, top, Rows, ThumbTrack)
 end

@@ -1,10 +1,8 @@
 /* The online screens in the original look, what the five share: the original's window (ui.c: renderUIBoxBorder, as
-   .original-box in theme.rcss) with a darker fill so the text stays readable over the title's picture, the heading
-   yellow #FFF371 for titles, the ink #D0D0D0 for entries, the description grey #B2B2B2 for hints, the font at its
-   two sharp sizes (33dp and 22dp, three and two times its 11-pixel cell), a cyan line over the prompts and the key
-   caps of theme.rcss. The focused row keeps the original's selector outline (#A0A000) with the heading-yellow cursor
-   beside it, as the UI concept's versus menus draw it. The layout stays each screen's structure.rcss unless a sheet
-   moves a box; no rounded cards. */
+   .original-box in theme.rcss) in the colours of theme.rcss, the font at its two sharp sizes (33dp and
+   22dp, three and two times its 11-pixel cell), a cyan line over the prompts and the key caps. The focused row is a
+   solid gold plate with dark text. The layout stays each screen's structure.rcss unless a sheet moves a box; no
+   rounded cards. */
 
 #scrim {
 	background-color: #04070ad0;
@@ -20,15 +18,14 @@
 .room-button {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #1d262ef0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 }
 
 #title {
 	font-size: 33dp;
 	font-weight: normal;
-	color: #fff371;
+	color: #ffd84a;
 	white-space: nowrap;
 }
 
@@ -37,7 +34,7 @@
 #prompts {
 	font-size: 22dp;
 	line-height: 30dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 	white-space: normal;
 }
 
@@ -56,7 +53,7 @@
 	background-color: #1d3a50;
 }
 
-/* A row of a menu: the room for the cursor at its left, and the outline round it once focused. */
+/* A row of a menu. */
 .hub-entry,
 .status-button,
 .room-row,
@@ -70,42 +67,42 @@
 	border-left-width: 27dp;
 	border-radius: 0;
 	background-color: transparent;
-	color: #d0d0d0;
+	color: #e8f3f8;
 	decorator: none;
 }
 
-.hub-entry:focus,
-.status-button:focus,
-.room-row:focus,
-.action:focus,
-.dialog-option:focus,
-.mode-row:focus,
-#profile-back:focus,
-#name-field:focus,
-#relay-field:focus {
+.layout-look-ribbon .hub-entry:focus, .layout-look-ribbon .status-button:focus, .layout-look-ribbon .room-row:focus,
+.layout-look-ribbon .action:focus, .layout-look-ribbon .dialog-option:focus, .layout-look-ribbon .mode-row:focus,
+.layout-look-ribbon #profile-back:focus, .layout-look-ribbon #name-field:focus,
+.layout-look-ribbon #relay-field:focus {
 	border-color: transparent;
 	background-color: transparent;
-	color: #d0d0d0;
-	decorator: image(online-cursor scale-none left center) border-box, ninepatch(online-outline-outer, online-outline-inner, 1) padding-box;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
-/* A button that is a window of its own: the cursor and the outline inside it. */
+.layout-look-ribbon .hub-entry:focus .entry-hint, .layout-look-ribbon .mode-row:focus .mode-text,
+.layout-look-ribbon .dialog-option:focus .option-hint, .layout-look-ribbon .room-row:focus .col-mode,
+.layout-look-ribbon .room-row.full:focus .room-players, .layout-look-ribbon #name-field:focus #name-label,
+.layout-look-ribbon #relay-field:focus #relay-label, .layout-look-ribbon #relay-field:focus #relay-value,
+.layout-look-ribbon #name-field:focus #name-box, .layout-look-ribbon #name-field:focus #name-caret,
+.layout-look-ribbon #name-field:focus #name-value { color: #2b1c00; }
+
+/* A button that is a window of its own. */
 .room-button {
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
-.room-button:focus {
+.layout-look-ribbon .room-button:focus {
 	border-color: transparent;
-	background-color: #1d262ef0;
-	color: #d0d0d0;
-	decorator: image(online-cursor scale-none left center) padding-box, ninepatch(online-outline-outer, online-outline-inner, 1) padding-box,
-		original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
 }
 
 /* The notices: the description grey on the window, the warning in the shared orange. */
 #toast-text {
-	color: #d0d0d0;
+	color: #e8f3f8;
 	font-size: 22dp;
 	line-height: 27dp;
 }

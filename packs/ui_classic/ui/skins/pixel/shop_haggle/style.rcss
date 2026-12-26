@@ -8,6 +8,11 @@
      ink #050c1a, navy #181f2c, light blue #b6e4f7, blue #7cb6e2, low blue #4a79a8, gold #efc63c, light gold #ffe58a,
      cream #f2f0e1, muted #93a6bc, dim #5f6f82, green #5fd36a, red #e2483d */
 
+#haggle-rules:focus,
+#haggle-actions button:focus {
+	border-color: #ffc21a;
+}
+
 #scrim {
 	background-color: #050c1a99;
 }

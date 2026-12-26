@@ -1,15 +1,15 @@
 /* The gym's stats box in the original look (trn_hud.c: TRN_renderPostTrainingStatsBox; capture
-   orig_stats_box_wait, 2026-10-30): the stat names in yellow (#FFFF52, the text area drawn with CLUT 4), the values in
-   the white digits (#CECECE) and the gains in cyan (#31D6D6, renderNumber 5) after the up arrow of BI_IN
+   orig_stats_box_wait, 2026-10-30): the stat names in yellow, the values in
+   white and the gains in cyan after the up arrow of BI_IN
    (u 96, v 180, CLUT row 491: the battle box's arrow). The frame is the pause menu's box; the brains course's box
    under it is the same box. */
 
 body .label {
-	color: #ffff52;
+	color: #ffd84a;
 }
 
 body .value {
-	color: #cecece;
+	color: #ffffff;
 }
 
 body .gain {
@@ -23,11 +23,11 @@ body .arrow {
 
 /* trn_reward.c: the orders in colour 7, "New orders!" in colour 1. */
 body .note {
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 body .note.order {
-	color: #f8f800;
+	color: #ffd84a;
 }
 
 /* The gains keep a one-pixel dark edge so they read over the partner behind the column (O-149), and the bar sits

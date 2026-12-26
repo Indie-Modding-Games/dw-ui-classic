@@ -12,6 +12,6 @@
 	padding-bottom: 6dp;
 }
 
-/* Hints fully opaque in grey, lighter on the focused skin, with a gap before the next skin's name (O-15). */
-.skin-hint { opacity: 1; margin-bottom: 6dp; color: #b2b2b2; }
-.skin:focus .skin-hint { color: #d0d0d0; }
+/* Hints fully opaque, dark on the focused skin's gold plate, with a gap before the next skin's name (O-15). */
+.skin-hint { opacity: 1; margin-bottom: 6dp; color: #a9c4d2; }
+.skin:focus .skin-hint { color: #2b1c00; }

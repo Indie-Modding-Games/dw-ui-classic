@@ -1,6 +1,5 @@
-/* The evolution notices in the original look: each in one of the original's boxes (half-filled #2D3840, the cyan
-   border and corner sprites), the original-look font in its ink, the hold's bar as the status page's inset with the
-   #32C8C8 fill, the life warning in the warning red of the original's lists. */
+/* The evolution notices in the original look: each in a window of the skin, the hold's bar as the status page's, the
+   life warning in the warning red. */
 
 #cancel,
 #life {
@@ -8,12 +7,11 @@
 	padding: 9dp 18dp;
 	border: 3dp transparent;
 	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	background-color: #2d3840c0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
 	font-size: 33dp;
 	line-height: 36dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 #life { color: #e03028; }
@@ -22,10 +20,10 @@
 	height: 9dp;
 	margin-top: 6dp;
 	border-radius: 0;
-	border: 3dp #020202;
-	border-right-color: #6987a0;
-	border-bottom-color: #6987a0;
-	background-color: #354b5c;
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
 }
 
 #cancel-fill { height: 9dp; border-radius: 0; background-color: #32c8c8; }

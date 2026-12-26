@@ -108,6 +108,8 @@ body #scrim #medal-grid .medal-cell.cursor,
 	decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box;
 }
 
+.key.glyph-arrow .glyph-label { image-color: #f2f0e1; }
+
 /* Pad buttons (system.css .key.pad): a round cap with the button's letter in its colour. */
 .key.glyph-face {
 	min-width: 30dp;
@@ -122,6 +124,8 @@ body #scrim #medal-grid .medal-cell.cursor,
 	margin-right: 10dp;
 	border-width: 0;
 	font-size: 26dp;
+	color: #f2f0e1;
+	decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box;
 }
 
 /* The pad's shapes and a generic pad's positions are drawn by the engine (.glyph-art) inside the cap; the original

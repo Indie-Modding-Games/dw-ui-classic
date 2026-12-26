@@ -6,35 +6,33 @@
 #recruit {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
-	font-size: 20dp;
+	font-size: 22dp;
 	line-height: 22dp;
 	padding: 2dp 12dp;
-	color: #d0d0d0;
+	color: #e8f3f8;
 }
 
 .recruit-line { height: 22dp; }
-#recruit-perfect { color: #fff371; }
-#recruit.ahead #recruit-standing { color: #fff371; }
+#recruit-perfect { color: #ffd84a; }
+#recruit.ahead #recruit-standing { color: #ffd84a; }
 
 /* A curling cup's table: one of the original's boxes in its font, the player's row and the cup's name in yellow. */
 #cup {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: #2d384080;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
 	font-family: original-look;
-	color: #d0d0d0;
-	font-size: 20dp;
+	color: #e8f3f8;
+	font-size: 22dp;
 	line-height: 26dp;
 }
 
 #cup.standings { width: 580dp; margin-left: -290dp; font-size: 28dp; line-height: 40dp; }
-#cup-name, #cup-result.champion, .cup-row.you { color: #fff371; }
+#cup-name, #cup-result.champion, .cup-row.you { color: #ffd84a; }
 
 /* The recruit bar's two lines on 27dp rows, off the box's edge and 9dp above the screen's (O-227). */
 #recruit { top: 645dp; height: 66dp; line-height: 27dp; padding: 3dp 9dp; }
