@@ -96,6 +96,15 @@ local function fill_members(document, room)
     :set_text(say("online.players_title", { players = #room.members, capacity = room.capacity }))
 end
 
+-- The host's start waits for a second press: some species in play is not alike in every game.
+local SpeciesNotice = "online.notice.species_gap"
+
+-- Two names at most: the notice has two lines.
+local function few_names(names)
+  local first, second = names:match("^([^,]+), ([^,]+),")
+  return first and first .. ", " .. second .. "..." or names
+end
+
 -- The notice: why the room closed, a step the game did not take, else what happens next.
 local function fill_toast(document, room)
   local state = online.state()
@@ -105,6 +114,8 @@ local function fill_toast(document, room)
     key, warning = room.error_key ~= "" and room.error_key or "online.info.closed", true
   elseif state.notice_key ~= "" then
     key, warning = state.notice_key, true
+  elseif room.start_anyway then
+    key, warning = SpeciesNotice, true
   elseif room.phase == "connecting" then
     key = "online.info.connecting"
   elseif room.host then
@@ -121,7 +132,12 @@ local function fill_toast(document, room)
     key = room.ready and "online.info.guest_ready" or "online.info.guest"
   end
   document:get("toast"):set_class("warning", warning)
-  document:get("toast-text"):set_text(t(key))
+  document:get("toast"):set_class("long", key == SpeciesNotice)
+  local text = t(key)
+  if key == SpeciesNotice and (room.species or "") ~= "" then
+    text = few_names(room.species) .. " - " .. text
+  end
+  document:get("toast-text"):set_text(text)
 end
 
 -- The host picks where the players may go (#450) while its campaign has not started.
@@ -222,7 +238,7 @@ local function fill_start(document, room)
   if closed then
     start_text = "online.back"
   elseif room.host then
-    start_text = "online.start"
+    start_text = room.start_key or "online.start"
   else
     start_text = room.ready and "online.unready" or "online.ready"
   end
