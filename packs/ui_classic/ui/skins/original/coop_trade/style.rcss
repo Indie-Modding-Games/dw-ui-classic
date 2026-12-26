@@ -1,31 +1,32 @@
 /* The item trade between players in the original look: the original's windows (theme.rcss .original-box) as the
-   item trader's, its font and ink, the heading yellow, square buttons on the gold plate when chosen. */
+   item trader's, its font and grey ink, the heading yellow, square buttons with the yellow selector outline. */
 
 .box {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: transparent;
-	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: #2d3840e0;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 	font-family: original-look;
-	color: #e8f3f8;
+	color: #d0d0d0;
 	font-size: 22dp;
 	line-height: 28dp;
 }
 
-#ask { background-color: #0e2438; }
+#ask { background-color: #293942; }
 
 #title,
 .heading {
-	color: #ffd84a;
+	color: #f8f800;
 }
 
 .column {
-	border: 2dp #1b8fb4;
+	border: 2dp #505860;
 	border-radius: 0;
 }
 
 .heading {
-	border-bottom-color: #1b8fb4;
+	border-bottom-color: #505860;
 }
 
 .row {
@@ -37,28 +38,28 @@
 .row.item-field .name,
 .row.item-battle .name,
 .row.item-shared .name {
-	color: #e8f3f8;
+	color: #d0d0d0;
 }
 
 .row.offered .count,
 .state.ready {
-	color: #ffd84a;
+	color: #f8f800;
 }
 
 button {
 	margin: 3dp 6dp;
-	border: 3dp #2b7f9f;
+	border: 2dp #808080;
 	border-radius: 0;
-	background-color: #123047;
-	color: #e8f3f8;
+	background-color: #283038;
+	color: #d0d0d0;
 }
 
-.layout-look-ribbon button:hover, .layout-look-ribbon button:focus, .layout-look-ribbon button.row:hover,
-.layout-look-ribbon button.row:focus {
-	border-color: transparent;
-	background-color: transparent;
-	color: #2b1c00;
-	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+button:hover,
+button:focus,
+button.row:hover,
+button.row:focus {
+	border-color: #f8f800;
+	background-color: #283038;
 }
 
 button.row {
@@ -68,11 +69,9 @@ button.row {
 }
 
 #help {
-	color: #a9c4d2;
-	font-size: 22dp;
+	color: #a0a0a0;
+	font-size: 20dp;
 }
-.column { background-color: #0c2031e8; }
-.row .count, .none { color: #a9c4d2; }
-.layout-look-ribbon button.row:focus .name, .layout-look-ribbon button.row:hover .name,
-.layout-look-ribbon button.row:focus .count, .layout-look-ribbon button.row:hover .count { color: #2b1c00; }
-.more { color: #33c1e2; }
+.column { background-color: #2d384080; }
+.row .count, .none { color: #b2b2b2; }
+.more { color: #90d9fa; }

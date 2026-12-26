@@ -1,0 +1,37 @@
+/* The shop's money box in the original look: the original's box (theme.rcss .original-box) and ink. */
+
+body #bits-box, body #description {
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	color: #e8f3f8;
+}
+
+/* The shop's window opens under the money box (24,66 246 x 99 in the 960dp frame, money_box/structure.rcss), not over
+   it: the pause menu's panel it borrows starts at 120dp, where the centred window ran over the box's right side. */
+#panel {
+	top: 180dp;
+}
+
+/* The partner's favourite food: its row in the headings' yellow with a bar of it at the left. */
+#list .row.favorite { color: #ffd84a; border-left: 3dp #ffd84a; }
+
+/* The question indents 9dp like the rows, in the headings' yellow over a cyan rule (O-165); the description box opens
+   54dp lower, under the window's bottom edge with a full page of eight rows (O-164). */
+#line { padding: 0 0 3dp 9dp; margin-bottom: 6dp; border-bottom: 3dp #33c1e2; color: #ffd84a; }
+#description { top: 642dp; }
+
+/* With several pages the window ends where the description box opens: the box takes the place of the buttons' row. */
+#panel.described #prompts { display: none; }
+#list-description { line-height: 24dp; }
+
+/* The amount page: «- n / max +» and «Max» share one row. One under another, the page ran off the screen's foot. */
+#amount { position: relative; }
+#amount p { height: 39dp; padding-left: 9dp; line-height: 39dp; white-space: nowrap; }
+#amount #amount-value { width: 150dp; margin-left: 66dp; padding: 0; text-align: center; }
+#panel #amount-less, #panel #amount-more, #panel #amount-max { position: absolute; top: 78dp; height: 36dp; min-width: 42dp; padding: 0 9dp; border: 3dp #1b8fb4; text-align: center; }
+#panel #amount-less { left: 9dp; }
+#panel #amount-more { left: 225dp; }
+#panel #amount-max { right: 0; }
+#panel #amount-less:focus, #panel #amount-more:focus, #panel #amount-max:focus { border-color: #ffc21a; }

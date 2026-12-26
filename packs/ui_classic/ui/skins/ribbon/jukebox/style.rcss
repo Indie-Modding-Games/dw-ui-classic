@@ -1,0 +1,27 @@
+/* The jukebox in the original look: the original's boxes (theme.rcss .original-box), the list's number and title
+   labels from SYSTEM_W (ITEM_MENU_HEADER_UVS 4 and 5, palette 4) and the original's ink. */
+
+body #window, body #talk {
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+/* The column labels: the original's pictures of the English words while the language is English (the engine's
+   use-menu-art class), the list_labels texts in the original's ink in any other. */
+.label { font-family: original-look; color: #e8f3f8; font-size: 22dp; line-height: 24dp; white-space: nowrap; }
+.use-menu-art .label-number { decorator: image(jukebox-number-label scale-none left top); color: transparent; }
+.use-menu-art .label-title { decorator: image(jukebox-title-label scale-none left top); color: transparent; }
+
+.row, #talk { font-family: original-look-dialogue; color: #e8f3f8; }
+body .row.playing { color: #94adff; }
+body #speaker { color: #ffd84a; }
+
+/* The rows keep the original's size: the modern look this skin extends gives its own lists 22dp
+   (../../modern/original_lists/style.rcss). */
+.row {
+	font-size: 33dp;
+}
+
+/* A long title stops at the scroll bar instead of running over it and out of the window (O-117). */
+.row { width: 603dp; }

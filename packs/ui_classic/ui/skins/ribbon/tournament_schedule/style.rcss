@@ -1,0 +1,20 @@
+/* The registration in the original look: the original's boxes (theme.rcss .original-box), its ink, and the
+   selection's grey bar of the story's boxes (script_textbox.c: renderDialogueSelectionCursor). */
+
+body #title, body #grid, body #info, body #talk, body #pack-cups {
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+#frame { font-family: original-look; color: #e8f3f8; }
+body .vline, body .hline { background-color: #33c1e2; }
+
+body.layout-look-ribbon .text-row.selected .run {
+	background-color: #ffd84a;
+	border-top: 3dp #ffeb9a;
+	color: #2b1c00;
+}
+
+/* The days and their cups in a black rim, so the red ones read over the bright counter behind the grid (O-200). */
+.cell, .day { font-effect: outline(3dp #000000); }

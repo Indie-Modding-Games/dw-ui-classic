@@ -1,0 +1,17 @@
+/* The save indicator in the original look: one of the original's windows (theme.rcss, .original-box: its half
+   transparent fill, its border lines and corner sprites) round the figure's strip and the text in the original-look
+   font at twice its 11-pixel cells (22dp), small beside the boxes' 33dp.
+   The original has no such box: it is part of the engine improvement. */
+
+#indicator {
+	right: 30dp;
+	bottom: 27dp;
+	padding: 3dp 12dp 3dp 6dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	font-size: 22dp;
+	color: #e8f3f8;
+}

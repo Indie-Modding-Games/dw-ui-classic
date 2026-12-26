@@ -1,0 +1,40 @@
+/* The friendly duel between players in the original look: the original's window (theme.rcss .original-box) as the
+   item trade's, its font and ink, the name yellow, square buttons on the gold plate when chosen. */
+
+.box {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	color: #e8f3f8;
+	font-size: 22dp;
+	line-height: 28dp;
+}
+
+.heading,
+#banner-title,
+#ask-seconds {
+	color: #ffd84a;
+}
+
+button {
+	margin: 3dp 6dp;
+	border: 3dp #2b7f9f;
+	border-radius: 0;
+	background-color: #123047;
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon button:hover, .layout-look-ribbon button:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+#help,
+#banner-text {
+	color: #a9c4d2;
+	font-size: 22dp;
+}

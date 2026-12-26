@@ -1,0 +1,191 @@
+/* The collections screen in the original look, drawn as the Medals Chart page of the player pages (pause_menu/style
+   #panel.on-player): the same box and fill, the folder tabs of SYSTEM_W, the yellow heading over the black, cyan and
+   black rule, the medals with the chart's ribbon and its yellow cursor, the name in a sunk box, and the prompts as the
+   page's keys in the pad glyphs' colours. The cup list marks its row with the story boxes' grey selection bar. */
+
+body #scrim #panel {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-size: 30dp;
+	color: #e8f3f8;
+}
+
+body #scrim #title .collection-tab {
+	font-size: 36dp;
+	font-weight: normal;
+	color: #a9cfe0;
+	decorator: ninepatch(rb-tab-outer, rb-tab-inner, 1) border-box;
+}
+
+body #scrim #title .collection-tab.selected {
+	color: #06263a;
+	border-width: 0;
+	decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box;
+}
+
+body #scrim #count {
+	font-size: 30dp;
+	color: #e8f3f8;
+}
+
+body #scrim #sheet-title {
+	font-size: 36dp;
+	color: #ffd84a;
+}
+
+.sheet-rule span { background-color: #04101b; }
+.sheet-rule .light { background-color: #33c1e2; }
+
+body #scrim #medal-grid .medal-cell.cursor {
+	decorator: image(medal-cursor scale-none center center);
+}
+
+body #scrim #medal-grid .medal-cell.locked .medal-picture {
+	image-color: #ffffff50;
+}
+
+.added-mark {
+	border-radius: 0;
+	background-color: #ffd84a;
+}
+
+body #scrim .detail-title {
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
+	font-size: 30dp;
+	color: #e8f3f8;
+}
+
+body #scrim .detail-tag {
+	font-size: 27dp;
+	color: #ffd84a;
+}
+
+body #scrim .detail-tag.locked {
+	color: #8c8c8c;
+}
+
+body #scrim .detail-line {
+	font-size: 27dp;
+	color: #e8f3f8;
+}
+
+body #scrim .detail-origin {
+	font-size: 24dp;
+	color: #33c1e2;
+}
+
+body #scrim #cup-filter {
+	font-size: 30dp;
+}
+
+body #scrim #filter-name {
+	color: #ffd84a;
+}
+
+body #scrim #cup-list .cup-row {
+	font-size: 27dp;
+	color: #e8f3f8;
+}
+
+body.layout-look-ribbon #scrim #cup-list .cup-row.cursor {
+	background-color: #ffd84a;
+	border-top: 3dp #ffeb9a;
+	color: #2b1c00;
+}
+
+body #scrim #cup-list .cup-row.added .cup-name {
+	color: #ffd84a;
+}
+
+.won-star {
+	color: #ffd84a;
+}
+
+.cup-grade,
+.cup-day {
+	font-size: 24dp;
+	opacity: 1;
+}
+
+.cup-day {
+	color: #33c1e2;
+}
+
+body #scrim .cup-notice {
+	font-size: 27dp;
+	color: #ff6b6b;
+}
+
+body #scrim #cup-empty {
+	font-size: 27dp;
+	opacity: 1;
+	color: #8c8c8c;
+}
+
+body #scrim #prompts {
+	font-size: 33dp;
+	color: #e8f3f8;
+}
+
+body #scrim #prompts .key,
+body #scrim #cup-filter .key {
+	min-width: 0;
+	padding: 0;
+	margin-right: 9dp;
+	border-width: 0;
+	font-size: 1em;
+}
+
+body #scrim #prompt-cancel {
+	color: #3cff3c;
+}
+
+/* A new medal's mark sits in its own cell's bottom right corner, not in the gap between rows (O-213). */
+#medal-grid .added-mark { top: auto; right: 6dp; bottom: 6dp; width: 6dp; height: 6dp; }
+
+/* The medal card's award conditions (collections/medals.lua): a row each, a bar or a checklist mark. */
+body #scrim .medal-goal {
+	height: 36dp;
+	font-size: 27dp;
+	line-height: 26dp;
+	color: #e8f3f8;
+}
+
+body #scrim .goal-mark {
+	width: 12dp;
+	height: 12dp;
+	border: 3dp #a9c4d2;
+	border-radius: 0dp;
+}
+
+body #scrim .medal-goal.done .goal-mark {
+	border-color: #ffd84a;
+	background-color: #ffd84a;
+}
+
+body #scrim .goal-count { color: #a9c4d2; }
+body #scrim .medal-goal.done .goal-count { color: #ffd84a; }
+
+body #scrim .goal-bar {
+	top: 28dp;
+	height: 6dp;
+	border-radius: 0dp;
+	background-color: #383838;
+}
+
+body #scrim .goal-fill {
+	height: 6dp;
+	border-radius: 0dp;
+	background-color: #288ad0;
+}
+
+body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .cup-name,
+body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .cup-day,
+body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .won-star {
+	color: #2b1c00;
+}

@@ -33,6 +33,7 @@ class Skin:
     id: str
     extends: str | None
     screens: set[str] = field(default_factory=set)
+    layer: bool = False  # hidden and without screens: it only lends pictures and layouts to the looks over it
 
 
 def screens_of(ui: Path) -> list[str]:
@@ -46,7 +47,7 @@ def skins_of(ui: Path) -> dict[str, Skin]:
         skin_id = str(data.get("id", path.parent.name))
         styled = {name for name, entry in (data.get("screens") or {}).items()
                   if isinstance(entry, dict) and (entry.get("styles") or entry.get("document"))}
-        skins[skin_id] = Skin(skin_id, data.get("extends"), styled)
+        skins[skin_id] = Skin(skin_id, data.get("extends"), styled, bool(data.get("hidden")) and not styled)
     return skins
 
 
@@ -111,7 +112,7 @@ def check(root: Path, ui: Path, path: Path) -> int:
     missing: dict[str, list[str]] = defaultdict(list)
     stale = []
     for screen in screens:
-        for skin_id in sorted(skins):
+        for skin_id in sorted(name for name, skin in skins.items() if not skin.layer):
             is_covered = covered(skins, base, skin_id, screen)
             if not is_covered and (screen, skin_id) not in listed:
                 missing[screen].append(skin_id)
@@ -119,7 +120,7 @@ def check(root: Path, ui: Path, path: Path) -> int:
                 stale.append(f"{screen}/{skin_id}")
     errors += [missing_text(screen, skin_ids, ui, str(path)) for screen, skin_ids in missing.items()]
     debt = sum(1 for entry in listed.values() if str(entry.get("reason")) == BASELINE)
-    print("\n".join(errors) or f"skin coverage: {len(screens)} screens in {len(skins)} skins, "
+    print("\n".join(errors) or f"skin coverage: {len(screens)} screens in {sum(not skin.layer for skin in skins.values())} skins, "
           f"{len(listed) - debt} inherited, {debt} baseline pairs still to style")
     if stale:
         print(f"warning: {path}: these pairs are styled now, remove their entries: {', '.join(stale)}")

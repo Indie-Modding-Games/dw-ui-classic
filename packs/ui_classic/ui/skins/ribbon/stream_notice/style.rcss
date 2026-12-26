@@ -1,0 +1,17 @@
+/* The stream strip in the original look: one of the original's boxes with the darker fill of its notices, the vote's
+   title in the headings' yellow in the original-look font, the effects in its grey and the last effect in yellow. */
+
+#box {
+	padding: 6dp 15dp 9dp 15dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
+	font-family: original-look;
+	color: #e8f3f8;
+}
+
+#title { font-size: 22dp; line-height: 26dp; color: #ffd84a; font-weight: normal; }
+.choice { font-size: 22dp; line-height: 24dp; color: #e8f3f8; }
+.choice .votes { color: #a9c4d2; }
+#fired { font-size: 22dp; line-height: 24dp; color: #ffd84a; }

@@ -1,0 +1,113 @@
+/* The online screens in the original look, what the five share: the original's window (ui.c: renderUIBoxBorder, as
+   .original-box in theme.rcss) in the colours of theme.rcss, the font at its two sharp sizes (33dp and
+   22dp, three and two times its 11-pixel cell), a cyan line over the prompts and the key caps. The focused row is a
+   solid gold plate with dark text. The layout stays each screen's structure.rcss unless a sheet moves a box; no
+   rounded cards. */
+
+#scrim {
+	background-color: #04070ad0;
+}
+
+/* The windows. */
+#panel,
+.box,
+#title-plate,
+#toast,
+.dialog,
+#code-chip,
+.room-button {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+#title {
+	font-size: 33dp;
+	font-weight: normal;
+	color: #ffd84a;
+	white-space: nowrap;
+}
+
+/* The prompts: under a cyan line in a panel, a window of their own on a stage; text at 22dp with the theme's key caps,
+   wrapping to a second row rather than clipping. */
+#prompts {
+	font-size: 22dp;
+	line-height: 30dp;
+	color: #e8f3f8;
+	white-space: normal;
+}
+
+.prompt {
+	display: inline-block;
+	margin-right: 12dp;
+	white-space: nowrap;
+}
+
+/* .prompt sets display, so a hidden one needs its own rule. */
+.prompt.hidden { display: none; }
+
+.key {
+	font-size: 22dp;
+	line-height: 24dp;
+	background-color: #1d3a50;
+}
+
+/* A row of a menu. */
+.hub-entry,
+.status-button,
+.room-row,
+.action,
+.dialog-option,
+.mode-row,
+#profile-back,
+#name-field,
+#relay-field {
+	border: 3dp transparent;
+	border-left-width: 27dp;
+	border-radius: 0;
+	background-color: transparent;
+	color: #e8f3f8;
+	decorator: none;
+}
+
+.layout-look-ribbon .hub-entry:focus, .layout-look-ribbon .status-button:focus, .layout-look-ribbon .room-row:focus,
+.layout-look-ribbon .action:focus, .layout-look-ribbon .dialog-option:focus, .layout-look-ribbon .mode-row:focus,
+.layout-look-ribbon #profile-back:focus, .layout-look-ribbon #name-field:focus,
+.layout-look-ribbon #relay-field:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+.layout-look-ribbon .hub-entry:focus .entry-hint, .layout-look-ribbon .mode-row:focus .mode-text,
+.layout-look-ribbon .dialog-option:focus .option-hint, .layout-look-ribbon .room-row:focus .col-mode,
+.layout-look-ribbon .room-row.full:focus .room-players, .layout-look-ribbon #name-field:focus #name-label,
+.layout-look-ribbon #relay-field:focus #relay-label, .layout-look-ribbon #relay-field:focus #relay-value,
+.layout-look-ribbon #name-field:focus #name-box, .layout-look-ribbon #name-field:focus #name-caret,
+.layout-look-ribbon #name-field:focus #name-value { color: #2b1c00; }
+
+/* A button that is a window of its own. */
+.room-button {
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon .room-button:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+/* The notices: the description grey on the window, the warning in the shared orange. */
+#toast-text {
+	color: #e8f3f8;
+	font-size: 22dp;
+	line-height: 27dp;
+}
+
+.toast-icon { display: none; }
+
+/* The profile icons drawn as they are, without a frame. */
+.profile-icon { background-color: transparent; }

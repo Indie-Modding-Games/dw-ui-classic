@@ -11,3 +11,4 @@ inherit:
   - {screen: dev_assets, skin: modern, reason: "a notice for developers, styled in its structure.rcss alike in every skin"}
   - {screen: dev_assets, skin: original, reason: "a notice for developers, styled in its structure.rcss alike in every skin"}
   - {screen: dev_assets, skin: pixel, reason: "a notice for developers, styled in its structure.rcss alike in every skin"}
+  - {screen: dev_assets, skin: ribbon, reason: "a notice for developers, styled in its structure.rcss alike in every skin"}

@@ -1,0 +1,78 @@
+/* The item trade between players in the original look: the original's windows (theme.rcss .original-box) as the
+   item trader's, its font and ink, the heading yellow, square buttons on the gold plate when chosen. */
+
+.box {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	color: #e8f3f8;
+	font-size: 22dp;
+	line-height: 28dp;
+}
+
+#ask { background-color: #0e2438; }
+
+#title,
+.heading {
+	color: #ffd84a;
+}
+
+.column {
+	border: 2dp #1b8fb4;
+	border-radius: 0;
+}
+
+.heading {
+	border-bottom-color: #1b8fb4;
+}
+
+.row {
+	font-family: original-look-dialogue;
+	height: 32dp;
+	border-radius: 0;
+}
+
+.row.item-field .name,
+.row.item-battle .name,
+.row.item-shared .name {
+	color: #e8f3f8;
+}
+
+.row.offered .count,
+.state.ready {
+	color: #ffd84a;
+}
+
+button {
+	margin: 3dp 6dp;
+	border: 3dp #2b7f9f;
+	border-radius: 0;
+	background-color: #123047;
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon button:hover, .layout-look-ribbon button:focus, .layout-look-ribbon button.row:hover,
+.layout-look-ribbon button.row:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+button.row {
+	margin: 0;
+	border-color: transparent;
+	background-color: transparent;
+}
+
+#help {
+	color: #a9c4d2;
+	font-size: 22dp;
+}
+.column { background-color: #0c2031e8; }
+.row .count, .none { color: #a9c4d2; }
+.layout-look-ribbon button.row:focus .name, .layout-look-ribbon button.row:hover .name,
+.layout-look-ribbon button.row:focus .count, .layout-look-ribbon button.row:hover .count { color: #2b1c00; }
+.more { color: #33c1e2; }

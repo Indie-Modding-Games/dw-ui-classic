@@ -65,7 +65,7 @@ el pixel mostraría un panel que no le corresponde. Una pantalla nueva lleva una
 2. Corre `python3 checks/skin_coverage.py` (menos de un segundo).
 
 Los aspectos de `base_skins` (`checks/skin_coverage.yaml`, el moderno) no cuentan para los que los extienden: sus hojas
-son la capa sobre la que se construye cada look. El pixel puede tomar una hoja del original, que extiende, pero ningún
+son la capa sobre la que se construye cada look. El pixel puede tomar una hoja de `ribbon`, que extiende, pero ningún
 aspecto la toma del moderno. La lista `inherit` de ese archivo guarda los pocos pares donde el look genérico es el
 correcto, cada uno con su razón; no es un lugar para deuda.
 
@@ -86,7 +86,11 @@ iguales en un aspecto.
 
 Un aspecto dice qué dibujos muestra cada pantalla con la opción de disposición `icons` de su `skin.yaml`: suaves (sin la
 opción), pixel art (`pixel`) o las imágenes del disco (`original`). Los scripts nunca preguntan qué aspecto está puesto.
-Una pantalla nueva que use `disc_art` necesita su línea en los aspectos original y pixel.
+Una pantalla nueva que use `disc_art` necesita su línea en los aspectos `disc` y pixel.
+
+`disc` es un aspecto oculto sin hojas: guarda las imágenes del disco y la disposición de las pantallas que comparten
+`original`, `ribbon` y `pixel`. El jugador elige `ribbon` con el nombre Moderno; el aspecto con id `modern` es la base
+sencilla y no se ofrece.
 
 Los sprites del disco que nombra una hoja (`image(stat-hp)`) se cambian en cambio en el `skin.yaml` del aspecto: pon
 los dibujos en una hoja de sprites con el nombre de la que sustituyen (`ow-need`). Sustituye entera a la del aspecto
@@ -107,9 +111,9 @@ hoja, el selector, los aspectos y algunos elementos. `checks/skin_look.yaml` lis
 en algunos aspectos (un icono, el mapa); las entradas con razón `baseline` son deuda vieja por reestilizar. `--all`
 imprime también los hallazgos listados.
 
-Un look puede quedarse en un solo aspecto de una familia: `original` pone `look: ribbon` en el `layout` de su menú de
+Un look puede quedarse en un solo aspecto de una familia: `ribbon` pone `look: ribbon` en el `layout` de su menú de
 pausa, las páginas del compañero y el combate, y `pixel`, que lo extiende, pone `look: window`. Las reglas de
-`original` que empiezan por `.layout-look-ribbon` no llegan así a `pixel`; la comprobación también lee esas opciones.
+`ribbon` que empiezan por `.layout-look-ribbon` no llegan así a `pixel`; la comprobación también lee esas opciones.
 
 ## Comprobaciones
 

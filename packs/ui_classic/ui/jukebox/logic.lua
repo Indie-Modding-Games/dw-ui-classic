@@ -27,7 +27,7 @@ local function draw_list(document)
     document
       :get("row-" .. row)
       :set_class("playing", shown and not not ui.setting(prefix .. "playing"))
-    if ui.layout("look") then
+    if ui.layout("titles") == "fit" then
       fit_text.fit(document:get("name-" .. row), nil, NameRoom)
     end
   end

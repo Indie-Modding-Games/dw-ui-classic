@@ -64,7 +64,7 @@ show a panel that does not belong there. A new screen gets a sheet in every skin
 2. Run `python3 checks/skin_coverage.py` (under a second).
 
 The skins named in `base_skins` (`checks/skin_coverage.yaml`, the modern one) do not count for the skins that extend
-them: their sheets are the layer every look builds on. The pixel skin may take a sheet from the original, which it
+them: their sheets are the layer every look builds on. The pixel skin may take a sheet from `ribbon`, which it
 extends, but no skin takes it from the modern one. The `inherit` list of that file holds the few pairs where the
 generic look is right, each with a reason; it is not a place for debt.
 
@@ -83,7 +83,11 @@ fails when one skin draws it and another does not, and when two orders of a vers
 
 A skin says which drawings each screen shows with the layout option `icons` in its `skin.yaml`: smooth ones (without
 the option), `pixel` art, or the disc's pictures (`original`). Scripts never ask which skin is on. A new screen that
-uses `disc_art` needs its line in the original and the pixel skins.
+uses `disc_art` needs its line in the `disc` and the pixel skins.
+
+`disc` is a hidden skin without sheets: it holds the disc's pictures and the arrangement of the screens that `original`,
+`ribbon` and `pixel` share. The player picks `ribbon` under the name Modern; the skin whose id is `modern` is the plain
+base and is not offered.
 
 The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: give the drawings a
 sprite sheet with the name of the one they replace (`ow-need`). It replaces the base skin's whole, so it repeats what it
@@ -103,8 +107,8 @@ must be overridden by the skin with a rule as specific or more. A failure names 
 and some of the elements. `checks/skin_look.yaml` lists the generic rules that are right under some skins (an icon,
 the map); entries whose reason is `baseline` are old debt to restyle. `--all` prints the listed findings too.
 
-A look can be scoped to one skin of a family: `original` sets `look: ribbon` in the `layout` of its pause menu, partner
-pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `original` that start with
+A look can be scoped to one skin of a family: `ribbon` sets `look: ribbon` in the `layout` of its pause menu, partner
+pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `ribbon` that start with
 `.layout-look-ribbon` then stay out of `pixel`; the check reads those options too.
 
 ## Checks

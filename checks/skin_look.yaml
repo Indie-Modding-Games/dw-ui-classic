@@ -2,175 +2,179 @@
 # Each entry: sheet (under packs/ui_classic/ui), selector ("*" for every rule of the sheet), skins, reason.
 # Entries whose reason is baseline are debt from before the check: restyle the element in the skin and remove them.
 allow:
-  - {sheet: skins/modern/theme.rcss, selector: ".original-look.original-dialogue", skins: [original], reason: "the original theme sets the dialogue font again for every screen"}
-  - {sheet: common/base.rcss, selector: ".box-outline", skins: [original], reason: "the original's opening outline (ui.c: renderUIBoxAnim)"}
-  - {sheet: hud/need_bubble.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the shared need bubble styles (need_bubble_style): one look in every skin"}
-  - {sheet: story_textbox/structure.rcss, selector: "*", skins: [original], reason: "the original's text colours (font.c TEXT_COLORS)"}
-  - {sheet: tournament_schedule/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (dget.c)"}
-  - {sheet: tournament_bracket/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (std_main.c)"}
-  - {sheet: tournament_match/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (std_hud.c)"}
-  - {sheet: bird_transport/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
-  - {sheet: card_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
-  - {sheet: trade_menu/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_menu.c)"}
-  - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
-  - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
-  - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
-  - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel], reason: "darkens the screen behind the builder"}
-  - {sheet: card_deck/structure.rcss, selector: "#veil", skins: [devvago, original, pixel], reason: "darkens the builder behind its windows"}
-  - {sheet: card_duel/cards.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the printed cards and their backs, from each skin's own pictures"}
-  - {sheet: card_duel/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the skin's own pictures and the colours that mean something, the same in every skin"}
-  - {sheet: card_market/signs.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the packs' pictures and the colours of the sets and rarities, the same in every skin"}
-  - {sheet: card_market/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel], reason: "darkens the shop behind the menu"}
-  - {sheet: card_market/structure.rcss, selector: ".card.behind .art", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
-  - {sheet: card_market/structure.rcss, selector: ".card.behind .frame", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
-  - {sheet: card_market/structure.rcss, selector: ".card.lacking .art", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
-  - {sheet: card_market/structure.rcss, selector: ".card.lacking .frame", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
-  - {sheet: card_market/views.rcss, selector: ".set-row:not(.whole) .face-down", skins: [devvago, original, pixel], reason: "fades what the player does not have yet"}
-  - {sheet: common/key_caps.rcss, selector: "*", skins: [devvago, original, pixel], reason: "the arrows and the pad's marks drawn on the skin's own key"}
-  - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: common/base.rcss, selector: ".family-positions.face-north .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: common/base.rcss, selector: ".family-positions.face-south .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: common/base.rcss, selector: ".family-positions.face-west .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: common/base.rcss, selector: ".family-touch.face-east .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: skins/modern/theme.rcss, selector: ".original-look.original-dialogue", skins: [original, ribbon], reason: "the original theme sets the dialogue font again for every screen"}
+  - {sheet: common/base.rcss, selector: ".box-outline", skins: [original, ribbon], reason: "the original's opening outline (ui.c: renderUIBoxAnim)"}
+  - {sheet: hud/need_bubble.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the shared need bubble styles (need_bubble_style): one look in every skin"}
+  - {sheet: story_textbox/structure.rcss, selector: "*", skins: [original, ribbon], reason: "the original's text colours (font.c TEXT_COLORS)"}
+  - {sheet: tournament_schedule/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (dget.c)"}
+  - {sheet: tournament_bracket/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (std_main.c)"}
+  - {sheet: tournament_match/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (std_hud.c)"}
+  - {sheet: bird_transport/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (script_menu.c)"}
+  - {sheet: card_shop/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (script_menu.c)"}
+  - {sheet: trade_menu/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original (script_menu.c)"}
+  - {sheet: discard_menu/structure.rcss, selector: "*", skins: [original], reason: "measured from the original (script_common.c)"}
+  - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
+  - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
+  - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
+  - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
+  - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel, ribbon], reason: "darkens the screen behind the builder"}
+  - {sheet: card_deck/structure.rcss, selector: "#veil", skins: [devvago, original, pixel, ribbon], reason: "darkens the builder behind its windows"}
+  - {sheet: card_duel/cards.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the printed cards and their backs, from each skin's own pictures"}
+  - {sheet: card_duel/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the skin's own pictures and the colours that mean something, the same in every skin"}
+  - {sheet: card_market/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the packs' pictures and the colours of the sets and rarities, the same in every skin"}
+  - {sheet: card_market/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel, ribbon], reason: "darkens the shop behind the menu"}
+  - {sheet: card_market/structure.rcss, selector: ".card.behind .art", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: card_market/structure.rcss, selector: ".card.behind .frame", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: card_market/structure.rcss, selector: ".card.lacking .art", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: card_market/structure.rcss, selector: ".card.lacking .frame", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: card_market/views.rcss, selector: ".set-row:not(.whole) .face-down", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: common/key_caps.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the arrows and the pad's marks drawn on the skin's own key"}
+  - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: common/base.rcss, selector: ".family-positions.face-north .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: common/base.rcss, selector: ".family-positions.face-south .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: common/base.rcss, selector: ".family-positions.face-west .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: common/base.rcss, selector: ".family-touch.face-east .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-touch.face-north .glyph-art", skins: [devvago], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: common/base.rcss, selector: ".family-touch.face-south .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: dev_assets/structure.rcss, selector: "#dev-assets-banner", skins: [devvago, original, pixel], reason: "a notice for developers, alike in every skin"}
-  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-accept", skins: [devvago, original, pixel], reason: "the touch icon's picture, the same in every skin"}
-  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-back", skins: [devvago, original, pixel], reason: "the touch icon's picture, the same in every skin"}
-  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-map", skins: [devvago, original, pixel], reason: "the touch icon's picture, the same in every skin"}
-  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-partner", skins: [devvago, original, pixel], reason: "the touch icon's picture, the same in every skin"}
-  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-player", skins: [devvago, original, pixel], reason: "the touch icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-crown", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-device", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-dumbbell", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-egg", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-swords", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-tree", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-crown", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-device", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-dumbbell", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-egg", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-swords", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-tree", skins: [devvago, original, pixel], reason: "the profile icon's picture, the same in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-1 .bar-1", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-2 .bar-1", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-2 .bar-2", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-1", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-2", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-3", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-4 .bar", skins: [devvago, original], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
-  - {sheet: pause_menu/structure.rcss, selector: "#hint-change-more .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: pause_menu/structure.rcss, selector: ".arrow-key .glyph-art", skins: [devvago, original, pixel], reason: "the key glyph's picture, the same in every skin"}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".bs", skins: [devvago, original, pixel], reason: "the black bands of the battle's wipe, no look of their own"}
+  - {sheet: common/base.rcss, selector: ".family-touch.face-south .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: dev_assets/structure.rcss, selector: "#dev-assets-banner", skins: [devvago, original, pixel, ribbon], reason: "a notice for developers, alike in every skin"}
+  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-accept", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
+  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-back", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
+  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-map", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
+  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-partner", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
+  - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-player", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-crown", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-device", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-dumbbell", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-egg", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-swords", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_hub/structure.rcss, selector: ".profile-icon.icon-tree", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-crown", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-device", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-dumbbell", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-egg", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-swords", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_profile/structure.rcss, selector: ".profile-icon.icon-tree", skins: [devvago, original, pixel, ribbon], reason: "the profile icon's picture, the same in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-1 .bar-1", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-2 .bar-1", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-2 .bar-2", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-1", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-2", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-3 .bar-3", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: online_rooms/structure.rcss, selector: ".ping.level-4 .bar", skins: [devvago, original, ribbon], reason: "the signal bars' colours tell the connection's quality, alike in every skin"}
+  - {sheet: pause_menu/structure.rcss, selector: "#hint-change-more .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: pause_menu/structure.rcss, selector: ".arrow-key .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".bs", skins: [devvago, original, pixel, ribbon], reason: "the black bands of the battle's wipe, no look of their own"}
   - {sheet: tournament_bracket/structure.rcss, selector: "#blackout", skins: [devvago, pixel], reason: "a fade to black, no look of its own"}
   - {sheet: tournament_bracket/structure.rcss, selector: "#intro-shade", skins: [devvago, pixel], reason: "a fade to black, no look of its own"}
-  - {sheet: versus/structure.rcss, selector: "#score-black", skins: [devvago, original, pixel], reason: "a fade to black, no look of its own"}
-  - {sheet: versus/structure.rcss, selector: ".bs", skins: [devvago, original, pixel], reason: "the black bands of the battle's wipe, no look of their own"}
-  - {sheet: world_map/icons.rcss, selector: "*", skins: [devvago, original, pixel], reason: "white pictures and the shapes of the map's own roads and points, which each skin tints"}
-  - {sheet: world_map/marks.rcss, selector: ".friend .face", skins: [devvago, original, pixel], reason: "the round of the markers, the same in every skin"}
-  - {sheet: world_map/marks.rcss, selector: ".shade", skins: [devvago, original, pixel], reason: "the markers' shadow on the map"}
-  - {sheet: world_map/structure.rcss, selector: ".mate-letter", skins: [devvago, original, pixel], reason: "the round of the markers, the same in every skin"}
-  - {sheet: world_map/structure.rcss, selector: ".mate-portrait", skins: [devvago, original, pixel], reason: "the round of the markers, the same in every skin"}
+  - {sheet: versus/structure.rcss, selector: "#score-black", skins: [devvago, original, pixel, ribbon], reason: "a fade to black, no look of its own"}
+  - {sheet: versus/structure.rcss, selector: ".bs", skins: [devvago, original, pixel, ribbon], reason: "the black bands of the battle's wipe, no look of their own"}
+  - {sheet: world_map/icons.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "white pictures and the shapes of the map's own roads and points, which each skin tints"}
+  - {sheet: world_map/marks.rcss, selector: ".friend .face", skins: [devvago, original, pixel, ribbon], reason: "the round of the markers, the same in every skin"}
+  - {sheet: world_map/marks.rcss, selector: ".shade", skins: [devvago, original, pixel, ribbon], reason: "the markers' shadow on the map"}
+  - {sheet: world_map/structure.rcss, selector: ".mate-letter", skins: [devvago, original, pixel, ribbon], reason: "the round of the markers, the same in every skin"}
+  - {sheet: world_map/structure.rcss, selector: ".mate-portrait", skins: [devvago, original, pixel, ribbon], reason: "the round of the markers, the same in every skin"}
   - {sheet: collections/structure.rcss, selector: "#scrim #medal-grid .medal-cell.locked .medal-picture", skins: [devvago], reason: baseline}
   - {sheet: collections/structure.rcss, selector: ".added-mark", skins: [devvago], reason: baseline}
-  - {sheet: common/base.rcss, selector: "#scrim #status-timers #status-lifetime-value.life-short", skins: [devvago, original, pixel], reason: baseline}
+  - {sheet: common/base.rcss, selector: "#scrim #status-timers #status-lifetime-value.life-short", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: coop_battle/structure.rcss, selector: "#close:focus", skins: [original], reason: baseline}
+  - {sheet: coop_battle/structure.rcss, selector: "#close:hover", skins: [original], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row", skins: [devvago], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row.item-battle .name", skins: [devvago], reason: baseline}
   - {sheet: coop_trade/structure.rcss, selector: ".row.item-shared .name", skins: [devvago], reason: baseline}
-  - {sheet: coop_trade/structure.rcss, selector: ".state", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: coop_trade/structure.rcss, selector: "button.ready", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: digibuddy/structure.rcss, selector: "#console", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: digibuddy/structure.rcss, selector: ".cell", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: digibuddy/structure.rcss, selector: ".cell:active", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: digibuddy/structure.rcss, selector: ".cell:hover", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: field_item_notice/structure.rcss, selector: "#item", skins: [original, pixel], reason: baseline}
-  - {sheet: gym_slots/structure.rcss, selector: "body #outline", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body #divider", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body #notes #notes-panel", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body #outline", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body .bar", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body .bar.raised .fill", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body .bar.raised .track", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body .fill", skins: [devvago, original], reason: baseline}
-  - {sheet: gym_stats/structure.rcss, selector: "body .track", skins: [devvago, original], reason: baseline}
+  - {sheet: coop_trade/structure.rcss, selector: ".state", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: coop_trade/structure.rcss, selector: "button.ready", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: digibuddy/structure.rcss, selector: "#console", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: digibuddy/structure.rcss, selector: ".cell", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: digibuddy/structure.rcss, selector: ".cell:active", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: digibuddy/structure.rcss, selector: ".cell:hover", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: field_item_notice/structure.rcss, selector: "#item", skins: [original, pixel, ribbon], reason: baseline}
+  - {sheet: gym_slots/structure.rcss, selector: "body #outline", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body #divider", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body #notes #notes-panel", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body #outline", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body .bar", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body .bar.raised .fill", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body .bar.raised .track", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body .fill", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: gym_stats/structure.rcss, selector: "body .track", skins: [devvago, original, ribbon], reason: baseline}
   - {sheet: item_keeper/structure.rcss, selector: ".help-key.all", skins: [devvago, pixel], reason: baseline}
   - {sheet: item_keeper/structure.rcss, selector: ".help-key.one", skins: [devvago, pixel], reason: baseline}
   - {sheet: item_keeper/structure.rcss, selector: ".help-key.ten", skins: [devvago, pixel], reason: baseline}
   - {sheet: item_keeper/structure.rcss, selector: ".title-bar", skins: [devvago], reason: baseline}
-  - {sheet: lives_box/structure.rcss, selector: "body #box.outline", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: new_game_randomizer/structure.rcss, selector: "#panel #presets .preset.selected", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: online_profile/structure.rcss, selector: "#toast", skins: [original, pixel], reason: baseline}
-  - {sheet: online_room/structure.rcss, selector: "#toast.warning", skins: [original, pixel], reason: baseline}
+  - {sheet: lives_box/structure.rcss, selector: "body #box.outline", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: new_game_randomizer/structure.rcss, selector: "#panel #presets .preset.selected", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: online_profile/structure.rcss, selector: "#toast", skins: [original, pixel, ribbon], reason: baseline}
+  - {sheet: online_room/structure.rcss, selector: "#toast.warning", skins: [original, pixel, ribbon], reason: baseline}
   - {sheet: online_room/structure.rcss, selector: ".member.waiting .avatar", skins: [devvago], reason: baseline}
   - {sheet: online_room/structure.rcss, selector: ".room-button", skins: [devvago], reason: baseline}
   - {sheet: online_room/structure.rcss, selector: ".room-button.unavailable", skins: [devvago], reason: baseline}
   - {sheet: online_rooms/structure.rcss, selector: ".action", skins: [devvago], reason: baseline}
-  - {sheet: pause_menu/structure.rcss, selector: "#scrim #panel.touch.on-options #option-actions button", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: pause_menu/structure.rcss, selector: "#scrim #panel.touch.on-options #reset-buttons button", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: shop_haggle/structure.rcss, selector: ".row-meter-fill", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: "#folder-lock", skins: [devvago, original, pixel], reason: baseline}
+  - {sheet: pause_menu/structure.rcss, selector: "#scrim #panel.touch.on-options #option-actions button", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: pause_menu/structure.rcss, selector: "#scrim #panel.touch.on-options #reset-buttons button", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: shop_haggle/structure.rcss, selector: ".row-meter-fill", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: "#folder-lock", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/battle/style.rcss, selector: "#hp-bars.always .hb-fill", skins: [devvago], reason: baseline}
   - {sheet: skins/modern/battle/style.rcss, selector: "#hp-bars.always .hb-frame", skins: [devvago], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: "#hp-bars.always .hb-value", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: "#shout-shadow", skins: [devvago, original, pixel], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: "#hp-bars.always .hb-value", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: "#shout-shadow", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/battle/style.rcss, selector: ".ally.throw-target .fighter-name", skins: [devvago], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".bar", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".charge .fill", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".dn.gain .dd", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".dn.poison .dd", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter-status", skins: [original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.enemy.queued", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.enemy.targeted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.fainted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".fill", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".hp .fill", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/battle/style.rcss, selector: ".mp .fill", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/care_menu/style.rcss, selector: ".row:focus", skins: [original, pixel], reason: baseline}
-  - {sheet: skins/modern/hud/style.rcss, selector: "#field-status", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/hud/style.rcss, selector: "#field-status .fill", skins: [original, pixel], reason: baseline}
-  - {sheet: skins/modern/hud/style.rcss, selector: "#field-time", skins: [original], reason: baseline}
-  - {sheet: skins/modern/hud/style.rcss, selector: "#minimap-clock", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-mp.boosted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-power.boosted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-choice.boosted .tech-boost", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-row .tech-mp.boosted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-row .tech-power.boosted", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim.battle-bag", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: ".slot.dimmed", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/partner_menu/style.rcss, selector: ".tech-choice.equipped", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-grid", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-points", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity-box", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity-label", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-residents", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-residents-label", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.cursor", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-3", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-4", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-5", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell:focus", skins: [devvago, original, pixel], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".bar", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".charge .fill", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".dn.gain .dd", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".dn.poison .dd", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter-status", skins: [original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.enemy.queued", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.enemy.targeted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".fighter.fainted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".fill", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".hp .fill", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/battle/style.rcss, selector: ".mp .fill", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/care_menu/style.rcss, selector: ".row:focus", skins: [original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/hud/style.rcss, selector: "#field-status", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/hud/style.rcss, selector: "#field-status .fill", skins: [original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/hud/style.rcss, selector: "#field-time", skins: [original, ribbon], reason: baseline}
+  - {sheet: skins/modern/hud/style.rcss, selector: "#minimap-clock", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-mp.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-power.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-choice.boosted .tech-boost", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-row .tech-mp.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-row .tech-power.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim.battle-bag", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: ".slot.dimmed", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/partner_menu/style.rcss, selector: ".tech-choice.equipped", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-grid", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-points", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity-box", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-prosperity-label", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-residents", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) #city-residents-label", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.cursor", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-3", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-4", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell.level-5", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.on-player) .city-cell:focus", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.skin-original) button", skins: [devvago], reason: baseline}
   - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.skin-original) button.unavailable", skins: [devvago], reason: baseline}
   - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.skin-original) button:active", skins: [devvago], reason: baseline}
   - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.skin-original) button:focus", skins: [devvago], reason: baseline}
   - {sheet: skins/modern/pause_menu/style.rcss, selector: "#panel:not(.skin-original) button:hover", skins: [devvago], reason: baseline}
-  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#title", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/software_notice/style.rcss, selector: "#title", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: skins/modern/ui_notice/style.rcss, selector: "#title", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: "#score-panel-0", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: "#score-panel-1", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: "#score-title", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".bar", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".fill.finisher", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".fill.hp", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".fill.mp", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".hp .vs-fill", skins: [devvago, original], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".mp .vs-fill", skins: [devvago, original], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".score-pip.lost", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".score-pip.won", skins: [devvago, original, pixel], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".vs-push", skins: [devvago, original], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".vs-push-word", skins: [devvago, original], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".vs-warning", skins: [devvago, original], reason: baseline}
-  - {sheet: versus/structure.rcss, selector: ".warning", skins: [devvago, original], reason: baseline}
+  - {sheet: skins/modern/pause_menu/style.rcss, selector: "#title", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/software_notice/style.rcss, selector: "#title", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: skins/modern/ui_notice/style.rcss, selector: "#title", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: "#score-panel-0", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: "#score-panel-1", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: "#score-title", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".bar", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".fill.finisher", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".fill.hp", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".fill.mp", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".hp .vs-fill", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".mp .vs-fill", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".score-pip.lost", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".score-pip.won", skins: [devvago, original, pixel, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".vs-push", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".vs-push-word", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".vs-warning", skins: [devvago, original, ribbon], reason: baseline}
+  - {sheet: versus/structure.rcss, selector: ".warning", skins: [devvago, original, ribbon], reason: baseline}

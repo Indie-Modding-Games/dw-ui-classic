@@ -11,31 +11,31 @@ body #scrim #level-name {
 	margin-right: 18dp;
 	font-size: 30dp;
 	font-weight: normal;
-	color: #ffd84a;
+	color: #fff371;
 }
 
 body #scrim #level-score {
 	margin-right: 18dp;
 	font-size: 27dp;
 	opacity: 1;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim #level-next {
 	margin-left: 18dp;
 	font-size: 24dp;
 	opacity: 1;
-	color: #33c1e2;
+	color: #90d9fa;
 }
 
 body #scrim #bar,
 body #scrim .ach-bar {
 	height: 9dp;
 	border-radius: 0;
-	border: 3dp #04101b;
-	border-right-color: #2b7f9f;
-	border-bottom-color: #2b7f9f;
-	background-color: #123047;
+	border: 3dp #020202;
+	border-right-color: #6987a0;
+	border-bottom-color: #6987a0;
+	background-color: #354b5c;
 }
 
 body #scrim #bar-fill,
@@ -65,17 +65,16 @@ body #scrim #detail-fill {
 
 body #scrim #ach-list .ach-row {
 	font-size: 27dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
-body.layout-look-ribbon #scrim #ach-list .ach-row.cursor {
-	background-color: #ffd84a;
-	border-top: 3dp #ffeb9a;
-	color: #2b1c00;
+body #scrim #ach-list .ach-row.cursor {
+	background-color: #525a63;
+	border-top: 3dp #b5b5b5;
 }
 
 body #scrim #ach-list .ach-row.held .ach-name {
-	color: #ffd84a;
+	color: #fff371;
 }
 
 body #scrim #ach-list .ach-row.locked .ach-name {
@@ -101,16 +100,11 @@ body #scrim .ach-shadow {
 body #scrim .ach-count {
 	font-size: 24dp;
 	opacity: 1;
-	color: #33c1e2;
+	color: #90d9fa;
 }
 
 body #scrim #ach-empty {
 	font-size: 27dp;
 	opacity: 1;
 	color: #8c8c8c;
-}
-
-body.layout-look-ribbon #scrim #ach-list .ach-row.cursor .ach-name,
-body.layout-look-ribbon #scrim #ach-list .ach-row.cursor .ach-count {
-	color: #2b1c00;
 }

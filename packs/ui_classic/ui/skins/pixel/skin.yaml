@@ -1,7 +1,7 @@
-# The pixel look: the original's layout (extends original) redrawn in the UI concept's look: navy windows with a
+# The pixel look: the original's layout (extends ribbon, which keeps it) redrawn in the UI concept's look: navy windows with a
 # double light-blue line and gold corner brackets, pixel fonts, the gold ▶ cursor with a gold outline on the focused
 # row, key caps for the prompts, the concept's icons and a brandless title (the island with its halo and the
-# «PROJECT FOLDER» plate). The layout and the sprites it keeps come from the original skin, so like that one it needs
+# «PROJECT FOLDER» plate). The layout and the sprites it keeps come from the disc layer, so like the original it needs
 # the images that dwx extract takes from the user's disc: without them it is left out and the game starts with the
 # fallback skin (ui/ui_skin.yaml: fallback).
 #
@@ -9,7 +9,7 @@
 # concept's design system (apps/docs/architecture/ui.md, «The Pixel art skin (id `pixel`)»).
 id: pixel
 name: ui_skin.pixel
-extends: original
+extends: ribbon
 # Yellow arrow with a black rim, as the designer drew it (hotspot at the tip); packages/tooling/make_cursor.py redraws it.
 cursor: cursor
 cursor_hotspot: [1, 1]
@@ -166,7 +166,7 @@ screens:
     styles: [panel/style, versus/style]
   world_map:
     styles: [world_map/style]
-# The original's layouts (extends original), but the concept draws the title, the slot list and the rules over its
+# The original's layouts, but the concept draws the title, the slot list and the rules over its
 # own 4:3 picture: no widescreen title picture; and the save machine keeps its heading over the save question.
 layout:
   world_map: {look: pixel}

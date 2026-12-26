@@ -1,0 +1,29 @@
+/* The pause box in the original look: the original's static box (ui.c: createStaticUIBox, renderUIBoxBorder) as the
+   pause menu's, with "Pause" in the original's text (capture orig/pause_box). */
+
+body #box {
+	border-radius: 0;
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+/* The hint under it, in a solid box like the Pause box's own and centred on it. It is as wide as its row, in every
+   language and with every pad's key name, and stands off the key caps, whose frames would read as cells (O-65, O-66). */
+#hint {
+	font-size: 22dp;
+	line-height: 30dp;
+	color: #ffffff;
+}
+
+#hint .key { color: #06263a; }
+
+#hint-row {
+	display: inline-block;
+	white-space: nowrap;
+	padding: 6dp 12dp;
+	box-sizing: border-box;
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}

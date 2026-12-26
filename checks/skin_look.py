@@ -46,6 +46,7 @@ class Skin:
     theme: list[str]
     screens: dict[str, list[str]]
     classes: dict[str, dict[str, list[str]]]
+    layer: bool  # hidden and without screens: it only lends pictures and layouts to the looks over it
     layout: dict[str, dict[str, str]]  # each screen's options, which its body carries as layout-<option>-<value>
 
 
@@ -92,7 +93,7 @@ def load_skins(ui: Path) -> dict[str, Skin]:
         classes = {name: dict(entry) for name, entry in (data.get("document_classes") or {}).items()}
         skin_id = str(data.get("id", path.parent.name))
         skins[skin_id] = Skin(skin_id, data.get("extends"), list(data.get("theme") or []), screens, classes,
-                               data.get("layout") or {})
+                               bool(data.get("hidden")) and not screens, data.get("layout") or {})
     return skins
 
 
@@ -114,6 +115,9 @@ class Audit:
         if asset.startswith("ui/"):
             return self.root / PACK / f"{asset}.rcss"
         return self.root / UI / "skins" / skin / f"{asset}.rcss"
+
+    def looks(self) -> set[str]:
+        return {skin_id for skin_id, skin in self.skins.items() if not skin.layer}
 
     def chain(self, skin_id: str) -> list[Skin]:
         chain = [self.skins[skin_id]]
@@ -178,7 +182,7 @@ class Audit:
         documents = [(document.parent / href).resolve() for href in parsed.links]
         base = [skin for skin_id in sorted(self.base) if (skin := self.skins.get(skin_id))]
         findings = []
-        for skin_id in sorted(set(self.skins) - self.base):
+        for skin_id in sorted(self.looks() - self.base):
             chain = self.chain(skin_id)
             own = self.sheets_of([skin for skin in chain if skin.id not in self.base], screen)
             generic = [path for path in documents + self.sheets_of(base, screen) if path not in own]
@@ -268,7 +272,7 @@ def check(root: Path, path: Path, show_all: bool) -> int:
     lines = [failure_text(rule, found, str(path)) for rule, found in sorted(unlisted.items())]
     lines += [listed_text(rule, found) for rule, found in sorted(known.items())] if show_all else []
     debt = sum(1 for entry in entries if str(entry["reason"]) == BASELINE)
-    lines.append(f"skin look: {len(screens)} screens in {len(audit.skins) - len(base)} skins, "
+    lines.append(f"skin look: {len(screens)} screens in {len(audit.looks() - set(base))} skins, "
                  f"{len(entries) - debt} rules allowed, {debt} baseline rules still to restyle")
     print("\n".join(lines))
     stale = [f"{entry['sheet']} {entry['selector']}" for index, entry in enumerate(entries) if index not in used]

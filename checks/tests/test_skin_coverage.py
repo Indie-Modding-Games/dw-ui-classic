@@ -60,6 +60,13 @@ class SkinCoverageTests(unittest.TestCase):
         self.assertFalse(skin_coverage.covered(skins, {"base"}, "classic", "notice"))
         self.assertTrue(skin_coverage.covered(skins, {"base"}, "base", "notice"))
 
+    def test_a_hidden_skin_without_screens_needs_no_sheets(self):
+        entries = "".join(f"  - {{screen: notice, skin: {skin}, reason: same}}\n" for skin in ("classic", "retro"))
+        self.write("ui/skins/pictures/skin.yaml", "id: pictures\nhidden: true\nextends: base\n")
+        self.assertEqual(self.check(entries)[0], 0)
+        self.write("ui/skins/pictures/skin.yaml", "id: pictures\nextends: base\n")
+        self.assertEqual(self.check(entries)[0], 1)
+
     def test_an_uncovered_screen_fails_naming_the_skins_and_where_to_style_it(self):
         status, output = self.check()
         self.assertEqual(status, 1)

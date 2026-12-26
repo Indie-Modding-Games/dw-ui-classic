@@ -17,7 +17,7 @@ from skin_look_rules import Element, RmlParser, Rule, parse_rml  # noqa: E402
 
 # (screen, element) -> the skins that rightly draw no picture there, and why.
 WITHOUT_PICTURE = {
-    ("online_room", "div#start-icon.button-icon"): ({"devvago", "modern", "original"}, "only text, like the button beside it"),
+    ("online_room", "div#start-icon.button-icon"): ({"devvago", "modern", "original", "ribbon"}, "only text, like the button beside it"),
 }
 
 # The classes the game gives an order of a versus match: "command-<n>", or "special-<n>" for a technique's type.
@@ -40,7 +40,7 @@ def read_screen(audit: Audit, screen: str) -> tuple[RmlParser, dict[str, list[Ru
     parsed = parse_rml(path.read_text(encoding="utf-8"))
     linked = [(path.parent / href).resolve() for href in parsed.links]
     return parsed, {skin: [rule for sheet in linked + audit.sheets_of(audit.chain(skin), screen)
-                           for rule in audit.rules(sheet)] for skin in audit.skins}
+                           for rule in audit.rules(sheet)] for skin in sorted(audit.looks())}
 
 
 def undrawn_icons(audit: Audit, screen: str) -> dict[str, set[str]]:
@@ -59,7 +59,7 @@ def undrawn_icons(audit: Audit, screen: str) -> dict[str, set[str]]:
                 drawn[id(icon)].add(skin)
     undrawn: dict[str, set[str]] = defaultdict(set)
     for icon in icons:
-        missing = set(audit.skins) - drawn[id(icon)] - hidden[id(icon)]
+        missing = audit.looks() - drawn[id(icon)] - hidden[id(icon)]
         if drawn[id(icon)] and missing:
             undrawn[icon.name()] |= missing
     return undrawn

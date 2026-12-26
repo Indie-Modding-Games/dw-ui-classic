@@ -1,0 +1,162 @@
+/* The original look shared by every document: a device's screen over the field. Dark glass windows with cut corners and
+   a cyan line, a light plate behind each title, and solid gold for what is chosen.
+
+   Scale: one pixel of the original is 3dp (its 240 lines over the UI's 720 dp). The text is the original-look family
+   (the bitmap font or the modern one, as the player's text_font setting picks), whose 11-pixel cells keep their shape at
+   33dp, three times, for titles and values, and at 22dp, twice, for labels; nothing is smaller.
+
+   The windows, plates, tabs, key caps and bars are in assets/frames.png (sprite sheet rb-frames in skin.yaml, 2 pixels
+   per dp).
+
+   Colours: #ffffff titles and values, #e8f3f8 text, #a9c4d2 descriptions, #ffd84a headings, #06263a on a light plate,
+   #2b1c00 on gold; lines #33c1e2 and #1b8fb4; fields #0c2031 and #123047. */
+
+body {
+	font-family: original-look;
+	font-weight: normal;
+	font-size: 33dp;
+	color: #e8f3f8;
+}
+
+/* The original-look text keeps the original's font and ink here (the modern sheets underneath give it Noto Sans). */
+.original-look {
+	font-family: original-look;
+	color: #e8f3f8;
+}
+
+.original-look.original-dialogue {
+	font-family: original-look-dialogue;
+}
+
+/* A name too wide for its field takes the proportional font's narrower lowercase first (common/fit_text.lua). */
+.original-condensed {
+	font-family: original-look-condensed;
+}
+
+/* An entry of a menu: plain text, on a solid gold plate with dark text when it is chosen. No hover fill. The rows are
+   the original's 12 pixels apart (36dp) and the plate is the row's own height, so it never covers its neighbours. */
+button {
+	padding: 0 9dp;
+	margin: 0;
+	border-radius: 0;
+	border: 3dp transparent;
+	color: #e8f3f8;
+	background-color: transparent;
+	line-height: 30dp;
+	transition: none;
+}
+
+button:focus {
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+button:active {
+	background-color: transparent;
+}
+
+/* A button prompt: a light cap with dark letters. */
+.key {
+	min-width: 18dp;
+	padding: 0 9dp;
+	margin-right: 6dp;
+	border-radius: 0;
+	border-width: 0;
+	font-weight: normal;
+	font-size: 22dp;
+	color: #06263a;
+	decorator: ninepatch(rb-key-outer, rb-key-inner, 1) border-box;
+}
+
+/* A direction key's arrow in the ink of the cap (the drawing is white). */
+.key.glyph-arrow .glyph-label { image-color: #06263a; }
+
+/* The touch menu button wears the original's player icon (FI_INFO). */
+.family-touch.face-north .glyph-art { decorator: image(menu-player contain); }
+
+/* Button glyphs (../../common/base.rcss): a shape of the original's pad stands with no cap under it, as the original
+   writes its buttons in its texts; a face button of another family is a cap with its letter or position. The shape is
+   the engine's drawing: the original's font keeps the cross in the triangle's cell and the proportional one does not. */
+.key.family-shapes {
+	min-width: 0dp;
+	padding: 0dp;
+	margin-right: 6dp;
+	font-size: 1em;
+	color: #ffffff;
+	decorator: none;
+}
+
+/* A pad's face button keeps the cap's shape. */
+.key.glyph-face { border-radius: 0; }
+
+/* A window, for any document's box: dark glass with a cyan line and two cut corners. The 3dp border keeps the text where
+   the original's box has it. Opening and closing animate with ui/common/original_box.lua. */
+.original-box {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+/* A bar's value as the original's HUD digits (vs_hud.c: VS_renderNumber, battle_hud.c: BTL_renderNumber; placed by
+   common/hud_digits.lua): BI_IN's 7 x 11 digits (u = digit x 7, v 0xac, CLUT (256, 492), palette 12) drawn untinted,
+   four places 7 apart, 3 pixels above the top of the box that holds them. */
+.hud-digit {
+	display: block;
+	position: absolute;
+	top: -9dp;
+	width: 21dp;
+	height: 33dp;
+}
+
+.hud-digit.hidden { display: none; }
+.hud-digit.place-0 { left: 0; }
+.hud-digit.place-1 { left: 21dp; }
+.hud-digit.place-2 { left: 42dp; }
+.hud-digit.place-3 { left: 63dp; }
+.hud-digit.d-0 { decorator: image(battle-hud-digit-0); }
+.hud-digit.d-1 { decorator: image(battle-hud-digit-1); }
+.hud-digit.d-2 { decorator: image(battle-hud-digit-2); }
+.hud-digit.d-3 { decorator: image(battle-hud-digit-3); }
+.hud-digit.d-4 { decorator: image(battle-hud-digit-4); }
+.hud-digit.d-5 { decorator: image(battle-hud-digit-5); }
+.hud-digit.d-6 { decorator: image(battle-hud-digit-6); }
+.hud-digit.d-7 { decorator: image(battle-hud-digit-7); }
+.hud-digit.d-8 { decorator: image(battle-hud-digit-8); }
+.hud-digit.d-9 { decorator: image(battle-hud-digit-9); }
+
+/* The weather icons, drawn by packages/tooling/art/make_weather_icons.py. */
+.weather-icon.clear { decorator: image(/ui/skins/original/assets/weather/clear.png contain); }
+.weather-icon.cloudy { decorator: image(/ui/skins/original/assets/weather/cloudy.png contain); }
+.weather-icon.light_rain { decorator: image(/ui/skins/original/assets/weather/light_rain.png contain); }
+.weather-icon.heavy_rain { decorator: image(/ui/skins/original/assets/weather/heavy_rain.png contain); }
+.weather-icon.light_snow { decorator: image(/ui/skins/original/assets/weather/light_snow.png contain); }
+.weather-icon.heavy_snow { decorator: image(/ui/skins/original/assets/weather/heavy_snow.png contain); }
+.weather-icon.fog { decorator: image(/ui/skins/original/assets/weather/fog.png contain); }
+.weather-icon.storm { decorator: image(/ui/skins/original/assets/weather/storm.png contain); }
+.weather-icon.wind { decorator: image(/ui/skins/original/assets/weather/wind.png contain); }
+
+/* The stage colour table (apps/docs/modding/skins.md#stage-colours): one colour per stage, Fresh to Mega, that
+   every screen naming a species' stage reads by class: .stage-box (a chart box: fill and bevelled border),
+   .stage-text (a stage's name) or .stage-badge (a small tag), each with .stage-<stage>. The first five are the
+   original chart's boxes (their fills and bevels); Mega, which the original has not, is a crimson of the same
+   make. */
+.stage-box.stage-fresh { border-color: #c8a0aa; border-right-color: #8c3c5a; border-bottom-color: #8c3c5a; background-color: #a55a73; }
+.stage-box.stage-in_training { border-color: #a578a0; border-right-color: #4b1446; border-bottom-color: #4b1446; background-color: #6e2d5a; }
+.stage-box.stage-rookie { border-color: #5082c8; border-right-color: #0a375f; border-bottom-color: #0a375f; background-color: #0f5082; }
+.stage-box.stage-champion { border-color: #5aaf6e; border-right-color: #005a28; border-bottom-color: #005a28; background-color: #008741; }
+.stage-box.stage-ultimate { border-color: #d29669; border-right-color: #78411e; border-bottom-color: #78411e; background-color: #af642d; }
+.stage-box.stage-mega { border-color: #f08c8c; border-right-color: #6e0a14; border-bottom-color: #6e0a14; background-color: #b41e28; }
+.stage-text.stage-fresh { color: #e6b4c3; }
+.stage-text.stage-in_training { color: #d2a0cd; }
+.stage-text.stage-rookie { color: #78aaf0; }
+.stage-text.stage-champion { color: #78d28c; }
+.stage-text.stage-ultimate { color: #f0b482; }
+.stage-text.stage-mega { color: #ff8c8c; }
+.stage-badge.stage-fresh { border-color: #c8a0aa; background-color: #a55a73; color: #ffffff; }
+.stage-badge.stage-in_training { border-color: #a578a0; background-color: #6e2d5a; color: #ffffff; }
+.stage-badge.stage-rookie { border-color: #5082c8; background-color: #0f5082; color: #ffffff; }
+.stage-badge.stage-champion { border-color: #5aaf6e; background-color: #008741; color: #ffffff; }
+.stage-badge.stage-ultimate { border-color: #d29669; background-color: #af642d; color: #ffffff; }
+.stage-badge.stage-mega { border-color: #f08c8c; background-color: #b41e28; color: #ffffff; }

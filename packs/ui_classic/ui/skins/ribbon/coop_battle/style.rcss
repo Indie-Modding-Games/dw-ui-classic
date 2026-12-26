@@ -1,0 +1,33 @@
+/* The co-op battle's end box in the original look: one of the original's windows (theme.rcss). */
+
+#panel {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	color: #e8f3f8;
+	font-size: 22dp;
+	line-height: 28dp;
+}
+
+#title {
+	color: #ffd84a;
+	font-size: 22dp;
+}
+
+#panel button {
+	border: 3dp #2b7f9f;
+	border-radius: 0;
+	background-color: #123047;
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon #panel button:hover, .layout-look-ribbon #panel button:focus {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+#phase {
+	color: #a9c4d2;
+}

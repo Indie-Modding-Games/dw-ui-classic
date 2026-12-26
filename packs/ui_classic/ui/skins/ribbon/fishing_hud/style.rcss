@@ -1,0 +1,17 @@
+
+/* Above the partner's status box, which holds the bottom right corner. */
+#gauge {
+	bottom: 100dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	font-size: 22dp;
+	line-height: 28dp;
+	color: #e8f3f8;
+}
+
+#track { background-color: #04101b; }
+#fill { background-color: #ffd84a; }
+#fill.danger { background-color: #e04030; }
