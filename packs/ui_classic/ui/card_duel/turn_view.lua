@@ -9,7 +9,7 @@ local Stages = { "prepare", "evolve", "battle" }
 -- The letters of a stage's name that fit beside the others.
 local StageLetters = 10
 -- How long each page stays by itself, in seconds, once its movement is over and with no movement
--- at all; the pages that are not here wait for the player.
+-- at all.
 local PageSeconds = {
   stage = { 0.75, 1.1 },
   rival_turn = { 0.75, 1.1 },
@@ -23,6 +23,7 @@ local PageSeconds = {
   strike = { 0.75, 1.6 },
   knockout = { 0.7, 1.8 },
   revived = { 0.8, 1.8 },
+  over = { 0.9, 1.6 },
 }
 local FastReading = 0.6
 -- The button's words by what it does; it skips the page when nothing is to be chosen.
