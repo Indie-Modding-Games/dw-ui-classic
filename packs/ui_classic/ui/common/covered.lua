@@ -3,7 +3,7 @@
 
 covered = {}
 
-local Screens = { "care_achievements", "collections" }
+local Screens = { "calendar", "care_achievements", "collections" }
 
 function covered.on()
   for _, screen in ipairs(Screens) do

@@ -22,7 +22,7 @@
 
 #panel.on-main {
 	width: 390dp;
-	height: 324dp;
+	height: 441dp;
 	padding: 0;
 	margin-left: -198dp;
 }
@@ -262,18 +262,18 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .player-line { color: #ffd84a; padding: 6dp 12dp; }
 .player-value { color: #e8f3f8; }
 
-/* Field stage: 132 × 110 original pixels (149 with the top row of Fish and Carer).
+/* Field stage: 132 × 110 original pixels (149 with the third row: Carer, Calendar, Fish).
    The six regular icons start at (20,31), (56,31), (91,31), then y=71.
    Coordinates below account for the panel's one-pixel RCSS border. */
 
-#panel.on-main.has-top-row { height: 441dp; }
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
-/* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels, beside Fish
-   in the top row or in Fish's place, its name in text, which the original's label sheet never had. */
+/* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels and its
+   name in text, which the original's label sheet never had. */
 .menu-carer { decorator: image(/ui/items/poop_kit.png contain center center); }
+.menu-calendar { decorator: image(/ui/icons/calendar_small.png contain center center); }
 #panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
-#panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #e8f3f8; decorator: none; }
-#panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
+#panel.on-main .menu-calendar { height: 54dp; padding-bottom: 12dp; }
+#panel.on-main.use-menu-art .menu-carer-label, #panel.on-main.use-menu-art .menu-calendar-label { left: -6dp; width: 96dp; color: #e8f3f8; decorator: none; }
 #panel.on-main.use-menu-art .menu-item-label { left: 9dp; width: 72dp; }
 #panel.on-main.use-menu-art .menu-digimon-label { left: 3dp; width: 84dp; }
 #panel.on-main.use-menu-art .menu-player-label { left: 9dp; width: 84dp; }
@@ -703,8 +703,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
    its two-tone fill in the 50-pixel slot and the current value in the battle's digits (../battle/style.rcss); the
    maximum stays on the partner's status page. The menu sits in the middle of the window, so the bars go by it: the
    panel's left edge is the screen's 94 and its top 40. */
-.layout-vitals-bars #panel.on-main #vitals-box,
-.layout-vitals-bars #panel.on-main.has-top-row #vitals-box {
+.layout-vitals-bars #panel.on-main #vitals-box {
 	border: 0;
 	background-color: transparent;
 	decorator: none;
@@ -767,12 +766,12 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 
 /* Direction B, "the device": a ribbon at the foot of the screen leaves the field in sight. Cut corners, filled title plates,
    a gold plate with dark text for what is chosen. Type: 33dp for titles and values, 22dp for labels. */
-.layout-look-ribbon #panel.on-main, .layout-look-ribbon #panel.on-main.has-top-row {
+.layout-look-ribbon #panel.on-main {
 	top: auto; bottom: 20dp; width: 1200dp; height: 262dp; margin-left: -600dp; border-width: 0; background-color: transparent;
 	decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
 }
 /* On a touch screen the accept and back buttons take the bottom corner: the ribbon stands over them. */
-.layout-look-ribbon #panel.on-main.touch, .layout-look-ribbon #panel.on-main.touch.has-top-row { bottom: 200dp; }
+.layout-look-ribbon #panel.on-main.touch { bottom: 200dp; }
 /* The title plate: the date and the season in one filled band at the window's cut corner. */
 .layout-look-ribbon #panel.on-main #title-date, .layout-look-ribbon #panel.on-main #title-date.date-units {
 	left: 11dp; top: 11dp; width: 560dp; height: 44dp; padding: 0 0 0 36dp; box-sizing: border-box; font-size: 33dp; line-height: 44dp;
@@ -800,7 +799,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	letter-spacing: 0; font-size: 33dp; line-height: 44dp; color: #06263a;
 }
 /* HP and MP on the same line, at the right. */
-.layout-look-ribbon #panel.on-main #vitals-box, .layout-look-ribbon #panel.on-main.has-top-row #vitals-box {
+.layout-look-ribbon #panel.on-main #vitals-box {
 	left: 590dp; top: 14dp; width: 590dp; height: 40dp;
 }
 .layout-look-ribbon #panel.on-main #vitals-box .menu-vital { top: 0; left: 0; width: 288dp; height: 40dp; decorator: none; }
@@ -817,7 +816,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .layout-look-ribbon #panel.on-main #vitals-box .menu-vital-fill { height: 12dp; border-width: 0; background-color: transparent; }
 .layout-look-ribbon #panel.on-main #menu-vital-0-fill { decorator: ninepatch(rb-fill-hp-outer, rb-fill-hp-inner, 1) border-box; }
 .layout-look-ribbon #panel.on-main #menu-vital-1-fill { decorator: ninepatch(rb-fill-mp-outer, rb-fill-mp-inner, 1) border-box; }
-/* Six plates in a row (eight with Fish and Carer). */
+/* Six plates in a row (the third row stands over them). */
 .layout-look-ribbon #panel.on-main #page-main { width: 1200dp; height: 262dp; }
 .layout-look-ribbon #panel.on-main #page-main .field-entry {
 	top: 66dp; width: 188dp; height: 176dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box;
@@ -827,7 +826,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	left: 48dp; top: 24dp; width: 92dp; height: 92dp; padding: 0; border-width: 0; box-sizing: border-box;
 }
 .layout-look-ribbon #panel.on-main .menu-fish { height: 92dp; padding: 0; decorator: image(menu-fish contain center center); }
-.layout-look-ribbon #panel.on-main .menu-carer { height: 80dp; padding: 0; }
+.layout-look-ribbon #panel.on-main .menu-carer, .layout-look-ribbon #panel.on-main .menu-calendar { height: 80dp; padding: 0; }
 .layout-look-ribbon #panel.on-main .menu-item { decorator: image(menu-item contain center center); }
 .layout-look-ribbon #panel.on-main .menu-digimon { decorator: image(menu-digimon contain center center); }
 .layout-look-ribbon #panel.on-main .menu-player { decorator: image(menu-player contain center center); }
@@ -863,18 +862,19 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .layout-look-ribbon #panel.on-main .unavailable .field-menu-icon { opacity: 0.5; }
 .layout-look-ribbon #panel.on-main .unavailable .menu-label { opacity: 1; color: #9db8c6; }
 .layout-look-ribbon #panel.on-main #title-date > * { vertical-align: top; }
-/* Fish and Carer stand on two low plates over the ribbon, one step up from the six. */
-.layout-look-ribbon #panel.on-main #page-main #fish, .layout-look-ribbon #panel.on-main #page-main #open-carer {
+/* Carer, Calendar and Fish stand on low plates over the ribbon, one step up from the six. */
+.layout-look-ribbon #panel.on-main #page-main #open-carer, .layout-look-ribbon #panel.on-main #page-main #open-calendar, .layout-look-ribbon #panel.on-main #page-main #fish {
 	left: 20dp; top: -66dp; width: 230dp; height: 60dp;
 }
-.layout-look-ribbon #panel.on-main.has-fishing #page-main #open-carer { left: 256dp; }
-.layout-look-ribbon #panel.on-main #fish .field-menu-icon, .layout-look-ribbon #panel.on-main #open-carer .field-menu-icon {
+.layout-look-ribbon #panel.on-main #page-main #fish, .layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar { left: 256dp; }
+.layout-look-ribbon #panel.on-main.has-carer #page-main #fish { left: 492dp; }
+.layout-look-ribbon #panel.on-main #open-carer .field-menu-icon, .layout-look-ribbon #panel.on-main #open-calendar .field-menu-icon, .layout-look-ribbon #panel.on-main #fish .field-menu-icon {
 	left: 12dp; top: 8dp; width: 44dp; height: 44dp;
 }
-.layout-look-ribbon #panel.on-main #fish .menu-label, .layout-look-ribbon #panel.on-main #open-carer .menu-label {
+.layout-look-ribbon #panel.on-main #open-carer .menu-label, .layout-look-ribbon #panel.on-main #open-calendar .menu-label, .layout-look-ribbon #panel.on-main #fish .menu-label {
 	left: 64dp; top: 13dp; width: 156dp; text-align: left;
 }
-.layout-look-ribbon #panel.on-main #fish .field-menu-focus, .layout-look-ribbon #panel.on-main #open-carer .field-menu-focus {
+.layout-look-ribbon #panel.on-main #open-carer .field-menu-focus, .layout-look-ribbon #panel.on-main #open-calendar .field-menu-focus, .layout-look-ribbon #panel.on-main #fish .field-menu-focus {
 	width: 248dp; height: 78dp;
 }
 /* A 16:10 or 4:3 window: the same ribbon, narrower. */
@@ -911,7 +911,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	#scrim #panel.touch.on-options { left: 14%; }
 }
 @media (max-aspect-ratio: 17/10) {
-	.layout-look-ribbon #panel.on-main, .layout-look-ribbon #panel.on-main.has-top-row { width: 940dp; margin-left: -470dp; }
+	.layout-look-ribbon #panel.on-main { width: 940dp; margin-left: -470dp; }
 	.layout-look-ribbon #panel.on-main #page-main {
 		width: 940dp;
 	}
@@ -919,7 +919,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	.layout-look-ribbon #panel.on-main #title-date #field-year-digits {
 		margin-right: 12dp;
 	}
-	.layout-look-ribbon #panel.on-main #vitals-box, .layout-look-ribbon #panel.on-main.has-top-row #vitals-box { left: 462dp; width: 460dp; }
+	.layout-look-ribbon #panel.on-main #vitals-box { left: 462dp; width: 460dp; }
 	.layout-look-ribbon #panel.on-main #vitals-box .menu-vital {
 		width: 226dp;
 	}
@@ -960,16 +960,19 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	.layout-look-ribbon #panel.on-main #page-main #sleep {
 		left: 775dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon,
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon {
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon,
+	.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-icon,
+	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon {
 		left: 12dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #fish .menu-label,
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label {
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label,
+	.layout-look-ribbon #panel.on-main #page-main #open-calendar .menu-label,
+	.layout-look-ribbon #panel.on-main #page-main #fish .menu-label {
 		width: 156dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus,
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus {
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus,
+	.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-focus,
+	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus {
 		width: 248dp;
 	}
 }

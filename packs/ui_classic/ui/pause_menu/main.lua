@@ -18,8 +18,17 @@ local directions = { up = true, down = true, left = true, right = true }
 
 -- The field menu's entries, whose words are squeezed into the room between their neighbours. A word
 -- wider than its box runs on from the box's left edge, so it is squeezed from there and fills it.
-local field_entries =
-  { "open-items", "open-partner", "open-player", "praise", "scold", "sleep", "fish", "open-carer" }
+local field_entries = {
+  "open-items",
+  "open-partner",
+  "open-player",
+  "praise",
+  "scold",
+  "sleep",
+  "open-carer",
+  "open-calendar",
+  "fish",
+}
 
 local function refresh(document)
   player_page.refresh_medals(document)
@@ -80,7 +89,7 @@ end
 local function first_focus(name)
   local original = state.original_menu()
   if name == "main" and original then
-    return pause_entries.top_row()[1] or "open-items"
+    return "open-items"
   end
   if name == "player" and original then
     return state.player_tools_open and "player-minimap" or "player-tab-" .. state.player_tab

@@ -32,7 +32,7 @@
 
 #panel.on-main {
 	width: 390dp;
-	height: 324dp;
+	height: 441dp;
 	padding: 0;
 	margin-left: -198dp;
 }
@@ -200,7 +200,7 @@
 	top: 0;
 	left: 0;
 	width: 390dp;
-	height: 324dp;
+	height: 441dp;
 	display: block;
 }
 
@@ -283,11 +283,9 @@
 .player-line { color: #fff371; padding: 6dp 12dp; }
 .player-value { color: #d6d6d6; }
 
-/* Field stage: 132 × 110 original pixels (149 with the top row of Fish and Carer).
+/* Field stage: 132 × 110 original pixels (149 with the third row: Carer, Calendar, Fish).
    The six regular icons start at (20,31), (56,31), (91,31), then y=71.
    Coordinates below account for the panel's one-pixel RCSS border. */
-
-#panel.on-main.has-top-row { height: 441dp; }
 
 #panel.on-main #open-items { left: 45dp; top: 81dp; }
 #panel.on-main #open-partner { left: 153dp; top: 81dp; }
@@ -295,16 +293,16 @@
 #panel.on-main #praise { left: 45dp; top: 201dp; }
 #panel.on-main #scold { left: 153dp; top: 201dp; }
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
-#panel.on-main #fish { left: 45dp; top: 81dp; }
-/* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels, beside Fish
-   in the top row or in Fish's place, its name in text, which the original's label sheet never had. */
-#panel.on-main #open-carer { left: 45dp; top: 81dp; }
-#panel.on-main.has-fishing #open-carer { left: 153dp; }
+/* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels and its
+   name in text, which the original's label sheet never had. */
+#panel.on-main #open-carer, #panel.on-main #open-calendar { left: 45dp; top: 321dp; }
+#panel.on-main #fish, #panel.on-main.has-carer #open-calendar { left: 153dp; top: 321dp; }
+#panel.on-main.has-carer #fish { left: 258dp; }
 .menu-carer { decorator: image(/ui/items/poop_kit.png contain center center); }
+.menu-calendar { decorator: image(/ui/icons/calendar_small.png contain center center); }
 #panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
-#panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
-#panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 201dp; }
-#panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
+#panel.on-main .menu-calendar { height: 54dp; padding-bottom: 12dp; }
+#panel.on-main.use-menu-art .menu-carer-label, #panel.on-main.use-menu-art .menu-calendar-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
 #panel.on-main.use-menu-art .menu-item-label { left: 9dp; width: 72dp; }
 #panel.on-main.use-menu-art .menu-digimon-label { left: 3dp; width: 84dp; }
 #panel.on-main.use-menu-art .menu-player-label { left: 9dp; width: 84dp; }
@@ -699,7 +697,7 @@
 #panel.on-main #vitals-box {
 	position: absolute;
 	left: 0;
-	top: 330dp;
+	top: 447dp;
 	width: 390dp;
 	height: 96dp;
 	margin: 0;
@@ -710,7 +708,6 @@
 	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
 		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
-#panel.on-main.has-top-row #vitals-box { top: 447dp; }
 #vitals-box .menu-vital { display: block; position: absolute; left: 18dp; width: 348dp; height: 39dp; }
 #menu-vital-0 { top: 6dp; }
 #menu-vital-1 { top: 45dp; }
@@ -762,8 +759,7 @@
    its two-tone fill in the 50-pixel slot and the current value in the battle's digits (../battle/style.rcss); the
    maximum stays on the partner's status page. The menu sits in the middle of the window, so the bars go by it: the
    panel's left edge is the screen's 94 and its top 40. */
-.layout-vitals-bars #panel.on-main #vitals-box,
-.layout-vitals-bars #panel.on-main.has-top-row #vitals-box {
+.layout-vitals-bars #panel.on-main #vitals-box {
 	left: 303dp;
 	top: -75dp;
 	width: 312dp;

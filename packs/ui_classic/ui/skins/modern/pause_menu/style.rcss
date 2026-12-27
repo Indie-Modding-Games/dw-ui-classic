@@ -122,10 +122,16 @@
 	opacity: 1;
 }
 
-/* The main page's twelve entries are 34dp rows, so the title and the prompts stay inside a 720-line window. */
+/* The main page's thirteen entries are 34dp rows, so the title and the prompts stay inside a 720-line window; Carer and
+   Fish make them 28dp. */
 #panel:not(.skin-original).on-main #page-main button {
 	height: 34dp;
 	line-height: 34dp;
+}
+
+#panel:not(.skin-original).on-main.many-entries #page-main button {
+	height: 28dp;
+	line-height: 28dp;
 }
 
 /* Groups of the main page: the menu's own entries, the partner's and the player's, and leaving the game, a hairline
