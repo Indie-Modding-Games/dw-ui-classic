@@ -236,6 +236,8 @@ layout:
   shop_haggle: {look: ribbon, icons: smooth}
   shop_job_rules: {look: ribbon, icons: smooth}
   trade_menu: {look: ribbon, icons: smooth}
+  card_market: {look: ribbon}
+  card_deck: {look: ribbon}
   tournament_schedule: {look: ribbon}
   coop_duel: {look: ribbon}
   coop_battle: {look: ribbon}

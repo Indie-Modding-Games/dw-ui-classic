@@ -42,6 +42,8 @@ LIGHTS = ("glow", "rays")
 # A shiny card's finish: its size, its round corner, how thick its frame and how low its name, and where the bands go.
 SHINE, SHINE_ROUND, SHINE_FRAME, SHINE_NAME = (200, 272), 9, 8, 44
 SHINE_BANDS = ((92, 5), (150, 9), (232, 5))
+# The letters of a light key cap; the other two arrows are these turned over by the sheet.
+INK, INK_ARROWS = "#06263a", ("left", "up")
 # Where a pack tears, down from its top, and how far the edge wanders, as shares of its height.
 TEAR, HERO_TEAR, WANDER = 0.115, 0.15, 0.016
 
@@ -82,6 +84,13 @@ def tear(pack, seed, share=TEAR):
 def save(image, path, colours=COLOURS):
     image = image.quantize(colours, method=Image.Quantize.FASTOCTREE) if colours else image
     image.save(path, optimize=True)
+
+
+def ink(image):
+    """An arrow for a light key cap: a cap and its arrow share one tint, so the dark one is a drawing of its own."""
+    dark = Image.new("RGBA", image.size, INK)
+    dark.putalpha(image.convert("RGBA").getchannel("A"))
+    return dark
 
 
 def shine():
@@ -133,6 +142,8 @@ def main():
                 save(shown, out / f"{pack}_{part}.png")
         else:
             save(image, out / f"{name}.png", None if name in LIGHTS else COLOURS)
+    for way in INK_ARROWS:
+        save(ink(Image.open(out / f"arrow_{way}.png")), out / f"arrow_{way}_ink.png")
     save(shine(), out / "shine.png", None)
 
 

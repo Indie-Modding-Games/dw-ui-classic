@@ -21,6 +21,11 @@
 #stage .small.original-condensed, #stage .small .original-condensed { font-family: "Pixel Small"; }
 #stage .card, #stage .lost { font-family: "Pixel Small"; }
 
+/* The corners, a pixel or two off each. */
+#stage .window { border-radius: 8dp; }
+#stage #note { border-radius: 5dp; }
+.choice, .tag span, .tile { border-radius: 3dp; }
+
 .choice { border: 2.7dp #4a79a8; background-color: #101a29; }
 .choice.on { border-color: #efc63c; background-color: #3a3320; color: #efc63c; }
 .choice.off, .tile.off { color: #7488a0; }
@@ -39,7 +44,7 @@
 .place .sheet { border-color: #557ea8; background-color: #1d3350; }
 .place .lost { border: 2dp #557ea8; background-color: #101a29; color: #93a6bc; }
 .place.focused .lost { border-color: #efc63c; }
-#stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
+#stage .key { height: 25dp; min-width: 25dp; margin-right: 5dp; padding: 0 6dp; border: 2dp #90b9f0; border-radius: 3dp; background-color: #2a3446; color: #e4e4e4; font-family: "Pixel Small"; font-size: 13dp; line-height: 21dp; }
 body .key { decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box; }
 #stage #note { border: 2.7dp #efc63c; background-color: #101a29; color: #efc63c; }
 #name-box.bare { color: #7488a0; }

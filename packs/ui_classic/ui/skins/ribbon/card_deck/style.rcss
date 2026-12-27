@@ -1,54 +1,60 @@
 /* The deck builder in the ribbon look: its cut dark windows with the cyan line, its slots for what can be pressed, solid
    gold with dark ink for what is chosen, and its light key caps. */
 
-#scrim { color: #e8f3f8; font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
-#stage .window { border: 3dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
-#stage .rule { border-color: #1b8fb4; }
-.gold, .head, #title { color: #ffd84a; }
-.mut { color: #a9c4d2; }
-.soft { color: #e8f3f8; }
-.lab { color: #7ce4ff; }
+.layout-look-ribbon #scrim { color: #e8f3f8; font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
+.layout-look-ribbon #stage .window { border: 3dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+.layout-look-ribbon #stage .rule { border-color: #1b8fb4; }
+.layout-look-ribbon .gold, .layout-look-ribbon .head, .layout-look-ribbon #title { color: #ffd84a; }
+.layout-look-ribbon .mut { color: #a9c4d2; }
+.layout-look-ribbon .soft { color: #e8f3f8; }
+.layout-look-ribbon .lab { color: #7ce4ff; }
 
 /* The original's font grows by whole steps of its 11 pixels; what is smaller takes the pixel body, and at 1080 and
    2160 lines the small pixel font, whose larger size is whole there (below). */
-#stage .head, #stage .body, #stage .big { font-family: original-look; font-size: 22dp; font-weight: normal; line-height: 24dp; }
-#stage .big { line-height: 34dp; }
-#stage .small, #stage .small.original-condensed, #stage .small .original-condensed { font-family: "Pixel Body"; }
-#stage .small { font-size: 15dp; font-weight: normal; line-height: 20dp; }
-#stage .card, #stage .lost { font-family: "Pixel Small"; }
+.layout-look-ribbon #stage .head, .layout-look-ribbon #stage .body, .layout-look-ribbon #stage .big { font-family: original-look; font-size: 22dp; font-weight: normal; line-height: 24dp; }
+.layout-look-ribbon #stage .big { line-height: 34dp; }
+.layout-look-ribbon #stage .small, .layout-look-ribbon #stage .small.original-condensed, .layout-look-ribbon #stage .small .original-condensed { font-family: "Pixel Body"; }
+.layout-look-ribbon #stage .small { font-size: 15dp; font-weight: normal; line-height: 20dp; }
+.layout-look-ribbon #stage .card, .layout-look-ribbon #stage .lost { font-family: "Pixel Small"; }
 
-#stage .choice { border: 2dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }
-#stage .choice.on { decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
-#stage .choice.on, #stage .choice.on div, #stage .choice.on span { color: #2b1c00; }
-.choice.off, .tile.off { color: #7f98a6; }
-#stage .choice.on.off, #stage .choice.on.off div, #stage .choice.on.off span { color: #8a6414; }
-.choice.chosen { color: #ffd84a; }
-.chip { margin: 0; }
-.tab.used { border-bottom-color: #ffd84a; }
-.dot { border-radius: 0; }
-.tag span { border: 1dp #ffd84a; border-radius: 0; color: #ffd84a; }
-.tile { border: 1dp #1b8fb4; border-radius: 0; background-color: #0c2031; }
-#deck-rule { top: 517dp; }
-#levels { top: 520dp; }
-#types { top: 566dp; }
-#fault { top: 594dp; }
-#fault-old { top: 615dp; }
-.bar { border-color: #1b8fb4; background-color: #0c2031; }
-#track { border: 1dp #1b8fb4; background-color: #0c2031; }
-#thumb { background-color: #ffd84a; }
-.place .pill span { border: 1dp #1b8fb4; border-radius: 0; background-color: #0c2031; color: #e8f3f8; }
-.place .pill.lit span { border-color: #2b1c00; background-color: #ffc42a; color: #2b1c00; }
-.place .sheet { border-color: #33c1e2; background-color: #123047; }
-.place .lost { border: 2dp #1b8fb4; background-color: #0c2031; color: #a9c4d2; }
-.place.focused .lost { border-color: #ffd84a; }
-#stage .key { height: 26dp; min-width: 26dp; margin-right: 5dp; padding: 0 8dp; border-width: 0; background-color: transparent; font-family: "Pixel Body"; font-size: 15dp; line-height: 25dp; }
-#stage #note { border: 2dp transparent; background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
-#name-box.bare { color: #7f98a6; }
-#name-caret { color: #ffd84a; }
+.layout-look-ribbon #stage .choice { border: 2dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }
+.layout-look-ribbon #stage .choice.on { decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon #stage .choice.on, .layout-look-ribbon #stage .choice.on div, .layout-look-ribbon #stage .choice.on span { color: #2b1c00; }
+.layout-look-ribbon .choice.off, .layout-look-ribbon .tile.off { color: #7f98a6; }
+.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #8a6414; }
+.layout-look-ribbon .choice.chosen { color: #ffd84a; }
+.layout-look-ribbon .chip { margin: 0; }
+.layout-look-ribbon .tab.used { border-bottom-color: #ffd84a; }
+.layout-look-ribbon .dot { border-radius: 0; }
+.layout-look-ribbon .tag span { border: 1dp #ffd84a; border-radius: 0; color: #ffd84a; }
+.layout-look-ribbon .tile { border: 1dp #1b8fb4; border-radius: 0; background-color: #0c2031; }
+.layout-look-ribbon #deck-rule { top: 517dp; }
+.layout-look-ribbon #levels { top: 520dp; }
+.layout-look-ribbon #types { top: 566dp; }
+.layout-look-ribbon #fault { top: 594dp; }
+.layout-look-ribbon #fault-old { top: 615dp; }
+.layout-look-ribbon .bar { border-color: #1b8fb4; background-color: #0c2031; }
+.layout-look-ribbon #track { border: 1dp #1b8fb4; background-color: #0c2031; }
+.layout-look-ribbon #thumb { background-color: #ffd84a; }
+.layout-look-ribbon .place .pill span { border: 1dp #1b8fb4; border-radius: 0; background-color: #0c2031; color: #e8f3f8; }
+.layout-look-ribbon .place .pill.lit span { border-color: #2b1c00; background-color: #ffc42a; color: #2b1c00; }
+.layout-look-ribbon .place .sheet { border-color: #33c1e2; background-color: #123047; }
+.layout-look-ribbon .place .lost { border: 2dp #1b8fb4; background-color: #0c2031; color: #a9c4d2; }
+.layout-look-ribbon .place.focused .lost { border-color: #ffd84a; }
+.layout-look-ribbon #stage .key { height: 26dp; min-width: 26dp; margin-right: 5dp; padding: 0 8dp; border-width: 0; background-color: transparent; font-family: "Pixel Body"; font-size: 15dp; line-height: 25dp; }
+/* The arrow keys keep the cap under their arrow (../../../common/key_caps.rcss draws them bare). */
+.layout-look-ribbon #stage .key.arrow-left { decorator: image(/ui/card_market/art/arrow_left_ink.png contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-right { decorator: image(/ui/card_market/art/arrow_left_ink.png flip-horizontal contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-up { decorator: image(/ui/card_market/art/arrow_up_ink.png contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-down { decorator: image(/ui/card_market/art/arrow_up_ink.png flip-vertical contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-left, .layout-look-ribbon #stage .key.arrow-right, .layout-look-ribbon #stage .key.arrow-up, .layout-look-ribbon #stage .key.arrow-down { padding: 0 2dp; }
+.layout-look-ribbon #stage #note { border: 2dp transparent; background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon #name-box.bare { color: #7f98a6; }
+.layout-look-ribbon #name-caret { color: #ffd84a; }
 
 @media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
-	#stage .small, #stage .small.original-condensed, #stage .small .original-condensed, #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
+	.layout-look-ribbon #stage .small, .layout-look-ribbon #stage .small.original-condensed, .layout-look-ribbon #stage .small .original-condensed, .layout-look-ribbon #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
 }
 @media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
-	#stage .small, #stage .small.original-condensed, #stage .small .original-condensed, #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
+	.layout-look-ribbon #stage .small, .layout-look-ribbon #stage .small.original-condensed, .layout-look-ribbon #stage .small .original-condensed, .layout-look-ribbon #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
 }

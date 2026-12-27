@@ -206,6 +206,8 @@ layout:
   shop_haggle: {look: window, icons: pixel}
   shop_job_rules: {look: window, icons: pixel}
   trade_menu: {look: window, icons: pixel}
+  card_market: {look: window}
+  card_deck: {look: window}
   tournament_schedule: {look: window}
   coop_duel: {look: window}
   coop_battle: {look: window}
