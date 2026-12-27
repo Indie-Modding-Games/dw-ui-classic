@@ -61,8 +61,9 @@ local function fact(list, label, value, class)
   list[#list + 1] = { label = label, value = value, class = class or "" }
 end
 
-local function counted(done, total)
-  return string.format("%d / %d", done, total)
+local function counted(list, label, done, total)
+  local value = string.format("%d / %d", math.min(done, total), total)
+  fact(list, label, value, done >= total and "good" or "")
 end
 
 local function result(list, label, won)
@@ -76,10 +77,10 @@ local function opening(list, about)
     fact(list, t("calendar.opens"), t("calendar.opens_how"))
   end
   if about.rivals_needed > 0 then
-    fact(list, t("calendar.rivals"), counted(about.rivals, about.rivals_needed))
+    counted(list, t("calendar.rivals"), about.rivals, about.rivals_needed)
   end
   if about.recruits_needed > 0 then
-    fact(list, t("calendar.recruits"), counted(about.recruits, about.recruits_needed))
+    counted(list, t("calendar.recruits"), about.recruits, about.recruits_needed)
   end
 end
 
