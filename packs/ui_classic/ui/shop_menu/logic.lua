@@ -121,7 +121,7 @@ local function draw_descriptions(document)
   -- A skin may show the list's description in the box at the window's foot instead ("listed").
   local box = document:get("description")
   box:set_class("hidden", not boxed and text == "")
-  box:set_class("listed", not boxed)
+  box:set_class("listed", not boxed and text ~= "")
   document:get("panel"):set_class("described", boxed)
   document:get("description-text"):set_text(boxed and description(described) or text)
 end
