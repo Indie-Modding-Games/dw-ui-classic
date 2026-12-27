@@ -72,6 +72,9 @@ button:active {
 /* A direction key's arrow in the ink of the cap (the drawing is white). */
 .key.glyph-arrow .glyph-label { image-color: #06263a; }
 
+/* A generic pad's face button: its position in the ink of the cap too. */
+.family-positions .glyph-art { image-color: #06263a; }
+
 /* The touch menu button wears the original's player icon (FI_INFO). */
 .family-touch.face-north .glyph-art { decorator: image(menu-player contain); }
 

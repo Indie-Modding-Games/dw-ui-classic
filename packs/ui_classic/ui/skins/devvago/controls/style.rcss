@@ -18,7 +18,7 @@
 #head .cell { font-size: 26dp; color: #72c7ff; line-height: 28dp; }
 .row button { border-radius: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #d8f1ff; }
 .row .caps .key { padding: 0 7dp; font-size: 26dp; line-height: 24dp; border-width: 1dp; }
-.row button.reset { color: #8fb4cc; }
+.row button.reset { font-size: 26dp; color: #8fb4cc; }
 .row button:focus { background-color: #153653; color: #ffe64a; }
 .row .cell.waiting, .row .cell.waiting:focus { border-color: #ffd51e; background-color: #5a4a08; }
 .row .cell.waiting .key { border-color: #ffd51e; color: #ffffff; }

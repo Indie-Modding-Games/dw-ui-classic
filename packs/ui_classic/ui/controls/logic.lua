@@ -68,19 +68,21 @@ local function thin_out(cell)
   local left = cell.keys[1]:rect()
   local x, _, width = last:rect()
   local wide = x + width - left
-  if
-    width <= 0
-    or cell.shown == 1
-    or wide == cell.measured
-    or wide * Narrowest <= room_of(cell)
-  then
+  if width <= 0 or wide == cell.measured then
     return
   end
-  cell.measured = wide
+  if cell.thinned then
+    -- Laid out without that key: the ones that stay may not need the narrower letters.
+    cell.thinned = false
+    cell.fit()
+  end
+  if cell.shown == 1 or wide * Narrowest <= room_of(cell) then
+    return
+  end
+  cell.measured, cell.thinned = wide, true
   last:set_class("hidden", true)
   cell.shown = cell.shown - 1
   cell.more:set_text("+" .. cell.count - cell.shown)
-  cell.fit()
 end
 
 local function draw_keys(document, prefix, row, controls)
@@ -108,7 +110,6 @@ local function draw_keys(document, prefix, row, controls)
   crowded[id] = #keys > 1 and cell or nil
   local parts = { more }
   table.move(keys, 1, #keys, 2, parts)
-  -- Again with every key taken out: the ones that stay may not need the narrower letters.
   cell.fit = function()
     fit_text.fit(document:get(prefix .. "-caps-" .. row), parts, function()
       return room_of(cell)

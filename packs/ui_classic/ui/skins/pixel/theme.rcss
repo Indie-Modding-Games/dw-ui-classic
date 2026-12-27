@@ -138,6 +138,7 @@ body #scrim #medal-grid .medal-cell.cursor,
 .family-shapes .glyph-art,
 .family-positions .glyph-art {
 	display: inline-block;
+	image-color: #ffffff;
 }
 
 /* The field's digits from the battle sprites stay the original's. */

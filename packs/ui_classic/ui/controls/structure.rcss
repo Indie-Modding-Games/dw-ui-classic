@@ -23,6 +23,7 @@ body { z-index: 130; }
 .room { display: block; width: 100%; white-space: nowrap; }
 .caps { display: flex; flex-direction: row; align-items: center; width: 1200dp; height: 26dp; white-space: nowrap; }
 .caps .key { box-sizing: border-box; flex: 0 0 auto; height: 26dp; margin-right: 6dp; padding-top: 0; padding-bottom: 0; line-height: 24dp; }
+.caps .key .glyph-art { width: 20dp; height: 20dp; vertical-align: center; }
 .more { flex: 0 0 auto; }
 .cell .key.hidden { display: none; }
 .cell .key.spare { opacity: 0.7; }

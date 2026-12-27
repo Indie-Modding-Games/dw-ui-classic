@@ -18,6 +18,7 @@
 .row button { border-radius: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #f2f0e1; }
 .row button:focus { background-color: transparent; color: #f2f0e1; }
 .row button.cell:not(:focus) { decorator: vertical-gradient(#1c2a3e #16202f) padding-box; }
+.row button.reset { font-size: 26dp; }
 .row button.reset:not(:focus) { color: #93a6bc; }
 .row .caps .key { font-size: 26dp; line-height: 24dp; }
 .row .cell.waiting, .row .cell.waiting:focus { decorator: vertical-gradient(#6a5418 #4a3a10) padding-box; border-color: #efc63c; background-color: transparent; }

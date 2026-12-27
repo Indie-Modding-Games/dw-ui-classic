@@ -19,7 +19,7 @@
 .row .cell, .row .reset { line-height: 26dp; font-size: 22dp; }
 .row button { border-radius: 0; color: #e8f3f8; }
 .row button.cell { background-color: #0c2031; }
-.row button.reset { color: #a9c4d2; }
+.row button.reset { font-size: 22dp; color: #a9c4d2; }
 .row button:focus { background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
 .row .cell.waiting, .row .cell.waiting:focus { decorator: none; border-color: #ffd84a; background-color: #1b5f7d; }
 .row .cell.waiting .key { border-width: 0; color: #06263a; }
