@@ -213,7 +213,7 @@ function travel.throw(document, who, side, cards, at, stay)
   local name = who .. "-discard"
   local flown = {}
   for _, card in ipairs(cards) do
-    local id = loose.take(document, card.face, side.back)
+    local id = loose.take(document, card.face, side.back, card.from)
     if id then
       flown[#flown + 1] =
         { id = id, from = card.from, turn = card.turn, hidden = card.hidden, shade = card.shade }
@@ -223,9 +223,9 @@ function travel.throw(document, who, side, cards, at, stay)
     return at
   end
   kept[name] = true
-  local pile = loose.over(places.top(who, "discard", side.discard + (stay and #flown or 0)))
+  local top = places.top(who, "discard", side.discard + (stay and #flown or 0))
   for order, card in ipairs(flown) do
-    local start = loose.over(card.from)
+    local start, pile = loose.over(card.id, card.from), loose.over(card.id, top)
     start.turn = card.turn or 0
     if card.shade then
       effects.cover(document, card.id, "shadow", at, { { Leave.seconds, 0 } }, false, card.shade)

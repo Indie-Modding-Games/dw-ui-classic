@@ -4,16 +4,20 @@
 loose = {}
 
 local Copies = 10
-local Home = { x = 0, y = 0, width = 100 }
+local FieldWidth = places.of("you", "field").width
 local used = {}
 
--- A free copy with a face and its duellist's back, or nil when all of them fly.
-function loose.take(document, face, back)
+-- A free copy with a face and its duellist's back, drawn in the size of the place it leaves so its
+-- letters are the same ones, or nil when all of them fly.
+function loose.take(document, face, back, from)
   for copy = 0, Copies - 1 do
     local id = "loose-" .. copy
     if not used[id] then
-      used[id] = true
-      card_face.set_back(card_face.show(document, id, face), back)
+      used[id] = { x = 0, y = 0, width = from.width }
+      local card = card_face.show(document, id, face)
+      card_face.set_back(card, back)
+      card:set_property("font-size", string.format("%.2fdp", from.width / 10))
+      card:set_class("of-field", from.width == FieldWidth)
       return id
     end
   end
@@ -34,6 +38,6 @@ function loose.give_all_back(document)
 end
 
 -- The pose that draws a copy over a place of the table.
-function loose.over(place)
-  return places.pose(place, Home)
+function loose.over(id, place)
+  return places.pose(place, used[id])
 end

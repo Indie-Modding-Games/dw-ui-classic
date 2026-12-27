@@ -1,8 +1,9 @@
 -- The card duel (apps/game: card_duel/CardDuelScreen.cpp, CardDuelPresenter.cpp). The game
 -- publishes the duel, or a deck, as the settings card_duel.* and bumps card_duel.revision once per
 -- change (apps/docs/modules/game/card_duel.md lists them); the document only draws them.
--- table_view.lua draws the table, turn_view.lua the course of the turn, panels.lua what covers them
--- and motion/ what moves. Every button goes to the game as card_duel_action.
+-- table_view.lua draws the table, turn_view.lua the course of the turn, lesson_view.lua the lesson,
+-- guide_view.lua How to play, panels.lua what else covers them and motion/ what moves. Every button
+-- goes to the game as card_duel_action.
 
 local Actions = {
   up = "up",
@@ -41,6 +42,18 @@ function press(action)
   end
 end
 
+-- A press on the lesson's box or on the dark reads on; what has to be done is done on the table.
+function read_on()
+  if ui.setting("card_duel.lesson.do") == "read" then
+    press("confirm")
+  end
+end
+
+-- A page of How to play, from its list.
+function turn_guide(document, page)
+  guide_view.turn(document, page + 1)
+end
+
 -- The mouse over a card of the hand, -1 when it leaves.
 function point(document, slot)
   hand_fan.point(document, slot)
@@ -52,6 +65,7 @@ local function refresh(document)
     table_motion.begin(document)
     table_view.draw(document)
     turn_view.draw(document)
+    lesson_view.draw(document)
     table_motion.play(document)
   end
   if view ~= "closed" then
@@ -62,6 +76,9 @@ end
 function on_show(document)
   table_motion.open()
   refresh(document)
+  if ui.setting("card_duel.view") == "duel" then
+    ui.send(commands.CardDuelAction, "guide_ready")
+  end
 end
 
 function on_setting(document, name)
@@ -86,8 +103,8 @@ function on_tick(document, seconds)
 end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
-function on_action(_document, action)
-  if Actions[action] ~= nil then
+function on_action(document, action)
+  if Actions[action] ~= nil and not guide_view.takes(document, Actions[action]) then
     press(Actions[action])
   end
   return true

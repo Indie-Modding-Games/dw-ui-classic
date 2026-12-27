@@ -26,7 +26,7 @@ function battle_motion.evolve(document, before, now, who)
   local spot = places.of(who, "field")
   local id = who .. "-active"
   local turned = Evolve.gathers + Evolve.turns
-  local old = before[who].active and loose.take(document, before[who].active, now[who].back)
+  local old = before[who].active and loose.take(document, before[who].active, now[who].back, spot)
   effects.play(document, "light", 0, spot.x, spot.y, {
     seconds = turned + Evolve.opens + 0.5,
     rise = 0.45,
@@ -35,7 +35,7 @@ function battle_motion.evolve(document, before, now, who)
     spin = 24,
   })
   if old then
-    local over = loose.over(spot)
+    local over = loose.over(old, spot)
     effects.cover(document, old, "light", 0.06, { { turned - 0.06, 0.95 } })
     pose.walk(document, old, {
       from = over,

@@ -1,0 +1,13 @@
+/* The duel's lesson: the table goes dark but for one zone, with a ring round it and the teacher's words beside it. */
+
+#lesson { position: absolute; left: 0; top: 0; z-index: 7; }
+#lesson.none, #lesson-ring.none { display: none; }
+.lesson-dark { position: absolute; background-color: #040812b0; }
+#lesson-ring { position: absolute; margin: -3dp 0 0 -3dp; border: 3dp #ffd685; border-radius: 12dp; pointer-events: none; }
+#lesson-box { width: 480dp; min-height: 128dp; padding: 14dp 18dp 12dp 128dp; }
+#lesson-face { position: absolute; left: 16dp; top: 14dp; width: 96dp; height: 96dp; }
+#lesson-text { font-size: 17dp; line-height: 24dp; }
+#lesson-foot { position: relative; margin-top: 10dp; height: 24dp; font-size: 14dp; line-height: 24dp; }
+#lesson-ask { color: #ffd685; font-weight: bold; }
+#lesson-step { position: absolute; right: 0; top: 0; color: #b9c6da; font-size: 13dp; }
+.teaching #hint, .teaching #next-hint { display: none; }

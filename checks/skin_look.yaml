@@ -26,6 +26,8 @@ allow:
   - {sheet: card_duel/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the skin's own pictures and the colours that mean something, the same in every skin"}
   - {sheet: card_duel/motion.rcss, selector: ".card > .cover", skins: [devvago, original, pixel, ribbon], reason: "the light over a card that turns, the same in every skin like the card under it"}
   - {sheet: card_duel/motion.rcss, selector: ".card > .cover.shadow", skins: [devvago, original, pixel, ribbon], reason: "the shadow over a card that falls, the same in every skin like the card under it"}
+  - {sheet: card_duel/motion.rcss, selector: "#curtain", skins: [devvago, original, pixel, ribbon], reason: "the dark a table comes out of, the same in every skin"}
+  - {sheet: card_duel/guide.rcss, selector: "#guide-picture", skins: [devvago, original, pixel, ribbon], reason: "a shade behind the table's own pieces, inside each skin's own window"}
   - {sheet: card_market/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the packs' pictures and the colours of the sets and rarities, the same in every skin"}
   - {sheet: card_market/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel, ribbon], reason: "darkens the shop behind the menu"}
   - {sheet: card_market/structure.rcss, selector: ".card.behind .art", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}

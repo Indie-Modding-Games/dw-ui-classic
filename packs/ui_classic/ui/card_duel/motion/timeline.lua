@@ -22,11 +22,11 @@ function timeline.counted(seconds)
 end
 
 function timeline.off()
-  return ui.setting("settings.card_motion") == "off"
+  return ui.setting("card_motion") == "off"
 end
 
 local function pace()
-  return Speeds[ui.setting("settings.card_motion")] or 1
+  return Speeds[ui.setting("card_motion")] or 1
 end
 
 local function drop(key)

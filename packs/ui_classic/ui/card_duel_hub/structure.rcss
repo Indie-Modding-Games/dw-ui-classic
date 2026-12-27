@@ -16,9 +16,9 @@
 	left: 50%;
 	top: 50%;
 	width: 860dp;
-	height: 340dp;
+	height: 360dp;
 	margin-left: -430dp;
-	margin-top: -170dp;
+	margin-top: -180dp;
 	box-sizing: border-box;
 	padding: 16dp 24dp;
 	border: 2dp #5c91bd;
@@ -52,6 +52,8 @@
 	bottom: 56dp;
 	text-align: center;
 }
+
+.button-row { margin-top: 8dp; white-space: nowrap; }
 
 .hub-button {
 	display: inline-block;

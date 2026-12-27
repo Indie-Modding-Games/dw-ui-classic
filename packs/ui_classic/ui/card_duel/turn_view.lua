@@ -179,7 +179,7 @@ local function reading_time(kind)
   if seconds == nil or timeline.off() then
     return seconds and seconds[2]
   end
-  return seconds[1] * (ui.setting("settings.card_motion") == "fast" and FastReading or 1)
+  return seconds[1] * (ui.setting("card_motion") == "fast" and FastReading or 1)
 end
 
 -- Turns the page by itself once what moves on it is still and it has been read.

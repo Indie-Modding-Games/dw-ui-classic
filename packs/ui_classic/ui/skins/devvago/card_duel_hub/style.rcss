@@ -3,9 +3,9 @@
 
 #panel {
 	width: 920dp;
-	height: 400dp;
+	height: 430dp;
 	margin-left: -460dp;
-	margin-top: -200dp;
+	margin-top: -215dp;
 	padding: 18dp 28dp;
 }
 

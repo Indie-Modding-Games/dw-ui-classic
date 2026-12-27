@@ -9,9 +9,9 @@
 
 #panel {
 	width: 1040dp;
-	height: 380dp;
+	height: 420dp;
 	margin-left: -520dp;
-	margin-top: -190dp;
+	margin-top: -210dp;
 	padding: 20dp 34dp;
 	border: 3dp transparent;
 	background-color: transparent;

@@ -13,9 +13,15 @@
 			<p id="coming" text-key="card_duel_hub.subtitle"></p>
 			<p id="detail" text-key="card_duel_hub.no_cards"></p>
 			<div id="buttons">
-				<button id="duel" class="hub-button" onclick="hub_action('duel')" text-key="card_duel_hub.duel"></button>
-				<button id="deck" class="hub-button" onclick="hub_action('deck')" text-key="card_duel_hub.deck"></button>
-				<button id="quit" class="hub-button" onclick="quit_game()" text-key="main_menu.quit"></button>
+				<div class="button-row">
+					<button id="duel" class="hub-button" onclick="hub_action('duel')" text-key="card_duel_hub.duel"></button>
+					<button id="lesson" class="hub-button" onclick="hub_action('lesson')" text-key="card_duel_hub.lesson"></button>
+					<button id="help" class="hub-button" onclick="hub_action('help')" text-key="card_duel.guide.title"></button>
+				</div>
+				<div class="button-row">
+					<button id="deck" class="hub-button" onclick="hub_action('deck')" text-key="card_duel_hub.deck"></button>
+					<button id="quit" class="hub-button" onclick="quit_game()" text-key="main_menu.quit"></button>
+				</div>
 			</div>
 			<div id="prompts">
 				<span class="prompt"><span class="key" id="prompt-confirm"></span><span text-key="card_duel.prompt.choose"></span></span>

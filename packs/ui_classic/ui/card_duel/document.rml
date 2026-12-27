@@ -7,6 +7,8 @@
 	<link type="text/rcss" href="overlays.rcss"/>
 	<link type="text/rcss" href="signs.rcss"/>
 	<link type="text/rcss" href="motion.rcss"/>
+	<link type="text/rcss" href="lesson.rcss"/>
+	<link type="text/rcss" href="guide.rcss"/>
 	<script src="../common/key_pair.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
 	<script src="card_face.lua"></script>
@@ -23,6 +25,8 @@
 	<script src="motion/table_motion.lua"></script>
 	<script src="table_view.lua"></script>
 	<script src="turn_view.lua"></script>
+	<script src="lesson_view.lua"></script>
+	<script src="guide_view.lua"></script>
 	<script src="panels.lua"></script>
 	<script src="logic.lua"></script>
 </head>
@@ -109,6 +113,18 @@
 			</div>
 			<div id="veil" onclick="press('confirm')"></div>
 			<div id="band"><div id="band-icon"></div><div id="band-title"></div><div id="band-text"></div></div>
+			<!-- The lesson: what is dark, the zone in the open and what the teacher says. -->
+			<div id="lesson" class="none">
+				<div class="lesson-dark" id="lesson-above" onclick="read_on()"></div>
+				<div class="lesson-dark" id="lesson-below" onclick="read_on()"></div>
+				<div class="lesson-dark" id="lesson-left" onclick="read_on()"></div>
+				<div class="lesson-dark" id="lesson-right" onclick="read_on()"></div>
+				<div id="lesson-ring"></div>
+				<div class="panel" id="lesson-box" onclick="read_on()">
+					<div id="lesson-face"></div><div id="lesson-text"></div>
+					<div id="lesson-foot"><span id="lesson-ask"><span class="key" id="lesson-key"></span><span id="lesson-word"></span></span><span id="lesson-step"></span></div>
+				</div>
+			</div>
 			<!-- What covers the table: the deck, a card, a question, the menu and the end. -->
 			<div id="shade"></div>
 			<div id="deck-view"><div id="deck-title"><span text-key="card_duel.deck.title"></span><span id="deck-count"></span></div>
@@ -152,8 +168,45 @@
 				</div>
 				<div id="info-hint" class="prompts"><span id="info-turn"><span class="key" id="info-left-key"></span><span class="key" id="info-right-key"></span><span id="info-count"></span></span><span class="key" id="info-close-key"></span><span onclick="press('cancel')" text-key="card_duel.prompt.close"></span></div>
 			</div>
+			<!-- How to play: a page on the right, with what it speaks of drawn with the table's own pieces. -->
+			<div id="guide" class="panel hidden">
+				<div id="guide-title" text-key="card_duel.guide.title"></div>
+				<div class="entry guide-tab" id="guide-tab-0" onclick="turn_guide(document, 0)"></div>
+				<div class="entry guide-tab" id="guide-tab-1" onclick="turn_guide(document, 1)"></div>
+				<div class="entry guide-tab" id="guide-tab-2" onclick="turn_guide(document, 2)"></div>
+				<div class="entry guide-tab" id="guide-tab-3" onclick="turn_guide(document, 3)"></div>
+				<div class="entry guide-tab" id="guide-tab-4" onclick="turn_guide(document, 4)"></div>
+				<div class="entry guide-tab" id="guide-tab-5" onclick="turn_guide(document, 5)"></div>
+				<div class="entry guide-tab" id="guide-tab-6" onclick="turn_guide(document, 6)"></div>
+				<div class="entry guide-tab" id="guide-tab-7" onclick="turn_guide(document, 7)"></div>
+				<div id="guide-picture">
+					<div class="card guide-card none" id="guide-card-0"><div class="glow"></div><div class="art" id="guide-card-0-art"></div><div class="blank" id="guide-card-0-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-0-name"></div><div class="card-level" id="guide-card-0-level"></div><div class="values"><span class="value" id="guide-card-0-value-0"></span><span class="value" id="guide-card-0-value-1"></span><span class="value" id="guide-card-0-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-0-hp"></span></div><div class="kind" id="guide-card-0-kind"></div></div>
+					<div class="card guide-card none" id="guide-card-1"><div class="glow"></div><div class="art" id="guide-card-1-art"></div><div class="blank" id="guide-card-1-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-1-name"></div><div class="card-level" id="guide-card-1-level"></div><div class="values"><span class="value" id="guide-card-1-value-0"></span><span class="value" id="guide-card-1-value-1"></span><span class="value" id="guide-card-1-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-1-hp"></span></div><div class="kind" id="guide-card-1-kind"></div></div>
+					<div class="card guide-card none" id="guide-card-2"><div class="glow"></div><div class="art" id="guide-card-2-art"></div><div class="blank" id="guide-card-2-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-2-name"></div><div class="card-level" id="guide-card-2-level"></div><div class="values"><span class="value" id="guide-card-2-value-0"></span><span class="value" id="guide-card-2-value-1"></span><span class="value" id="guide-card-2-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-2-hp"></span></div><div class="kind" id="guide-card-2-kind"></div></div>
+					<div class="card guide-card none" id="guide-card-3"><div class="glow"></div><div class="art" id="guide-card-3-art"></div><div class="blank" id="guide-card-3-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-3-name"></div><div class="card-level" id="guide-card-3-level"></div><div class="values"><span class="value" id="guide-card-3-value-0"></span><span class="value" id="guide-card-3-value-1"></span><span class="value" id="guide-card-3-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-3-hp"></span></div><div class="kind" id="guide-card-3-kind"></div></div>
+					<div class="guide-part of-goal of-end" id="guide-wins"><div class="guide-gem"></div><div class="guide-gem"></div><div class="guide-gem"></div><div class="guide-word" text-key="card_duel.result.won"></div></div>
+					<div class="guide-part of-end" id="guide-losses"><div class="guide-gem"></div><div class="guide-gem"></div><div class="guide-gem"></div><div class="guide-word" text-key="card_duel.result.lost"></div></div>
+					<div class="guide-part of-table">
+						<div class="back guide-back at-deck"><div class="face-down"></div></div><div class="back guide-back under-deck"><div class="face-down"></div></div><div class="back guide-back at-discard"><div class="face-down"></div></div><div class="back guide-back under-discard"><div class="face-down"></div></div><div class="back guide-back at-points"><div class="face-down"></div></div><div class="back guide-back at-hand-0"><div class="face-down"></div></div><div class="back guide-back at-hand-1"><div class="face-down"></div></div><div class="back guide-back at-hand-2"><div class="face-down"></div></div><div class="back guide-back at-hand-3"><div class="face-down"></div></div>
+						<div class="tag tag-deck" text-key="card_duel.pile.deck"></div><div class="tag tag-discard" text-key="card_duel.pile.discard"></div><div class="tag tag-points" text-key="card_duel.points_word"></div><div class="tag tag-hand" text-key="card_duel.guide.hand"></div><div class="tag tag-you" text-key="card_duel.you"></div><div class="tag tag-rival" text-key="card_duel.rival"></div>
+					</div>
+					<div class="guide-part of-card">
+						<div class="guide-fact fact-line-0" id="guide-level"></div>
+						<div class="guide-fact fact-line-1"><span class="guide-label" text-key="card_duel.hp_word"></span><span id="guide-hp"></span></div>
+						<div class="guide-fact fact-line-2"><span class="guide-label" text-key="card_duel.fact.cost"></span><span id="guide-cost"></span></div>
+						<div class="guide-fact fact-line-3"><span class="guide-label" text-key="card_duel.fact.worth"></span><span id="guide-worth"></span></div>
+					</div>
+					<div class="guide-part of-turn"><div class="guide-stage"><div class="guide-stage-icon icon-prepare"></div><div class="guide-stage-name" text-key="card_duel.stage.prepare"></div></div><div class="guide-arrow">›</div><div class="guide-stage"><div class="guide-stage-icon icon-evolve"></div><div class="guide-stage-name" text-key="card_duel.stage.evolve"></div></div><div class="guide-arrow">›</div><div class="guide-stage"><div class="guide-stage-icon icon-battle"></div><div class="guide-stage-name" text-key="card_duel.stage.battle"></div></div></div>
+					<div class="guide-part of-evolve"><div class="guide-plate"><span class="guide-label" text-key="card_duel.points_word"></span><span id="guide-needs"></span></div><div class="guide-arrow">›</div></div>
+					<div class="guide-part of-attack"><div class="guide-attack guide-attack-0"><div class="sign sign-0"></div><div class="guide-word" text-key="card_duel.attack.0"></div><div class="guide-bar" id="guide-bar-0"></div><div class="guide-power" id="guide-power-0"></div></div><div class="guide-attack guide-attack-1"><div class="sign sign-1"></div><div class="guide-word" text-key="card_duel.attack.1"></div><div class="guide-bar" id="guide-bar-1"></div><div class="guide-power" id="guide-power-1"></div></div><div class="guide-attack guide-attack-2"><div class="sign sign-2"></div><div class="guide-word" text-key="card_duel.attack.2"></div><div class="guide-bar" id="guide-bar-2"></div><div class="guide-power" id="guide-power-2"></div></div></div>
+					<div class="guide-part of-support"><div class="guide-arrow">+</div></div>
+				</div>
+				<div id="guide-heading"></div>
+				<div id="guide-text"></div>
+				<div id="guide-hint" class="prompts"><span class="key" id="guide-up-key"></span><span class="key" id="guide-down-key"></span><span id="guide-count"></span><span class="key" id="guide-close-key"></span><span onclick="press('cancel')" text-key="card_duel.prompt.close"></span></div>
+			</div>
 			<div id="ask" class="panel"><div id="ask-text"></div><div class="answer" id="ask-yes" onclick="press('yes')"></div><div class="answer" id="ask-no" onclick="press('no')"></div></div>
-			<div id="menu" class="panel"><div id="menu-title" text-key="card_duel.title"></div><div class="entry" id="menu-0" onclick="press('entry:0')" text-key="card_duel.leave.no"></div><div class="entry" id="menu-1" onclick="press('entry:1')" text-key="card_duel.menu.cards"></div><div class="entry" id="menu-2" onclick="press('entry:2')" text-key="card_duel.leave.yes"></div></div>
+			<div id="menu" class="panel"><div id="menu-title" text-key="card_duel.title"></div><div class="entry" id="menu-0" onclick="press('entry:0')" text-key="card_duel.leave.no"></div><div class="entry" id="menu-1" onclick="press('entry:1')" text-key="card_duel.menu.cards"></div><div class="entry" id="menu-3" onclick="press('entry:3')" text-key="card_duel.guide.title"></div><div class="entry" id="menu-2" onclick="press('entry:2')" text-key="card_duel.leave.yes"></div></div>
 			<div id="end" class="panel" onclick="press('confirm')"><div id="end-title"></div><div id="end-hint" text-key="card_duel.result.hint"></div></div>
 		</div>
 		<div id="curtain" class="none"></div>

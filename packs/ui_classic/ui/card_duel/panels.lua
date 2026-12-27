@@ -6,7 +6,7 @@ panels = {}
 local number = card_face.number
 local DeckCards, DeckColumns = 30, 10
 local DeckGrid = { left = 60, top = 76, width = 117.5, height = 170 }
-local MenuEntries = 3
+local MenuEntries = 4
 local Questions = {
   leave = {
     text = "card_duel.leave.question",
@@ -137,12 +137,15 @@ local function draw_menu(document)
   for entry = 0, MenuEntries - 1 do
     document:get("menu-" .. entry):set_class("focused", entry == cursor)
   end
+  local teaching = number("card_duel.lesson.steps") > 0
+  document:get("menu-2"):set_text(t(teaching and "card_duel.lesson.skip" or "card_duel.leave.yes"))
   return cursor >= 0
 end
 
 local function draw_end(document)
   local result = ui.setting("card_duel.result") or "playing"
-  local ended = result ~= "playing" and number("card_duel.notes") == 0
+  local said = (ui.setting("card_duel.lesson.line") or "") ~= ""
+  local ended = result ~= "playing" and number("card_duel.notes") == 0 and not said
   show(document, "end", ended)
   if ended then
     document:get("end-title"):set_text(t("card_duel.result." .. result))
@@ -156,10 +159,14 @@ function panels.draw(document, view)
   local asked = not deck and draw_question(document)
   local menu = not deck and draw_menu(document)
   local ended = not deck and draw_end(document)
+  local guide = guide_view.draw(document)
   show(document, "deck-view", deck)
-  show(document, "shade", deck or info or asked or menu or ended)
+  show(document, "shade", deck or info or asked or menu or ended or guide)
   document:get("scrim"):set_class("view-deck", deck)
-  if deck then
+  document:get("scrim"):set_class("view-guide", view == "guide")
+  if view == "guide" then
+    table_view.draw_cloth(document)
+  elseif deck then
     table_view.draw_cloth(document)
     draw_deck(document)
     for _, name in ipairs({ "ask", "menu", "end" }) do

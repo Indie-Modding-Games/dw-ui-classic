@@ -1,0 +1,93 @@
+/* How to play: the pages on the left, and on the right what each speaks of over its words. The picture is 760 by 316 and
+   is made of the table's own pieces; the class of-<page> says where each one shows. */
+
+#guide { left: 60dp; top: 40dp; width: 1160dp; height: 640dp; }
+#guide-title { position: absolute; left: 28dp; top: 18dp; font-size: 28dp; font-weight: bold; line-height: 40dp; white-space: nowrap; }
+.guide-tab { position: absolute; left: 24dp; width: 288dp; height: 52dp; margin: 0; line-height: 46dp; text-align: left; white-space: nowrap; }
+#guide-tab-0 { top: 76dp; }
+#guide-tab-1 { top: 136dp; }
+#guide-tab-2 { top: 196dp; }
+#guide-tab-3 { top: 256dp; }
+#guide-tab-4 { top: 316dp; }
+#guide-tab-5 { top: 376dp; }
+#guide-tab-6 { top: 436dp; }
+#guide-tab-7 { top: 496dp; }
+#guide-picture { position: absolute; left: 340dp; top: 76dp; width: 790dp; height: 316dp; background-color: #00000059; }
+#guide-heading { position: absolute; left: 344dp; top: 408dp; color: #ffd685; font-size: 24dp; font-weight: bold; line-height: 34dp; }
+#guide-text { position: absolute; left: 344dp; top: 446dp; width: 780dp; font-size: 18dp; line-height: 26dp; }
+#guide-hint { left: 28dp; right: auto; top: auto; bottom: 16dp; }
+#guide-count { margin-right: 22dp; }
+
+/* What each page shows. */
+.guide-part, .guide-card { display: none; }
+#guide.goal .of-goal, #guide.table .of-table, #guide.card .of-card, #guide.turn .of-turn { display: block; }
+#guide.evolve .of-evolve, #guide.attack .of-attack, #guide.support .of-support, #guide.end .of-end { display: block; }
+#guide.goal #guide-card-0, #guide.goal #guide-card-2, #guide.table #guide-card-0, #guide.table #guide-card-2 { display: block; }
+#guide.card #guide-card-1, #guide.evolve #guide-card-0, #guide.evolve #guide-card-1, #guide.attack #guide-card-1 { display: block; }
+#guide.support #guide-card-1, #guide.support #guide-card-3 { display: block; }
+
+.guide-card { top: 32dp; font-size: 18.5dp; }
+#guide.goal #guide-card-0 { left: 60dp; }
+#guide.goal #guide-card-2 { left: 330dp; top: 44dp; transform: rotate(9deg); }
+#guide.table .guide-card { top: 40dp; font-size: 12dp; }
+#guide.table #guide-card-0 { left: 262dp; }
+#guide.table #guide-card-2 { left: 408dp; }
+#guide.card #guide-card-1 { left: 90dp; }
+#guide.evolve #guide-card-0 { left: 110dp; }
+#guide.evolve #guide-card-1 { left: 495dp; }
+#guide.attack #guide-card-1 { left: 60dp; }
+#guide.support #guide-card-1 { left: 130dp; }
+#guide.support #guide-card-3 { left: 475dp; }
+
+.guide-word { font-size: 20dp; font-weight: bold; line-height: 30dp; }
+.guide-gem { display: inline-block; width: 60dp; height: 60dp; }
+#guide-wins, #guide-losses { position: absolute; top: 98dp; width: 200dp; text-align: center; }
+#guide.goal #guide-wins { left: 572dp; }
+#guide.end #guide-wins { left: 130dp; }
+#guide-losses { left: 460dp; }
+
+.guide-back { font-size: 6.4dp; }
+.at-deck { left: 30dp; top: 180dp; }
+.under-deck { left: 33dp; top: 184dp; z-index: -1; }
+.at-discard { left: 112dp; top: 180dp; }
+.under-discard { left: 115dp; top: 184dp; z-index: -1; }
+.at-points { left: 186dp; top: 92dp; }
+.at-hand-0 { left: 262dp; top: 222dp; }
+.at-hand-1 { left: 330dp; top: 218dp; }
+.at-hand-2 { left: 398dp; top: 218dp; }
+.at-hand-3 { left: 466dp; top: 222dp; }
+#guide-picture .tag { margin: 0; }
+.tag-deck { left: 30dp; top: 274dp; }
+.tag-discard { left: 112dp; top: 274dp; }
+.tag-points { left: 186dp; top: 70dp; }
+.tag-hand { left: 540dp; top: 250dp; }
+.tag-you { left: 262dp; top: 16dp; }
+.tag-rival { left: 408dp; top: 16dp; }
+
+.guide-fact { position: absolute; left: 330dp; width: 380dp; height: 52dp; border-bottom: 1dp #ffffff2a; font-size: 24dp; font-weight: bold; line-height: 52dp; }
+.fact-line-0 { top: 46dp; }
+.fact-line-1 { top: 100dp; }
+.fact-line-2 { top: 154dp; }
+.fact-line-3 { top: 208dp; }
+.guide-label { margin-right: 14dp; color: #b9c6da; font-size: 18dp; font-weight: normal; }
+
+.of-turn { position: absolute; left: 0; top: 84dp; width: 790dp; text-align: center; }
+.guide-stage { display: inline-block; width: 190dp; }
+.guide-stage-icon { margin: 0 47dp; width: 96dp; height: 96dp; }
+.guide-stage-name { margin-top: 10dp; font-size: 20dp; font-weight: bold; line-height: 30dp; }
+.guide-arrow { display: inline-block; width: 60dp; color: #ffd685; font-size: 60dp; line-height: 96dp; text-align: center; vertical-align: top; }
+.of-evolve .guide-arrow, .of-support .guide-arrow { position: absolute; left: 365dp; top: 110dp; }
+.guide-plate { position: absolute; left: 315dp; top: 60dp; width: 160dp; height: 44dp; font-size: 24dp; font-weight: bold; line-height: 44dp; text-align: center; }
+
+.guide-attack { position: absolute; left: 290dp; width: 470dp; height: 60dp; }
+.guide-attack-0 { top: 60dp; }
+.guide-attack-1 { top: 130dp; }
+.guide-attack-2 { top: 200dp; }
+.guide-attack .sign { left: 0; top: 8dp; width: 44dp; height: 44dp; }
+.guide-attack .guide-word { position: absolute; left: 58dp; top: 15dp; width: 130dp; white-space: nowrap; }
+.guide-bar { position: absolute; left: 190dp; top: 22dp; height: 16dp; background-color: #ffd685; }
+.guide-power { position: absolute; right: 0; top: 15dp; font-size: 22dp; font-weight: bold; line-height: 30dp; }
+
+/* From the hub there is no duel behind it. */
+.view-guide #table > div { display: none; }
+.view-guide #table #cloth, .view-guide #table #shade, .view-guide #table #guide { display: block; }

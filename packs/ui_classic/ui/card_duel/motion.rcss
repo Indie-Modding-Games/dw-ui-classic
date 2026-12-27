@@ -2,19 +2,20 @@
    card that turns, and the rest of the creatures on the field. The ways and times are in the scripts. */
 
 #loose, #effects { position: absolute; left: 0; top: 0; pointer-events: none; }
-.card.loose { left: -50dp; top: -68dp; font-size: 10dp; }
+.card.loose { left: -5em; top: -6.8em; }
 .card.gone, .below.gone, .life.gone { display: none; }
 #table .flying { z-index: 5; }
-#shade, #deck-view, #info, #ask, #menu, #end { z-index: 8; }
+#shade, #deck-view, #info, #guide, #ask, #menu, #end { z-index: 8; }
 
 /* The dark the table comes out of when a duel opens, while its pictures arrive. */
 #curtain { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: #05070c; z-index: 9; pointer-events: none; }
 #curtain.none { display: none; }
 
-/* A card's other side while it turns, and the light or shadow that covers it for a moment. */
+/* A card's other side while it turns, over the picture so that it is there when the face comes, and the light or shadow
+   that covers it for a moment. */
 .card > .face-down { display: none; left: 0; right: 0; top: 0; bottom: 0; }
 .card.face-away > .face-down { display: block; }
-.card.face-away > .art, .card.face-away > .frame, .card.face-away > .values, .card.face-away > .plate { display: none; }
+.card.face-away > .frame, .card.face-away > .values, .card.face-away > .plate { display: none; }
 .card.face-away > .card-name, .card.face-away > .card-level, .card.face-away > .mark { display: none; }
 .card > .cover { display: none; left: 0.1em; right: 0.1em; top: 0.1em; bottom: 0.1em; background-color: #fffbe8; }
 .card > .cover.lit { display: block; }
