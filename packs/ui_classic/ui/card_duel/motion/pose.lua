@@ -41,6 +41,8 @@ end
 function pose.put(document, id, values)
   local at = filled(values, Rest)
   local element = document:get(id)
+  -- `ease.settle` goes past its end, and an opacity over 1 is drawn as almost none.
+  at.opacity = math.max(0, math.min(1, at.opacity))
   held[id] = at
   element:set_property("transform", transform_of(id, at))
   element:set_property("opacity", string.format("%.3f", at.opacity))

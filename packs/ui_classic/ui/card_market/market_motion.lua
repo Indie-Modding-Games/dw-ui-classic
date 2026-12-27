@@ -15,6 +15,7 @@ local Turn = { seconds = 0.3, apart = 0.09 }
 local Best = { seconds = 0.5, badge = 0.38 }
 local Lay = { seconds = 0.34, apart = 0.06 }
 local Row = { seconds = 0.22, most = 0.35 }
+local Away = { seconds = 0.26, apart = 0.03, drop = 46 }
 local Fade = 0.16
 
 local Panels = {
@@ -39,6 +40,7 @@ local function read()
     stage = view == "opening" and widgets.text("open.stage") or "",
     pack = widgets.number("open.pack"),
     note = widgets.text("note"),
+    count = cards.shown(),
     cursor = widgets.text("sell.focus") .. cards.cursor() .. " " .. widgets.number("pack.cursor"),
     spots = {},
     ids = {},
@@ -63,9 +65,13 @@ local function over(spot, x, y, width)
   return { x = x - own_x, y = y - own_y, scale = width / spot.width }
 end
 
+local function back_of(document, slot, down)
+  cards.turn(document, slot, down and opening.back_of(widgets.chosen_pack()) or nil)
+end
+
 -- From a pose to the thing's own place.
 local function come(document, id, from, seconds, at, curve)
-  local home = { x = 0, y = 0, angle = 0, scale = 1, opacity = 1 }
+  local home = { x = 0, y = 0, angle = 0, scale = 1, turn = 0, opacity = 1 }
   home.seconds, home.ease = seconds, curve or ease.out
   pose.walk(document, id, { from = from, at = at }, { home })
 end
@@ -92,7 +98,55 @@ local function open_torn(document)
   card_sounds.play("turn", 0.1)
 end
 
-local function open_backs(document, now)
+-- The torn pack goes down behind the cards that came out of it.
+local function drop_pack(document)
+  for _, id in ipairs({ "body", "strip", "flash" }) do
+    local element = document:get(id)
+    pose.walk(document, id, {
+      done = function()
+        element:set_class("leaving", false)
+      end,
+    }, { { seconds = Out.seconds, ease = ease.both, y = Away.drop, opacity = 0 } })
+    element:set_class("leaving", true)
+  end
+end
+
+-- The cards that were there and have no place in the new drawing.
+local function send_away(document, old, now)
+  local at = 0
+  for slot = 0, old.count - 1 do
+    if old.spots[slot] and not now.spots[slot] then
+      pose.walk(document, "card-" .. slot, {
+        at = at,
+        done = function()
+          cards.leave(document, slot, false)
+        end,
+      }, { { seconds = Away.seconds, ease = ease.both, y = Away.drop, opacity = 0 } })
+      cards.leave(document, slot, true)
+      at = at + Away.apart
+    end
+  end
+end
+
+-- Until the middle of a turn the card's back is seen.
+local function show_back(document, slot, at, seconds)
+  turning[slot] = true
+  timeline.add({
+    key = "#turn-" .. slot,
+    at = at,
+    seconds = seconds,
+    step = function()
+      back_of(document, slot, true)
+    end,
+    done = function()
+      turning[slot] = nil
+      back_of(document, slot, false)
+    end,
+  })
+end
+
+local function come_out(document, now)
+  drop_pack(document)
   for slot = 0, cards.shown() - 1 do
     local spot = now.spots[slot]
     local at = slot * Out.apart
@@ -104,6 +158,29 @@ local function open_backs(document, now)
   pose.enter(document, "opening-title", Fade, nil, 0.2)
 end
 
+-- The SS goes back to its place in the fan, and the other cards are there again.
+local function back_to_fan(document, old, now)
+  for slot = 0, cards.shown() - 1 do
+    local spot, before = now.spots[slot], old.spots[slot]
+    local from = { y = 16, opacity = 0 }
+    if before then
+      local x, y = middle(before)
+      from = over(spot, x, y, before.width)
+      from.angle = -spot.turn
+    end
+    come(document, "card-" .. slot, from, Lay.seconds, 0, before and ease.both or ease.out)
+  end
+  card_sounds.play("slide")
+end
+
+local function open_backs(document, old, now)
+  if old.stage == "shown" and old.pack == now.pack then
+    back_to_fan(document, old, now)
+  else
+    come_out(document, now)
+  end
+end
+
 -- The SS comes from its place in the fan to stand alone.
 local function open_shown(document, old, now)
   local slot = cards.cursor()
@@ -113,6 +190,10 @@ local function open_shown(document, old, now)
     local x, y = middle(before)
     from = over(spot, x, y, before.width)
     from.angle = before.turn
+    if not old.up[slot] then
+      from.turn = 180
+      show_back(document, slot, 0, Best.seconds / 2)
+    end
   end
   come(document, "card-" .. slot, from, Best.seconds, 0, ease.both)
   pose.lean(document, "shown-badge", BadgeLean)
@@ -133,6 +214,10 @@ local function lay_opened(document, old, now)
       local x, y = middle(before)
       from = over(spot, x, y, before.width)
       from.angle = before.turn
+      if not old.up[slot] then
+        from.turn = 180
+        show_back(document, slot, at, Lay.seconds / 2)
+      end
     end
     come(document, "card-" .. slot, from, Lay.seconds, at, before and ease.both or ease.out)
     card_sounds.play("place", at + Lay.seconds - 0.05)
@@ -159,14 +244,15 @@ end
 local Opening = {
   sealed = open_sealed,
   torn = open_torn,
-  backs = function(document, _old, now)
-    open_backs(document, now)
-  end,
+  backs = open_backs,
   shown = open_shown,
 }
 
 local function change_view(document, old, now)
   if now.view == "opening" then
+    if old.view == "opening" or old.view == "opened" then
+      send_away(document, old, now)
+    end
     Opening[now.stage](document, old, now)
     return
   end
@@ -174,7 +260,9 @@ local function change_view(document, old, now)
   if panel == nil then
     return
   end
-  pose.enter(document, panel, Fade, { opacity = 0 })
+  -- From one page to the next the map behind must not show through.
+  local paged = Panels[old.view] ~= nil
+  pose.enter(document, panel, Fade, { y = paged and 10 or 0, opacity = paged and 0.75 or 0 })
   if now.view == "opened" then
     lay_opened(document, old, now)
   elseif now.view == "card" then
@@ -187,29 +275,11 @@ local function change_view(document, old, now)
   end
 end
 
-local function back_of(document, slot, down)
-  cards.turn(document, slot, down and opening.back_of(widgets.chosen_pack()) or nil)
-end
-
--- A card shows its back until the middle of its turn.
 local function turn_card(document, slot, at)
-  local id = "card-" .. slot
-  turning[slot] = true
-  pose.walk(document, id, { from = { turn = 180 }, at = at }, {
+  pose.walk(document, "card-" .. slot, { from = { turn = 180 }, at = at }, {
     { seconds = Turn.seconds, ease = ease.sway, turn = 0 },
   })
-  timeline.add({
-    key = "#turn-" .. slot,
-    at = at,
-    seconds = Turn.seconds / 2,
-    step = function()
-      back_of(document, slot, true)
-    end,
-    done = function()
-      turning[slot] = nil
-      back_of(document, slot, false)
-    end,
-  })
+  show_back(document, slot, at, Turn.seconds / 2)
   card_sounds.play("turn", at)
 end
 
@@ -242,11 +312,14 @@ function market_motion.follow(document)
     timeline.finish()
     return
   end
-  if old == nil or not same_place(old, now) then
-    timeline.finish()
-    change_view(document, old or { view = "", stage = "", spots = {}, up = {} }, now)
-  elseif now.stage == "backs" then
+  local same = old ~= nil and same_place(old, now)
+  if same then
     keep_turning(document)
+  end
+  if not same then
+    timeline.finish()
+    change_view(document, old or { view = "", stage = "", count = 0, spots = {}, up = {} }, now)
+  elseif now.stage == "backs" then
     if not turn_cards(document, old, now) and now.cursor ~= old.cursor then
       card_sounds.play("tick")
     end

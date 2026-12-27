@@ -10,6 +10,7 @@ local ReadableWidth = 74
 local shown = 0
 local labels = 0
 local spots = {}
+local leaving = {}
 
 local function prefix_of(slot)
   return "card_market.card." .. slot
@@ -128,6 +129,12 @@ function cards.label(document, left, top, width, kind, text)
   return element, id
 end
 
+-- A card that the view no longer has is still seen as it was while it is `on` its way out.
+function cards.leave(document, slot, on)
+  leaving[slot] = on or nil
+  document:get("card-" .. slot):set_class("none", spots[slot] == nil and not on)
+end
+
 -- Around the drawing of a view: puts away what it did not place.
 function cards.begin()
   spots = {}
@@ -136,8 +143,9 @@ function cards.begin()
 end
 
 function cards.finish(document)
-  for slot = shown, Pool - 1 do
-    document:get("card-" .. slot):set_class("none", true)
+  for slot = 0, Pool - 1 do
+    local away = spots[slot] == nil and not leaving[slot]
+    document:get("card-" .. slot):set_class("none", away)
   end
   for slot = labels, Labels - 1 do
     widgets.show(document, "label-" .. slot, false)

@@ -9,6 +9,9 @@ local Sides = { "you", "rival" }
 local DeckSize = 30
 local PageOut = 0.14
 local ChosenStep = 9
+local AttacksStep = 14
+-- How much is seen of an attack that was not chosen (structure.rcss).
+local PassedOpacity = 0.45
 local Curtain = { stays = 0.15, opens = 0.35 }
 local before, now = nil, nil
 local changed, opening = false, false
@@ -188,41 +191,61 @@ local function play_choices(document)
   end
 end
 
--- The attacks go out when the battle is over.
-local function put_attacks_away(document)
-  if before.stage ~= "battle" or now.stage == "battle" then
-    return
+local function has_attacks(board, who)
+  return board.stage == "battle" and board[who].active ~= nil
+end
+
+-- A side's attacks come and go row by row, for a row's own opacity is the one that is drawn.
+local function bring_attacks(document, who)
+  local side = who == "you" and -AttacksStep or AttacksStep
+  for slot = 0, 2 do
+    local at = slot * 0.04
+    pose.enter(document, who .. "-attack-" .. slot, 0.2, { x = side, opacity = 0 }, at)
   end
-  for _, who in ipairs(Sides) do
-    local id = who .. "-attacks"
-    if before[who].active then
-      document:get(id):set_class("hidden", false)
-      pose.walk(document, id, {
-        done = function()
-          document:get(id):set_class("hidden", now.stage ~= "battle")
-        end,
-      }, { { seconds = 0.18, ease = ease.out, opacity = 0 } })
+end
+
+local function put_attacks_away(document, who)
+  local attacks = document:get(who .. "-attacks")
+  for slot = 0, 2 do
+    local id = who .. "-attack-" .. slot
+    local seen = document:get(id):has_class("passed") and PassedOpacity or 1
+    pose.walk(document, id, {
+      from = { x = pose.now(id).x, opacity = seen },
+      done = function()
+        attacks:set_class("hidden", not has_attacks(now, who))
+      end,
+    }, { { seconds = 0.2, ease = ease.both, opacity = 0 } })
+  end
+  attacks:set_class("hidden", false)
+end
+
+-- The attack a side chose steps towards the other's.
+local function step_choice(document, who, still)
+  local choosing = who == "you" and ui.setting("card_duel.button") == "attack"
+  for slot = 0, 2 do
+    local id = who .. "-attack-" .. slot
+    local chosen = now.stage == "battle" and not choosing and now[who].choice == slot
+    local x = chosen and (who == "you" and ChosenStep or -ChosenStep) or 0
+    if still then
+      pose.clear(document, id)
+    elseif pose.now(id).x ~= x then
+      local goal = { seconds = 0.2, ease = ease.out, x = x, opacity = 1 }
+      if chosen then
+        card_sounds.play("step")
+      end
+      pose.walk(document, id, { keep = chosen }, { goal })
     end
   end
 end
 
--- The attack a side chose steps towards the other's.
-local function step_choices(document, still)
+local function move_attacks(document, still)
   for _, who in ipairs(Sides) do
-    local choosing = who == "you" and ui.setting("card_duel.button") == "attack"
-    for slot = 0, 2 do
-      local id = who .. "-attack-" .. slot
-      local chosen = now.stage == "battle" and not choosing and now[who].choice == slot
-      local x = chosen and (who == "you" and ChosenStep or -ChosenStep) or 0
-      if still then
-        pose.clear(document, id)
-      elseif pose.now(id).x ~= x then
-        local goal = { seconds = 0.2, ease = ease.out, x = x, opacity = 1 }
-        if chosen then
-          card_sounds.play("step")
-        end
-        pose.walk(document, id, { keep = chosen }, { goal })
-      end
+    if still or has_attacks(before, who) == has_attacks(now, who) then
+      step_choice(document, who, still)
+    elseif has_attacks(now, who) then
+      bring_attacks(document, who)
+    else
+      put_attacks_away(document, who)
     end
   end
 end
@@ -255,7 +278,7 @@ function table_motion.play(document)
     hand_fan.draw(document, now.hand, table_motion.cursor(), still)
     hand_fan.draw_rival(document, now.rival.cards, now.rival.back, still)
     if still then
-      step_choices(document, true)
+      move_attacks(document, true)
     end
     return
   end
@@ -274,9 +297,8 @@ function table_motion.play(document)
   end
   play_draws(document, at)
   play_page(document, down)
-  step_choices(document)
+  move_attacks(document)
   play_choices(document)
-  put_attacks_away(document)
 end
 
 -- The page's words, numbers and band go before the next page comes.

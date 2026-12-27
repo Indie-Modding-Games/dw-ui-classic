@@ -232,7 +232,8 @@
 #body, #flash, #strip, #tear, #tells, #opening-title, #shown-badge, #shown-left, #shown-right { display: none; }
 .stage-sealed #body, .stage-sealed #tells, .stage-sealed #tear, .stage-torn #body, .stage-torn #flash, .stage-torn #strip,
 .stage-backs #opening-title, .stage-shown #shown-badge, .stage-shown #shown-left, .stage-shown #shown-right { display: block; }
-.stage-torn #body { top: 93.3dp; }
+#body.leaving, #strip.leaving, #flash.leaving { display: block; }
+.stage-torn #body, #body.leaving { top: 93.3dp; }
 
 /* What a purchase gave. */
 /* The panels leave the middle free: the player stands there, at the counter. */

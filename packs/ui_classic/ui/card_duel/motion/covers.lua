@@ -166,6 +166,8 @@ function covers.set(document, id, on)
       end,
     }, { { seconds = Window.closes, ease = ease.both, opacity = 0 } })
   end
+  -- What fades away takes no more presses.
+  element:set_class("leaving", not on)
 end
 
 -- The deck's cards, laid down one after another the first time they show.

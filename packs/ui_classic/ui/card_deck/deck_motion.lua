@@ -260,11 +260,28 @@ local function show_picked(document, old, now)
   end
 end
 
+-- A window, or the veil behind it, comes in or is seen until it has faded.
+local function show_window(document, id, opens, from)
+  local element = document:get(id)
+  if opens then
+    from.opacity = 0
+    pose.enter(document, id, Window, from)
+  else
+    pose.walk(document, id, {
+      done = function()
+        element:set_class("hidden", true)
+      end,
+    }, { { seconds = Window, ease = ease.both, opacity = 0 } })
+  end
+  element:set_class("hidden", false)
+  element:set_class("leaving", not opens)
+end
+
 local function show_windows(document, old, now)
   if now.dialog ~= old.dialog then
     local opens = now.dialog ~= "none" and now.dialog ~= ""
-    if opens then
-      pose.enter(document, "dialog", Window, { y = 12, scale = 0.97, opacity = 0 })
+    for _, id in ipairs({ "veil", "dialog" }) do
+      show_window(document, id, opens, id == "veil" and {} or { y = 12, scale = 0.97 })
     end
     card_sounds.play(opens and "look_open" or "look_close")
   end

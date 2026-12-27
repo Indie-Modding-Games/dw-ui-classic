@@ -128,6 +128,7 @@
 .row .wide { margin-left: 0; }
 
 /* What opens over them. */
+.leaving { pointer-events: none; }
 #veil { left: -2000dp; top: -2000dp; width: 5280dp; height: 4720dp; background-color: #050914a0; z-index: 4; }
 #dialog { left: 440dp; width: 400dp; z-index: 5; }
 #dialog-title { left: 18dp; top: 12dp; }

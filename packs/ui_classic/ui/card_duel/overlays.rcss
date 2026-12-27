@@ -1,6 +1,7 @@
 /* What covers the card duel's table: the deck, a closer look at a card, a question, the duel's menu and its end. */
 
 #shade { position: absolute; left: -640dp; top: -360dp; width: 2560dp; height: 1440dp; background-color: #040812b8; }
+.leaving { pointer-events: none; }
 .panel { position: absolute; box-sizing: border-box; border: 2dp #d8a94e; border-radius: 13dp; background-color: #0c111cf5; }
 
 #deck-view { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
