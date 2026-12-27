@@ -556,7 +556,7 @@ sprite_sheets:
       tech-info-br: [124, 20, 4, 4]
       digimon-tab-left-active: [212, 12, 7, 16]
       digimon-tab-left-idle: [212, 12, 7, 15]
-      digimon-tab-middle-active: [226, 12, 4, 16]
+      digimon-tab-middle-active: [226, 12, 2, 16]
       digimon-tab-middle-idle: [226, 12, 4, 15]
       digimon-tab-right-active: [219, 12, 7, 16]
       digimon-tab-right-idle: [219, 12, 7, 15]
