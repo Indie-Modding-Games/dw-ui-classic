@@ -1,0 +1,81 @@
+/* The developer menu in the pixel look: the navy window with the double light-blue line and the gold brackets, plates
+   for what is pressed, the gold row with its ▶ on the cursor, segments for the values. */
+
+#scrim { color: #f2f0e1; font-family: "Pixel Small"; font-weight: normal; }
+#stage { border: 0 transparent; background-color: transparent; decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box, ninepatch(nb-box-outer, nb-box-inner, 1) border-box; }
+.rule { border-color: #7cb6e2; }
+#rule-nav { border-color: #4a79a8; }
+
+/* The letters: whole steps of their grid at each window's scale. */
+#stage { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
+#stage .original-condensed { font-family: "Pixel Body"; font-size: 1em; }
+#stage .big, #stage .head { font-family: "Pixel Body"; font-size: 30dp; }
+#heading, #again-what, .card-value, .line-value, #who-name, #year-value { color: #efc63c; }
+.now, .line-name, .card-name, .tool-name { color: #b6e4f7; }
+#now-day, #now-hour { color: #ffe58a; }
+
+.nav { color: #cfd8e2; }
+.nav.open { background-color: #1d3350; color: #f2f0e1; decorator: none; }
+.nav-icon.quick { decorator: image(online-play contain); }
+.nav-icon.time { decorator: image(menu-sleep-icon contain); }
+.nav-icon.items { decorator: image(menu-item-icon contain); }
+.nav-icon.partner { decorator: image(menu-partner-icon contain); }
+.nav-icon.species { decorator: image(menu-praise-icon contain); }
+.nav-icon.maps { decorator: image(touch-map contain); }
+.nav-icon.settings { decorator: image(menu-settings-icon contain); }
+.nav-icon.save { decorator: image(online-check contain); }
+.nav-icon.close { decorator: image(nb-tri-l contain); }
+
+#stage .page .card { border: 2dp #4a79a8; background-color: #101a29; }
+.choice { border: 2dp #4a79a8; background-color: transparent; decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
+.row, .day, .cell { border: 2dp #35557a; background-color: #101a29; }
+.choice.on { border-color: #efc63c; background-color: #3a3320; color: #efc63c; decorator: none; }
+.choice.off { color: #7488a0; opacity: 1; decorator: none; }
+.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: transparent; background-color: #3a3320; color: #ffe58a; decorator: ninepatch(nb-ocur-outer, nb-ocur-inner, 1) border-box; }
+.nav:focus { border: 2dp transparent; }
+
+.less, .turn.up { decorator: image(nb-arrow-l scale-none center center); }
+.more, .turn.down { decorator: image(nb-arrow-r scale-none center center); }
+.turn.up { decorator: image(nb-arrow-u scale-none center center); }
+.turn.down { decorator: image(nb-arrow-d scale-none center center); }
+.value, .count { color: #efc63c; }
+.switch, .option.toggle .value { border: 2dp #4a79a8; height: 28dp; color: #93a6bc; background-color: #050c1a; }
+.toggle.on .switch, .option.toggle.on .value { border-color: #5fd36a; color: #5fd36a; }
+
+.day.today { border-color: #efc63c; background-color: #3a3320; }
+.day.today .day-number { color: #efc63c; }
+.day.cup .cup-mark, .cup-mark.dim { background-color: transparent; decorator: image(online-crown contain); }
+#day-about { color: #b6e4f7; }
+
+.glass { decorator: image(online-search contain); }
+#search { decorator: none; background-color: #050c1a; color: #93a6bc; }
+#search.on { color: #f2f0e1; background-color: #050c1a; }
+#search-caret { color: #efc63c; }
+.cell.now { border-color: #efc63c; }
+.letter { font-family: "Pixel Body"; font-size: 30dp; line-height: 46dp; color: #7cb6e2; }
+.track { width: 8dp; border: 1.3dp #4a79a8; background-color: #050c1a; }
+.thumb { left: -1.3dp; background-color: #efc63c; }
+
+.part { border: 2dp #101a29; background-color: #243348; }
+.part.on { background-color: #5fd36a; }
+#hp .part.on { background-color: #5fd36a; }
+#mp .part.on { background-color: #4aa6ff; }
+#tiredness .part.on, #care .part.on { background-color: #e2483d; }
+#offense .part.on, #defense .part.on, #speed .part.on, #brains .part.on { background-color: #efc63c; }
+
+.said-mark { decorator: image(online-check contain); }
+#done { color: #5fd36a; }
+#keys { color: #c4d2de; }
+#stage .key { height: 26dp; min-width: 26dp; margin-right: 6dp; padding: 0 6dp; font-size: 1em; line-height: 21dp; color: #f2f0e1; decorator: ninepatch(nb-key-outer, nb-key-inner, 1) border-box; }
+
+@media (min-resolution: 1.3x) and (max-resolution: 1.99x) {
+	#stage { font-family: "Pixel Small"; font-size: 17.333dp; }
+	#stage .original-condensed { font-family: "Pixel Small"; }
+	#stage .big .original-condensed, #stage .head .original-condensed { font-family: "Pixel Body"; }
+	#stage .big, #stage .head, #stage .letter { font-size: 20dp; }
+}
+/* 1832x997, the height a window has under a desktop's bars. */
+@media (min-resolution: 1.38x) and (max-resolution: 1.39x) {
+	#stage { font-size: 18.777dp; }
+	#stage .big, #stage .head, #stage .letter { font-size: 21.666dp; }
+}

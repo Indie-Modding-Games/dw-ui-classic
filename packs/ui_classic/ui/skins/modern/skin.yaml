@@ -54,8 +54,6 @@ screens:
   sleep_menu:
     styles: [ui/skins/modern/pause_menu/style]
   # The development menu (F2), too.
-  dev_menu:
-    styles: [ui/skins/modern/pause_menu/style]
   # The save machine: the original's boxes where the original draws them (main_menu.c: renderMenuBox).
   save_machine:
     styles: [ui/skins/modern/pause_menu/style, ui/skins/modern/save_machine/style]

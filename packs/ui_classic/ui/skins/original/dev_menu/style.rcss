@@ -1,7 +1,71 @@
-/* The developer menu: the pager and the Done line indented like the entries (O-271), the pager in the keys' 22dp
-   with closer turns so it keeps one row (O-275), the box 36dp higher so its bottom edge clears the key bar (O-274).
-   The pixel look inherits the same placement (P-260). */
-#panel { top: 84dp; }
-#pages, #done { padding-left: 6dp; }
-#pages { font-size: 22dp; }
-#page, #pages .page-turn { margin-right: 12dp; }
+/* The developer menu in the original's look: its box and its slate ground, the yellow of its headings, blue labels,
+   values in its sunken fields and its 1-pixel outline on the cursor. Letters at two and three times the font's cells. */
+
+#scrim { color: #d0d0d0; font-family: original-look; font-weight: normal; background-color: #00000060; }
+#stage { border: 3dp transparent; background-color: #2d3840f4;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box; }
+#stage, #stage .original-condensed { font-size: 22dp; }
+#stage .big, #stage .head, #stage .big .original-condensed, #stage .head .original-condensed { font-size: 33dp; }
+#stage .line-value, #stage .line-value .original-condensed { font-size: 22dp; }
+.rule { border-top: 3dp #90d9fa; }
+#rule-nav { border-color: #4a6a80; }
+
+#heading, .card-value, .line-value, #who-name, #again-what { color: #fff371; }
+.now, .card-name, .line-name, .tool-name, .row-name { color: #70c8f0; }
+#now-day, #now-hour { color: #fff371; }
+
+.nav, .choice, .row, .day, .cell { border-width: 3dp; }
+.nav { border-color: transparent; color: #b2b2b2; }
+.nav.open { background-color: #1c2830; color: #fff371; }
+.nav-icon { image-color: #90d9fa; }
+.nav-icon.time { decorator: image(menu-sleep contain); image-color: #ffffff; }
+.nav-icon.items { decorator: image(menu-item contain); image-color: #ffffff; }
+.nav-icon.partner { decorator: image(menu-digimon contain); image-color: #ffffff; }
+.nav-icon.species { image-color: #ffffff; }
+
+#stage .page .card { border: 3dp #90d9fa; background-color: #253038; }
+.choice, .row, .day, .cell { border-color: #1a2228 #5a7488 #5a7488 #1a2228; background-color: #3a4a58; }
+.choice.on { border-color: #90d9fa; background-color: #14506e; color: #fff371; }
+.choice.off { color: #78868e; }
+.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: #d8d000; background-color: #46502a; color: #fff371; }
+
+.less, .more { image-color: #90d9fa; decorator: image(battle-up-arrow scale-none center center); }
+.less { height: 34dp; transform: rotate(-90deg); }
+.more { height: 34dp; transform: scaleX(-1) rotate(-90deg); }
+.turn.up, .turn.down { image-color: #90d9fa; decorator: image(battle-up-arrow scale-none center center); }
+.turn.down { transform: rotate(180deg); }
+.value { color: #ffffff; }
+.count { color: #fff371; }
+.switch, .option.toggle .value { height: 30dp; border: 3dp #4a5a64; color: #b2b2b2; background-color: #1c2830; }
+.toggle.on .switch, .option.toggle.on .value { border-color: #90d9fa; color: #fff371; }
+
+.day.today { border-color: #90d9fa; background-color: #14506e; color: #fff371; }
+.day.today:focus { border-color: #d8d000; }
+#day-about { color: #b2b2b2; }
+
+.glass { image-color: #90d9fa; }
+#search { background-color: #1c2830; color: #b2b2b2; }
+#search.on { color: #ffffff; background-color: #1c2830; }
+#search-caret { color: #fff371; }
+.cell.now { border-color: #90d9fa; }
+.letter { font-size: 33dp; line-height: 46dp; color: #90d9fa; }
+.track { background-color: #1c2830; }
+.thumb { background-color: #90d9fa; }
+
+.part { border: 1dp #2d3840; background-color: #1c2830; }
+.part.on { background-color: #40c0b0; }
+#happiness .part.on, #discipline .part.on { background-color: #f078a8; }
+#tiredness .part.on, #care .part.on { background-color: #d05848; }
+
+.said-mark { image-color: #60e060; }
+#done { color: #60e060; }
+#keys { color: #b2b2b2; }
+#stage .key { margin-right: 6dp; }
+
+/* 1832x997, the height a window has under a desktop's bars: the same whole steps of the font's cells. */
+@media (min-resolution: 1.38x) and (max-resolution: 1.39x) {
+	#stage, #stage .original-condensed, #stage .key { font-size: 23.843dp; }
+	#stage .big, #stage .head, #stage .big .original-condensed, #stage .head .original-condensed, #stage .letter { font-size: 31.79dp; }
+	#stage .line-value, #stage .line-value .original-condensed { font-size: 23.843dp; }
+}

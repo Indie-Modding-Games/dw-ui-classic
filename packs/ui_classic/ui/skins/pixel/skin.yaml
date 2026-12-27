@@ -37,7 +37,7 @@ screens:
   destination_choice:
     styles: [panel/style, destination_choice/style]
   dev_menu:
-    styles: [panel/style]
+    styles: [dev_menu/style]
   dialog:
     styles: [panel/style, dialog/style]
   # The DS panel's settings page: the DS panel's sheets.
@@ -192,6 +192,7 @@ layout:
   collections: {look: window, icons: pixel}
   coop_trade: {look: window, icons: pixel}
   curling_hud: {look: window, icons: pixel}
+  dev_menu: {look: window, icons: pixel}
   discard_menu: {look: window, icons: pixel}
   egg_box: {icons: pixel}
   gym_slots: {icons: pixel}

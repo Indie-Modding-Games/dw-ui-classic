@@ -193,3 +193,12 @@ files["packs/*/ui/main_menu/*.lua"] = {
   globals = { "main_menu_language", "main_menu_press", "main_menu_scenery" },
 }
 
+
+-- The developer menu: its pages, the cursor between their controls and what they ask of the game, loaded before the
+-- logic (ui/dev_menu/document.rml).
+files["packs/*/ui/dev_menu/*.lua"] = {
+  globals = {
+    "dev_facts", "dev_cursor", "dev_quick", "dev_calendar", "dev_grid", "dev_values", "refresh_menu", "open_section",
+    "close_menu", "save_now",
+  },
+}

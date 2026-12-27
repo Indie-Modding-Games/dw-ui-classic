@@ -1,363 +1,284 @@
--- The hidden developer menu (apps/docs/modules/apps/game.md, «Developer tools»): only Ctrl+Shift+F9
--- opens it, over a game or the title; no player menu names it. Its first entry is the developer
--- switches' page (dev_tools, free_exploration: it sends the setting's name with the new value, as
--- the options page did, and shows what the game publishes back); over the title
--- (dev_menu.game false) it is the page the menu opens on. That page leads to the options that the
--- options page does not list (game_options.developer), a press each to change. Each other entry
--- runs console lines with ui.send(commands.DevMenuRun, line) (the game runs only the commands this
--- menu offers), opens a page, or sends the game menu's quick_save. The first page has a slot more
--- than a list's page. The game publishes the lists it picks from:
--- dev_menu.<list>.count and dev_menu.<list>.<n>.id/.name (from 0) for the lists items, species
--- and maps (the maps the adventure visited). dev_menu_close closes it.
+-- The hidden developer menu (Ctrl+Shift+F9): sections on the left, the chosen one's page on the
+-- right. Over the title (dev_menu.game false) only the switches show. Each page is a module that
+-- says which controls it has (ids, first), what they show (refresh) and what a key does on one of
+-- them (action); the cursor between them is dev_cursor's. All a page asks of the game goes through
+-- dev_facts.run (commands.DevMenuRun: the game runs only the lines this menu offers).
 
-local PageSize = 8
-local Slots = 10
-local Amounts = { 1, 10, 99 }
+local Sections = { "quick", "time", "items", "partner", "species", "maps", "settings" }
+local Grids = { items = true, species = true, maps = true }
 
-local page_name = "main"
-local list_page = 1
-local amount = 1
+local Watched =
+  { ["dev_menu.revision"] = true, ["dev_menu.filter"] = true, ["dev_menu.filtering"] = true }
 
-local function run(lines)
-  for _, line in ipairs(lines) do
-    ui.send(commands.DevMenuRun, line)
-  end
-end
+local section = "quick"
+local stale = true
+-- The game answered: what it did is said on the next tick, once every value of the frame is in.
+local answered = false
+-- The keys that open the menu hold the one that cancels: a cancel this soon is theirs.
+local settling = 0
+local remembered = {}
 
-local function stats(value, life)
-  local lines = {}
-  for _, stat in ipairs({ "offense", "defense", "speed", "brains" }) do
-    lines[#lines + 1] = string.format('partner_set("%s %d")', stat, value)
-  end
-  lines[#lines + 1] = string.format('partner_set("hp %d")', life)
-  lines[#lines + 1] = string.format('partner_set("mp %d")', life)
-  return lines
-end
-
--- The fixed pages: each entry has its label (a text key and its arguments) and what it does.
-local Pages = {
-  main = {
-    title = "dev_menu.title",
-    entries = {
-      { label = "dev_menu.settings", page = "settings" },
-      { label = "dev_menu.items", page = "items" },
-      { label = "dev_menu.money", page = "money" },
-      { label = "dev_menu.clock", page = "clock" },
-      { label = "dev_menu.stats", page = "stats" },
-      { label = "dev_menu.care", page = "care" },
-      { label = "dev_menu.evolve", page = "species" },
-      {
-        label = "dev_menu.techniques",
-        done = "dev_menu.techniques_done",
-        lines = { 'learn_all("")' },
-      },
-      { label = "dev_menu.warp", page = "maps" },
-      { label = "dev_menu.save", send = commands.QuickSave },
-    },
-  },
-  settings = {
-    title = "dev_menu.settings",
-    entries = {
-      { label = "dev_menu.dev_tools", toggle = "dev_tools" },
-      { label = "dev_menu.exploration", toggle = "free_exploration" },
-      { label = "dev_menu.options", page = "options" },
-    },
-  },
-  money = {
-    title = "dev_menu.money",
-    entries = {
-      {
-        label = "dev_menu.money_set",
-        args = { bits = 1000 },
-        lines = { 'story_set("money 1000")' },
-      },
-      {
-        label = "dev_menu.money_set",
-        args = { bits = 10000 },
-        lines = { 'story_set("money 10000")' },
-      },
-      {
-        label = "dev_menu.money_set",
-        args = { bits = 99999 },
-        lines = { 'story_set("money 99999")' },
-      },
-    },
-  },
-  clock = {
-    title = "dev_menu.clock",
-    entries = {
-      { label = "dev_menu.clock_speed", args = { speed = 1 }, lines = { 'clock_speed("1")' } },
-      { label = "dev_menu.clock_speed", args = { speed = 2 }, lines = { 'clock_speed("2")' } },
-      { label = "dev_menu.clock_speed", args = { speed = 4 }, lines = { 'clock_speed("4")' } },
-      { label = "dev_menu.clock_speed", args = { speed = 8 }, lines = { 'clock_speed("8")' } },
-      { label = "dev_menu.clock_speed", args = { speed = 16 }, lines = { 'clock_speed("16")' } },
-    },
-  },
-  stats = {
-    title = "dev_menu.stats",
-    entries = {
-      {
-        label = "dev_menu.stats_set",
-        args = { value = 100, life = 1000 },
-        lines = stats(100, 1000),
-      },
-      {
-        label = "dev_menu.stats_set",
-        args = { value = 500, life = 5000 },
-        lines = stats(500, 5000),
-      },
-      {
-        label = "dev_menu.stats_set",
-        args = { value = 999, life = 9999 },
-        lines = stats(999, 9999),
-      },
-    },
-  },
-  care = {
-    title = "dev_menu.care",
-    entries = {
-      { label = "dev_menu.happiness_full", lines = { 'partner_set("happiness 100")' } },
-      { label = "dev_menu.discipline_full", lines = { 'partner_set("discipline 100")' } },
-      { label = "dev_menu.rested", lines = { 'partner_set("tiredness 0")' } },
-      { label = "dev_menu.no_mistakes", lines = { 'partner_set("care 0")' } },
-      { label = "dev_menu.sleep", lines = { 'sleep("")' } },
-      { label = "dev_menu.toilet", lines = { 'toilet("")' } },
-    },
-  },
+local pages = {
+  quick = dev_quick,
+  time = dev_calendar,
+  items = dev_grid,
+  species = dev_grid,
+  maps = dev_grid,
+  partner = dev_values,
+  settings = dev_values,
 }
 
--- The list pages: the list the game publishes and the line an entry runs with its id.
-local Lists = {
-  options = { title = "dev_menu.options", parent = "settings" },
-  items = {
-    title = "dev_menu.items",
-    line = function(id)
-      return string.format('give_item("%s %d")', id, amount)
-    end,
-  },
-  species = {
-    title = "dev_menu.evolve",
-    line = function(id)
-      return string.format('evolve("%s")', id)
-    end,
-  },
-  maps = {
-    title = "dev_menu.warp",
-    line = function(id)
-      return string.format('warp("%s")', id)
-    end,
-  },
-}
-
-local option_names = {}
-for _, option in ipairs(game_options.developer) do
-  option_names[option.setting] = true
+function refresh_menu()
+  stale = true
 end
 
-local function options_shown()
-  local shown = {}
-  for _, option in ipairs(game_options.developer) do
-    if option.shown() then
-      shown[#shown + 1] = option
+local function nav_ids()
+  local ids = {}
+  for _, name in ipairs(Sections) do
+    if name == "settings" or not dev_facts.at_title() then
+      ids[#ids + 1] = "nav-" .. name
     end
   end
-  return shown
+  if not dev_facts.at_title() then
+    ids[#ids + 1] = "nav-save"
+  end
+  ids[#ids + 1] = "nav-close"
+  return ids
 end
 
--- The options and, last, the row that puts them all back.
-local function option_entry(slot)
-  local shown = options_shown()
-  local index = (list_page - 1) * PageSize + slot
-  if index == #shown + 1 then
-    return { label = "pause_menu.options_reset", reset = true }
-  end
-  return shown[index] ~= nil and { option = shown[index] } or nil
+local function page_ids()
+  return pages[section].ids(section)
 end
 
-local function list_count()
-  if page_name == "options" then
-    return #options_shown() + 1
+local function refresh_head(document)
+  local title = dev_facts.at_title()
+  document:get("now"):set_class("hidden", title)
+  for _, name in ipairs({ "quick", "time", "items", "partner", "species", "maps", "save" }) do
+    document:get("nav-" .. name):set_class("hidden", title)
   end
-  return math.floor(ui.setting("dev_menu." .. page_name .. ".count") or 0)
-end
-
-local function pages()
-  return math.max(1, math.ceil(list_count() / PageSize))
-end
-
--- The entry in a slot of the shown page, nil for an empty slot.
-local function entry_of(slot)
-  local list = Lists[page_name]
-  if list == nil then
-    return Pages[page_name].entries[slot]
-  end
-  if slot > PageSize then
-    return nil
-  end
-  if page_name == "options" then
-    return option_entry(slot)
-  end
-  local index = (list_page - 1) * PageSize + slot - 1
-  if index >= list_count() then
-    return nil
-  end
-  local prefix = "dev_menu." .. page_name .. "." .. index .. "."
-  local id = ui.setting(prefix .. "id") or ""
-  local key = ui.setting(prefix .. "name") or ""
-  local form = ui.setting(prefix .. "form") or ""
-  local name = key ~= "" and t(key) or id
-  if form ~= "" then
-    name = t(form, { name = name, number = math.floor(ui.setting(prefix .. "number") or 0) })
-  end
-  return { name = name, id = id, line = list.line(id) }
-end
-
-local function at_title()
-  return ui.setting("dev_menu.game") == false
-end
-
-local function label_of(entry)
-  if entry.name ~= nil then
-    return entry.name
-  end
-  if entry.option ~= nil then
-    return t("dev_menu.option", {
-      name = t(entry.option.label),
-      value = game_options.text(entry.option),
-    })
-  end
-  if entry.toggle ~= nil then
-    local on = ui.setting(entry.toggle) == true
-    return t(entry.label, { value = t(on and "dev_menu.on" or "dev_menu.off") })
-  end
-  return t(entry.label, entry.args or {})
+  document:get("rule-nav"):set_class("hidden", title)
+  dev_facts.write(document, "now-day-text", dev_calendar.date_text())
+  dev_facts.write(document, "now-hour-text", dev_facts.time())
+  dev_facts.write(document, "now-speed-text", "x" .. dev_facts.number("clock_speed"))
+  local bits = dev_facts.grouped(dev_facts.number("money")) .. " " .. t("common.bits")
+  dev_facts.write(document, "now-money-text", bits)
 end
 
 local function refresh(document)
-  local list = Lists[page_name]
-  local title = list ~= nil and list.title or Pages[page_name].title
-  document:get("title"):set_text(t(title))
-  for slot = 1, Slots do
-    local entry = entry_of(slot)
-    local element = document:get("entry-" .. slot)
-    element:set_class("hidden", entry == nil)
-    if entry ~= nil then
-      element:set_text(label_of(entry))
-    end
+  stale = false
+  refresh_head(document)
+  for _, name in ipairs(Sections) do
+    document:get("nav-" .. name):set_class("open", name == section)
   end
-  local paged = list ~= nil and pages() > 1
-  document:get("page"):set_class("hidden", not paged)
-  document:get("page"):set_text(t("shop.page", { page = list_page, pages = pages() }))
-  document:get("previous"):set_class("hidden", not paged)
-  document:get("next-page"):set_class("hidden", not paged)
-  document:get("amount"):set_class("hidden", page_name ~= "items")
-  document:get("amount"):set_text(t("dev_menu.amount", { amount = amount }))
-  local closes = page_name == "main" or (page_name == "settings" and at_title())
-  document:get("back"):set_text(t(closes and "dev_menu.close" or "common.back"))
+  document:get("page-grid"):set_class("hidden", not Grids[section])
+  for _, name in ipairs({ "quick", "time", "partner", "settings" }) do
+    document:get("page-" .. name):set_class("hidden", name ~= section)
+  end
+  pages[section].refresh(document, section)
+  dev_facts.write(document, "done-text", dev_facts.said)
+  document:get("said"):set_class("empty", dev_facts.said == "")
 end
 
-local function show_page(document, name)
-  page_name = name
-  list_page = 1
-  document:get("done"):set_text("")
+local function fit_labels(document)
+  for id in string.gmatch(document:get("stage"):attribute("texts") or "", "%S+") do
+    dev_facts.fit(document, id)
+  end
+end
+
+local function show_section(document, name)
+  section = name
+  if Grids[name] then
+    dev_grid.show(document, name)
+  end
   refresh(document)
-  document:get(entry_of(1) ~= nil and "entry-1" or "back"):focus()
+  fit_labels(document)
 end
 
-local function refresh_prompts(document)
-  document:get("prompt-confirm"):set_prompt("confirm")
-  document:get("prompt-cancel"):set_prompt("cancel")
+function open_section(document, name)
+  if name ~= section then
+    show_section(document, name)
+  end
+  dev_cursor.take(document, "nav-" .. name)
 end
 
-function choose(document, slot)
-  local entry = entry_of(slot)
-  if entry == nil then
-    return
-  end
-  if entry.page ~= nil then
-    show_page(document, entry.page)
-    return
-  end
-  if entry.option ~= nil then
-    game_options.change(entry.option, 1, false)
-    return
-  end
-  if entry.reset then
-    game_options.reset(options_shown())
-    return
-  end
-  if entry.toggle ~= nil then
-    ui.send(entry.toggle, ui.setting(entry.toggle) ~= true)
-    return
-  end
-  if entry.send ~= nil then
-    ui.send(commands.DevMenuClose, true)
-    ui.send(entry.send, true)
-    return
-  end
-  run(entry.line ~= nil and { entry.line } or entry.lines)
-  local done = entry.done ~= nil and t(entry.done) or t("dev_menu.done", { what = label_of(entry) })
-  document:get("done"):set_text(done)
-end
-
-function next_amount(document)
-  local next = Amounts[1]
-  for i, value in ipairs(Amounts) do
-    if value == amount then
-      next = Amounts[i % #Amounts + 1]
-    end
-  end
-  amount = next
-  refresh(document)
-end
-
-function turn(document, step)
-  list_page = ((list_page - 1 + step) % pages()) + 1
-  refresh(document)
-  document:get("entry-1"):focus()
-end
-
-function back(document)
-  local list = Lists[page_name]
-  if list ~= nil and list.parent ~= nil then
-    show_page(document, list.parent)
-  elseif page_name == "main" or at_title() then
-    ui.send(commands.DevMenuClose, true)
-  else
-    show_page(document, "main")
-  end
-end
-
-function on_show(document)
-  show_page(document, at_title() and "settings" or "main")
-  refresh_prompts(document)
-end
-
-function on_language(document)
-  refresh(document)
-  refresh_prompts(document)
-end
-
--- The switches and the options show what the game publishes back once it took the change.
-function on_setting(document, name)
-  if name == "dev_tools" or name == "free_exploration" or option_names[name] then
+local function enter_page(document)
+  local ids = page_ids()
+  local wanted = remembered[section]
+  if Grids[section] or wanted == nil then
+    wanted = pages[section].first(section)
     refresh(document)
+  end
+  for _, id in ipairs(ids) do
+    if id == wanted then
+      dev_cursor.take(document, id)
+      return
+    end
+  end
+  dev_cursor.take(document, pages[section].first(section))
+end
+
+function close_menu()
+  ui.send(commands.DevMenuClose, true)
+end
+
+function save_now(_document)
+  ui.send(commands.DevMenuClose, true)
+  ui.send(commands.QuickSave, true)
+end
+
+local function turn_section(document, step)
+  if dev_facts.at_title() then
+    return
+  end
+  for index, name in ipairs(Sections) do
+    if name == section then
+      open_section(document, Sections[(index - 1 + step) % #Sections + 1])
+      return
+    end
+  end
+end
+
+local function nav_action(document, id, action)
+  if action == "cancel" then
+    close_menu()
+    return true
+  end
+  local name = string.match(id, "^nav%-(.+)$")
+  local page = pages[name] ~= nil
+  if action == "right" or (action == "confirm" and page) then
+    enter_page(document)
+    return true
+  elseif action == "confirm" then
+    (name == "save" and save_now or close_menu)(document)
+    return true
+  end
+  local ids = nav_ids()
+  for index, other in ipairs(ids) do
+    if other == id and (action == "up" or action == "down") then
+      local next = ids[(index - 1 + (action == "up" and -1 or 1)) % #ids + 1]
+      local target = string.match(next, "^nav%-(.+)$")
+      if pages[target] ~= nil and target ~= section then
+        show_section(document, target)
+      end
+      dev_cursor.take(document, next)
+      return true
+    end
+  end
+  return false
+end
+
+local function page_action(document, id, action)
+  if action == "cancel" then
+    dev_cursor.take(document, "nav-" .. section)
+    return true
+  end
+  local page = pages[section]
+  if page.action ~= nil and page.action(document, id, action) then
+    return true
+  end
+  if action == "confirm" then
+    document:get(id):click()
+    return true
+  end
+  local next = dev_cursor.next(document, page_ids(), id, action)
+  if next ~= nil then
+    remembered[section] = next
+    dev_cursor.take(document, next)
+  elseif action == "left" then
+    dev_cursor.take(document, "nav-" .. section)
+  end
+  return true
+end
+
+local Moves = { up = true, down = true, left = true, right = true, confirm = true, cancel = true }
+
+function on_action(document, action)
+  if dev_facts.on("filtering") then
+    if action == "cancel" or action == "up" or action == "down" then
+      ui.send(commands.DevMenuFilter, action == "cancel" and "erase" or "close")
+    end
+    return true
+  end
+  if action == "tab_previous" or action == "tab_next" then
+    turn_section(document, action == "tab_previous" and -1 or 1)
+    return true
+  end
+  if not Moves[action] then
+    return false
+  elseif action == "cancel" and settling > 0 then
+    return true
+  end
+  local nav = dev_cursor.focused(document, nav_ids())
+  if nav ~= nil then
+    return nav_action(document, nav, action)
+  end
+  local id = dev_cursor.focused(document, page_ids())
+  if id ~= nil then
+    return page_action(document, id, action)
+  end
+  if action == "cancel" then
+    close_menu()
+  else
+    dev_cursor.take(document, "nav-" .. section)
+  end
+  return true
+end
+
+function on_setting(_document, name)
+  if name == "dev_menu.filter" then
+    dev_grid.filter_changed()
+  elseif name == "dev_menu.answer" then
+    answered = true
+  end
+  if Watched[name] or string.match(name, "^player%.chart%.") or not string.match(name, "%.") then
+    stale = true
+  end
+end
+
+function on_tick(document)
+  settling = math.max(0, settling - 1)
+  if answered then
+    answered, stale = false, true
+    dev_facts.answered()
+  end
+  if stale then
+    refresh(document)
+  end
+  fit_text.tick()
+  screen_fit.apply(document, document:get("stage"))
+end
+
+local function write_prompts(document)
+  local prompts = {
+    ["section-back"] = "tab_previous",
+    ["section-next"] = "tab_next",
+    ["change-left"] = "move_left",
+    ["change-right"] = "move_right",
+    confirm = "confirm",
+    cancel = "cancel",
+  }
+  for id, prompt in pairs(prompts) do
+    document:get("prompt-" .. id):set_prompt(prompt)
   end
 end
 
 function on_device(document)
-  refresh_prompts(document)
+  write_prompts(document)
 end
 
--- Cancel goes back a page (and closes from the first); left and right turn a list's pages.
-function on_action(document, action)
-  if action == "cancel" or action == "menu" then
-    back(document)
-    return true
+function on_language(document)
+  dev_grid.changed()
+  show_section(document, section)
+end
+
+function on_show(document)
+  settling = 12
+  dev_facts.said = ""
+  dev_grid.changed()
+  if dev_facts.at_title() then
+    section = "settings"
   end
-  if Lists[page_name] ~= nil and (action == "left" or action == "right") and pages() > 1 then
-    turn(document, action == "left" and -1 or 1)
-    return true
-  end
-  return false
+  write_prompts(document)
+  show_section(document, section)
+  dev_cursor.take(document, "nav-" .. section)
 end

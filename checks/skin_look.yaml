@@ -37,6 +37,13 @@ allow:
   - {sheet: common/base.rcss, selector: ".family-touch.face-north .glyph-art", skins: [devvago], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-touch.face-south .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: dev_assets/structure.rcss, selector: "#dev-assets-banner", skins: [devvago, original, pixel, ribbon], reason: "a notice for developers, alike in every skin"}
+  - {sheet: dev_menu/structure.rcss, selector: "#scrim", skins: [devvago, pixel, ribbon], reason: "darkens the game behind the menu"}
+  - {sheet: dev_menu/structure.rcss, selector: ".day.cup .cup-mark", skins: [devvago, original, ribbon], reason: "the cup's crown, the same picture in these skins"}
+  - {sheet: dev_menu/structure.rcss, selector: ".nav-icon.close", skins: [devvago, original], reason: "the section's picture; the pixel skin draws its own"}
+  - {sheet: dev_menu/structure.rcss, selector: ".nav-icon.maps", skins: [devvago, original], reason: "the section's picture; the pixel skin draws its own"}
+  - {sheet: dev_menu/structure.rcss, selector: ".nav-icon.quick", skins: [original], reason: "the section's picture; the pixel skin draws its own"}
+  - {sheet: dev_menu/structure.rcss, selector: ".nav-icon.save", skins: [devvago, original], reason: "the section's picture; the pixel skin draws its own"}
+  - {sheet: dev_menu/structure.rcss, selector: ".nav-icon.settings", skins: [original], reason: "the section's picture; the pixel skin draws its own"}
   - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-accept", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
   - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-back", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}
   - {sheet: digibuddy/structure.rcss, selector: ".touch-icon-map", skins: [devvago, original, pixel, ribbon], reason: "the touch icon's picture, the same in every skin"}

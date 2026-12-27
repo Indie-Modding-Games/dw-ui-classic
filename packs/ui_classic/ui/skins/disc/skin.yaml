@@ -97,8 +97,6 @@ document_classes:
     panel: [skin-original]
   sleep_menu:
     panel: [skin-original]
-  dev_menu:
-    panel: [skin-original]
   gym_stats:
     panel: [skin-original]
   shop_menu:
