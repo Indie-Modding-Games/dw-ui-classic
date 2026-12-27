@@ -9,6 +9,7 @@
 </head>
 <body>
 	<div id="scrim">
+		<div id="layout-probe"></div>
 		<div id="panel">
 			<h1 id="title" text-key="controls.title"></h1>
 			<div id="page">

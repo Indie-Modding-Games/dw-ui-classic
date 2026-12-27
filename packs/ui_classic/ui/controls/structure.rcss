@@ -21,6 +21,7 @@ body { z-index: 130; }
 .row .cell { box-sizing: border-box; flex: 0 0 244dp; width: 244dp; height: 32dp; margin: 0 6dp 0 0; padding: 0 8dp; text-align: left; white-space: nowrap; overflow: hidden; }
 .row .reset { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 32dp; margin: 0; padding: 0 8dp; text-align: center; white-space: nowrap; overflow: hidden; }
 .room { display: block; width: 100%; white-space: nowrap; }
+#layout-probe { position: absolute; left: 0; top: 0; width: 1dp; height: 1dp; visibility: hidden; }
 .caps { display: flex; flex-direction: row; align-items: center; width: 1200dp; height: 26dp; white-space: nowrap; }
 .caps .key { box-sizing: border-box; flex: 0 0 auto; height: 26dp; margin-right: 6dp; padding-top: 0; padding-bottom: 0; line-height: 24dp; }
 .caps .key .glyph-art { width: 20dp; height: 20dp; vertical-align: center; }

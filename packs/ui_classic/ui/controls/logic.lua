@@ -62,27 +62,50 @@ local function room_of(cell)
   return width
 end
 
--- One key less while they do not fit. Its width is the old one until the document is laid out.
+-- A box keeps its old size until the document is laid out again, some ticks after a change. The
+-- probe takes a new width with each change, so once it measures that, so does the rest.
+local probe = { width = 1 }
+
+local function lay_out_again(document)
+  probe.width = probe.width % 8 + 1
+  document:get("layout-probe"):set_property("width", probe.width .. "dp")
+end
+
+local function laid_out(document)
+  local _, _, width = document:get("layout-probe"):rect()
+  return math.abs(width - probe.width) < 0.5
+end
+
+-- One key less while they do not fit; true when it took one out.
 local function thin_out(cell)
-  local last = cell.keys[cell.shown]
   local left = cell.keys[1]:rect()
-  local x, _, width = last:rect()
-  local wide = x + width - left
-  if width <= 0 or wide == cell.measured then
+  local x, _, width = cell.keys[#cell.keys]:rect()
+  if #cell.keys == 1 or (x + width - left) * Narrowest <= room_of(cell) then
+    return false
+  end
+  -- A hidden key keeps its last box, so it is no longer measured.
+  table.remove(cell.keys):set_class("hidden", true)
+  cell.more:set_text("+" .. cell.count - #cell.keys)
+  cell.ready = false
+  return true
+end
+
+local function thin_cells(document)
+  if not laid_out(document) then
     return
   end
-  if cell.thinned then
-    -- Laid out without that key: the ones that stay may not need the narrower letters.
-    cell.thinned = false
-    cell.fit()
+  local changed = false
+  for _, cell in pairs(crowded) do
+    if thin_out(cell) then
+      changed = true
+    elseif not cell.ready then
+      cell.ready = true
+      cell.fit()
+    end
   end
-  if cell.shown == 1 or wide * Narrowest <= room_of(cell) then
-    return
+  if changed then
+    lay_out_again(document)
   end
-  cell.measured, cell.thinned = wide, true
-  last:set_class("hidden", true)
-  cell.shown = cell.shown - 1
-  cell.more:set_text("+" .. cell.count - cell.shown)
 end
 
 local function draw_keys(document, prefix, row, controls)
@@ -105,17 +128,19 @@ local function draw_keys(document, prefix, row, controls)
   end
   local more = document:get(prefix .. "-more-" .. row)
   more:set_text(count > #keys and "+" .. count - #keys or "")
-  local cell = { keys = keys, shown = #keys, count = count, more = more }
+  local cell = { keys = keys, count = count, more = more }
   cell.room = document:get(prefix .. "-room-" .. row)
-  crowded[id] = #keys > 1 and cell or nil
-  local parts = { more }
-  table.move(keys, 1, #keys, 2, parts)
+  crowded[id] = #keys > 0 and cell or nil
   cell.fit = function()
+    local parts = table.move(keys, 1, #keys, 1, {})
+    -- The count's box is as old as its text: an empty one is not measured either.
+    parts[#parts + 1] = #keys < count and more or nil
     fit_text.fit(document:get(prefix .. "-caps-" .. row), parts, function()
-      return room_of(cell)
+      return cell.ready and room_of(cell) or 0
     end)
   end
   cell.fit()
+  lay_out_again(document)
 end
 
 local function waits(action, column)
@@ -420,10 +445,8 @@ function on_setting(document, name)
   end
 end
 
-function on_tick()
-  for _, cell in pairs(crowded) do
-    thin_out(cell)
-  end
+function on_tick(document)
+  thin_cells(document)
   fit_text.tick()
 end
 
