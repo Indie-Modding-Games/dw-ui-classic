@@ -104,9 +104,12 @@ function timeline.ends()
   return ends
 end
 
--- Everything lands at once.
+-- Everything lands at once; what `passes` goes with its moment.
 function timeline.finish()
   while #tracks > 0 do
-    land(table.remove(tracks, 1))
+    local track = table.remove(tracks, 1)
+    if not track.passes then
+      land(track)
+    end
   end
 end

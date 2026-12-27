@@ -82,6 +82,8 @@ function travel.place_creature(document, before, now, who, at)
     },
     { seconds = Play.lands, ease = ease.glide, y = 0, scale = 1 },
   })
+  card_sounds.play("slide", at)
+  card_sounds.play("place", at + Play.seconds + Play.lands * 0.5)
   local spot = places.of(who, "field")
   effects.play(document, "dust", at + Play.seconds + Play.lands * 0.6, spot.x, spot.y + 100, {
     seconds = 0.5,
@@ -111,7 +113,10 @@ function travel.play_support(document, before, now, who, at)
       scale = 1,
     },
   }
+  card_sounds.play("slide", at)
+  card_sounds.play("place", at + Support.seconds - 0.06)
   if hidden then
+    card_sounds.play("turn", at + Support.seconds + Support.waits)
     steps[2] = { seconds = Support.waits }
     steps[3] = { seconds = Support.turns, ease = ease.glide, arc = 8, turn = 0 }
   end
@@ -143,6 +148,8 @@ function travel.charge(document, before, now, who, at)
       pose.walk(document, who .. "-points-" .. moved, { from = old, at = at }, { goal })
     end
   end
+  card_sounds.play("slide", at)
+  card_sounds.play("points", at + Charge.seconds - 0.05)
   raise(document, who .. "-points-pile", true)
   pose.walk(document, id, {
     from = start,
@@ -176,6 +183,7 @@ function travel.draw_hand(document, slots, side, at, back)
       start = hand_fan.over(back.from)
     end
     card_face.set_back(document:get(id), side.back)
+    card_sounds.play("draw", at + (order - 1) * Draw.apart)
     local goal = hand_fan.spot(slot)
     goal.seconds = Draw.seconds
     goal.ease = ease.glide
@@ -202,6 +210,7 @@ function travel.draw_rival(document, first, side, at)
     start.angle = 90
     goal.seconds = Draw.seconds
     goal.ease = ease.glide
+    card_sounds.play("draw", at + (place - first) * Draw.apart)
     pose.walk(document, "rival-back-" .. place, {
       from = start,
       at = at + (place - first) * Draw.apart,
@@ -259,7 +268,10 @@ function travel.throw(document, who, side, cards, at, stay)
       },
     })
   end
-  return at + Leave.seconds + (#flown - 1) * Leave.apart
+  local ends = at + Leave.seconds + (#flown - 1) * Leave.apart
+  card_sounds.play("slide", at)
+  card_sounds.play("place", ends - 0.06)
+  return ends
 end
 
 function travel.landed(document, who)

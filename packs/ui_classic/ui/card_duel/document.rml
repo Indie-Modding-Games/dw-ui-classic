@@ -13,6 +13,7 @@
 	<script src="../common/screen_fit.lua"></script>
 	<script src="card_face.lua"></script>
 	<script src="motion/timeline.lua"></script>
+	<script src="motion/card_sounds.lua"></script>
 	<script src="motion/ease.lua"></script>
 	<script src="motion/pose.lua"></script>
 	<script src="motion/places.lua"></script>

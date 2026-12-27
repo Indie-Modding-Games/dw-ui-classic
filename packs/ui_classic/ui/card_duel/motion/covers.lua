@@ -67,6 +67,7 @@ end
 
 local function fly_out(document, place)
   local start = over(place)
+  card_sounds.play("look_open")
   pose.walk(document, "info-card", { from = start }, {
     {
       seconds = Look.opens,
@@ -87,6 +88,7 @@ end
 
 local function fly_back(document, place)
   local goal = over(place)
+  card_sounds.play("look_close")
   goal.seconds = Look.closes
   goal.ease = ease.glide
   goal.arc = Look.arc
@@ -116,6 +118,7 @@ function covers.look(document, id, step, place)
     covers.looked = nil
   elseif id and was ~= id then
     covers.looked = nil
+    card_sounds.play("turn")
     pose.walk(document, "info-card", { from = { x = 26 * step, opacity = 0.2 } }, {
       { seconds = Look.turns, ease = ease.out, x = 0, opacity = 1 },
     })
@@ -135,7 +138,13 @@ function covers.set(document, id, on)
     local from = id == "shade" and { opacity = 0 } or { y = 18, scale = 0.95, opacity = 0 }
     pose.enter(document, id, Window.opens, from)
     element:set_class("hidden", false)
+    if id ~= "shade" then
+      card_sounds.play("look_open")
+    end
   elseif was and not on then
+    if id ~= "shade" then
+      card_sounds.play("look_close")
+    end
     pose.walk(document, id, {
       done = function()
         element:set_class("hidden", true)
@@ -150,6 +159,7 @@ function covers.lay(document, count)
     return
   end
   shown.deck = true
+  card_sounds.play("shuffle")
   for index = 0, count - 1 do
     pose.enter(
       document,

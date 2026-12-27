@@ -75,6 +75,7 @@ local function refresh(document)
 end
 
 function on_show(document)
+  card_sounds.open()
   table_motion.open()
   covers.open()
   refresh(document)

@@ -12,6 +12,7 @@ local ChosenStep = 9
 local Curtain = { stays = 0.15, opens = 0.35 }
 local before, now = nil, nil
 local changed, opening = false, false
+local spot = ""
 
 local function empty_side(side)
   return {
@@ -123,6 +124,9 @@ local function play_side(document, who, starts)
   end
   effects.count(document, who .. "-points", at + 0.2, 0.4, was.points, is.points)
   effects.count(document, who .. "-points-count", at + 0.2, 0.4, was.points, is.points)
+  if is.wins > was.wins then
+    card_sounds.play("win")
+  end
   for gem = was.wins, is.wins - 1 do
     pose.walk(document, who .. "-gem-" .. gem, { from = { scale = 0.3 } }, {
       { seconds = 0.3, ease = ease.out, scale = 1.7 },
@@ -196,6 +200,9 @@ local function step_choices(document, still)
         pose.clear(document, id)
       elseif pose.now(id).x ~= x then
         local goal = { seconds = 0.2, ease = ease.out, x = x, opacity = 1 }
+        if chosen then
+          card_sounds.play("step")
+        end
         pose.walk(document, id, { keep = chosen }, { goal })
       end
     end
@@ -211,8 +218,21 @@ function table_motion.cursor()
   return ui.setting("card_duel.spot") == "hand" and number("card_duel.spot.slot") or -1
 end
 
+-- The player's own cursor ticks; one that a move of the duel puts elsewhere does not.
+local function tick_cursor()
+  local was = spot
+  spot = ui.setting("card_duel.spot") or ""
+  if spot ~= "" then
+    spot = spot .. number("card_duel.spot.slot")
+  end
+  if not changed and was ~= "" and spot ~= "" and spot ~= was then
+    card_sounds.play("tick")
+  end
+end
+
 function table_motion.play(document)
   local still = timeline.off()
+  tick_cursor()
   if not changed or still then
     hand_fan.draw(document, now.hand, table_motion.cursor(), still)
     hand_fan.draw_rival(document, now.rival.cards, now.rival.back, still)

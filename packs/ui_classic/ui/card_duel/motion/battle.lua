@@ -56,6 +56,7 @@ local function join(document, before, now, who, spot)
     },
     { seconds = Joins.melts, ease = ease.both, y = over.y, scale = 0.86, opacity = 0 },
   })
+  card_sounds.play("slide")
   effects.cover(
     document,
     card,
@@ -73,6 +74,7 @@ function battle_motion.evolve(document, before, now, who)
   local old = before[who].active and loose.take(document, before[who].active, now[who].back, spot)
   local starts = join(document, before, now, who, spot)
   local turned = starts + Evolve.gathers + Evolve.turns
+  card_sounds.play("evolve", starts + Evolve.gathers * 0.5)
   effects.play(document, "light", starts, spot.x, spot.y, {
     seconds = turned - starts + Evolve.opens + 0.5,
     rise = 0.45,
@@ -212,9 +214,11 @@ function battle_motion.strike(document, now, who, at)
     },
     { seconds = Clash.home, ease = ease.both, x = 0, y = 0, angle = 0 },
   })
+  card_sounds.play("step", at + Clash.back)
   if now[struck].hp_lost <= 0 then
     return
   end
+  card_sounds.play("hit", hit)
   effects.play(document, "burst", hit - 0.02, Contact.x + 46 * towards, Contact.y, {
     seconds = 0.42,
     rise = 0.2,
@@ -238,6 +242,7 @@ function battle_motion.fall(document, now, who, at)
   local side = now[who]
   local id = who .. "-active"
   local away = who == "you" and -1 or 1
+  card_sounds.play("knockout", at)
   effects.cover(document, id, "shadow", at, { { 0.3, FallenShade } }, true)
   pose.walk(document, who .. "-life", { at = at, keep = true }, { { seconds = 0.25, opacity = 0 } })
   with_forms(document, who, side, {
@@ -297,6 +302,8 @@ function battle_motion.rise(document, now, who)
     { seconds = 0.56, ease = ease.glide, arc = 30, x = 0, y = -10, scale = 1.05 },
     { seconds = 0.2, ease = ease.both, y = 0, scale = 1 },
   })
+  card_sounds.play("evolve", 0.24)
+  card_sounds.play("place", 0.68)
   effects.cover(document, id, "light", 0.3, { { 0.2, 0.7 }, { 0.4, 0 } })
   effects.play(document, "light", 0.3, spot.x, spot.y, {
     seconds = 0.9,
@@ -310,6 +317,7 @@ end
 
 function battle_motion.fizzle(document, who, at)
   local id = who .. "-played"
+  card_sounds.play("slide", at)
   effects.cover(document, id, "shadow", at + 0.1, { { 0.3, 0.65 } }, true)
   pose.walk(document, id, { at = at, blocks = true }, {
     { seconds = 0.08, ease = ease.sway, x = -5 },

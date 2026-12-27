@@ -13,6 +13,9 @@ function piles.shuffle(document, who, side, at)
   local top = places.top(who, "deck", side.deck)
   local away = who == "you" and -1 or 1
   local ends = at
+  if side.deck > 1 then
+    card_sounds.play("shuffle", at)
+  end
   for packet = 0, Shuffle.packets - 1 do
     local id = side.deck > 1 and loose.take(document, nil, side.back, top)
     if id then
@@ -69,6 +72,8 @@ function piles.to_deck(document, who, side, cards, at)
       ends = ends + Return.seconds
     end
   end
+  card_sounds.play("slide", at)
+  card_sounds.play("place", ends - 0.06)
   return ends
 end
 
