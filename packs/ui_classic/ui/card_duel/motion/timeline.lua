@@ -22,7 +22,7 @@ function timeline.counted(seconds)
 end
 
 function timeline.off()
-  return ui.setting("card_motion") == "off"
+  return ui.setting("card_motion") == "off" or ui.setting("reduced_motion") == true
 end
 
 -- How long a movement takes of its normal time.

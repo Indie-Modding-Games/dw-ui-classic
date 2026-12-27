@@ -76,6 +76,8 @@ local function draw_info(document, place, entry, help)
   local hosted = follows_host(entry)
   if tag == "locked" then
     text:set_text(hosted and t("pause_menu.help.host") or variant_text("pause_menu.help.locked"))
+  elseif entry ~= nil and pause_options.stilled(entry) then
+    text:set_text(t("pause_menu.help.card_motion_still"))
   elseif entry ~= nil and entry.help_text ~= nil then
     text:set_text(entry.help_text())
   else
@@ -120,7 +122,7 @@ local function draw_row(parts, entry)
   local value = pause_options.value(entry)
   draw_label(parts, t(entry.label))
   parts.value:set_text(pause_options.text(entry))
-  parts.row:set_class("locked", pause_options.locked(entry))
+  parts.row:set_class("locked", pause_options.locked(entry) or pause_options.stilled(entry))
   parts.row:set_class("style-head", entry == option_styles.entry)
   parts.row:set_class("style-row", option_styles.holds(entry))
   for _, name in ipairs({ "toggle", "list", "range", "info" }) do
