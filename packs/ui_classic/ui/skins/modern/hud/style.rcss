@@ -503,7 +503,7 @@ body {
 
 #field-hints.plate #care-badge,
 #field-hints.plate #menu-button {
-	font-size: 16dp;
+	font-size: 14dp;
 	line-height: 26dp;
 	color: #e6eef6;
 }

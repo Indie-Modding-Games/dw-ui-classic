@@ -211,7 +211,7 @@ body #description {
 
 /* In a 4:3 window it fills the room right of the money box. */
 @media (min-width: 761dp) and (max-width: 1099dp) {
-	#panel { left: 278dp; width: 672dp; margin-left: 0; }
+	#panel { width: 672dp; margin-left: -202dp; }
 }
 
 @media (max-width: 760dp) {
