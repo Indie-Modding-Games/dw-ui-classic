@@ -67,6 +67,19 @@ function dev_calendar.minute()
   return (days * 24 + dev_facts.number("hour")) * 60 + dev_facts.number("minute")
 end
 
+local function goes_back(what)
+  local kind, first, second = string.match(what, "^(%a+) (-?%d+) ?(%d*)$")
+  local value = tonumber(first)
+  if kind == "to" then
+    local year, day = dev_facts.number("year"), dev_facts.number("day")
+    return value < year or (value == year and tonumber(second) < day)
+  end
+  if kind == "hour" then
+    return value * 60 < dev_facts.number("hour") * 60 + dev_facts.number("minute")
+  end
+  return value < 0
+end
+
 -- `name` is what the quick page repeats; without one (a date is there already) it keeps the last
 -- thing it had.
 local jump
@@ -75,6 +88,11 @@ function jump(what, name)
     dev_facts.refuse(t("dev_menu.no_jump"))
     return
   end
+  if ages and goes_back(what) then
+    dev_facts.refuse(t("dev_menu.no_back"))
+    return
+  end
+  looked = 0
   local line = string.format('date("%s%s")', what, ages and " ages" or "")
   local again = name ~= nil
       and {
@@ -153,9 +171,15 @@ local function about_day(day)
   return t("dev_menu.day_cup", { day = about, cup = t(cup) })
 end
 
+-- The day the cursor is on; the game's own after a jump.
+local function write_about(document)
+  local day = looked > 0 and looked or dev_facts.number("day")
+  dev_facts.write(document, "day-about-text", about_day(day))
+end
+
 function dev_calendar.look(document, day)
   looked = day
-  dev_facts.write(document, "day-about-text", about_day(day))
+  write_about(document)
 end
 
 -- The buttons both pages have: the days' steps, the next cup and the speed in use.
@@ -196,7 +220,7 @@ function dev_calendar.refresh(document)
     any_closed = any_closed or closed
   end
   document:get("crown-line"):set_class("hidden", not any_closed)
-  dev_calendar.look(document, looked > 0 and looked or today)
+  write_about(document)
   document:get("time-ages"):set_class("on", ages)
   dev_facts.write(document, "time-ages-value", t(ages and "dev_menu.on" or "dev_menu.off"))
 end

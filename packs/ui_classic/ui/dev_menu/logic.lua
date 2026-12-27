@@ -77,6 +77,7 @@ local function refresh(document)
   pages[section].refresh(document, section)
   dev_facts.write(document, "done-text", dev_facts.said)
   document:get("said"):set_class("empty", dev_facts.said == "")
+  document:get("said"):set_class("failed", dev_facts.failed)
 end
 
 local function fit_labels(document)

@@ -2,7 +2,7 @@
 -- what the menu asks it to do: a console line of the few it runs. dev_facts.said is what came of
 -- the last one, dev_facts.last how to do it again.
 
-dev_facts = { said = "", last = nil, asked = nil }
+dev_facts = { said = "", failed = false, last = nil, asked = nil }
 
 function dev_facts.number(name)
   local value = ui.setting("dev_menu." .. name)
@@ -58,7 +58,7 @@ function dev_facts.write(document, id, text)
 end
 
 function dev_facts.refuse(text)
-  dev_facts.said = text
+  dev_facts.said, dev_facts.failed = text, true
   dev_facts.asked = nil
 end
 
@@ -84,10 +84,10 @@ function dev_facts.answered()
     what = what()
   end
   if what == nil then
-    dev_facts.said = t("dev_menu.not_done")
+    dev_facts.said, dev_facts.failed = t("dev_menu.not_done"), true
     return
   end
-  dev_facts.said = t("dev_menu.done", { what = what })
+  dev_facts.said, dev_facts.failed = t("dev_menu.done", { what = what }), false
   dev_facts.last = asked.again
     or {
       name = what,

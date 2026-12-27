@@ -155,6 +155,7 @@ button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
 /* What was done, and the keys. */
 #said { left: 300dp; top: 588dp; width: 876dp; height: 30dp; display: flex; align-items: center; }
 #said.empty { visibility: hidden; }
+#said.failed .said-mark { display: none; }
 .said-mark { flex: 0 0 auto; width: 20dp; height: 20dp; margin-right: 8dp; }
 #done { flex: 1 1 0; width: 0; height: 24dp; }
 #rule-foot { left: 24dp; top: 624dp; width: 1152dp; }
