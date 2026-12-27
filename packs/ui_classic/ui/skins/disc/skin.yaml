@@ -256,6 +256,10 @@ sprite_sheets:
       cd-glow-chosen-inner: [1941, 1875, 12, 12]
       cd-glow-shadow: [12, 1959, 126, 126]
       cd-glow-shadow-inner: [69, 2016, 12, 12]
+      cd-fx-light: [150, 1959, 330, 330]
+      cd-fx-burst: [492, 1959, 330, 330]
+      cd-fx-ring: [834, 1959, 330, 330]
+      cd-fx-dust: [1176, 1959, 330, 330]
   # The six icons of the field menu, measured in FI_INFO of the user's disc.
   - name: ow-field-menu
     image: texture/etcdat/fi_info

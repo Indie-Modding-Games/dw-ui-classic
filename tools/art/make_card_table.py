@@ -23,7 +23,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent / "card_table"
 SKINS = Path(__file__).resolve().parents[2] / "packs/ui_classic/ui/skins"
-SIZE = (2046, 2100)
+SIZE = (2046, 2301)
 TABLE_SIZE = (1280, 720)
 PIXEL = 3
 COLOURS = 32
@@ -73,6 +73,7 @@ SPRITES = [
     ("button", "button", "", 378, 126), ("button-lit", "button", "lit", 378, 126), ("button-off", "button", "off", 378, 126),
     ("glow-play", "glow", "play", 126, 126), ("glow-chosen", "glow", "chosen", 126, 126),
     ("glow-shadow", "glow", "shadow", 126, 126),
+    *((f"fx-{name}", "fx", name, 330, 330) for name in ("light", "burst", "ring", "dust")),
 ]
 # The glows stretch round a card: the middle of their nine patches.
 PATCH_MIDDLE = ("glow-play", "glow-chosen", "glow-shadow")

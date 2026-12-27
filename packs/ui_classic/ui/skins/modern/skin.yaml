@@ -378,6 +378,10 @@ sprite_sheets:
       cd-glow-chosen-inner: [1941, 1875, 12, 12]
       cd-glow-shadow: [12, 1959, 126, 126]
       cd-glow-shadow-inner: [69, 2016, 12, 12]
+      cd-fx-light: [150, 1959, 330, 330]
+      cd-fx-burst: [492, 1959, 330, 330]
+      cd-fx-ring: [834, 1959, 330, 330]
+      cd-fx-dust: [1176, 1959, 330, 330]
   # The boosted technique's marks (apps/docs/modules/game/battle.md, «Boosted techniques»): the red arrow up over its
   # power and its cell, the light blue one down over its MP. 14 x 16 dp; every look extends this one.
   - name: boost-arrows

@@ -173,8 +173,24 @@ files["packs/*/ui/collections/*.lua"] = {
   globals = { "collection_medals", "collection_cups" },
 }
 
-files["packs/*/ui/card_duel/*.lua"] = {
-  globals = { "card_face", "panels", "table_view", "turn_view" },
+files["packs/*/ui/card_duel/**/*.lua"] = {
+  globals = {
+    "battle_motion",
+    "board",
+    "card_face",
+    "ease",
+    "effects",
+    "hand_fan",
+    "loose",
+    "panels",
+    "places",
+    "pose",
+    "table_motion",
+    "table_view",
+    "timeline",
+    "travel",
+    "turn_view",
+  },
 }
 
 -- The card pack shop's views (ui/card_market/), which draw through the duel's cards.

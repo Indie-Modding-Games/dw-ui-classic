@@ -281,6 +281,10 @@ sprite_sheets:
       cd-glow-chosen-inner: [1941, 1875, 12, 12]
       cd-glow-shadow: [12, 1959, 126, 126]
       cd-glow-shadow-inner: [69, 2016, 12, 12]
+      cd-fx-light: [150, 1959, 330, 330]
+      cd-fx-burst: [492, 1959, 330, 330]
+      cd-fx-ring: [834, 1959, 330, 330]
+      cd-fx-dust: [1176, 1959, 330, 330]
   # Frames, cursor, key caps, tabs and bar fills of the design system, 2 pixels per dp (made from the
   # concept's theme.css values; see the skin's page in apps/docs/architecture/ui.md).
   - name: nb-frames

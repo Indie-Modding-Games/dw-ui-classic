@@ -1,0 +1,39 @@
+/* What moves over the card duel's table (motion/): the copies of the cards that leave, the light and dust, the side of a
+   card that turns, and the rest of the creatures on the field. The ways and times are in the scripts. */
+
+#loose, #effects { position: absolute; left: 0; top: 0; pointer-events: none; }
+.card.loose { left: -50dp; top: -68dp; font-size: 10dp; }
+.card.gone, .below.gone, .life.gone { display: none; }
+#table .flying { z-index: 5; }
+#shade, #deck-view, #info, #ask, #menu, #end { z-index: 8; }
+
+/* The dark the table comes out of when a duel opens, while its pictures arrive. */
+#curtain { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: #05070c; z-index: 9; pointer-events: none; }
+#curtain.none { display: none; }
+
+/* A card's other side while it turns, and the light or shadow that covers it for a moment. */
+.card > .face-down { display: none; left: 0; right: 0; top: 0; bottom: 0; }
+.card.face-away > .face-down { display: block; }
+.card.face-away > .art, .card.face-away > .frame, .card.face-away > .values, .card.face-away > .plate { display: none; }
+.card.face-away > .card-name, .card.face-away > .card-level, .card.face-away > .mark { display: none; }
+.card > .cover { display: none; left: 0.1em; right: 0.1em; top: 0.1em; bottom: 0.1em; background-color: #fffbe8; }
+.card > .cover.lit { display: block; }
+.card > .cover.shadow { background-color: #05070c; }
+
+.fx { position: absolute; left: -130dp; top: -130dp; width: 260dp; height: 260dp; }
+.fx.none { display: none; }
+.fx-light { decorator: image(cd-fx-light); }
+.fx-burst { decorator: image(cd-fx-burst); }
+.fx-ring { decorator: image(cd-fx-ring); }
+.fx-dust { decorator: image(cd-fx-dust); }
+
+/* Colours and signs that change with the choice, without a jump. */
+.card .art, .card .frame { transition: image-color 0.2s; }
+.attack { transition: opacity 0.18s cubic-out; }
+.stage-icon { transition: left top width height 0.22s cubic-out; }
+
+@keyframes at-rest {
+	from { transform: translateY(0dp); }
+	to { transform: translateY(-3dp); }
+}
+.fighter.at-rest { animation: 2.4s sine-in-out infinite alternate at-rest; }

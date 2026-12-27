@@ -124,6 +124,15 @@ function card_face.cross(effect)
   return t("card_duel.cross.counter", attack(CounterCross))
 end
 
+local Backs = { "book", "snowflake", "flame", "leaf", "moon", "gear", "sun", "infinity" }
+
+-- The back an element shows, by the name of the duellist's.
+function card_face.set_back(element, back)
+  for _, name in ipairs(Backs) do
+    element:set_class("back-" .. name, name == back)
+  end
+end
+
 local Specialties = 5
 
 function card_face.mark_specialty(element, specialty)
@@ -139,48 +148,69 @@ local function picture_of(path)
   return "image(" .. path .. query .. " cover 50% 32%)"
 end
 
-local function draw_picture(document, element_id, prefix, id)
-  local path = ui.setting(prefix .. ".picture") or ""
+local function draw_picture(document, element_id, face)
   local art = document:get(element_id .. "-art")
-  if path ~= "" then
-    art:set_property("decorator", picture_of(path))
+  if face.picture ~= "" then
+    art:set_property("decorator", picture_of(face.picture))
   else
     art:remove_property("decorator")
   end
-  document:get(element_id .. "-blank"):set_text(path == "" and tostring(id) or "")
+  document:get(element_id .. "-blank"):set_text(face.picture == "" and tostring(face.id) or "")
 end
 
--- Draws the card under a prefix, or none; `fighter` has the values a creature has on the field
--- (hp and attack.<k>) instead of its card's. Returns the element and the card's id.
-function card_face.draw(document, element_id, prefix, fighter)
+-- What a card under a prefix shows, or nil for none, to draw it now or once it has moved on.
+-- `fighter` has the values a creature has on the field (hp and attack.<k>) instead of its card's.
+function card_face.read(prefix, fighter)
   local id = card_face.id(prefix)
-  local element = document:get(element_id)
-  element:set_class("none", id < 0)
   if id < 0 then
-    return element, id
-  end
-  local kind = ui.setting(prefix .. ".kind") or ""
-  local creature = kind == "creature"
-  element:set_class("kind-option", kind == "option")
-  element:set_class("kind-evolve", kind == "evolve")
-  card_face.mark_specialty(element, creature and card_face.number(prefix .. ".specialty") or -1)
-  draw_picture(document, element_id, prefix, id)
-  card_face.fit(document:get(element_id .. "-name"), card_face.name(id), 18, 24)
-  if not creature then
-    document:get(element_id .. "-level"):set_text("")
-    document:get(element_id .. "-kind"):set_text(t("card_duel.kind." .. kind))
-    return element, id
+    return nil
   end
   local values = fighter or prefix
-  document
-    :get(element_id .. "-level")
-    :set_text(t("card_duel.level_short." .. card_face.number(prefix .. ".level")))
-  document:get(element_id .. "-hp"):set_text(tostring(card_face.number(values .. ".hp")))
-  for slot = 0, 2 do
-    local value = card_face.number(values .. ".attack." .. slot)
-    local shown = document:get(element_id .. "-value-" .. slot)
-    shown:set_text(tostring(value))
-    shown:set_class("wide", value > 999)
+  local face = {
+    id = id,
+    kind = ui.setting(prefix .. ".kind") or "",
+    picture = ui.setting(prefix .. ".picture") or "",
+    specialty = card_face.number(prefix .. ".specialty"),
+    level = card_face.number(prefix .. ".level"),
+    hp = card_face.number(values .. ".hp"),
+    attacks = {},
+  }
+  for slot = 0, Attacks - 1 do
+    face.attacks[slot] = card_face.number(values .. ".attack." .. slot)
   end
-  return element, id
+  return face
+end
+
+-- Draws a card that was read, or none, and returns its element.
+function card_face.show(document, element_id, face)
+  local element = document:get(element_id)
+  element:set_class("none", face == nil)
+  if face == nil then
+    return element
+  end
+  local creature = face.kind == "creature"
+  element:set_class("kind-option", face.kind == "option")
+  element:set_class("kind-evolve", face.kind == "evolve")
+  card_face.mark_specialty(element, creature and face.specialty or -1)
+  draw_picture(document, element_id, face)
+  card_face.fit(document:get(element_id .. "-name"), card_face.name(face.id), 18, 24)
+  if not creature then
+    document:get(element_id .. "-level"):set_text("")
+    document:get(element_id .. "-kind"):set_text(t("card_duel.kind." .. face.kind))
+    return element
+  end
+  document:get(element_id .. "-level"):set_text(t("card_duel.level_short." .. face.level))
+  document:get(element_id .. "-hp"):set_text(tostring(face.hp))
+  for slot = 0, Attacks - 1 do
+    local shown = document:get(element_id .. "-value-" .. slot)
+    shown:set_text(tostring(face.attacks[slot]))
+    shown:set_class("wide", face.attacks[slot] > 999)
+  end
+  return element
+end
+
+-- Draws the card under a prefix, or none, and returns the element and the card's id.
+function card_face.draw(document, element_id, prefix, fighter)
+  local face = card_face.read(prefix, fighter)
+  return card_face.show(document, element_id, face), face and face.id or -1
 end
