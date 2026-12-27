@@ -11,6 +11,7 @@
 	width: 100%;
 	height: 100%;
 	background-color: #05091448;
+	transition: background-color 0.35s cubic-in-out;
 	color: #e9eef5;
 }
 
@@ -40,7 +41,9 @@
 .show-sell #view-sell,
 .show-album #view-album,
 .show-card #view-card,
-.show-complete #view-complete { display: block; }
+.show-complete #view-complete,
+.view.leaving { display: block; }
+.leaving { pointer-events: none; }
 
 .show-pack #scrim, .show-odds #scrim { background-color: #050914c0; }
 .show-opening #scrim, .show-opened #scrim, .show-haul #scrim, .show-card #scrim, .show-complete #scrim { background-color: #050914a0; }
@@ -78,7 +81,8 @@
 #tabs .key { flex: 0 0 auto; margin: 0 5.3dp 8dp 5.3dp; }
 .tab { flex: 0 0 auto; height: 36dp; margin-right: 4dp; padding: 5.3dp 16dp 0 16dp; color: #9aa8ba; background-color: #121922e0; }
 .tab.on { height: 41.3dp; color: #f2a93b; }
-#stage:not(.tabbed) #tabs, .show-opening #top, .show-opening #money, .show-complete #top, .show-complete #money { display: none; }
+#stage:not(.tabbed) #tabs:not(.leaving), .show-opening #top:not(.leaving), .show-opening #money:not(.leaving),
+.show-complete #top:not(.leaving), .show-complete #money:not(.leaving) { display: none; }
 
 #hints { left: 16dp; top: 669.3dp; width: 1248dp; height: 49.3dp; padding: 0 16dp; display: flex; align-items: center; justify-content: space-between; }
 #hints .hint { position: relative; flex: 0 0 auto; display: flex; align-items: center; white-space: nowrap; }

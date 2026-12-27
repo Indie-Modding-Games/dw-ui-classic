@@ -1,13 +1,13 @@
 /* Where the parts of each view of the pack shop go; rack.lua, inside.lua, opening.lua and album.lua fill them. */
 
 /* The light behind an opening. */
-#light, #rays, #sparks, #ring { display: none; }
+#light, #rays { opacity: 0; pointer-events: none; transition: opacity 0.35s cubic-in-out; }
+#sparks, #ring { display: none; }
 #light { left: 40dp; top: -253.3dp; width: 1200dp; height: 1200dp; }
 #rays { left: 40dp; top: -280dp; width: 1200dp; height: 1200dp; }
 #sparks { left: 0; top: 0; width: 1280dp; height: 720dp; }
 #ring { left: 293.3dp; top: -13.3dp; width: 693.3dp; height: 693.3dp; }
-.show-opening #light, .show-opening #rays, .show-opening #sparks, .stage-shown #ring,
-.show-complete #light, .show-complete #rays, .show-complete #sparks { display: block; }
+.show-opening #sparks, .stage-shown #ring, .show-complete #sparks { display: block; }
 
 /* The rack. */
 #rack { left: 16dp; top: 313.3dp; width: 1248dp; height: 226.7dp; }
@@ -237,7 +237,6 @@
 
 /* What a purchase gave. */
 /* The panels leave the middle free: the player stands there, at the counter. */
-.show-opened .group { display: none; }
 .group .icon { left: 10dp; top: 6dp; width: 32dp; height: 32dp; margin: 0; }
 .group .group-line { left: 50dp; top: 9dp; height: 26dp; white-space: nowrap; }
 .group .lab { margin-left: 12dp; }

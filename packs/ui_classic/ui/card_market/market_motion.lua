@@ -15,8 +15,9 @@ local Turn = { seconds = 0.3, apart = 0.09 }
 local Best = { seconds = 0.5, badge = 0.38 }
 local Lay = { seconds = 0.34, apart = 0.06 }
 local Row = { seconds = 0.22, most = 0.35 }
-local Away = { seconds = 0.26, apart = 0.03, drop = 46 }
+local Away = { seconds = 0.26, apart = 0.03, most = 0.12, drop = 46 }
 local Fade = 0.16
+local Gone = 0.24
 
 local Panels = {
   buy = "view-buy",
@@ -30,6 +31,23 @@ local Panels = {
   complete = "view-complete",
 }
 
+-- The views without each part of the frame.
+local Bare = {
+  top = { opening = true, complete = true },
+  money = { opening = true, complete = true },
+  tabs = {
+    pack = true,
+    odds = true,
+    opening = true,
+    opened = true,
+    haul = true,
+    card = true,
+    complete = true,
+  },
+}
+-- The views that let the map be seen: a page fades out over it.
+local Open = { opening = true, opened = true, haul = true }
+
 local last = nil
 local turning = {}
 
@@ -41,6 +59,7 @@ local function read()
     pack = widgets.number("open.pack"),
     note = widgets.text("note"),
     count = cards.shown(),
+    labels = cards.labels(),
     cursor = widgets.text("sell.focus") .. cards.cursor() .. " " .. widgets.number("pack.cursor"),
     spots = {},
     ids = {},
@@ -111,9 +130,22 @@ local function drop_pack(document)
   end
 end
 
+local function fade_out(document, id, done)
+  local element = document:get(id)
+  pose.walk(document, id, {
+    done = function()
+      element:set_class("leaving", false)
+      if done then
+        done()
+      end
+    end,
+  }, { { seconds = Gone, ease = ease.both, opacity = 0 } })
+  element:set_class("leaving", true)
+end
+
 -- The cards that were there and have no place in the new drawing.
 local function send_away(document, old, now)
-  local at = 0
+  local at, apart = 0, math.min(Away.apart, Away.most / math.max(1, old.count))
   for slot = 0, old.count - 1 do
     if old.spots[slot] and not now.spots[slot] then
       pose.walk(document, "card-" .. slot, {
@@ -123,7 +155,27 @@ local function send_away(document, old, now)
         end,
       }, { { seconds = Away.seconds, ease = ease.both, y = Away.drop, opacity = 0 } })
       cards.leave(document, slot, true)
-      at = at + Away.apart
+      at = at + apart
+    end
+  end
+  for label = now.labels, old.labels - 1 do
+    local element = document:get("label-" .. label)
+    fade_out(document, "label-" .. label, function()
+      element:set_class("hidden", label >= cards.labels())
+    end)
+    element:set_class("hidden", false)
+  end
+end
+
+local function change_frame(document, old, now)
+  if old.view == "" then
+    return
+  end
+  for id, bare in pairs(Bare) do
+    if bare[now.view] and not bare[old.view] then
+      fade_out(document, id)
+    elseif bare[old.view] and not bare[now.view] then
+      pose.enter(document, id, Fade, { opacity = 0 })
     end
   end
 end
@@ -204,17 +256,17 @@ local function open_shown(document, old, now)
   card_sounds.play("win", Best.badge)
 end
 
--- What the pack gave is laid in a row: from the fan when it was seen, else out of the pack.
+-- What the pack gave is laid in a row: from where it was seen, else out of the pack.
 local function lay_opened(document, old, now)
   for slot = 0, cards.shown() - 1 do
-    local spot, before = now.spots[slot], old.stage == "backs" and old.spots[slot]
+    local spot, before = now.spots[slot], old.view == "opening" and old.spots[slot]
     local at = slot * Lay.apart
     local from = { y = 40, opacity = 0 }
     if before then
       local x, y = middle(before)
       from = over(spot, x, y, before.width)
       from.angle = before.turn
-      if not old.up[slot] then
+      if old.stage == "backs" and not old.up[slot] then
         from.turn = 180
         show_back(document, slot, at, Lay.seconds / 2)
       end
@@ -249,19 +301,24 @@ local Opening = {
 }
 
 local function change_view(document, old, now)
+  local before, panel = Panels[old.view], Panels[now.view]
+  local fades = before ~= nil and before ~= panel and (Open[old.view] or Open[now.view])
+  change_frame(document, old, now)
+  if fades then
+    fade_out(document, before)
+  end
+  if Open[old.view] and now.view ~= "haul" then
+    send_away(document, old, now)
+  end
   if now.view == "opening" then
-    if old.view == "opening" or old.view == "opened" then
-      send_away(document, old, now)
-    end
     Opening[now.stage](document, old, now)
     return
   end
-  local panel = Panels[now.view]
   if panel == nil then
     return
   end
   -- From one page to the next the map behind must not show through.
-  local paged = Panels[old.view] ~= nil
+  local paged = before ~= nil and not fades
   pose.enter(document, panel, Fade, { y = paged and 10 or 0, opacity = paged and 0.75 or 0 })
   if now.view == "opened" then
     lay_opened(document, old, now)
@@ -318,7 +375,11 @@ function market_motion.follow(document)
   end
   if not same then
     timeline.finish()
-    change_view(document, old or { view = "", stage = "", count = 0, spots = {}, up = {} }, now)
+    change_view(
+      document,
+      old or { view = "", stage = "", count = 0, labels = 0, spots = {}, up = {} },
+      now
+    )
   elseif now.stage == "backs" then
     if not turn_cards(document, old, now) and now.cursor ~= old.cursor then
       card_sounds.play("tick")

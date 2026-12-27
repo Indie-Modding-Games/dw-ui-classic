@@ -61,12 +61,10 @@ local function draw_frame(document, view)
   document:get("money-points-text"):set_text(widgets.thousands(widgets.number("points")))
   local step = view == "opening" and widgets.text("open.stage") or ""
   widgets.choose_class(stage, "stage-", Stages, step)
-  widgets.choose_class(
-    stage,
-    "light-",
-    widgets.RarityNumbers,
-    step ~= "" and widgets.number("open.light") or nil
-  )
+  -- The light keeps its colour while it goes out.
+  if step ~= "" then
+    widgets.choose_class(stage, "light-", widgets.RarityNumbers, widgets.number("open.light"))
+  end
   return step
 end
 

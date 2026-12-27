@@ -6,6 +6,7 @@ opening = {}
 local Common, Rare, Special, Best = 0, 1, 2, 3
 local TearWidth = 310.7
 local FullRow = 5
+local GroupOf = { [Best] = 0, [Special] = 1, [Rare] = 2, [Common] = 3 }
 
 function opening.back_of(pack)
   for set = 0, widgets.number("album.set.count") - 1 do
@@ -166,6 +167,9 @@ function opening.draw_opened(document)
       cards.label(document, left, top - 34, width, "have", t("card_market.tag.shiny"))
     end
   end
+  for _, group in pairs(GroupOf) do
+    widgets.show(document, "group-" .. group, false)
+  end
   document:get("gave"):set_class("lucky", widgets.number("luck.ss_at") > 0)
   local came = t(
     "card_market.result.cards",
@@ -218,8 +222,6 @@ local function haul_places(has_best)
     [Common] = { left = 32, top = 447, width = 52, room = 1216, row = 99, step = 0 },
   }
 end
-
-local GroupOf = { [Best] = 0, [Special] = 1, [Rare] = 2, [Common] = 3 }
 
 local function draw_group(document, rarity, slots, place)
   local group = GroupOf[rarity]

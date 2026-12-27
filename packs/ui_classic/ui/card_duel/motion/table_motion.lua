@@ -87,9 +87,8 @@ end
 local function change_creature(document, who, at)
   local was, is = before[who], now[who]
   local stays = was.active and is.active and was.active.id == is.active.id
-  local told = now.page == "strike" and is.hp_lost > 0 or now.page == "revived"
-  if stays and was.below_count == is.below_count and not told then
-    battle_motion.change(document, was, is, who, at)
+  if stays and was.below_count == is.below_count and now.page ~= "revived" then
+    battle_motion.change(document, was, is, who, at, now.page == "strike" and is.hp_lost > 0)
   end
 end
 
@@ -122,12 +121,12 @@ local function play_side(document, who, starts, laid)
     table_view.show_discard(document, who, was.trash, was.discard)
   end
   local ends = travel.throw(document, who, is, cards, laid)
+  effects.count(document, who .. "-deck-count", laid, 0.5, was.deck, is.deck)
   if #returned > 0 then
     if #cards == 0 then
       travel.uncover_discard(document, who, laid)
     end
     ends = math.max(ends, piles.to_deck(document, who, is, returned, laid))
-    effects.count(document, who .. "-deck-count", laid, 0.5, was.deck, is.deck)
     ends = piles.shuffle(document, who, is, ends)
   elseif starts then
     ends = piles.shuffle(document, who, is, starts)
@@ -172,7 +171,7 @@ end
 local function play_page(document, at)
   local page, side = now.page, now.page_side
   if page == "strike" then
-    battle_motion.strike(document, now, side, at)
+    battle_motion.strike(document, before, now, side, at)
   elseif page == "knockout" then
     battle_motion.fall(document, now, side, at)
   elseif page == "support_failed" then

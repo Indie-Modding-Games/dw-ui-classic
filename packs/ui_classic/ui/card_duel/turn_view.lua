@@ -126,6 +126,13 @@ local function draw_hint(document, choosing)
   draw_hint_row(document, "redraw", "card_redraw", number("card_duel.can_redraw") == 1)
   draw_hint_row(document, "deck", "confirm", spot == "deck")
   draw_hint_row(document, "look", "card_look", step ~= "attack")
+  draw_hint_row(
+    document,
+    "menu",
+    "cancel",
+    true,
+    step == "evolve_target" and "common.back" or "hud.menu"
+  )
 end
 
 local function draw_stages(document)

@@ -43,9 +43,19 @@ function press(action)
   end
 end
 
+local menu_asked = false
+
+-- The menu's words are on the lesson's box, whose own press comes right after and is not one.
+function open_menu()
+  menu_asked = true
+  press("cancel")
+end
+
 -- A press on the lesson's box or on the dark reads on; what has to be done is done on the table.
 function read_on()
-  if ui.setting("card_duel.lesson.do") == "read" then
+  if menu_asked then
+    menu_asked = false
+  elseif ui.setting("card_duel.lesson.do") == "read" then
     press("confirm")
   end
 end
@@ -75,6 +85,7 @@ local function refresh(document)
 end
 
 function on_show(document)
+  ui.report("card_duel.fingers", "own")
   card_sounds.open()
   table_motion.open()
   covers.open()

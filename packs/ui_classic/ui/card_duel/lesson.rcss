@@ -4,10 +4,11 @@
 #lesson.none, #lesson-ring.none { display: none; }
 .lesson-dark { position: absolute; background-color: #040812b0; }
 #lesson-ring { position: absolute; margin: -3dp 0 0 -3dp; border: 3dp #ffd685; border-radius: 12dp; pointer-events: none; }
-#lesson-box { width: 480dp; min-height: 128dp; padding: 14dp 18dp 12dp 128dp; }
-#lesson-face { position: absolute; left: 16dp; top: 14dp; width: 96dp; height: 96dp; }
+#lesson-box { width: 480dp; min-height: 138dp; padding: 14dp 18dp 12dp 128dp; }
+#lesson-face { position: absolute; left: 19dp; top: 14dp; width: 90dp; height: 90dp; }
 #lesson-text { font-size: 17dp; line-height: 24dp; }
-#lesson-foot { position: relative; margin-top: 10dp; height: 24dp; font-size: 14dp; line-height: 24dp; }
+#lesson-foot { margin-top: 10dp; height: 24dp; font-size: 14dp; line-height: 24dp; white-space: nowrap; }
 #lesson-ask { color: #ffd685; font-weight: bold; }
-#lesson-step { position: absolute; right: 0; top: 0; color: #b9c6da; font-size: 13dp; }
+#lesson-menu { margin-left: 16dp; color: #b9c6da; }
+#lesson-step { position: absolute; left: 19dp; top: 107dp; width: 90dp; line-height: 15dp; text-align: center; color: #b9c6da; font-size: 13dp; }
 .teaching #hint, .teaching #next-hint { display: none; }

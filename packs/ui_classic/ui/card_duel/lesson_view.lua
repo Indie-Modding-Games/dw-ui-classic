@@ -55,12 +55,12 @@ local function draw_box(document, line, asks, box)
   place:set_property("left", box[1] .. "dp")
   place:set_property("top", box[2] .. "dp")
   document:get("lesson-text"):set_text(t("card_duel.lesson." .. line))
-  document:get("lesson-step"):set_text(t("card_duel.lesson.step", {
-    step = number("card_duel.lesson.step"),
-    steps = number("card_duel.lesson.steps"),
-  }))
+  document:get("lesson-step"):set_text(
+    string.format("%d / %d", number("card_duel.lesson.step"), number("card_duel.lesson.steps"))
+  )
   document:get("lesson-key"):set_prompt(asks[1])
   document:get("lesson-word"):set_text(t(asks[2]))
+  document:get("lesson-menu-key"):set_prompt("cancel")
   local face = ui.setting("card_duel.lesson.portrait") or ""
   document
     :get("lesson-face")

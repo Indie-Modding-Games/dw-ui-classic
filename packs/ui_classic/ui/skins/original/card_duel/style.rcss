@@ -74,6 +74,7 @@
 #scrim #lesson-text { font-size: 22dp; line-height: 26dp; }
 #scrim #lesson-foot { font-size: 22dp; }
 #scrim #lesson-ask { color: #fff371; font-weight: normal; }
+#scrim #lesson-menu { color: #d0d0d0; }
 #scrim #lesson-step { color: #d0d0d0; font-family: "Pixel Small"; font-size: 13dp; }
 
 /* How to play. */

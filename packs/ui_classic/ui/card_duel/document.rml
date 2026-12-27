@@ -81,6 +81,7 @@
 				<div class="hint-row" id="hint-redraw" onclick="press('redraw')"><span class="key" id="hint-redraw-key"></span><span class="hint-text" id="hint-redraw-text" text-key="card_duel.option.redraw"></span></div>
 				<div class="hint-row" id="hint-deck" onclick="press('deck')"><span class="key" id="hint-deck-key"></span><span class="hint-text" id="hint-deck-text" text-key="card_duel.option.from_deck"></span></div>
 				<div class="hint-row" id="hint-look" onclick="press('view')"><span class="key" id="hint-look-key"></span><span class="hint-text" id="hint-look-text" text-key="card_duel.hint.look"></span></div>
+				<div class="hint-row" id="hint-menu" onclick="press('cancel')"><span class="key" id="hint-menu-key"></span><span class="hint-text" id="hint-menu-text"></span></div>
 			</div>
 			<div class="note" id="you-note"></div>
 			<div class="note" id="rival-note"></div>
@@ -126,8 +127,8 @@
 				<div class="lesson-dark" id="lesson-right" onclick="read_on()"></div>
 				<div id="lesson-ring"></div>
 				<div class="panel" id="lesson-box" onclick="read_on()">
-					<div id="lesson-face"></div><div id="lesson-text"></div>
-					<div id="lesson-foot"><span id="lesson-ask"><span class="key" id="lesson-key"></span><span id="lesson-word"></span></span><span id="lesson-step"></span></div>
+					<div id="lesson-face"></div><div id="lesson-step"></div><div id="lesson-text"></div>
+					<div id="lesson-foot"><span id="lesson-ask"><span class="key" id="lesson-key"></span><span id="lesson-word"></span></span><span id="lesson-menu" onclick="open_menu()"><span class="key" id="lesson-menu-key"></span><span text-key="hud.menu"></span></span></div>
 				</div>
 			</div>
 			<!-- What covers the table: the deck, a card, a question, the menu and the end. -->

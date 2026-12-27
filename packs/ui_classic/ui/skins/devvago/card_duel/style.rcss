@@ -87,6 +87,7 @@
 #scrim #lesson-text { font-size: 15dp; line-height: 21dp; }
 #scrim #lesson-foot { font-size: 15dp; }
 #scrim #lesson-ask { color: #ffe64a; font-weight: normal; }
+#scrim #lesson-menu { color: #a8c7d9; }
 #scrim #lesson-step { color: #a8c7d9; font-family: "Pixel Small"; font-size: 13dp; }
 
 /* How to play: the small letters at twice their size, so that a page reads from the sofa. */

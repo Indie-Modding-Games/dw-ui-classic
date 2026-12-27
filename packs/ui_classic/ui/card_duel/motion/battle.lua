@@ -6,6 +6,7 @@ battle_motion = {}
 local Contact = { x = 640, y = 330 }
 local Clash = { back = 0.16, lunge = 0.15, home = 0.42, reach = 96 }
 local LifeWidth = 158.7
+local Mend = 0.45
 local Evolve = { gathers = 0.34, turns = 0.2, opens = 0.24, lands = 0.2 }
 local Joins = { seconds = 0.46, melts = 0.2, arc = 26, meets = 0.36 }
 local FallenShade = 0.6
@@ -122,9 +123,9 @@ function battle_motion.evolve(document, before, now, who)
 end
 
 -- The life runs from one value to another; the light part shows a moment longer what was lost.
-local function run_life(document, who, side, from, at)
+local function run_life(document, who, side, from, to, at)
   local full = math.max(1, side.hp_full)
-  local left, before = math.min(1, side.hp / full), math.min(1, from / full)
+  local left, before = math.min(1, to / full), math.min(1, from / full)
   local bar, lost = document:get(who .. "-life-left"), document:get(who .. "-life-lost")
   local function slide(element, name, seconds, wait)
     timeline.add({
@@ -137,18 +138,18 @@ local function run_life(document, who, side, from, at)
       end,
     })
   end
-  slide(bar, "#life", 0.45, 0)
-  local struck = side.hp_lost > 0
-  slide(lost, "#lost", struck and 0.5 or 0.45, struck and 0.35 or 0)
-  effects.count(document, who .. "-active-hp", at, 0.45, from, side.hp)
+  slide(bar, "#life", Mend, 0)
+  local struck = side.hp_lost > 0 and to < from
+  slide(lost, "#lost", struck and 0.5 or Mend, struck and 0.35 or 0)
+  effects.count(document, who .. "-active-hp", at, Mend, from, to)
 end
 
 -- What changes on a creature that stays, other than by a strike on it: its life and its attacks run
--- to their new values and the card shines.
-function battle_motion.change(document, was, is, who, at)
-  local changed = was.active.hp ~= is.active.hp
+-- to their new values and the card shines. One that is `struck` has its life told by the strike.
+function battle_motion.change(document, was, is, who, at, struck)
+  local changed = not struck and was.active.hp ~= is.active.hp
   if changed then
-    run_life(document, who, is, was.hp, at)
+    run_life(document, who, is, was.hp, is.hp, at)
   end
   for slot = 0, 2 do
     local from, to = was.active.attacks[slot], is.active.attacks[slot]
@@ -156,7 +157,7 @@ function battle_motion.change(document, was, is, who, at)
     effects.count(document, who .. "-attack-" .. slot .. "-value", at, 0.4, from, to)
     effects.count(document, who .. "-active-value-" .. slot, at, 0.4, from, to)
   end
-  if changed then
+  if changed and not struck then
     effects.cover(document, who .. "-active", "light", at, { { 0.12, 0.32 }, { 0.36, 0 } })
   end
 end
@@ -191,8 +192,31 @@ local function shake(document, who, side, away, at)
   effects.cover(document, id, "light", at, { { 0.04, 0.6 }, { 0.22, 0 } })
 end
 
-function battle_motion.strike(document, now, who, at)
+-- What a support gave the struck creature before the strike shows first. Returns when it is there.
+local function mend(document, was, is, who, at)
+  local whole = is.hp + is.hp_lost
+  local stays = was.active and is.active and was.active.id == is.active.id
+  if is.hp_lost <= 0 or not stays or was.hp == whole then
+    return at
+  end
+  run_life(document, who, is, was.hp, whole, at)
+  local spot = places.of(who, "field")
+  effects.play(document, "light", at, spot.x, spot.y, {
+    seconds = 0.6,
+    rise = 0.4,
+    small = 0.6,
+    large = 1.4,
+    strength = 0.5,
+    spin = 12,
+  })
+  return at + Mend
+end
+
+function battle_motion.strike(document, before, now, who, at)
   local struck = who == "you" and "rival" or "you"
+  local mended = mend(document, before[struck], now[struck], struck, at)
+  local waits = mended > at
+  at = mended
   local towards = who == "you" and 1 or -1
   local hit = at + Clash.back + Clash.lunge
   local fighter = document:get(who .. "-fighter")
@@ -234,7 +258,23 @@ function battle_motion.strike(document, now, who, at)
     strength = 0.8,
   })
   shake(document, struck, now[struck], towards, hit)
-  run_life(document, struck, now[struck], now[struck].hp + now[struck].hp_lost, hit)
+  local side = now[struck]
+  local function lose(from)
+    run_life(document, struck, side, side.hp + side.hp_lost, side.hp, from)
+  end
+  if waits then
+    timeline.add({
+      key = struck .. "#loses",
+      at = hit,
+      seconds = 0,
+      step = function() end,
+      done = function()
+        lose(0)
+      end,
+    })
+  else
+    lose(hit)
+  end
   show_damage(document, struck, hit)
 end
 
