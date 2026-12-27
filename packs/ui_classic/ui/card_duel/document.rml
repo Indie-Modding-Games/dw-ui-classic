@@ -176,14 +176,14 @@
 			<!-- How to play: a page on the right, with what it speaks of drawn with the table's own pieces. -->
 			<div id="guide" class="panel hidden">
 				<div id="guide-title" text-key="card_duel.guide.title"></div>
-				<div class="entry guide-tab" id="guide-tab-0" onclick="turn_guide(document, 0)"></div>
-				<div class="entry guide-tab" id="guide-tab-1" onclick="turn_guide(document, 1)"></div>
-				<div class="entry guide-tab" id="guide-tab-2" onclick="turn_guide(document, 2)"></div>
-				<div class="entry guide-tab" id="guide-tab-3" onclick="turn_guide(document, 3)"></div>
-				<div class="entry guide-tab" id="guide-tab-4" onclick="turn_guide(document, 4)"></div>
-				<div class="entry guide-tab" id="guide-tab-5" onclick="turn_guide(document, 5)"></div>
-				<div class="entry guide-tab" id="guide-tab-6" onclick="turn_guide(document, 6)"></div>
-				<div class="entry guide-tab" id="guide-tab-7" onclick="turn_guide(document, 7)"></div>
+				<div class="entry guide-tab" id="guide-tab-0" onclick="turn_guide(document, 0)"><span class="guide-tab-name" id="guide-tab-0-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-1" onclick="turn_guide(document, 1)"><span class="guide-tab-name" id="guide-tab-1-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-2" onclick="turn_guide(document, 2)"><span class="guide-tab-name" id="guide-tab-2-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-3" onclick="turn_guide(document, 3)"><span class="guide-tab-name" id="guide-tab-3-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-4" onclick="turn_guide(document, 4)"><span class="guide-tab-name" id="guide-tab-4-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-5" onclick="turn_guide(document, 5)"><span class="guide-tab-name" id="guide-tab-5-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-6" onclick="turn_guide(document, 6)"><span class="guide-tab-name" id="guide-tab-6-name"></span></div>
+				<div class="entry guide-tab" id="guide-tab-7" onclick="turn_guide(document, 7)"><span class="guide-tab-name" id="guide-tab-7-name"></span></div>
 				<div id="guide-picture">
 					<div class="card guide-card none" id="guide-card-0"><div class="glow"></div><div class="art" id="guide-card-0-art"></div><div class="blank" id="guide-card-0-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-0-name"></div><div class="card-level" id="guide-card-0-level"></div><div class="values"><span class="value" id="guide-card-0-value-0"></span><span class="value" id="guide-card-0-value-1"></span><span class="value" id="guide-card-0-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-0-hp"></span></div><div class="kind" id="guide-card-0-kind"></div></div>
 					<div class="card guide-card none" id="guide-card-1"><div class="glow"></div><div class="art" id="guide-card-1-art"></div><div class="blank" id="guide-card-1-blank"></div><div class="frame"></div><div class="card-name" id="guide-card-1-name"></div><div class="card-level" id="guide-card-1-level"></div><div class="values"><span class="value" id="guide-card-1-value-0"></span><span class="value" id="guide-card-1-value-1"></span><span class="value" id="guide-card-1-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="guide-card-1-hp"></span></div><div class="kind" id="guide-card-1-kind"></div></div>
@@ -203,7 +203,7 @@
 					</div>
 					<div class="guide-part of-turn"><div class="guide-stage"><div class="guide-stage-icon icon-prepare"></div><div class="guide-stage-name" text-key="card_duel.stage.prepare"></div></div><div class="guide-arrow">›</div><div class="guide-stage"><div class="guide-stage-icon icon-evolve"></div><div class="guide-stage-name" text-key="card_duel.stage.evolve"></div></div><div class="guide-arrow">›</div><div class="guide-stage"><div class="guide-stage-icon icon-battle"></div><div class="guide-stage-name" text-key="card_duel.stage.battle"></div></div></div>
 					<div class="guide-part of-evolve"><div class="guide-plate"><span class="guide-label" text-key="card_duel.points_word"></span><span id="guide-needs"></span></div><div class="guide-arrow">›</div></div>
-					<div class="guide-part of-attack"><div class="guide-attack guide-attack-0"><div class="sign sign-0"></div><div class="guide-word" text-key="card_duel.attack.0"></div><div class="guide-bar" id="guide-bar-0"></div><div class="guide-power" id="guide-power-0"></div></div><div class="guide-attack guide-attack-1"><div class="sign sign-1"></div><div class="guide-word" text-key="card_duel.attack.1"></div><div class="guide-bar" id="guide-bar-1"></div><div class="guide-power" id="guide-power-1"></div></div><div class="guide-attack guide-attack-2"><div class="sign sign-2"></div><div class="guide-word" text-key="card_duel.attack.2"></div><div class="guide-bar" id="guide-bar-2"></div><div class="guide-power" id="guide-power-2"></div></div></div>
+					<div class="guide-part of-attack"><div class="guide-attack guide-attack-0"><div class="sign sign-0"></div><div class="guide-word" id="guide-attack-0" text-key="card_duel.attack.0"></div><div class="guide-bar" id="guide-bar-0"></div><div class="guide-power" id="guide-power-0"></div></div><div class="guide-attack guide-attack-1"><div class="sign sign-1"></div><div class="guide-word" id="guide-attack-1" text-key="card_duel.attack.1"></div><div class="guide-bar" id="guide-bar-1"></div><div class="guide-power" id="guide-power-1"></div></div><div class="guide-attack guide-attack-2"><div class="sign sign-2"></div><div class="guide-word" id="guide-attack-2" text-key="card_duel.attack.2"></div><div class="guide-bar" id="guide-bar-2"></div><div class="guide-power" id="guide-power-2"></div></div></div>
 					<div class="guide-part of-support"><div class="guide-arrow">+</div></div>
 				</div>
 				<div id="guide-heading"></div>

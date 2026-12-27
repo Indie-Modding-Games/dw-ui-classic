@@ -60,7 +60,7 @@
 .empty.mute { color: transparent; font-effect: none; }
 
 /* How to play: whose gems they are, a beaten creature and the three stages. */
-#guide.goal #guide-card-2 .art, #guide.goal #guide-card-2 .frame { image-color: #6f6f6f; }
+#guide.on-goal #guide-card-2 .art, #guide.on-goal #guide-card-2 .frame { image-color: #6f6f6f; }
 #guide-wins .guide-gem { decorator: image(cd-gem-you); }
 #guide-losses .guide-gem { decorator: image(cd-gem-rival); }
 .icon-prepare { decorator: image(cd-phase-on-prepare); }

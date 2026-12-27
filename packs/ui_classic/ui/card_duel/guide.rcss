@@ -1,9 +1,10 @@
 /* How to play: the pages on the left, and on the right what each speaks of over its words. The picture is 760 by 316 and
-   is made of the table's own pieces; the class of-<page> says where each one shows. */
+   is made of the table's own pieces; #guide has the class on-<page>, and of-<page> says where each one shows. */
 
 #guide { left: 60dp; top: 40dp; width: 1160dp; height: 640dp; }
 #guide-title { position: absolute; left: 28dp; top: 18dp; font-size: 28dp; font-weight: bold; line-height: 40dp; white-space: nowrap; }
 .guide-tab { position: absolute; left: 24dp; width: 288dp; height: 52dp; margin: 0; line-height: 46dp; text-align: left; white-space: nowrap; }
+.guide-tab-name { display: inline-block; margin-left: 12dp; }
 #guide-tab-0 { top: 76dp; }
 #guide-tab-1 { top: 136dp; }
 #guide-tab-2 { top: 196dp; }
@@ -20,30 +21,30 @@
 
 /* What each page shows. */
 .guide-part, .guide-card { display: none; }
-#guide.goal .of-goal, #guide.table .of-table, #guide.card .of-card, #guide.turn .of-turn { display: block; }
-#guide.evolve .of-evolve, #guide.attack .of-attack, #guide.support .of-support, #guide.end .of-end { display: block; }
-#guide.goal #guide-card-0, #guide.goal #guide-card-2, #guide.table #guide-card-0, #guide.table #guide-card-2 { display: block; }
-#guide.card #guide-card-1, #guide.evolve #guide-card-0, #guide.evolve #guide-card-1, #guide.attack #guide-card-1 { display: block; }
-#guide.support #guide-card-1, #guide.support #guide-card-3 { display: block; }
+#guide.on-goal .of-goal, #guide.on-table .of-table, #guide.on-card .of-card, #guide.on-turn .of-turn { display: block; }
+#guide.on-evolve .of-evolve, #guide.on-attack .of-attack, #guide.on-support .of-support, #guide.on-end .of-end { display: block; }
+#guide.on-goal #guide-card-0, #guide.on-goal #guide-card-2, #guide.on-table #guide-card-0, #guide.on-table #guide-card-2 { display: block; }
+#guide.on-card #guide-card-1, #guide.on-evolve #guide-card-0, #guide.on-evolve #guide-card-1, #guide.on-attack #guide-card-1 { display: block; }
+#guide.on-support #guide-card-1, #guide.on-support #guide-card-3 { display: block; }
 
 .guide-card { top: 32dp; font-size: 18.5dp; }
-#guide.goal #guide-card-0 { left: 60dp; }
-#guide.goal #guide-card-2 { left: 330dp; top: 44dp; transform: rotate(9deg); }
-#guide.table .guide-card { top: 40dp; font-size: 12dp; }
-#guide.table #guide-card-0 { left: 262dp; }
-#guide.table #guide-card-2 { left: 408dp; }
-#guide.card #guide-card-1 { left: 90dp; }
-#guide.evolve #guide-card-0 { left: 110dp; }
-#guide.evolve #guide-card-1 { left: 495dp; }
-#guide.attack #guide-card-1 { left: 60dp; }
-#guide.support #guide-card-1 { left: 130dp; }
-#guide.support #guide-card-3 { left: 475dp; }
+#guide.on-goal #guide-card-0 { left: 60dp; }
+#guide.on-goal #guide-card-2 { left: 330dp; top: 44dp; transform: rotate(9deg); }
+#guide.on-table .guide-card { top: 40dp; font-size: 12dp; }
+#guide.on-table #guide-card-0 { left: 262dp; }
+#guide.on-table #guide-card-2 { left: 408dp; }
+#guide.on-card #guide-card-1 { left: 90dp; }
+#guide.on-evolve #guide-card-0 { left: 110dp; }
+#guide.on-evolve #guide-card-1 { left: 495dp; }
+#guide.on-attack #guide-card-1 { left: 60dp; }
+#guide.on-support #guide-card-1 { left: 130dp; }
+#guide.on-support #guide-card-3 { left: 475dp; }
 
 .guide-word { font-size: 20dp; font-weight: bold; line-height: 30dp; }
 .guide-gem { display: inline-block; width: 60dp; height: 60dp; }
 #guide-wins, #guide-losses { position: absolute; top: 98dp; width: 200dp; text-align: center; }
-#guide.goal #guide-wins { left: 572dp; }
-#guide.end #guide-wins { left: 130dp; }
+#guide.on-goal #guide-wins { left: 572dp; }
+#guide.on-end #guide-wins { left: 130dp; }
 #guide-losses { left: 460dp; }
 
 .guide-back { font-size: 6.4dp; }
@@ -84,7 +85,7 @@
 .guide-attack-1 { top: 130dp; }
 .guide-attack-2 { top: 200dp; }
 .guide-attack .sign { left: 0; top: 8dp; width: 44dp; height: 44dp; }
-.guide-attack .guide-word { position: absolute; left: 58dp; top: 15dp; width: 130dp; white-space: nowrap; }
+.guide-attack .guide-word { position: absolute; left: 58dp; top: 15dp; white-space: nowrap; }
 .guide-bar { position: absolute; left: 190dp; top: 22dp; height: 16dp; background-color: #ffd685; }
 .guide-power { position: absolute; right: 0; top: 15dp; font-size: 22dp; font-weight: bold; line-height: 30dp; }
 

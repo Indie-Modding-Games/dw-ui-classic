@@ -8,6 +8,8 @@ local number = card_face.number
 local Pages = { "goal", "table", "card", "turn", "evolve", "attack", "support", "end" }
 local Cards = 4
 local BarWidth = 190
+-- The room of a tab's name and of an attack's, in dp.
+local TabRoom, AttackRoom = 258, 126
 local Steps = { up = -1, left = -1, down = 1, right = 1 }
 local page = 1
 
@@ -38,7 +40,7 @@ end
 local function draw_page(document)
   local guide = document:get("guide")
   for place, name in ipairs(Pages) do
-    guide:set_class(name, place == page)
+    guide:set_class("on-" .. name, place == page)
     document:get("guide-tab-" .. place - 1):set_class("focused", place == page)
   end
   local words = "card_duel.guide." .. Pages[page]
@@ -65,7 +67,12 @@ function guide_view.draw(document)
     card_face.draw(document, "guide-card-" .. card, "card_duel.guide." .. card)
   end
   for place, name in ipairs(Pages) do
-    document:get("guide-tab-" .. place - 1):set_text(t("card_duel.guide." .. name .. ".title"))
+    local words = document:get("guide-tab-" .. place - 1 .. "-name")
+    words:set_text(t("card_duel.guide." .. name .. ".title"))
+    fit_text.fit(words, nil, TabRoom)
+  end
+  for slot = 0, 2 do
+    fit_text.fit(document:get("guide-attack-" .. slot), nil, AttackRoom)
   end
   draw_facts(document)
   draw_page(document)

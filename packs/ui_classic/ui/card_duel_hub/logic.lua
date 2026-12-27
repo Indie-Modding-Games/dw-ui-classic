@@ -8,7 +8,8 @@ local Buttons = { "duel", "lesson", "help", "deck", "quit" }
 local Quit = #Buttons
 -- Where up and down go from each button.
 local Across = { 4, 4, 5, 1, 3 }
-local Row = 0.05
+local Rows = { { "duel", "lesson", "help" }, { "deck", "quit" } }
+local RowDelay = 0.05
 local focus = 1
 
 local function has_cards()
@@ -34,6 +35,14 @@ local function refresh(document)
   if not cards then
     focus = first_button()
   end
+  -- Long names squeeze their row to the panel instead of running past it.
+  for row, names in ipairs(Rows) do
+    local buttons = {}
+    for place, name in ipairs(names) do
+      buttons[place] = document:get(name)
+    end
+    fit_text.fit(document:get("row-" .. row - 1), buttons)
+  end
   document:get("prompt-confirm"):set_prompt("confirm")
   document:get("prompt-cancel"):set_prompt("cancel")
 end
@@ -48,7 +57,7 @@ local function enter(document)
   pose.enter(document, "title", 0.26, { y = -10, opacity = 0 })
   for place, button in ipairs(Buttons) do
     if place == Quit or has_cards() then
-      pose.enter(document, button, 0.24, { y = 14, opacity = 0 }, place * Row)
+      pose.enter(document, button, 0.24, { y = 14, opacity = 0 }, place * RowDelay)
     end
   end
   card_sounds.play("shuffle")
@@ -94,6 +103,7 @@ end
 function on_tick(document, seconds)
   timeline.tick(timeline.counted(seconds))
   screen_fit.apply(document, document:get("panel"))
+  fit_text.tick()
 end
 
 local function move(document, step)
