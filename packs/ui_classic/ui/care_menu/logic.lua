@@ -1,7 +1,7 @@
 -- The care menu (care_menu, an improvement; apps/docs/guides/quality-of-life.md): the partner's
 -- needs now as the game ranks them (partner.care), the most urgent first. Confirm on a row that an
--- item answers opens the bag on those items; on a scold that would count, scolds; on the others it
--- only explains. Cancel or the menu key closes it.
+-- item answers opens the bag on those items; on a scold that would count, closes and plays the
+-- field's scold; on the others it only explains. Cancel or the menu key closes it.
 
 local RowCount = 9
 
@@ -44,7 +44,7 @@ function act(index)
     ui.send(commands.OpenPartnerMenu, "shortcut:items:" .. row.filter)
   elseif row.need == "scold" then
     ui.hide(document_name)
-    partner.scold()
+    ui.send(commands.Scold)
   end
 end
 
