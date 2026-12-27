@@ -6,7 +6,7 @@
 	<script src="../common/coop_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="panel" class="hidden">
 		<p id="title"></p>
 		<p id="phase"></p>

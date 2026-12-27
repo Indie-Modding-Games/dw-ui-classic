@@ -255,7 +255,8 @@ body #description {
    box at the bottom (90,486 786 x 177) and the list's keeper line is left out, as in the mockup. */
 #panel.phase-talk,
 #panel.phase-choice {
-	top: 486dp;
+	top: auto;
+	bottom: 57dp;
 	width: 786dp;
 	min-height: 177dp;
 	margin-left: -390dp;
@@ -279,4 +280,4 @@ body #description {
 
 /* The question and the description box keep the pixel look's own placement, not the original look's. */
 #line { margin-bottom: 0; border-bottom-width: 0; }
-body #description { top: 588dp; }
+body #description { bottom: 66dp; }

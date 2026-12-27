@@ -446,13 +446,14 @@ button:focus .original-look, button.original-look:focus {
 }
 
 /* ITEM is a field screen, with no DIGIMON tabs or generic prompts. */
-#scrim.item-screen #panel { top: 48dp; width: 912dp; margin-left: -456dp; }
+/* The page reaches the window's foot, where the item's help rests. */
+#scrim.item-screen #panel { top: 48dp; bottom: 45dp; min-height: 627dp; width: 912dp; margin-left: -456dp; }
 #scrim.item-screen #tabs, #scrim.item-screen #prompts, #scrim.item-screen #bag-foot { display: none; }
-#scrim.item-screen #page-items { height: 627dp; }
+#scrim.item-screen #page-items { height: 100%; }
 #scrim.item-screen #bag-grid { box-sizing: border-box; height: 330dp; min-height: 0; }
 #scrim.item-screen .slot.hidden { display: none; }
 #scrim.item-screen.large-bag #bag-grid { height: 546dp; overflow-y: hidden; }
-#scrim.item-screen #bag-description { top: 543dp; height: 84dp; min-height: 0; box-sizing: border-box; padding: 21dp 75dp;
+#scrim.item-screen #bag-description { top: auto; bottom: 0; height: 84dp; min-height: 0; box-sizing: border-box; padding: 21dp 75dp;
 	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
 		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box; }
 /* The options grow with their longest word, away from the order box beside them. */
@@ -1237,10 +1238,10 @@ button:focus .original-look, button.original-look:focus {
 }
 
 /* In a battle the bag opens under the strip and the partner's bars, short, so the fight stays in sight. */
-#scrim.battle-bag #panel { top: 120dp; width: 900dp; margin: 0 0 0 -450dp; }
+#scrim.battle-bag #panel { top: 120dp; bottom: auto; min-height: 0; width: 900dp; margin: 0 0 0 -450dp; }
 #scrim.battle-bag #page-items { height: auto; }
 #scrim.battle-bag #bag-grid { height: auto; min-height: 0; }
-#scrim.battle-bag #bag-description, #scrim.battle-bag #bag-foot { position: relative; top: auto; left: auto; right: auto; }
+#scrim.battle-bag #bag-description, #scrim.battle-bag #bag-foot { position: relative; top: auto; bottom: auto; left: auto; right: auto; }
 #scrim.battle-bag #prompts { display: none; }
 #scrim.battle-bag #bag-description { margin-top: 6dp; }
 

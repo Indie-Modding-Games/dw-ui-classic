@@ -1146,4 +1146,6 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 }
 
 #field-hints.plate #care-badge { color: #ff9488; }
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover { color: #ffe27a; }
 #field-hints.plate.under-minigame { display: none; }

@@ -25,6 +25,6 @@
 
 /* Under the panel with a full page of eight rows. */
 #frame:not(.skin-original) #description {
-	top: 606dp;
+	bottom: 48dp;
 	font-size: 18dp;
 }

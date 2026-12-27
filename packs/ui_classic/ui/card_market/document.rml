@@ -24,7 +24,7 @@
 	<script src="rooms.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="stage">
 			<div id="light"></div>

@@ -231,7 +231,7 @@ body #description {
 
 /* The description under a full page of eight rows with the page buttons, lined up with the panel's left edge and
    width (D-157, D-158). */
-body #description { top: 640dp; left: 135dp; width: 690dp; line-height: 34dp; }
+body #description { bottom: 14dp; left: 135dp; width: 690dp; line-height: 34dp; }
 body #bits-box { line-height: 34dp; }
 @media (min-width: 1100dp) {
 	body #description { left: 280dp; }

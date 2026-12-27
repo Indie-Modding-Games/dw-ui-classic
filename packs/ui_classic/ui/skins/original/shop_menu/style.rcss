@@ -21,7 +21,14 @@ body #bits-box, body #description {
 /* The question indents 9dp like the rows, in the headings' yellow over a cyan rule (O-165); the description box opens
    54dp lower, under the window's bottom edge with a full page of eight rows (O-164). */
 #line { padding: 0 0 3dp 9dp; margin-bottom: 6dp; border-bottom: 3dp #90d9fa; color: #fff371; }
-#description { top: 642dp; }
+#description { bottom: 12dp; }
+
+/* In a window taller than the design the list's description rests at the window's foot. */
+@media (min-height: 780dp) {
+	#description { bottom: 45dp; }
+	#description.listed { display: block; }
+	#list-description { display: none; }
+}
 
 /* With several pages the window ends where the description box opens: the box takes the place of the buttons' row. */
 #panel.described #prompts { display: none; }

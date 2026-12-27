@@ -18,7 +18,7 @@
 	<script src="windows.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="stage">
 			<!-- The decks, and the cards owned that pass the filters. -->

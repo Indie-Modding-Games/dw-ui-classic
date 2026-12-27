@@ -27,7 +27,7 @@
 	<script src="ending/boxes.lua"></script>
 	<script src="main.lua"></script>
 </head>
-<body safe-area="left top right bottom">
+<body data-ui-fit="window" safe-area="left top right bottom">
 	<div id="hp-bars">
 		<div id="hb-3" class="hb hidden"><div id="hb-3-frame" class="hb-frame"></div><div id="hb-3-value" class="hb-value"><div id="hd-3-0" class="dd hidden"></div><div id="hd-3-1" class="dd hidden"></div><div id="hd-3-2" class="dd hidden"></div><div id="hd-3-3" class="dd hidden"></div></div><div id="hb-3-fill" class="hb-fill"><div id="hb-3-s0" class="hb-segment hidden"></div><div id="hb-3-s1" class="hb-segment hidden"></div><div id="hb-3-s2" class="hb-segment hidden"></div></div><div id="hb-3-line" class="hb-line"></div><span id="hb-3-tag" class="hb-tag hidden"></span></div>
 		<div id="hb-2" class="hb hidden"><div id="hb-2-frame" class="hb-frame"></div><div id="hb-2-value" class="hb-value"><div id="hd-2-0" class="dd hidden"></div><div id="hd-2-1" class="dd hidden"></div><div id="hd-2-2" class="dd hidden"></div><div id="hd-2-3" class="dd hidden"></div></div><div id="hb-2-fill" class="hb-fill"><div id="hb-2-s0" class="hb-segment hidden"></div><div id="hb-2-s1" class="hb-segment hidden"></div><div id="hb-2-s2" class="hb-segment hidden"></div></div><div id="hb-2-line" class="hb-line"></div><span id="hb-2-tag" class="hb-tag hidden"></span></div>

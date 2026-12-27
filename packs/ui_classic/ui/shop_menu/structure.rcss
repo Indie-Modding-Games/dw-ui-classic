@@ -9,7 +9,8 @@
 	left: 50%;
 	top: 0;
 	width: 960dp;
-	height: 720dp;
+	height: 100%;
+	min-height: 720dp;
 	margin-left: -480dp;
 }
 
@@ -47,7 +48,7 @@
 	position: absolute;
 	z-index: 10;
 	left: 84dp;
-	top: 588dp;
+	bottom: 66dp;
 	width: 792dp;
 	height: 66dp;
 	padding: 9dp 9dp;
@@ -62,6 +63,7 @@
 #description.hidden, #list-description.hidden, #amount-owned.hidden, #amount-after.hidden { display: none; }
 
 /* Shop extras: the focused item's description under the list. */
+#description.listed { display: none; }
 #list-description {
 	display: block;
 	white-space: pre-wrap;

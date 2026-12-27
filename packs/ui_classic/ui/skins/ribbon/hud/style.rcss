@@ -1153,3 +1153,5 @@ body {
 }
 
 #field-hints.plate #care-badge { color: #ff9a8a; }
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover { color: #ffe27a; }

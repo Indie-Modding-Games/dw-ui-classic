@@ -6,7 +6,7 @@
 	<script src="../common/tournament_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="shade"></div>
 	<div id="frame">
 		<img id="board"/>

@@ -319,11 +319,6 @@
 	margin-top: 8dp;
 }
 
-#field-hints.plate #menu-button:hover,
-#field-hints.plate #care-badge:hover {
-	color: #ffe27a;
-}
-
 #field-hints.plate .key {
 	box-sizing: border-box;
 	min-width: 66dp;

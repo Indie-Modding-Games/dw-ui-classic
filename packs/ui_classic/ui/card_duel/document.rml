@@ -14,7 +14,7 @@
 	<script src="panels.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="table">
 			<div id="cloth"></div>
