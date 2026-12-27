@@ -14,7 +14,9 @@ local section = "quick"
 local stale = true
 -- The game answered: what it did is said on the next tick, once every value of the frame is in.
 local answered = false
--- The keys that open the menu hold the one that cancels: a cancel this soon is theirs.
+-- The keys that open the menu hold the one that cancels, and the Enter that ends the search is the
+-- one that confirms: either this soon is theirs.
+local Settling = 12
 local settling = 0
 local remembered = {}
 
@@ -206,7 +208,7 @@ function on_action(document, action)
   end
   if not Moves[action] then
     return false
-  elseif action == "cancel" and settling > 0 then
+  elseif settling > 0 and (action == "cancel" or action == "confirm") then
     return true
   end
   local nav = dev_cursor.focused(document, nav_ids())
@@ -230,6 +232,8 @@ function on_setting(_document, name)
     dev_grid.filter_changed()
   elseif name == "dev_menu.answer" then
     answered = true
+  elseif name == "dev_menu.filtering" and not dev_facts.on("filtering") then
+    settling = Settling
   end
   if Watched[name] or string.match(name, "^player%.chart%.") or not string.match(name, "%.") then
     stale = true
@@ -273,7 +277,7 @@ function on_language(document)
 end
 
 function on_show(document)
-  settling = 12
+  settling = Settling
   dev_facts.said = ""
   dev_grid.changed()
   if dev_facts.at_title() then
