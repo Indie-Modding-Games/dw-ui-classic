@@ -71,6 +71,7 @@ screens:
   screenshot_notice: screenshot_notice/document
   touch_layout_editor: touch_layout_editor/document
   tamer_look: tamer_look/document
+  controls: controls/document
   stream_notice: stream_notice/document
   software_notice: software_notice/document
   coop_hud: coop_hud/document

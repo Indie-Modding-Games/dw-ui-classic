@@ -1,0 +1,29 @@
+/* The controls page in the new look: the navy window with its gold brackets (../panel/style.rcss draws the panel, the
+   title and the prompts), rows inside the gold line, keys as the look's caps. */
+
+#scrim { background-color: #050c1a90; }
+#panel { padding: 12dp 20dp 8dp 20dp; border: 3dp transparent; }
+#title { margin: 0 0 8dp 0; padding: 0 9dp 4dp 9dp; line-height: 34dp; }
+
+#groups .group { padding: 0 10dp; line-height: 38dp; font-family: "Pixel Small"; font-size: 26dp; color: #93a6bc; }
+#groups .group.on { color: #efc63c; decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
+#groups .key { margin: 4dp 0 4dp 10dp; }
+
+.row { font-family: "Pixel Small"; font-size: 26dp; }
+.row .name { font-size: 26dp; color: #f2f0e1; }
+.row.changed .name { color: #efc63c; }
+#head { height: 28dp; }
+#head .cell { font-size: 26dp; color: #7cb6e2; line-height: 28dp; }
+.row button { font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; }
+.row button.cell:not(:focus) { decorator: vertical-gradient(#1c2a3e #16202f) padding-box; }
+.row .reset { font-size: 26dp; color: #93a6bc; }
+.row .caps .key { font-size: 26dp; line-height: 24dp; }
+.row .cell.waiting, .row .cell.waiting:focus { decorator: vertical-gradient(#6a5418 #4a3a10) padding-box; border-color: #efc63c; }
+
+#notice { margin-top: 4dp; padding: 0 10dp; border-top: 3dp #4a79a8; }
+#message-room { height: 58dp; }
+#message { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #c4d2de; }
+#notice.waiting #message, #notice.taken #message { color: #f2f0e1; }
+.answer, .action { font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; }
+.answer:not(:focus), .action:not(:focus) { decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
+#prompts { border: 0; }

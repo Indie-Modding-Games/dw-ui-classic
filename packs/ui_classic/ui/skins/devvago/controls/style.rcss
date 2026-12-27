@@ -1,0 +1,28 @@
+/* The controls page in this look: the deep blue window with its cyan line, solid blue rows with yellow for what is
+   chosen, and the outlined caps of ../theme.rcss. */
+
+#scrim { background-color: #02070d90; }
+#panel { padding: 10dp 18dp 8dp 18dp; border: 3dp #72c7ff; background-color: #0b1c2dfa; }
+#title { margin: 0 0 8dp 0; padding: 0 9dp 4dp 9dp; border-bottom: 3dp #72c7ff; font-size: 30dp; font-weight: normal; line-height: 34dp; color: #ffd51e; }
+
+#groups .group { padding: 0 9dp; border: 3dp transparent; line-height: 38dp; font-family: "Pixel Small"; font-size: 26dp; color: #8fb4cc; }
+#groups .group.on { border-left-color: #ffd51e; background-color: #153653; color: #ffe64a; }
+#groups .key { margin: 4dp 0 4dp 9dp; }
+
+.row { font-family: "Pixel Small"; font-size: 26dp; border-bottom: 1dp #1d4059; }
+.row .name { font-size: 26dp; color: #d8f1ff; }
+.row.changed .name { color: #ffe64a; }
+#head { height: 28dp; border-bottom: 1dp #72c7ff; }
+#head .cell { font-size: 26dp; color: #72c7ff; line-height: 28dp; }
+.row button { font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; }
+.row .caps .key { padding: 0 7dp; font-size: 26dp; line-height: 24dp; border-width: 1dp; }
+.row .reset { font-size: 26dp; color: #8fb4cc; }
+.row .cell.waiting, .row .cell.waiting:focus { border-color: #ffd51e; background-color: #5a4a08; }
+
+#notice { margin-top: 4dp; padding: 0 9dp; background-color: #102a40; }
+#message-room { height: 58dp; }
+#message { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #a9cfe6; }
+#notice.waiting #message, #notice.taken #message { color: #ffffff; }
+.answer, .action { padding: 0 12dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; border: 3dp #2f6f98; background-color: #153653; }
+.answer:focus, .action:focus { border-color: #ffd51e; }
+#prompts { border: 0; }

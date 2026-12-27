@@ -206,6 +206,8 @@ screens:
     styles: [ui/skins/ribbon/touch_layout_editor/style]
   tamer_look:
     styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style, ui/skins/ribbon/skin_picker/style, ui/skins/original/tamer_look/style]
+  controls:
+    styles: [ui/skins/ribbon/controls/style]
   stream_notice:
     styles: [ui/skins/ribbon/stream_notice/style]
 # The screens it lays out its own way: its rules for them start with .layout-look-ribbon.

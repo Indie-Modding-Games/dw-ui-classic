@@ -1,0 +1,48 @@
+/* How the controls page is laid out whatever the skin: the groups in a column on the left, the actions of the one
+   shown as rows of name, keyboard cell, gamepad cell and reset, and under them the notice (what to press, what a
+   control already does) at a fixed height, so nothing moves while the player works. */
+
+/* Over the title and the pause menu, whose options open it. */
+body { z-index: 130; }
+
+#scrim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+#panel { box-sizing: border-box; width: 96%; max-width: 1080dp; height: 704dp; display: flex; flex-direction: column; }
+#title { flex: 0 0 auto; white-space: nowrap; }
+#page { flex: 1 1 0; display: flex; flex-direction: row; min-height: 0; }
+
+#groups { flex: 0 0 180dp; width: 180dp; display: flex; flex-direction: column; align-items: flex-start; }
+#groups .group { box-sizing: border-box; width: 100%; height: 44dp; margin: 2dp 0; text-align: left; white-space: nowrap; overflow: hidden; }
+#groups .key { flex: 0 0 auto; }
+
+#table { flex: 1 1 0; margin-left: 14dp; min-width: 0; }
+.row { display: flex; flex-direction: row; align-items: center; height: 34dp; }
+.row.hidden { display: none; }
+.row .name { flex: 0 0 210dp; width: 210dp; margin-right: 6dp; white-space: nowrap; overflow: hidden; }
+.row .cell { box-sizing: border-box; flex: 0 0 244dp; width: 244dp; height: 32dp; margin: 0 6dp 0 0; padding: 0 8dp; text-align: left; white-space: nowrap; overflow: hidden; }
+.row .reset { box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 32dp; margin: 0; padding: 0 8dp; text-align: center; white-space: nowrap; overflow: hidden; }
+.room { display: block; width: 100%; white-space: nowrap; }
+.caps { display: flex; flex-direction: row; align-items: center; width: 1200dp; height: 26dp; white-space: nowrap; }
+.caps .key { box-sizing: border-box; flex: 0 0 auto; height: 26dp; margin-right: 6dp; padding-top: 0; padding-bottom: 0; line-height: 24dp; }
+.more { flex: 0 0 auto; }
+.cell .key.hidden { display: none; }
+.cell .key.spare { opacity: 0.7; }
+.away { visibility: hidden; }
+
+#notice { flex: 0 0 auto; display: flex; flex-direction: row; align-items: center; height: 64dp; }
+#message-room { flex: 1 1 0; min-width: 0; height: 60dp; }
+#message { display: block; }
+#answers { flex: 0 0 auto; display: flex; flex-direction: row; margin-left: 12dp; }
+#answers.hidden { display: none; }
+.answer, .action { white-space: nowrap; }
+.answer { margin: 0 0 0 8dp; }
+
+#foot { flex: 0 0 auto; display: flex; flex-direction: row; align-items: center; height: 44dp; }
+#foot .action { margin: 0 10dp 0 0; }
+#prompts { flex: 1 1 0; border: 0; margin: 0; padding: 0; text-align: right; white-space: nowrap; }
+.prompt { margin-left: 14dp; }
+
+@media (max-width: 1000dp) {
+	#groups { flex: 0 0 160dp; width: 160dp; }
+	.row .name { flex: 0 0 170dp; width: 170dp; }
+	.row .cell { flex: 0 0 200dp; width: 200dp; }
+}

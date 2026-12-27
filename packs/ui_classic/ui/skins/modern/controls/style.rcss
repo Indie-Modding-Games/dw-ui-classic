@@ -1,0 +1,30 @@
+/* The controls page in the modern look: the slate panel, its amber focus tint, and keys as light outlined caps
+   (../pause_menu/style.rcss has the same colours and type scale). */
+
+#scrim { background-color: #06090dc0; }
+#panel { padding: 16dp 22dp 10dp 22dp; border: 1dp #263243; border-radius: 12dp; background-color: #121922f7; }
+#title { margin: 0 0 10dp 0; padding: 0 0 8dp 0; border-bottom: 1dp #243042; font-size: 30dp; font-weight: bold; color: #e9eef5; }
+
+#groups .group { padding: 0 14dp; border-radius: 6dp; line-height: 44dp; font-size: 18dp; color: #9aa8ba; background-color: transparent; }
+#groups .group.on { background-color: #1a2330; color: #f2a93b; }
+#groups .group:hover { color: #e9eef5; }
+#groups .key { margin: 2dp 0 2dp 14dp; }
+
+.row { border-bottom: 1dp #1a2330; }
+.row .name { font-size: 18dp; color: #e9eef5; }
+.row.changed .name { color: #f2a93b; }
+#head { height: 28dp; border-bottom: 1dp #243042; }
+#head .cell { font-size: 14dp; color: #9aa8ba; line-height: 32dp; }
+.row button { border-radius: 6dp; line-height: 32dp; color: #e9eef5; background-color: transparent; }
+.row .reset { font-size: 14dp; color: #9aa8ba; }
+.row button:focus { background-color: #f2a93b29; color: #f2a93b; }
+.row .cell.waiting { background-color: #f2a93b; }
+.row .cell.waiting .key { border-color: #1a1f27; color: #1a1f27; }
+
+#notice { margin-top: 6dp; padding: 0 14dp; border-radius: 6dp; background-color: #1a2330; }
+#message { font-size: 18dp; line-height: 24dp; color: #9aa8ba; }
+#message-room { height: 52dp; }
+#notice.waiting #message, #notice.taken #message { color: #e9eef5; }
+.answer, .action { padding: 0 16dp; border-radius: 6dp; line-height: 34dp; font-size: 18dp; color: #e9eef5; background-color: #263243; }
+.answer:focus, .action:focus { background-color: #f2a93b; color: #1a1f27; }
+#prompts { font-size: 14dp; color: #9aa8ba; }

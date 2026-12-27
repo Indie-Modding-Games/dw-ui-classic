@@ -207,6 +207,8 @@ screens:
     styles: [ui/skins/original/touch_layout_editor/style]
   tamer_look:
     styles: [ui/skins/original/pause_menu/style, ui/skins/original/new_game_rules/style, ui/skins/original/skin_picker/style, ui/skins/original/tamer_look/style]
+  controls:
+    styles: [ui/skins/original/controls/style]
   stream_notice:
     styles: [ui/skins/original/stream_notice/style]
 sprite_sheets:

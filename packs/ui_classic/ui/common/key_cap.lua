@@ -6,8 +6,10 @@ key_cap = {}
 
 local Arrows = { "left", "right", "up", "down" }
 
+-- With the keys the player has not changed.
 local function told(action)
-  if action == "cancel" and ui.prompt("settings") == t("prompt.key.escape") then
+  local escape = ui.prompt("settings") == t("prompt.key.escape")
+  if action == "cancel" and escape and ui.prompt("cancel") == t("prompt.key.ctrl") then
     return "settings"
   end
   return action

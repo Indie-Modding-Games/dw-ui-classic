@@ -160,6 +160,8 @@ screens:
     styles: [touch_layout_editor/style]
   tamer_look:
     styles: [panel/style, skin_picker/style, tamer_look/style]
+  controls:
+    styles: [panel/style, controls/style]
   stream_notice:
     styles: [stream_notice/style]
   versus:

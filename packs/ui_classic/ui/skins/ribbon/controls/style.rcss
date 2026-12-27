@@ -1,0 +1,29 @@
+/* The controls page in this look: the dark glass window, the gold plate on what is chosen and the light key
+   caps of ../theme.rcss. */
+
+#scrim { background-color: #00000090; }
+#panel { padding: 8dp 18dp 8dp 18dp; border: 3dp transparent; background-color: transparent; decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+#title { margin: 0 0 8dp 0; padding: 0 9dp 4dp 9dp; border-bottom: 3dp #1b8fb4; font-size: 33dp; font-weight: normal; color: #ffd84a; }
+
+#groups .group { padding: 0 9dp; line-height: 38dp; font-size: 22dp; color: #a9cfe0; }
+#groups .group.on { color: #ffd84a; decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }
+#groups .group:focus { color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+#groups .key { margin: 4dp 0 4dp 9dp; }
+
+.row { font-size: 22dp; }
+.row .name { font-size: 22dp; color: #e8f3f8; }
+.row.changed .name { color: #ffd84a; }
+#head { height: 28dp; }
+#head .cell { font-size: 22dp; color: #ffd84a; line-height: 28dp; }
+.row .cell, .row .reset { line-height: 26dp; font-size: 22dp; }
+.row button.cell { background-color: #0c2031; }
+.row button:focus { background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.row .cell.waiting, .row .cell.waiting:focus { decorator: none; border-color: #ffd84a; background-color: #1b5f7d; }
+
+#notice { margin-top: 4dp; padding: 0 9dp; border-top: 3dp #1b8fb4; }
+#message-room { height: 58dp; }
+#message { font-size: 22dp; line-height: 27dp; color: #a9c4d2; }
+#notice.waiting #message, #notice.taken #message { color: #ffffff; }
+.answer, .action { padding: 0 12dp; line-height: 30dp; font-size: 22dp; color: #e8f3f8; border: 3dp #1b8fb4; }
+.answer:focus, .action:focus { border-color: transparent; }
+#prompts { font-size: 22dp; color: #a9c4d2; }

@@ -159,6 +159,8 @@ screens:
     styles: [ui/skins/modern/touch_layout_editor/style]
   tamer_look:
     styles: [ui/skins/modern/pause_menu/style, ui/skins/modern/skin_picker/style, ui/skins/modern/tamer_look/style]
+  controls:
+    styles: [ui/skins/modern/controls/style]
   stream_notice:
     styles: [ui/skins/modern/stream_notice/style]
   # The award notices: the story textbox's panel.

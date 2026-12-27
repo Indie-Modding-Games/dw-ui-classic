@@ -206,6 +206,26 @@ pause_options.display_entries = {
       skin_choice.change(step)
     end,
   },
+  -- The controls page (ui/controls), in a box of its own over this one.
+  {
+    id = "controls",
+    tab = "interface",
+    label = "controls.title",
+    help = "controls.help",
+    kind = "info",
+    tag = false,
+    value = function()
+      return true
+    end,
+    text = function()
+      return t("controls.open")
+    end,
+    change = function(_step, sideways)
+      if not sideways then
+        ui.send(commands.ControlsOpen)
+      end
+    end,
+  },
   -- The refresh rate asked of the screen (Android): 60, 120 or the system's own choice.
   {
     id = "refresh-rate",
@@ -378,7 +398,7 @@ function pause_options.change(entry, step, clamp)
     return
   end
   if entry.change ~= nil then
-    entry.change(step)
+    entry.change(step, clamp)
   else
     game_options.change(entry, step, clamp)
   end

@@ -1,0 +1,41 @@
+/* The controls page in the original look: the pause menu's box (../pause_menu/style.rcss), the headings in yellow over
+   a cyan line, rows of plain text with the original's 1-pixel selector and the keys as the theme's small outlines. An
+   addition: the original has fixed controls. */
+
+#scrim { background-color: #00000060; }
+#panel {
+	padding: 6dp 15dp 6dp 15dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: #2d3840fa;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+}
+#title { margin: 0 0 9dp 0; padding: 0 9dp 3dp 9dp; border-bottom: 3dp #90d9fa; font-size: 33dp; font-weight: normal; color: #fff371; }
+
+#groups .group { padding: 0 9dp; border: 3dp transparent; border-radius: 0; line-height: 38dp; font-size: 22dp; color: #b2b2b2; background-color: transparent; }
+#groups .group.on { border-left-color: #90d9fa; color: #fff371; background-color: #00000040; }
+#groups .group:hover { color: #d0d0d0; }
+#groups .group:focus { border-color: #a0a000; }
+#groups .key { margin: 4dp 0 4dp 9dp; }
+
+.row { border-bottom: 0; font-size: 22dp; }
+.row .name { font-size: 22dp; color: #d0d0d0; }
+.row.changed .name { color: #fff371; }
+#head { height: 28dp; border-bottom: 0; }
+#head .cell { font-size: 22dp; line-height: 28dp; color: #288ad0; }
+.row button { border-radius: 0; line-height: 26dp; font-size: 22dp; color: #d0d0d0; }
+.row button.cell { background-color: #00000040; }
+.row .reset { font-size: 22dp; color: #b2b2b2; }
+.row button:focus { border-color: #a0a000; background-color: #00000040; color: #d0d0d0; }
+.row .caps .key { border-width: 2dp; line-height: 22dp; }
+.row .cell.waiting, .row .cell.waiting:focus { border-color: #fff371; background-color: #a0a00060; }
+.row .cell.waiting .key { border-color: #90d9fa; color: #d0d0d0; }
+
+#notice { margin-top: 6dp; padding: 3dp 9dp 0 9dp; border-top: 3dp #90d9fa; border-radius: 0; background-color: transparent; }
+#message-room { height: 56dp; }
+#message { font-size: 22dp; line-height: 27dp; color: #b2b2b2; }
+#notice.waiting #message, #notice.taken #message { color: #fff371; }
+.answer, .action { padding: 0 12dp; border: 3dp #4a5a64; border-radius: 0; line-height: 28dp; font-size: 22dp; color: #d0d0d0; background-color: transparent; }
+.answer:focus, .action:focus { border-color: #a0a000; background-color: transparent; color: #d0d0d0; }
+#prompts { font-size: 22dp; color: #b2b2b2; }

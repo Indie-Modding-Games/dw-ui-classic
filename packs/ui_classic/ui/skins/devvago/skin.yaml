@@ -205,6 +205,8 @@ screens:
     styles: [touch_layout_editor/style]
   tamer_look:
     styles: [pause_menu/style, new_game_rules/style, skin_picker/style, tamer_look/style]
+  controls:
+    styles: [controls/style]
   stream_notice:
     styles: [stream_notice/style]
 document_classes:
