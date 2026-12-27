@@ -2,6 +2,11 @@
 # Each entry: sheet (under packs/ui_classic/ui), selector ("*" for every rule of the sheet), skins, reason.
 # Entries whose reason is baseline are debt from before the check: restyle the element in the skin and remove them.
 allow:
+  - {sheet: hud/structure.rcss, selector: "#minimap-exit-door", skins: [devvago, original, pixel, ribbon], reason: the marks have the same shape and colour in every skin}
+  - {sheet: hud/structure.rcss, selector: "#minimap-moon", skins: [devvago, pixel], reason: the marks have the same shape and colour in every skin}
+  - {sheet: hud/structure.rcss, selector: "#minimap-partner", skins: [devvago, original, pixel, ribbon], reason: the marks have the same shape and colour in every skin}
+  - {sheet: hud/structure.rcss, selector: "#minimap-player", skins: [devvago, original, pixel, ribbon], reason: the marks have the same shape and colour in every skin}
+  - {sheet: hud/structure.rcss, selector: "#minimap-sun", skins: [devvago, pixel], reason: the marks have the same shape and colour in every skin}
   - {sheet: skins/modern/theme.rcss, selector: ".original-look.original-dialogue", skins: [original, ribbon], reason: "the original theme sets the dialogue font again for every screen"}
   - {sheet: common/base.rcss, selector: ".box-outline", skins: [original, ribbon], reason: "the original's opening outline (ui.c: renderUIBoxAnim)"}
   - {sheet: hud/need_bubble.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the shared need bubble styles (need_bubble_style): one look in every skin"}
@@ -151,7 +156,6 @@ allow:
   - {sheet: skins/modern/hud/style.rcss, selector: "#field-status", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/hud/style.rcss, selector: "#field-status .fill", skins: [original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/hud/style.rcss, selector: "#field-time", skins: [original, ribbon], reason: baseline}
-  - {sheet: skins/modern/hud/style.rcss, selector: "#minimap-clock", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-mp.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .info-value.info-power.boosted", skins: [devvago, original, pixel, ribbon], reason: baseline}
   - {sheet: skins/modern/partner_menu/style.rcss, selector: "#scrim .tech-choice.boosted .tech-boost", skins: [devvago, original, pixel, ribbon], reason: baseline}

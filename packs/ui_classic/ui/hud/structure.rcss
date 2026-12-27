@@ -27,18 +27,171 @@
 	transition: transform 0.2s cubic-in, opacity 0.2s cubic-in;
 }
 
-/* The enemies' dots (the option minimap_enemies): the UI puts one <img class="marker enemy"> per enemy in view in
-   #minimap-enemies, placed in percent of the disc as the partner; the layer covers the disc and lies under the partner
-   and the player, which come after it. */
-/* The items on the ground (the option minimap_items) the same way, one <img class="marker item"> each in
-   #minimap-items, which lies under the enemies' layer. */
+/* The round minimap (an engine improvement, the docs' engine/ui.md): one piece at the top right, a disc of the map with
+   a plate that lies on its foot, under it or over it as the skin says. #minimap-frame is the disc itself: a skin draws
+   it with minimap-ground and its ring with disc-band and day-arc, which paint outside of the box. The piece keeps the
+   room of its widest plate, so the disc stays where it is whatever the map is called. */
+#minimap {
+	position: absolute;
+	right: 6dp;
+	top: 26dp;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+}
+
+#minimap.size-small { width: 192dp; }
+#minimap.size-medium { width: 200dp; }
+#minimap.size-large { width: 236dp; }
+
+#minimap-frame {
+	position: relative;
+	flex: 0 0 auto;
+	align-self: center;
+}
+
+.size-small #minimap-frame { width: 96dp; height: 96dp; }
+.size-medium #minimap-frame { width: 128dp; height: 128dp; }
+.size-large #minimap-frame { width: 172dp; height: 172dp; }
+
+/* With the touch controls it is read from farther away and answers a finger. */
+#minimap.touch { width: 232dp; }
+#minimap.touch.size-small #minimap-frame { width: 116dp; height: 116dp; }
+#minimap.touch.size-medium #minimap-frame { width: 148dp; height: 148dp; }
+#minimap.touch #minimap-plate { max-width: 220dp; }
+#minimap.touch .face { font-size: 1.2em; line-height: 1.2em; }
+
+#minimap-foot {
+	position: relative;
+	flex: 0 0 auto;
+	z-index: 1;
+	margin-top: -14dp;
+}
+
+#minimap-plate {
+	display: inline-block;
+	box-sizing: border-box;
+	max-width: 192dp;
+	vertical-align: top;
+}
+
+.size-small #minimap-plate { min-width: 84dp; }
+.size-medium #minimap-plate { min-width: 112dp; }
+.size-large #minimap-plate { min-width: 150dp; }
+
+/* What the disc marks, each kind in its own layer from the ground up: the items on the ground (the option
+   minimap_items), the ways out, who there is to talk to, who sells and the enemies (minimap_enemies). The UI puts one
+   <img class="marker item|door|talker|shop|enemy"> each, placed in percent of the disc as the partner and the player,
+   which come after them. */
 #minimap-items,
+#minimap-doors,
+#minimap-talkers,
+#minimap-shops,
 #minimap-enemies {
 	position: absolute;
 	left: 0;
 	top: 0;
 	width: 100%;
 	height: 100%;
+}
+
+.marker {
+	position: absolute;
+	width: 14dp;
+	height: 14dp;
+	margin-left: -7dp;
+	margin-top: -7dp;
+}
+
+#minimap-player {
+	width: 19dp;
+	height: 19dp;
+	margin-left: -9.5dp;
+	margin-top: -9.5dp;
+}
+
+.marker.pinned {
+	opacity: 0.7;
+}
+
+/* The marks tell their kinds apart by shape first; the colours are the same in every skin. */
+#minimap-player { image-color: #ffd23c; }
+#minimap-partner { image-color: #8fe0ff; }
+#minimap-items .item { width: 13dp; height: 13dp; margin-left: -6.5dp; margin-top: -6.5dp; image-color: #8dff7a; }
+#minimap-doors .door { image-color: #ffb347; }
+#minimap-talkers .talker { image-color: #ffffff; }
+#minimap-shops .shop { width: 16dp; height: 16dp; margin-left: -8dp; margin-top: -8dp; image-color: #ffb347; }
+#minimap-enemies .enemy { image-color: #ff5a3c; }
+
+#minimap-north {
+	position: absolute;
+	left: 50%;
+	top: 2dp;
+	width: 12dp;
+	height: 12dp;
+	margin-left: -6dp;
+}
+
+/* The sun or the moon goes round the ring with the day: placed in percent of the line it travels. */
+#minimap-orbit {
+	position: absolute;
+	left: -4.5dp;
+	top: -4.5dp;
+	right: -4.5dp;
+	bottom: -4.5dp;
+}
+
+#minimap-sun,
+#minimap-moon {
+	position: absolute;
+	width: 20dp;
+	height: 20dp;
+	margin-left: -10dp;
+	margin-top: -10dp;
+}
+
+#minimap-sun { image-color: #ffe14a; }
+#minimap-moon { image-color: #fff6cf; }
+
+#minimap.night #minimap-sun,
+#minimap:not(.night) #minimap-moon {
+	display: none;
+}
+
+/* Where the way out beside the player leads. Its room is wider than the disc: a label as wide as its text never gets
+   wider than what holds it. */
+#minimap-way {
+	position: absolute;
+	right: 100%;
+	bottom: 24%;
+	width: 440dp;
+	margin-right: 20dp;
+	text-align: right;
+	pointer-events: none;
+}
+
+#minimap-exit {
+	display: none;
+	position: relative;
+	white-space: nowrap;
+}
+
+#minimap-exit.shown {
+	display: inline-block;
+}
+
+#minimap #minimap-exit .face {
+	padding-left: 26dp;
+}
+
+#minimap-exit-door {
+	position: absolute;
+	left: 7dp;
+	top: 50%;
+	width: 15dp;
+	height: 15dp;
+	margin-top: -8dp;
+	image-color: #ffb347;
 }
 
 /* While a window lies over the minimap the game hides it (hud.minimap_covered): it keeps its place, so the game can
@@ -166,10 +319,6 @@
 	top: 0;
 	right: 0;
 }
-
-/* The minimap clock's day-part chip (morning, day, late, night): a picture only a skin paints;
-   the document carries it hidden otherwise (ui/hud/logic.lua: clock_phase sets its class). */
-#minimap-phase { display: none; }
 
 /* The time in digits as pictures (#field-time-digits: one cell per figure with the class d-<figure>, and the colon),
    for a skin that draws the figures with sprites instead of the text of #field-time: hidden unless a skin shows it. */

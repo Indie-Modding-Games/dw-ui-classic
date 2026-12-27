@@ -1,6 +1,7 @@
 -- The HUD's view: draws what presenter.lua says on the document. Under the round minimap it writes
--- the game's day and time (#minimap-day, #minimap-time) and the part of the day (#minimap-phase,
--- class "phase-<part>"). Its menu button shows the control that opens the pause menu with the last
+-- the game's day and time (#minimap-day, #minimap-time), and the sun (#minimap-sun) or, with the
+-- class "night", the moon goes round its ring; #minimap-exit says where the way out beside the
+-- player leads. Its menu button shows the control that opens the pause menu with the last
 -- device used. On a map change the panels fade out with the game's fade, as the original's fade
 -- covers its HUD, and the name of the map it goes to shows in front of the fade.
 --
@@ -38,8 +39,13 @@ local function refresh(document)
   local minimap = document:get("minimap")
   minimap:set_class("hidden", state.hidden)
   minimap:set_class("covered", state.covered)
+  minimap:set_class(touch_input.layout_class, touch_input.active())
   for name in pairs(hud.minimap_sizes) do
     minimap:set_class("size-" .. name, name == state.size)
+  end
+  document:get("minimap-exit"):set_class("shown", state.exit ~= nil)
+  if state.exit then
+    document:get("minimap-exit-name"):set_text(state.exit)
   end
 end
 
@@ -83,7 +89,6 @@ local pips_per_bar = 25
 
 -- The original's dial (clock.c: renderGameClock): the minute hand turns once an hour, 6 degrees a
 -- minute; the hour dot goes once a day round a 24-hour ring, 15 degrees an hour, hour 0 at the top.
-local phases = { "morning", "day", "late", "night" }
 
 local function two_digits(value)
   return string.format("%02d", value)
@@ -123,11 +128,7 @@ local function draw_field_clock(document, clock)
     document:get("field-time"):set_text(time)
     hud_clock.draw_digits(document, two_digits(clock.hour) .. two_digits(clock.minute))
     document:get("minimap-time"):set_text(time)
-    -- the day-part chip answers on the hour, as the old dial's sun and moon did on the minute
-    local phase_chip = document:get("minimap-phase")
-    for _, phase in ipairs(phases) do
-      phase_chip:set_class("phase-" .. phase, clock.phase == phase)
-    end
+    hud_clock.draw_orbit(document, clock)
     drawn_time = time
   end
   document:get("minimap-day"):set_text(t("hud.minimap.day", { day = clock.day }))
@@ -323,6 +324,7 @@ end
 -- The language changed: the elements with a text-key are already in the new one; the prompts, the
 -- map's name and the field status's texts are written here.
 function on_language(document)
+  refresh(document)
   refresh_title(document)
   refresh_prompts(document)
   draw_field_labels(document)

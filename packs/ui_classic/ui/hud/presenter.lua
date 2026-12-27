@@ -21,10 +21,16 @@ hud.danger_count = 8
 hud.minimap_sizes = { small = true, medium = true, large = true }
 
 -- The round minimap (an engine improvement): hidden unless the player's option and the field allow
--- it (field.minimap), covered while a window lies over it, and its size.
+-- it (field.minimap), covered while a window lies over it, its size and the name of the place the
+-- way out beside the player leads to.
 function hud.minimap()
   local minimap = field.minimap()
-  return { hidden = not minimap.shown, covered = minimap.covered, size = minimap.size }
+  return {
+    hidden = not minimap.shown,
+    covered = minimap.covered,
+    size = minimap.size,
+    exit = minimap.exit and t(minimap.exit),
+  }
 end
 
 -- How much of the panels shows through the map change's fade.

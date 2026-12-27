@@ -848,101 +848,56 @@ body {
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
-   Deltas of this skin. The round minimap (an engine improvement, on unless turned off; the original has none) keeps
-   the modern skin's layout, everything centred on the disc, in the original's look: the map's name and the time in
-   the original's windows (the original-box border with the corner sprites extracted from the disc, black-filled so
-   they read over any ground, in the original-look font), the ring as the windows' border drawn round (four stripes of
-   one original pixel, 3dp: black, light cyan, dark cyan and black from the inside out), the north mark and the player
-   in the original's text yellow (#fff371) and the partner in the light cyan of its borders. A long name breaks into
-   centred lines between its words; a word longer than the box draws the name smaller (the engine's). The menu button is
-   a small box with the prompt. */
-
-#minimap {
-	right: 24dp;
-	top: 18dp;
-}
-
-#minimap-name {
-	display: block;
-	margin: 0 0 -3dp 0;
-	text-align: center;
-	padding: 7dp 4dp 5dp 4dp;
-	border: 3dp transparent;
-	border-radius: 0;
-	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
-	font-family: original-look;
-	font-weight: normal;
-	background-color: transparent;
-	font-size: 22dp;
-	line-height: 24dp;
-	color: #e8f3f8;
-	white-space: normal;
-}
+   Deltas of this skin. The round minimap: a cyan ring with a light line on it, over the map's own picture, and a plate
+   with cut corners on its foot. The hour stays on the dial at the left. The menu button is a small box with the prompt. */
 
 #minimap-frame {
-	decorator: minimap-disc(original #000000a8 #33c1e2 #00000000 3dp 0dp);
+	decorator:
+		disc-band(3dp 4dp #8fecff),
+		disc-band(6dp 9dp #176a88),
+		disc-band(3dp 6dp #33c1e2),
+		disc-band(0dp 12dp #04121c),
+		minimap-ground(#071522d8 #3f88a8 #c9f4ff #ffb02ed8 0.72 0.5 0.35 0.9);
 }
 
-/* The north mark on a black badge with the ring's light cyan round it, drawn over the ring as the modern skin's is:
-   bare, the letter's foot lay across the ring's stripes. */
-#minimap-north {
-	top: 2dp;
-	width: 32dp;
-	height: 26dp;
-	margin-left: -16dp;
-	border-radius: 13dp;
-	border: 1dp #33c1e2;
-	background-color: #000000;
+.layout-look-ribbon #minimap-plate,
+.layout-look-ribbon #minimap-exit {
+	border-width: 0;
+	border-radius: 0;
+	background-color: transparent;
 	font-family: original-look;
 	font-size: 22dp;
 	font-weight: normal;
-	line-height: 26dp;
+	line-height: 22dp;
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon #minimap-plate { decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+.layout-look-ribbon #minimap-exit { decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; color: #ffd84a; }
+.layout-look-ribbon #minimap-plate .face { padding: 6dp 11dp 6dp 13dp; }
+/* The original's letters only grow in whole steps. */
+.layout-look-ribbon #minimap.touch .face { font-size: 22dp; line-height: 22dp; }
+.layout-look-ribbon #minimap-exit .face { padding: 4dp 9dp 4dp 9dp; }
+
+.layout-look-ribbon #minimap-foot { margin-top: -6dp; }
+
+.layout-look-ribbon #minimap-north {
+	top: -1dp;
+	width: 24dp;
+	height: 22dp;
+	margin-left: -12dp;
+	decorator: none;
+	font-family: original-look;
+	font-size: 22dp;
+	font-weight: normal;
+	line-height: 22dp;
+	font-effect: outline(2dp #02080e);
 	color: #ffd84a;
 }
 
-#minimap-player { image-color: #ffd84a; }
-#minimap-partner { image-color: #33c1e2; }
-/* The enemies (the option minimap_enemies): small orange-red dots, the modern skin's size. */
-#minimap-enemies .enemy {
-	width: 10dp;
-	height: 10dp;
-	margin-left: -5dp;
-	margin-top: -5dp;
-	image-color: #ff6a3a;
-}
-/* The items on the ground (the option minimap_items): small light green diamonds, under the enemies. */
-#minimap-items .item {
-	width: 11dp;
-	height: 11dp;
-	margin-left: -5.5dp;
-	margin-top: -5.5dp;
-	image-color: #8dff7a;
-}
-
-/* The time shows once, in the box under the dial (#field-clock): no second copy under the map. */
-#minimap-clock {
+.layout-look-ribbon #minimap-orbit,
+.layout-look-ribbon #minimap-clock {
 	display: none;
-	margin-top: -6dp;
-	padding: 1dp 10dp;
-	border: 3dp transparent;
-	border-radius: 0;
-	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
-	font-family: original-look;
-	font-weight: normal;
-	background-color: transparent;
-	font-size: 22dp;
-	line-height: 24dp;
-}
-
-/* Only the time, white, as the box under the dial: the original's field shows no date. */
-#minimap-day {
-	display: none;
-}
-
-#minimap-time {
-	margin-left: 0;
-	font-weight: normal;
-	color: #ffffff;
 }
 
 #menu-button {

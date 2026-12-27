@@ -821,103 +821,67 @@ body {
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
-   Deltas of this skin. The round minimap (an engine improvement, on unless turned off; the original has none) keeps
-   the modern skin's layout, everything centred on the disc, in the original's look: the map's name and the time in
-   the original's windows (the original-box border with the corner sprites extracted from the disc, black-filled so
-   they read over any ground, in the original-look font), the ring as the windows' border drawn round (four stripes of
-   one original pixel, 3dp: black, light cyan, dark cyan and black from the inside out), the north mark and the player
-   in the original's text yellow (#fff371) and the partner in the light cyan of its borders. A long name breaks into
-   centred lines between its words; a word longer than the box draws the name smaller (the engine's). The menu button is
-   a small box with the prompt. */
+   Deltas of this skin. The round minimap (an engine improvement, on unless turned off; the original has none) in the
+   original's look: the map's name in one of its windows over the disc, whose foot lies on the ring; the ring as the
+   windows' border drawn round, four stripes of one original pixel (3dp) in black, light cyan, dark cyan and black; and
+   the ground in the borders' blues, with no picture. The hour stays on the dial at the left. The menu button is a small
+   box with the prompt. */
 
 #minimap {
-	right: 24dp;
-	top: 18dp;
-}
-
-#minimap-name {
-	display: block;
-	margin: 0 0 -3dp 0;
-	text-align: center;
-	padding: 7dp 4dp 5dp 4dp;
-	border: 3dp transparent;
-	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	font-family: original-look;
-	font-weight: normal;
-	background-color: #000000c0;
-	font-size: 18dp;
-	line-height: 22dp;
-	color: #d0d0d0;
-	white-space: normal;
+	top: 15dp;
+	flex-direction: column-reverse;
 }
 
 #minimap-frame {
-	decorator: minimap-disc(original #000000a8 #90d9fa #00000000 3dp 0dp);
+	decorator:
+		disc-band(9dp 12dp #000000),
+		disc-band(6dp 9dp #4796c4),
+		disc-band(3dp 6dp #90d9fa),
+		disc-band(0dp 3dp #000000),
+		minimap-ground(#000000b0 #7fa9c8c8 #e8f6ff #ffb347d8);
 }
 
-/* The north mark on a black badge with the ring's light cyan round it, drawn over the ring as the modern skin's is:
-   bare, the letter's foot lay across the ring's stripes. */
-#minimap-north {
-	top: 2dp;
-	width: 26dp;
-	height: 26dp;
-	margin-left: -13dp;
-	border-radius: 13dp;
-	border: 1dp #90d9fa;
-	background-color: #000000;
-	font-family: original-look;
-	font-size: 18dp;
-	font-weight: normal;
-	line-height: 26dp;
-	color: #fff371;
+#minimap-foot {
+	margin: 0 0 6dp 0;
 }
 
-#minimap-player { image-color: #fff371; }
-#minimap-partner { image-color: #90d9fa; }
-/* The enemies (the option minimap_enemies): small orange-red dots, the modern skin's size. */
-#minimap-enemies .enemy {
-	width: 10dp;
-	height: 10dp;
-	margin-left: -5dp;
-	margin-top: -5dp;
-	image-color: #ff6a3a;
-}
-/* The items on the ground (the option minimap_items): small light green diamonds, under the enemies. */
-#minimap-items .item {
-	width: 11dp;
-	height: 11dp;
-	margin-left: -5.5dp;
-	margin-top: -5.5dp;
-	image-color: #8dff7a;
-}
-
-/* The time shows once, in the box under the dial (#field-clock): no second copy under the map. */
-#minimap-clock {
-	display: none;
-	margin-top: -6dp;
-	padding: 1dp 10dp;
+#minimap-plate,
+#minimap-exit {
 	border: 3dp transparent;
 	border-radius: 0;
+	background-color: #000000d8;
 	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
 		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 	font-family: original-look;
+	font-size: 22dp;
 	font-weight: normal;
-	background-color: #000000;
-	font-size: 20dp;
-	line-height: 24dp;
+	line-height: 22dp;
+	color: #e4e8ea;
 }
 
-/* Only the time, white, as the box under the dial: the original's field shows no date. */
-#minimap-day {
+#minimap-plate .face { padding: 7dp 9dp 5dp 11dp; }
+/* The original's letters only grow in whole steps. */
+#minimap.touch .face { font-size: 22dp; line-height: 22dp; }
+#minimap-exit .face { padding: 5dp 7dp 3dp 7dp; }
+#minimap-exit { color: #fff371; }
+
+#minimap-north {
+	top: -1dp;
+	width: 24dp;
+	height: 22dp;
+	margin-left: -12dp;
+	decorator: none;
+	font-family: original-look;
+	font-size: 22dp;
+	font-weight: normal;
+	line-height: 22dp;
+	font-effect: outline(2dp #02080e);
+	color: #fff371;
+}
+
+#minimap-orbit,
+#minimap-clock {
 	display: none;
-}
-
-#minimap-time {
-	margin-left: 0;
-	font-weight: normal;
-	color: #ffffff;
 }
 
 #menu-button {
