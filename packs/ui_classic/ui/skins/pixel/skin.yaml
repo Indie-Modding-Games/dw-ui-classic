@@ -357,6 +357,12 @@ sprite_sheets:
       menu-scold-icon: [512, 0, 128, 128]
       menu-settings-icon: [640, 0, 128, 128]
       menu-sleep-icon: [768, 0, 128, 128]
+  # The pointing hand of the bubble's scold alert: the menu's drawing without the scolded ball, which a bubble shows too small.
+  - name: nb-scold
+    image: ui/skins/pixel/assets/scold
+    dp_per_pixel: 0.5
+    sprites:
+      need-scold: [0, 0, 100, 72]
   # The skin's icons in pixel art, a texel per dp: the online ones, the arrows, the weather, the field's need meters and
   # danger alert, the touch panel's, the carer's bag, the medals and the hearts (common/disc_art.lua).
   - name: px-icons

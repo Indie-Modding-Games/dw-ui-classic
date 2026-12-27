@@ -1122,3 +1122,6 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 #menu-button.under-minigame, #field-status.under-minigame #field-gauges, #field-status.under-minigame .field-meter {
 	display: none;
 }
+
+/* The scold alert in the shared bubble looks: the skin's own drawing, not the disc's small one. */
+#field-need-bubble .nb-icon.scold { decorator: image(menu-scold-icon contain center center); padding: 0; }

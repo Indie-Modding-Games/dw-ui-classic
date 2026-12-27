@@ -33,8 +33,6 @@ local ShellIcons = {
   [2] = { rect = "192 0 32 32", palette = 6 },
   [3] = { rect = "128 0 32 32", palette = 7 },
 }
--- An egg's skin icon: the shared egg painted by its skin, a base egg's 32 pixels at 3 texels each.
-local OwnIconRect = "0 0 96 96"
 
 local function count()
   return math.min(Slots, math.floor(ui.setting("egg_box_eggs") or 0))
@@ -45,8 +43,7 @@ local function refresh_icon(document, slot)
   local shell = ShellIcons[math.floor(ui.setting("egg_box_egg_" .. slot .. "_shell") or -1)]
   local icon = document:get("egg-" .. slot .. "-icon")
   if own ~= "" then
-    icon:set_attribute("src", own)
-    icon:set_attribute("rect", OwnIconRect)
+    disc_art.set_egg(icon, own)
   elseif shell then
     disc_art.set(icon, "/texture/etcdat/tama?palette=" .. shell.palette, shell.rect)
   end
