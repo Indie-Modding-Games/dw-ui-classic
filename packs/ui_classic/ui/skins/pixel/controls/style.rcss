@@ -3,11 +3,12 @@
 
 #scrim { background-color: #050c1a90; }
 #panel { padding: 12dp 20dp 8dp 20dp; border: 3dp transparent; }
-#title { margin: 0 0 8dp 0; padding: 0 9dp 4dp 9dp; line-height: 34dp; }
+#title { margin: 0 0 8dp 0; padding: 0 9dp 4dp 9dp; line-height: 34dp; font-weight: normal; }
 
 #groups .group { padding: 0 10dp; border-radius: 0; line-height: 38dp; font-family: "Pixel Small"; font-size: 26dp; color: #93a6bc; }
 #groups .group.on { color: #efc63c; decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
 #groups .group:hover { color: #f2f0e1; }
+#groups .group:focus { color: #f2f0e1; decorator: ninepatch(nb-row-outer, nb-row-inner, 1) border-box; }
 #groups .key { margin: 4dp 0 4dp 10dp; }
 
 .row { border-bottom: 1dp #24384f; font-family: "Pixel Small"; font-size: 26dp; }
@@ -16,8 +17,8 @@
 #head { height: 28dp; border-bottom: 1dp #4a79a8; }
 #head .cell { font-size: 26dp; color: #7cb6e2; line-height: 28dp; }
 .row button { border-radius: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 26dp; color: #f2f0e1; }
-.row button:focus { background-color: transparent; color: #f2f0e1; }
-.row button.cell:not(:focus) { decorator: vertical-gradient(#1c2a3e #16202f) padding-box; }
+.row button.cell { decorator: vertical-gradient(#1c2a3e #16202f) padding-box; }
+.row button:focus { background-color: transparent; color: #f2f0e1; decorator: ninepatch(nb-row-outer, nb-row-inner, 1) border-box; }
 .row button.reset { font-size: 26dp; }
 .row button.reset:not(:focus) { color: #93a6bc; }
 .row .caps .key { font-size: 26dp; line-height: 24dp; }

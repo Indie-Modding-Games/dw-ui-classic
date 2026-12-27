@@ -91,11 +91,11 @@
 
 /* How to play: the small letters at twice their size, so that a page reads from the sofa. */
 #scrim #guide-title, #scrim #guide-heading { font-size: 30dp; font-weight: normal; }
-#scrim #guide-heading, #scrim .guide-arrow { color: #efc63c; }
+#scrim #guide-title, #scrim #guide-heading, #scrim .guide-arrow { color: #efc63c; }
 #scrim .guide-tab, #scrim #guide-text { font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; }
 #scrim .guide-tab { line-height: 44dp; }
 #scrim .guide-word, #scrim .guide-fact, #scrim .guide-power, #scrim .guide-plate, #scrim .guide-stage-name { font-size: 30dp; font-weight: normal; }
-#scrim .guide-label { color: #93a6bc; font-size: 30dp; }
+#scrim .guide-label { color: #93a6bc; font-size: 30dp; font-weight: normal; }
 #scrim .guide-bar { background-color: #efc63c; }
 #scrim .guide-fact { border-color: #33475c; }
 #scrim .guide-plate { background-color: #0e1b28; }
