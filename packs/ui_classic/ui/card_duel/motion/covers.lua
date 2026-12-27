@@ -8,6 +8,7 @@ local Closer = { x = 366.7, y = 352.4, width = 293.3 }
 local Look = { opens = 0.34, closes = 0.26, arc = 16, panel = 0.22, turns = 0.18 }
 local Window = { opens = 0.24, closes = 0.18 }
 local Laid = { seconds = 0.26, apart = 0.014 }
+local Words = { "info-panel", "info-hint" }
 local shown = {}
 
 -- A new show of the document: what is open then is there at once.
@@ -80,10 +81,19 @@ local function fly_out(document, place)
       opacity = 1,
     },
   })
-  for _, id in ipairs({ "info-panel", "info-hint" }) do
+  for _, id in ipairs(Words) do
     pose.enter(document, id, Look.panel, { x = 34, opacity = 0 }, Look.opens * 0.45)
   end
   document:get("info"):set_class("hidden", false)
+end
+
+-- The closer look is gone, or there at once.
+local function settle(document, hidden)
+  for _, id in ipairs(Words) do
+    timeline.stop(id)
+    pose.clear(document, id)
+  end
+  document:get("info"):set_class("hidden", hidden)
 end
 
 local function fly_back(document, place)
@@ -92,12 +102,17 @@ local function fly_back(document, place)
   goal.seconds = Look.closes
   goal.ease = ease.glide
   goal.arc = Look.arc
-  for _, id in ipairs({ "info-panel", "info-hint" }) do
-    pose.walk(document, id, {}, { { seconds = Look.closes * 0.6, ease = ease.out, opacity = 0 } })
+  for _, id in ipairs(Words) do
+    pose.walk(
+      document,
+      id,
+      { keep = true },
+      { { seconds = Look.closes * 0.6, ease = ease.out, opacity = 0 } }
+    )
   end
   pose.walk(document, "info-card", {
     done = function()
-      document:get("info"):set_class("hidden", true)
+      settle(document, true)
     end,
   }, { goal })
 end
@@ -110,7 +125,7 @@ function covers.look(document, id, step, place)
   if was == nil or timeline.off() then
     timeline.stop("info-card")
     pose.clear(document, "info-card")
-    document:get("info"):set_class("hidden", id == nil)
+    settle(document, id == nil)
   elseif id and not was then
     fly_out(document, place(id))
   elseif was and not id then
