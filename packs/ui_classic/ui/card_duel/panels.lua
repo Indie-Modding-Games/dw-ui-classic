@@ -5,7 +5,8 @@ panels = {}
 
 local number = card_face.number
 local DeckCards, DeckColumns = 30, 10
-local DeckGrid = { left = 60, top = 76, width = 117.5, height = 170 }
+local DeckGrid = { left = 60, top = 76, width = 117.5, height = 170, card = 104 }
+local last_look = -1
 local MenuEntries = 4
 local Questions = {
   leave = {
@@ -44,6 +45,26 @@ local function draw_deck(document)
   document:get("deck-count"):set_text(t("card_duel.deck.count", { value = count }))
 end
 
+local function deck_place(index)
+  return {
+    x = DeckGrid.left + index % DeckColumns * DeckGrid.width + DeckGrid.card / 2,
+    y = DeckGrid.top + index // DeckColumns * DeckGrid.height + DeckGrid.card * 0.68,
+    width = DeckGrid.card,
+    angle = 0,
+  }
+end
+
+-- The closer look opens from the card and closes back into it.
+local function move_look(document, id, deck)
+  local index = number("card_duel.detail.index")
+  local step = index == (last_look + 1) % math.max(1, number("card_duel.detail.count")) and 1 or -1
+  local from = id and index or last_look
+  covers.look(document, id, step, function(card)
+    return deck and deck_place(from) or covers.on_table(table_motion.now(), card)
+  end)
+  last_look = index
+end
+
 local function draw_facts(document, detail, creature)
   local values = {
     hp = tostring(number(detail .. ".hp")),
@@ -76,11 +97,11 @@ local function draw_info_attacks(document, detail, id, creature)
   end
 end
 
-local function draw_info(document)
+local function draw_info(document, deck)
   local detail = "card_duel.detail"
   local id = card_face.id(detail)
   local open = number("card_duel.details") == 1 and id >= 0
-  show(document, "info", open)
+  move_look(document, open and id or nil, deck)
   if not open then
     return false
   end
@@ -117,7 +138,7 @@ end
 
 local function draw_question(document)
   local question = ui.setting("card_duel.ask") or ""
-  show(document, "ask", question ~= "")
+  covers.set(document, "ask", question ~= "")
   if question == "" then
     return false
   end
@@ -133,7 +154,7 @@ end
 
 local function draw_menu(document)
   local cursor = number("card_duel.menu")
-  show(document, "menu", cursor >= 0)
+  covers.set(document, "menu", cursor >= 0)
   for entry = 0, MenuEntries - 1 do
     document:get("menu-" .. entry):set_class("focused", entry == cursor)
   end
@@ -146,7 +167,7 @@ local function draw_end(document)
   local result = ui.setting("card_duel.result") or "playing"
   local said = (ui.setting("card_duel.lesson.line") or "") ~= ""
   local ended = result ~= "playing" and number("card_duel.notes") == 0 and not said
-  show(document, "end", ended)
+  covers.set(document, "end", ended)
   if ended then
     document:get("end-title"):set_text(t("card_duel.result." .. result))
   end
@@ -155,13 +176,13 @@ end
 
 function panels.draw(document, view)
   local deck = view == "deck"
-  local info = draw_info(document)
+  local info = draw_info(document, deck)
   local asked = not deck and draw_question(document)
   local menu = not deck and draw_menu(document)
   local ended = not deck and draw_end(document)
   local guide = guide_view.draw(document)
   show(document, "deck-view", deck)
-  show(document, "shade", deck or info or asked or menu or ended or guide)
+  covers.set(document, "shade", deck or info or asked or menu or ended or guide)
   document:get("scrim"):set_class("view-deck", deck)
   document:get("scrim"):set_class("view-guide", view == "guide")
   if view == "guide" then
@@ -169,8 +190,9 @@ function panels.draw(document, view)
   elseif deck then
     table_view.draw_cloth(document)
     draw_deck(document)
+    covers.lay(document, DeckCards)
     for _, name in ipairs({ "ask", "menu", "end" }) do
-      show(document, name, false)
+      covers.set(document, name, false)
     end
   end
 end

@@ -8,13 +8,14 @@ local FieldWidth = places.of("you", "field").width
 local used = {}
 
 -- A free copy with a face and its duellist's back, drawn in the size of the place it leaves so its
--- letters are the same ones, or nil when all of them fly.
+-- letters are the same ones, or nil when all of them fly. Without a face it may only show its back.
 function loose.take(document, face, back, from)
   for copy = 0, Copies - 1 do
     local id = "loose-" .. copy
     if not used[id] then
       used[id] = { x = 0, y = 0, width = from.width }
-      local card = card_face.show(document, id, face)
+      local card = face and card_face.show(document, id, face) or document:get(id)
+      card:set_class("none", false)
       card_face.set_back(card, back)
       card:set_property("font-size", string.format("%.2fdp", from.width / 10))
       card:set_class("of-field", from.width == FieldWidth)

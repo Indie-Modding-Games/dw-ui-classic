@@ -41,6 +41,7 @@ local function read_side(side)
     hp_full = number(prefix .. ".hp_full"),
     hp_lost = number(prefix .. ".hp_lost"),
     wins = number(prefix .. ".wins"),
+    choice = number(prefix .. ".choice"),
   }
 end
 

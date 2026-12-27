@@ -20,9 +20,12 @@
 	<script src="motion/effects.lua"></script>
 	<script src="motion/board.lua"></script>
 	<script src="motion/hand_fan.lua"></script>
+	<script src="motion/piles.lua"></script>
 	<script src="motion/travel.lua"></script>
 	<script src="motion/battle.lua"></script>
+	<script src="motion/flows.lua"></script>
 	<script src="motion/table_motion.lua"></script>
+	<script src="motion/covers.lua"></script>
 	<script src="table_view.lua"></script>
 	<script src="turn_view.lua"></script>
 	<script src="lesson_view.lua"></script>

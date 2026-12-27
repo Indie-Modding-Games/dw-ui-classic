@@ -7,6 +7,7 @@ local Contact = { x = 640, y = 330 }
 local Clash = { back = 0.16, lunge = 0.15, home = 0.42, reach = 96 }
 local LifeWidth = 158.7
 local Evolve = { gathers = 0.34, turns = 0.2, opens = 0.24, lands = 0.2 }
+local Joins = { seconds = 0.46, melts = 0.2, arc = 26, meets = 0.36 }
 local FallenShade = 0.6
 
 local function hide(document, id, on)
@@ -22,13 +23,58 @@ function battle_motion.reset(document)
   end
 end
 
+-- The card it turns into flies onto the creature and melts in its light. Returns when the light
+-- starts: at once for a change that no card brings.
+local function join(document, before, now, who, spot)
+  if now[who].below_count <= before[who].below_count then
+    return 0
+  end
+  local from, hidden = travel.origin(before, now, who, now[who].active.id)
+  local card = loose.take(document, now[who].active, now[who].back, spot)
+  if not card then
+    return 0
+  end
+  local start, over = loose.over(card, from), loose.over(card, spot)
+  start.turn = hidden and 180 or 0
+  start.angle = hidden and 0 or start.angle
+  pose.walk(document, card, {
+    from = start,
+    blocks = true,
+    done = function()
+      loose.give_back(document, card)
+    end,
+  }, {
+    {
+      seconds = Joins.seconds,
+      ease = ease.glide,
+      arc = Joins.arc,
+      x = over.x,
+      y = over.y - 6,
+      angle = 0,
+      turn = 0,
+      scale = 1.02,
+    },
+    { seconds = Joins.melts, ease = ease.both, y = over.y, scale = 0.86, opacity = 0 },
+  })
+  effects.cover(
+    document,
+    card,
+    "light",
+    Joins.meets,
+    { { Joins.seconds - Joins.meets, 0.8 } },
+    true
+  )
+  return Joins.meets
+end
+
 function battle_motion.evolve(document, before, now, who)
   local spot = places.of(who, "field")
   local id = who .. "-active"
-  local turned = Evolve.gathers + Evolve.turns
   local old = before[who].active and loose.take(document, before[who].active, now[who].back, spot)
-  effects.play(document, "light", 0, spot.x, spot.y, {
-    seconds = turned + Evolve.opens + 0.5,
+  local starts = join(document, before, now, who, spot)
+  local turned = starts + Evolve.gathers + Evolve.turns
+  effects.play(document, "light", starts, spot.x, spot.y, {
+    seconds = turned - starts + Evolve.opens + 0.5,
     rise = 0.45,
     small = 0.5,
     large = 1.9,
@@ -36,9 +82,10 @@ function battle_motion.evolve(document, before, now, who)
   })
   if old then
     local over = loose.over(old, spot)
-    effects.cover(document, old, "light", 0.06, { { turned - 0.06, 0.95 } })
+    effects.cover(document, old, "light", starts + 0.06, { { turned - starts - 0.06, 0.95 } })
     pose.walk(document, old, {
       from = over,
+      at = starts,
       blocks = true,
       done = function()
         loose.give_back(document, old)
@@ -72,26 +119,44 @@ function battle_motion.evolve(document, before, now, who)
   end
 end
 
--- The life goes down to what is left; the light part shows a moment longer what was lost.
-local function drain(document, who, side, at)
+-- The life runs from one value to another; the light part shows a moment longer what was lost.
+local function run_life(document, who, side, from, at)
   local full = math.max(1, side.hp_full)
-  local left = math.min(1, side.hp / full)
-  local before = math.min(1, left + side.hp_lost / full)
+  local left, before = math.min(1, side.hp / full), math.min(1, from / full)
   local bar, lost = document:get(who .. "-life-left"), document:get(who .. "-life-lost")
-  local function slide(element, name, from, seconds, wait)
+  local function slide(element, name, seconds, wait)
     timeline.add({
       key = who .. name,
       at = at + wait,
       seconds = seconds,
       step = function(time)
-        local share = from + (left - from) * ease.both(time / seconds)
+        local share = before + (left - before) * ease.both(time / seconds)
         element:set_property("width", string.format("%.1fdp", LifeWidth * share))
       end,
     })
   end
-  slide(bar, "#life", before, 0.45, 0)
-  slide(lost, "#lost", before, 0.5, 0.35)
-  effects.count(document, who .. "-active-hp", at, 0.45, side.hp + side.hp_lost, side.hp)
+  slide(bar, "#life", 0.45, 0)
+  local struck = side.hp_lost > 0
+  slide(lost, "#lost", struck and 0.5 or 0.45, struck and 0.35 or 0)
+  effects.count(document, who .. "-active-hp", at, 0.45, from, side.hp)
+end
+
+-- What changes on a creature that stays, other than by a strike on it: its life and its attacks run
+-- to their new values and the card shines.
+function battle_motion.change(document, was, is, who, at)
+  local changed = was.active.hp ~= is.active.hp
+  if changed then
+    run_life(document, who, is, was.hp, at)
+  end
+  for slot = 0, 2 do
+    local from, to = was.active.attacks[slot], is.active.attacks[slot]
+    changed = changed or from ~= to
+    effects.count(document, who .. "-attack-" .. slot .. "-value", at, 0.4, from, to)
+    effects.count(document, who .. "-active-value-" .. slot, at, 0.4, from, to)
+  end
+  if changed then
+    effects.cover(document, who .. "-active", "light", at, { { 0.12, 0.32 }, { 0.36, 0 } })
+  end
 end
 
 local function show_damage(document, who, at)
@@ -105,9 +170,17 @@ local function show_damage(document, who, at)
   })
 end
 
-local function shake(document, who, away, at)
+-- The forms under a creature go with it.
+local function with_forms(document, who, side, how, steps)
+  for place = 0, math.min(2, side.below_count) - 1 do
+    pose.walk(document, who .. "-below-" .. place, { at = how.at }, steps)
+  end
+  pose.walk(document, who .. "-active", how, steps)
+end
+
+local function shake(document, who, side, away, at)
   local id = who .. "-active"
-  pose.walk(document, id, { at = at, blocks = true }, {
+  with_forms(document, who, side, { at = at, blocks = true }, {
     { seconds = 0.07, ease = ease.out, x = 24 * away, angle = 4 * away },
     { seconds = 0.11, ease = ease.sway, x = -9 * away, angle = -2 * away },
     { seconds = 0.11, ease = ease.sway, x = 5 * away, angle = 1 * away },
@@ -122,7 +195,7 @@ function battle_motion.strike(document, now, who, at)
   local hit = at + Clash.back + Clash.lunge
   local fighter = document:get(who .. "-fighter")
   fighter:set_class("flying", true)
-  pose.walk(document, who .. "-active", {
+  with_forms(document, who, now[who], {
     at = at,
     blocks = true,
     done = function()
@@ -156,8 +229,8 @@ function battle_motion.strike(document, now, who, at)
     large = 1.6,
     strength = 0.8,
   })
-  shake(document, struck, towards, hit)
-  drain(document, struck, now[struck], hit)
+  shake(document, struck, now[struck], towards, hit)
+  run_life(document, struck, now[struck], now[struck].hp + now[struck].hp_lost, hit)
   show_damage(document, struck, hit)
 end
 
@@ -167,7 +240,7 @@ function battle_motion.fall(document, now, who, at)
   local away = who == "you" and -1 or 1
   effects.cover(document, id, "shadow", at, { { 0.3, FallenShade } }, true)
   pose.walk(document, who .. "-life", { at = at, keep = true }, { { seconds = 0.25, opacity = 0 } })
-  pose.walk(document, id, {
+  with_forms(document, who, side, {
     at = at,
     blocks = true,
     done = function()
@@ -199,7 +272,7 @@ function battle_motion.carry_off(document, side, who, away)
     hide(document, who .. "-below-" .. place, true)
     cards[#cards + 1] = {
       face = side.below[place],
-      from = { x = spot.x, y = spot.y + 4, width = spot.width, angle = 0 },
+      from = { x = spot.x, y = spot.y + 18, width = spot.width * 0.97, angle = 5 * away },
     }
   end
   cards[#cards + 1] = {

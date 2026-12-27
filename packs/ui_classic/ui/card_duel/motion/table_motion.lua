@@ -6,9 +6,9 @@ table_motion = {}
 
 local number = card_face.number
 local Sides = { "you", "rival" }
-local PointsShown = 3
 local DeckSize = 30
 local PageOut = 0.14
+local ChosenStep = 9
 local Curtain = { stays = 0.15, opens = 0.35 }
 local before, now = nil, nil
 local changed, opening = false, false
@@ -79,82 +79,14 @@ function table_motion.begin(document)
   put_back(document)
 end
 
--- The cards of the hand that went nowhere else on the table.
-local function thrown_hand()
-  local taken = {}
-  local function take(face, had)
-    if face and not had then
-      taken[face.id] = (taken[face.id] or 0) + 1
-    end
-  end
-  take(now.you.support, before.you.support)
-  if now.you.below_count > before.you.below_count or not before.you.active then
-    take(now.you.active)
-  end
-  if now.you.charged_count > before.you.charged_count then
-    take(now.you.charged[now.you.charged_count - 1])
-  end
-  local cards = {}
-  for slot = 0, 3 do
-    local was, is = before.hand[slot], now.hand[slot]
-    if was and not (is and is.id == was.id) then
-      if (taken[was.id] or 0) > 0 then
-        taken[was.id] = taken[was.id] - 1
-      else
-        cards[#cards + 1] = { face = was, from = travel.left[slot] }
-      end
-    end
-  end
-  return cards
-end
-
--- What a support adds to the attacks runs up once it is down.
-local function count_attacks(document, who, at)
-  local was, is = before[who].active, now[who].active
-  if not was or not is or was.id ~= is.id or before.stage ~= "battle" then
-    return
-  end
-  for slot = 0, 2 do
-    local from, to = was.attacks[slot], is.attacks[slot]
-    effects.count(document, who .. "-attack-" .. slot .. "-value", at, 0.4, from, to)
-    effects.count(document, who .. "-active-value-" .. slot, at, 0.4, from, to)
-  end
-end
-
--- The backs the rival throws away for a new hand; only the last shows its face, on the pile.
-local function thrown_rival_hand()
-  local cards = {}
-  if now.page ~= "rival_redrew" then
-    return cards
-  end
-  for place = 0, before.rival.cards - 1 do
-    cards[#cards + 1] = {
-      face = now.rival.trash,
-      from = hand_fan.rival_place(place, before.rival.cards),
-      turn = 180,
-      hidden = place < before.rival.cards - 1,
-    }
-  end
-  return cards
-end
-
-local function thrown_by(who)
+-- What a support or an effect changes on a creature runs once the cards are down.
+local function change_creature(document, who, at)
   local was, is = before[who], now[who]
-  local cards = who == "you" and thrown_hand() or thrown_rival_hand()
-  if was.support and not is.support then
-    cards[#cards + 1] = { face = was.support, from = places.of(who, "support") }
+  local stays = was.active and is.active and was.active.id == is.active.id
+  local told = now.page == "strike" and is.hp_lost > 0 or now.page == "revived"
+  if stays and was.below_count == is.below_count and not told then
+    battle_motion.change(document, was, is, who, at)
   end
-  if is.charged_count < was.charged_count then
-    local first = math.max(0, was.charged_count - PointsShown)
-    for place = 0, math.min(PointsShown, was.charged_count) - 1 do
-      cards[#cards + 1] = { face = was.charged[first + place], from = places.points(who, place) }
-    end
-  end
-  local fell = before.page == "knockout" and before.page_side == who
-  if was.active and not is.active and not fell then
-    cards[#cards + 1] = { face = was.active, from = places.of(who, "field") }
-  end
-  return cards
 end
 
 local function play_creature(document, who, at)
@@ -168,13 +100,19 @@ local function play_creature(document, who, at)
   end
 end
 
-local function play_side(document, who)
+local function play_side(document, who, starts)
   local was, is = before[who], now[who]
-  local cards = thrown_by(who)
+  local cards, returned = flows.of(before, now, who)
   if #cards > 0 then
     table_view.show_discard(document, who, was.trash, was.discard)
   end
   local ends = travel.throw(document, who, is, cards, 0)
+  if #returned > 0 then
+    ends = math.max(ends, piles.to_deck(document, who, is, returned, 0))
+    ends = piles.shuffle(document, who, is, ends)
+  elseif starts then
+    ends = piles.shuffle(document, who, is, starts)
+  end
   local at = math.max(0, ends - 0.12)
   play_creature(document, who, at)
   if is.support and not was.support then
@@ -204,7 +142,7 @@ local function play_draws(document, at)
   end
   hand_fan.fly_only(slots)
   hand_fan.draw(document, now.hand, table_motion.cursor())
-  travel.draw_hand(document, slots, now.you, at)
+  travel.draw_hand(document, slots, now.you, at, flows.taken_back(before, now))
   local drawn = math.min(now.rival.cards, before.rival.deck - now.rival.deck)
   if drawn > 0 then
     travel.draw_rival(document, now.rival.cards - drawn, now.rival, at)
@@ -246,6 +184,29 @@ local function play_choices(document)
   end
 end
 
+-- The attack a side chose steps towards the other's.
+local function step_choices(document, still)
+  for _, who in ipairs(Sides) do
+    local choosing = who == "you" and ui.setting("card_duel.button") == "attack"
+    for slot = 0, 2 do
+      local id = who .. "-attack-" .. slot
+      local chosen = now.stage == "battle" and not choosing and now[who].choice == slot
+      local x = chosen and (who == "you" and ChosenStep or -ChosenStep) or 0
+      if still then
+        pose.clear(document, id)
+      elseif pose.now(id).x ~= x then
+        local goal = { seconds = 0.2, ease = ease.out, x = x, opacity = 1 }
+        pose.walk(document, id, { keep = chosen }, { goal })
+      end
+    end
+  end
+end
+
+-- The board as it is drawn now.
+function table_motion.now()
+  return now
+end
+
 function table_motion.cursor()
   return ui.setting("card_duel.spot") == "hand" and number("card_duel.spot.slot") or -1
 end
@@ -255,26 +216,27 @@ function table_motion.play(document)
   if not changed or still then
     hand_fan.draw(document, now.hand, table_motion.cursor(), still)
     hand_fan.draw_rival(document, now.rival.cards, now.rival.back, still)
+    if still then
+      step_choices(document, true)
+    end
     return
   end
   changed = false
   travel.remember()
   hand_fan.draw_rival(document, now.rival.cards, now.rival.back)
   local at, down = 0, 0
-  if opening then
-    at = open_curtain(document)
-    down = at
+  local starts = opening and before.page == "" and open_curtain(document) or nil
+  for _, who in ipairs(Sides) do
+    at = math.max(at, play_side(document, who, starts))
   end
   opening = false
-  for _, who in ipairs(Sides) do
-    at = math.max(at, play_side(document, who))
-  end
   down = math.max(down, timeline.ends())
   for _, who in ipairs(Sides) do
-    count_attacks(document, who, down)
+    change_creature(document, who, down)
   end
   play_draws(document, at)
   play_page(document, down)
+  step_choices(document)
   play_choices(document)
 end
 

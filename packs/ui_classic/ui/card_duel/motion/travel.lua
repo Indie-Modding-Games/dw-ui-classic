@@ -32,7 +32,7 @@ local function slot_left(before, now, id)
 end
 
 -- Where a card that has just been played or charged comes from: the hand, or the deck's top.
-local function origin(before, now, who, id)
+function travel.origin(before, now, who, id)
   if who == "you" then
     local slot = slot_left(before, now, id)
     return slot and travel.left[slot] or places.top(who, "deck", now.you.deck), slot == nil
@@ -53,7 +53,7 @@ end
 
 function travel.place_creature(document, before, now, who, at)
   local id = who .. "-active"
-  local from, hidden = origin(before, now, who, now[who].active.id)
+  local from, hidden = travel.origin(before, now, who, now[who].active.id)
   local start = places.pose(from, places.of(who, "field"))
   start.turn = hidden and 180 or 0
   start.angle = hidden and 0 or start.angle
@@ -93,7 +93,7 @@ end
 
 function travel.play_support(document, before, now, who, at)
   local id = who .. "-played"
-  local from, hidden = origin(before, now, who, now[who].support.id)
+  local from, hidden = travel.origin(before, now, who, now[who].support.id)
   local start = places.pose(from, places.of(who, "support"))
   start.turn = hidden and 180 or 0
   start.angle = hidden and 0 or start.angle
@@ -130,7 +130,7 @@ function travel.charge(document, before, now, who, at)
   local place = count - 1
   local home = places.points(who, place)
   local newest = now[who].charged[now[who].charged_count - 1]
-  local from, hidden = origin(before, now, who, newest.id)
+  local from, hidden = travel.origin(before, now, who, newest.id)
   local id = who .. "-points-" .. place
   local start = places.pose(from, home)
   start.turn = hidden and 180 or 0
@@ -165,11 +165,16 @@ function travel.charge(document, before, now, who, at)
   })
 end
 
-function travel.draw_hand(document, slots, side, at)
+-- The hand's new cards come from the deck; the one of the slot `back`, if any, from the place it
+-- was taken back from.
+function travel.draw_hand(document, slots, side, at, back)
   for order, slot in ipairs(slots) do
     local id = "hand-" .. slot
     local start = hand_fan.over(places.top("you", "deck", side.deck))
     start.turn = 180
+    if back and back.slot == slot then
+      start = hand_fan.over(back.from)
+    end
     card_face.set_back(document:get(id), side.back)
     local goal = hand_fan.spot(slot)
     goal.seconds = Draw.seconds

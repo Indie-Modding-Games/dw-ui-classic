@@ -38,6 +38,7 @@ function press(action)
     timeline.finish()
   end
   if not (moving and only_lands(action)) then
+    covers.looked = action:find("^look:") and action or covers.looked
     ui.send(commands.CardDuelAction, action)
   end
 end
@@ -75,6 +76,7 @@ end
 
 function on_show(document)
   table_motion.open()
+  covers.open()
   refresh(document)
   if ui.setting("card_duel.view") == "duel" then
     ui.send(commands.CardDuelAction, "guide_ready")
