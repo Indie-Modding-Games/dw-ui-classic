@@ -1,4 +1,4 @@
-/* The developer menu in the Modern look: the dark glass window with cut corners, the open section and the title on the
+/* The developer menu in the Ribbon look: the dark glass window with cut corners, the open section and the title on the
    light plate, plates for what is pressed and solid gold on the cursor. The looks over this one say another look. */
 
 .layout-look-ribbon #scrim { color: #e8f3f8; font-family: original-look; font-weight: normal; }

@@ -6,8 +6,8 @@ name:
   en: "Classic UI"
   es: "Interfaz clásica"
 description:
-  en: "The game's screens, their Lua and the four skins (Original, Modern, Pixel art, DevVago), drawn with RmlUi. Built on the game pack's UI API and fonts."
-  es: "Las pantallas del juego, su Lua y los cuatro aspectos (Original, Moderna, Pixel art, DevVago), dibujados con RmlUi. Usa la API de la interfaz y las fuentes del paquete del juego."
+  en: "The game's screens, their Lua and the four skins (Original, Ribbon, Pixel art, DevVago), drawn with RmlUi. Built on the game pack's UI API and fonts."
+  es: "Las pantallas del juego, su Lua y los cuatro aspectos (Original, Cinta, Pixel art, DevVago), dibujados con RmlUi. Usa la API de la interfaz y las fuentes del paquete del juego."
 dependencies:
   - id: game
     min_version: 0.1.0

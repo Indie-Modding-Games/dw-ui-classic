@@ -1,4 +1,4 @@
-# The Modern look the player can pick: a device's screen over the field. Dark glass windows with cut corners and a cyan
+# The Ribbon look the player can pick: a device's screen over the field. Dark glass windows with cut corners and a cyan
 # line, a light plate behind each title, solid gold behind what is chosen, and the pause menu, the partner and the
 # fight as a ribbon of commands at the foot of the screen. The windows, plates, tabs, key caps and bars are drawn in
 # assets/frames.png; theme.rcss describes the colours.
@@ -7,7 +7,7 @@
 # so without the disc's images this look is left out. The sheets it does not redraw are the original look's. The skin
 # whose id is modern is another thing: the plain hidden base under every look.
 id: ribbon
-name: ui_skin.modern
+name: ui_skin.ribbon
 extends: disc
 theme:
   - ui/skins/ribbon/theme

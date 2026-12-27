@@ -87,7 +87,7 @@ uses `disc_art` needs its line in the `disc` (`original`), `ribbon` (`smooth`) a
 `ribbon` says.
 
 `disc` is a hidden skin without sheets: it holds the disc's pictures and the arrangement of the screens that `original`,
-`ribbon` and `pixel` share. The player picks `ribbon` under the name Modern; the skin whose id is `modern` is the plain
+`ribbon` and `pixel` share. The player picks `ribbon` under the name Ribbon; the skin whose id is `modern` is the plain
 base and is not offered.
 
 The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: give the drawings a

@@ -90,7 +90,7 @@ Una pantalla nueva que use `disc_art` necesita su línea en los aspectos `disc` 
 y `pixel` hereda lo que diga `ribbon`.
 
 `disc` es un aspecto oculto sin hojas: guarda las imágenes del disco y la disposición de las pantallas que comparten
-`original`, `ribbon` y `pixel`. El jugador elige `ribbon` con el nombre Moderno; el aspecto con id `modern` es la base
+`original`, `ribbon` y `pixel`. El jugador elige `ribbon` con el nombre Cinta; el aspecto con id `modern` es la base
 sencilla y no se ofrece.
 
 Los sprites del disco que nombra una hoja (`image(stat-hp)`) se cambian en cambio en el `skin.yaml` del aspecto: pon
