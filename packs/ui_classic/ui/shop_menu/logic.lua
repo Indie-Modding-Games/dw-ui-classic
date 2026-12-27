@@ -317,7 +317,8 @@ function on_device(document)
   refresh_prompts(document)
 end
 
-function on_tick()
+function on_tick(document)
+  screen_fit.counter(document, "frame", "panel")
   fit_text.tick()
 end
 

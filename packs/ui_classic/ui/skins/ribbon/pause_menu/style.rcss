@@ -768,11 +768,11 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 /* Direction B, "the device": a ribbon at the foot of the screen leaves the field in sight. Cut corners, filled title plates,
    a gold plate with dark text for what is chosen. Type: 33dp for titles and values, 22dp for labels. */
 .layout-look-ribbon #panel.on-main, .layout-look-ribbon #panel.on-main.has-top-row {
-	top: 438dp; width: 1200dp; height: 262dp; margin-left: -600dp; border-width: 0; background-color: transparent;
+	top: auto; bottom: 20dp; width: 1200dp; height: 262dp; margin-left: -600dp; border-width: 0; background-color: transparent;
 	decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
 }
 /* On a touch screen the accept and back buttons take the bottom corner: the ribbon stands over them. */
-.layout-look-ribbon #panel.on-main.touch, .layout-look-ribbon #panel.on-main.touch.has-top-row { top: 258dp; }
+.layout-look-ribbon #panel.on-main.touch, .layout-look-ribbon #panel.on-main.touch.has-top-row { bottom: 200dp; }
 /* The title plate: the date and the season in one filled band at the window's cut corner. */
 .layout-look-ribbon #panel.on-main #title-date, .layout-look-ribbon #panel.on-main #title-date.date-units {
 	left: 11dp; top: 11dp; width: 560dp; height: 44dp; padding: 0 0 0 36dp; box-sizing: border-box; font-size: 33dp; line-height: 44dp;

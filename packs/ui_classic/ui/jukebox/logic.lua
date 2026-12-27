@@ -67,7 +67,8 @@ function on_show(document)
   refresh(document)
 end
 
-function on_tick()
+function on_tick(document)
+  screen_fit.counter(document, "frame")
   fit_text.tick()
 end
 

@@ -1,6 +1,9 @@
 /* How the shop behaves whatever the skin: the choices and the list wrap around. The look is the pause menu's (the
    skins' pause_menu style). */
 
+/* A lower window shrinks the screen (screen_fit.counter): it is laid out at the design's height first. */
+#scrim { min-height: 720dp; }
+
 /* The money box (createShopBitsBox, renderShopBitsBox): one pixel of the original is 3dp on the 960 x 720dp frame
    centred on a wide screen. Measured on the original: the box from x 8 to 89 and y 22 to 54, the word on the first
    row from x 30 and the money on the second, right-aligned to end at x 67 whatever its digits. */

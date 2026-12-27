@@ -369,6 +369,27 @@ function on_hide(document)
   ui.report("pause_menu.medal", -1)
 end
 
+-- The main menu's box, with the season's plate over it and the life panel under it, stays whole in
+-- the window: a large interface size makes the window smaller than the skin's box.
+local function fit_main(document)
+  local panel = document:get("panel")
+  if state.current ~= "main" then
+    screen_fit.clear(panel)
+    return
+  end
+  local left, top, width, height = panel:rect()
+  local right, bottom = left + width, top + height
+  for _, id in ipairs({ "field-season", "vitals-box" }) do
+    local part = document:get(id)
+    local x, y, w, h = part:rect()
+    if w > 0 and h > 0 and not part:has_class("hidden") then
+      left, top = math.min(left, x), math.min(top, y)
+      right, bottom = math.max(right, x + w), math.max(bottom, y + h)
+    end
+  end
+  screen_fit.apply_around(document, panel, left, top, right - left, bottom - top)
+end
+
 function on_tick(document, seconds)
   covered.tick(document)
   player_page.send_portraits(document)
@@ -378,6 +399,8 @@ function on_tick(document, seconds)
   panel_enter.tick(document)
   if screen_fit.in_panel(document) then
     screen_fit.apply(document, document:get("panel"), 1)
+  else
+    fit_main(document)
   end
   chart.slide_tick(document, seconds)
   detail.tick(document, seconds)
