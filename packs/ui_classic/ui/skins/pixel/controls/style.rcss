@@ -31,5 +31,5 @@
 #notice.waiting #message, #notice.taken #message { color: #f2f0e1; }
 .answer, .action { border-radius: 0; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #f2f0e1; background-color: transparent; }
 .answer:focus, .action:focus { background-color: transparent; color: #f2f0e1; }
-.answer:not(:focus), .action:not(:focus) { decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
+.answer:not(:focus), .action:not(:focus) { border-color: #4a79a8; decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
 #prompts { border: 0; }
