@@ -125,9 +125,10 @@ El CI (`.github/workflows/ci.yml`) corre en cada push y pull request:
   (`python3 -m unittest discover -s checks/tests`).
 - **Pantallas**: los tests de pantallas de dw-engine sobre este checkout (`checks/screen_tests.sh`): cada pantalla
   contra el contrato de la interfaz, los textos que tienen que caber y la escala tipográfica, para cada aspecto e
-  idioma. El submódulo `engine` fija el dw-engine contra el que corren; el job compila sus programas de tests
+  idioma. El submódulo `engine` fija el dw-engine contra el que corren; un job compila sus programas de tests
   (`PRESET=ci packages/tooling/dev.sh build --target dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests` en `engine/`)
-  y los corre con `DWE_UI_PACKS` apuntando a una copia de `packs/`. Clona con `git submodule update --init engine`
+  y cuatro máquinas se reparten los tests (`checks/screen_tests.sh engine 1/4` corre la primera parte), con `DWE_UI_PACKS`
+  apuntando a una copia de `packs/`. Clona con `git submodule update --init engine`
   (no `--recursive`: dw-engine fija a su vez este repositorio) para correrlos en local.
 
 Cuando dw-engine cambia el contrato de la interfaz, sube aquí el submódulo `engine` y allí el pin

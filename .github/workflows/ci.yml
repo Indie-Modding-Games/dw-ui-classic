@@ -58,11 +58,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 -B checks/skin_look.py
 
-  # dw-engine's screen tests on this checkout, built from the engine submodule (checks/screen_tests.sh).
-  screens:
-    name: screens
+  # The programs of dw-engine's screen tests, built once from the engine submodule for the machines below.
+  screens-build:
+    name: screens-build
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 60
     env:
       PRESET: ci
       GH_TOKEN: ${{ github.token }}
@@ -102,5 +102,47 @@ jobs:
             -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DDWE_UNITY=ON
           packages/tooling/dev.sh build --target dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests
 
+      - name: Pack the tests
+        working-directory: engine
+        run: |
+          mkdir -p build/ci-tests
+          packages/tooling/ci/pack_tests.sh build/ci build/ci-tests "$RUNNER_TEMP/tests.tar.zst"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen-tests
+          path: ${{ runner.temp }}/tests.tar.zst
+          retention-days: 1
+          compression-level: 0
+
+  # The screen tests on this checkout (checks/screen_tests.sh), shared by four machines.
+  screens:
+    name: screens (${{ matrix.part }})
+    needs: screens-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: Indie-Modding-Games/dw-engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Development image
+        run: engine/packages/tooling/ci/image.sh dev
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: screen-tests
+          path: ${{ runner.temp }}
+
+      - name: Unpack the tests
+        run: tar --zstd -xf "$RUNNER_TEMP/tests.tar.zst" -C engine
+
       - name: Screens
-        run: checks/screen_tests.sh
+        run: checks/screen_tests.sh engine ${{ matrix.part }}/4
