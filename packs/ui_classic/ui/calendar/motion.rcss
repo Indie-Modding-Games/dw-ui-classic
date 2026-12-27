@@ -1,5 +1,6 @@
 /* What moves on the page: glints on the sea, petals, seeds, leaves or snow with the season, today's light breathing. The class
-   "life" is off with reduced motion, "lean" keeps half of them (life.lua). Each path is the same fall begun at another point. */
+   "life" is off with reduced motion, "lean" keeps some of them, clear of a phone's cut-out (life.lua). Each path is the same
+   fall begun at another point. */
 
 #glints, #drift { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .glint, .mover { display: none; pointer-events: none; }
