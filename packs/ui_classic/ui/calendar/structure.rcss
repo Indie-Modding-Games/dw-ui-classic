@@ -1,0 +1,118 @@
+/* The calendar: where everything goes. The page is 1832 by 997 units and logic.lua makes 20 of them 1rem, whatever the
+   window; the picture goes on past its sides and its foot. In #side the lengths are em, so that a finger's bigger plates grow
+   from their corner. Each skin gives the look. */
+
+#screen {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background-color: #000000;
+}
+
+#page { position: absolute; width: 91.6rem; height: 49.85rem; font-size: 1rem; }
+#page.unfit { visibility: hidden; }
+#page div, #page img { position: absolute; }
+#page span { white-space: nowrap; }
+
+#ground { left: -12.7rem; top: 0; width: 117rem; height: 57.5rem; }
+#side { left: 62.5rem; top: 1.2rem; width: 27.6em; }
+#head { left: 0; top: 0; width: 100%; height: 4.6em; }
+#card { left: 0; top: 5.3em; width: 100%; height: 34.8em; }
+
+/* A plate keeps its line inside its place. */
+.plate { box-sizing: border-box; }
+#page #about, #page #none, #page .cup, #page .row, #page .mark { box-sizing: border-box; }
+.line { font-size: 1.3em; line-height: 1.5em; white-space: nowrap; }
+.heading { font-size: 1.5em; line-height: 1.2em; white-space: nowrap; }
+.line.end { transform-origin: 100% 50%; }
+.line, .heading { transform-origin: 0 50%; }
+
+#title { left: 0.8em; top: 0.3em; }
+#date { left: 0.923em; top: 1.808em; }
+#card-day { left: 0.8em; top: 0.5em; }
+#card-when { right: 0.923em; top: 0.615em; }
+.cup { left: 0.7em; width: 26.2em; height: 1.9em; }
+.cup.slot-0 { top: 2.8em; }
+.cup.slot-1 { top: 4.75em; }
+.cup.slot-2 { top: 6.7em; }
+.cup.slot-3 { top: 8.65em; }
+.cup.slot-4 { top: 10.6em; }
+.cup.slot-5 { top: 12.55em; }
+.sign { width: 1.8em; height: 1.8em; }
+.cup .sign { left: 0.3em; top: 0.05em; }
+.grade { font-size: 1.3em; line-height: 1.5em; width: 1.385em; text-align: center; }
+.cup .grade { left: 0.231em; top: 0; }
+.cup-name { left: 2em; top: 0; }
+.cup-state { right: 0.385em; top: 0; }
+#more { right: 0.923em; top: 10.538em; }
+#about, #none { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#rule { left: 1.2em; top: 15em; width: 25.2em; height: 0.1em; }
+#about-name { left: 0.8em; top: 10.367em; }
+#about-picture, #about-lock { left: 1.35em; top: 17.5em; width: 9.7em; height: 8.5em; }
+#about-lock { left: 5.15em; top: 17.6em; }
+#about-banner { left: 1.55em; top: 17.7em; width: 9.3em; height: 8.1em; }
+#held-label { left: 9.846em; top: 13.846em; }
+#held { left: 9.846em; top: 15em; }
+#next-label { left: 9.846em; top: 16.692em; }
+#next { left: 9.846em; top: 17.846em; }
+.row { left: 1.2em; width: 25.2em; height: 1.9em; }
+.row.slot-0 { top: 26.5em; }
+.row.slot-1 { top: 28.4em; }
+.row.slot-2 { top: 30.3em; }
+.row.slot-3 { top: 32.2em; }
+.row-label { left: 0; top: 0; }
+.row-value { right: 0; top: 0; }
+#none-picture { left: 8.1em; top: 9.7em; width: 11.45em; height: 10em; }
+#none-title { left: 0; width: 100%; top: 13.933em; text-align: center; }
+#none-note { left: 0.923em; right: 0.923em; top: 17.692em; font-size: 1.3em; line-height: 1.4em; text-align: center; }
+
+/* The foot: today, tomorrow, the entry and the keys. */
+.strip { bottom: 1.15rem; height: 2.7em; }
+#page .strip { position: absolute; top: auto; }
+#today { left: 1.5rem; width: 19.1rem; }
+#tomorrow { left: 21.4rem; width: 16.7rem; }
+#signed { left: 38.9rem; width: 22.8rem; }
+#keys { left: 62.5rem; width: 27.6rem; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+/* Wide enough for every language: writing.lua measures from its first hint to its last. */
+#page #hints { left: 50%; top: 0; width: 60rem; height: 100%; margin-left: -30rem; display: flex; align-items: center; justify-content: center; }
+
+.strip-name { left: 0.6em; top: 0.3em; }
+#signed-cup { right: 0.692em; top: 0.308em; }
+.signs { right: 0.9em; top: 0.45em; height: 1.8em; display: flex; justify-content: flex-end; }
+#page .mark { position: relative; width: 1.8em; height: 1.8em; }
+.mark .sign { left: 0; top: 0; }
+.mark .grade { left: 0; top: 0; }
+.hint { display: flex; flex-shrink: 0; align-items: center; font-size: 1.3em; margin-right: 0.6em; }
+.hint.last { margin-right: 0; }
+#page .hint { white-space: nowrap; }
+#keys .key {
+	display: inline-block;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	min-width: 1.25em;
+	font-size: 1em;
+	height: 1.3em;
+	margin-right: 0.12em;
+	padding: 0 0.18em;
+	line-height: 1.15em;
+	text-align: center;
+}
+.says { margin-left: 0.3em; }
+
+/* A pad's shapes and positions, white on the skin's own key. */
+#keys .key .glyph-char { display: none; }
+#keys .key .glyph-art { display: inline-block; width: 1.05em; height: 1.05em; }
+#keys .key.key-art { width: 1.6em; }
+
+/* Under a finger: bigger plates, a way out at their corner and no keys. */
+#close { display: none; right: 1em; top: 0.7em; width: 3.2em; height: 3.2em; }
+.stroke { display: block; position: absolute; left: 20%; top: 46%; width: 60%; height: 8%; }
+.stroke.rise { transform: rotate(-45deg); }
+.stroke.fall { transform: rotate(45deg); }
+.touch #close { display: block; }
+.touch #keys { display: none; }
+.touch #side { font-size: 1.17rem; }
+.touch .strip { font-size: 1.12rem; }

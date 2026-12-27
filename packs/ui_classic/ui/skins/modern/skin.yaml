@@ -198,6 +198,8 @@ screens:
   tournament_schedule:
     styles: [ui/skins/modern/tournament_schedule/style]
   # The world map: the menus' scrim, the panel's hairlines and inks.
+  calendar:
+    styles: [ui/skins/modern/calendar/style]
   world_map:
     styles: [ui/skins/modern/world_map/style]
 # How the screens that share a document and script with the original look are laid out: the scripts read these

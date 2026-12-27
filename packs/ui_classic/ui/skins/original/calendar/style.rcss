@@ -1,0 +1,46 @@
+/* The calendar in the original look (the original has none): its windows (theme.rcss .original-box), nearly opaque over the
+   drawn arena, its yellow for titles and for what is chosen, and its light cyan lines. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+#screen { font-weight: normal; color: #f2f2ea; }
+
+.plate {
+	box-sizing: content-box;
+	margin: -3dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: #2d3840e8;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+}
+
+.line { color: #f2f2ea; }
+.heading { color: #f8f800; }
+.line.quiet, #none-note { color: #b6bcbf; }
+.line.good { color: #7be28a; }
+.line.bad { color: #ff8a7a; }
+.line.told { color: #7cc4ff; }
+#rule { background-color: #4a9fc5; }
+
+/* A shut cup's letter, and the open ones' (calendar/slabs.rcss). */
+.grade { color: #8f9ab0; }
+.grade.known.grade-D { color: #5cf0cc; }
+.grade.known.grade-C { color: #a4f55c; }
+.grade.known.grade-B { color: #8cc6ff; }
+.grade.known.grade-A { color: #ff9a80; }
+.grade.known.grade-S { color: #ffdf5a; }
+
+/* The chosen cup, and the one under the pointer. */
+.cup { background-color: transparent; border-radius: 0; }
+.cup:hover { background-color: #3f4e59; }
+.cup.on { background-color: #f6e25a; }
+.cup.on .line, .cup.on .grade, .cup.on .grade.known { color: #24272a; }
+
+/* On the picture. */
+.number, .riddle { font-effect: outline(2dp #20262b); }
+.letter { font-effect: outline(1dp #20262b); }
+.corner { border-color: #f8f800; }
+
+#keys .key { border: 2dp #90d9fa; border-radius: 0; color: #f6e25a; background-color: #24272a; decorator: none; }
+#close { border: 2dp #90d9fa; border-radius: 0; background-color: #24272a; }
+.stroke { background-color: #f6e25a; }

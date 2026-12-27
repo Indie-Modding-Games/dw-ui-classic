@@ -16,6 +16,8 @@ allow:
   - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
   - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
+  - {sheet: calendar/structure.rcss, selector: "#screen", skins: [devvago, original, pixel, ribbon], reason: "the ground behind the picture, in a window wider than it"}
+  - {sheet: calendar/ground.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the days' slabs: a picture and what is carved on it, the same in every skin"}
   - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
   - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel, ribbon], reason: "darkens the screen behind the builder"}
   - {sheet: card_deck/structure.rcss, selector: "#veil", skins: [devvago, original, pixel, ribbon], reason: "darkens the builder behind its windows"}

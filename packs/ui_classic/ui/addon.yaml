@@ -4,7 +4,7 @@
 id: default
 name: Interfaz del juego
 version: 1.0.0
-ui_api: "0.71"
+ui_api: "0.72"
 type: ui
 screens:
   hud: hud/document
@@ -54,6 +54,7 @@ screens:
   naming_box: naming_box/document
   egg_box: egg_box/document
   collections: collections/document
+  calendar: calendar/document
   shop_haggle: shop_haggle/document
   shop_job_rules: shop_job_rules/document
   lives_box: lives_box/document

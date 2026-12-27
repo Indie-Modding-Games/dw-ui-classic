@@ -166,6 +166,8 @@ screens:
     styles: [stream_notice/style]
   versus:
     styles: [panel/style, versus/style]
+  calendar:
+    styles: [calendar/style]
   world_map:
     styles: [world_map/style]
 # The original's layouts, but the concept draws the title, the slot list and the rules over its
