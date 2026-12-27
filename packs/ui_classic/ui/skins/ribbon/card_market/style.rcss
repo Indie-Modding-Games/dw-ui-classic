@@ -27,7 +27,8 @@
 .layout-look-ribbon #stage .choice.on, .layout-look-ribbon #stage .choice.on div, .layout-look-ribbon #stage .choice.on span, .layout-look-ribbon .price.on, .layout-look-ribbon .price.on div, .layout-look-ribbon .price.on span,
 .layout-look-ribbon .show-sell .label.on, .layout-look-ribbon .show-sell .label.on div, .layout-look-ribbon .show-sell .label.on span { color: #2b1c00; }
 .layout-look-ribbon #stage .choice.off, .layout-look-ribbon #stage .choice.off .body, .layout-look-ribbon #stage .choice.off .small { color: #7f98a6; }
-.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #8a6414; }
+.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #3a2800; }
+.layout-look-ribbon #stage .choice.on.off { image-color: #d0c4ac; }
 
 .layout-look-ribbon .bar { border-color: #1b8fb4; background-color: #0c2031; }
 .layout-look-ribbon .pip, .layout-look-ribbon .box { border: 2dp #1b8fb4; border-radius: 0; background-color: #0c2031; }

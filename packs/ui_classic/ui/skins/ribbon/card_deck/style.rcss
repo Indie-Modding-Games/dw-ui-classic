@@ -21,7 +21,8 @@
 .layout-look-ribbon #stage .choice.on { decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
 .layout-look-ribbon #stage .choice.on, .layout-look-ribbon #stage .choice.on div, .layout-look-ribbon #stage .choice.on span { color: #2b1c00; }
 .layout-look-ribbon .choice.off, .layout-look-ribbon .tile.off { color: #7f98a6; }
-.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #8a6414; }
+.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #3a2800; }
+.layout-look-ribbon #stage .choice.on.off { image-color: #d0c4ac; }
 .layout-look-ribbon .choice.chosen { color: #ffd84a; }
 .layout-look-ribbon .chip { margin: 0; }
 .layout-look-ribbon .tab.used { border-bottom-color: #ffd84a; }
