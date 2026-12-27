@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import cached_property
 from html.parser import HTMLParser
 
 CATEGORIES = {
@@ -18,6 +19,8 @@ CATEGORIES = {
               "border-right-width"},
     "font": {"font-family", "font-effect", "font-weight"},
 }
+# A decorator is drawn over the background colour, so a colour of its own does not take a parent skin's plate away.
+PLATE = "plate"
 PROP_CAT = {prop: cat for cat, props in CATEGORIES.items() for prop in props}
 COMPOUND_TOKEN = re.compile(r"(#[\w-]+)|(\.[\w-]+)|(::?[\w-]+(?:\([^)]*\))?)|(\[[^\]]*\])|([a-zA-Z_][\w-]*|\*)")
 VOID = {"img", "input", "br", "link", "meta", "hr", "col"}
@@ -40,6 +43,7 @@ class Selector:
     def subject(self) -> Compound:
         return self.parts[-1][1]
 
+    @cached_property
     def specificity(self) -> tuple[int, int, int]:
         ids = sum(1 for _, c in self.parts if c.id)
         classes = sum(len(c.classes) + len(c.pseudo) for _, c in self.parts)
@@ -55,6 +59,7 @@ class Rule:
     display: str | None = None
     order: int = 0
 
+    @cached_property
     def keys(self) -> set[str]:
         subject = self.selector.subject
         keys = {"." + c for c in subject.classes}
@@ -111,6 +116,8 @@ def declarations(body: str) -> tuple[dict[str, str], str | None]:
         cat = PROP_CAT.get(prop)
         if cat and cat not in cats:
             cats[cat] = value.strip()
+        if prop == "decorator":
+            cats[PLATE] = value.strip()
     return cats, display
 
 
@@ -192,6 +199,20 @@ class RmlParser(HTMLParser):
             if self.stack[i].tag == tag:
                 del self.stack[i:]
                 return
+
+
+class RuleIndex:
+    """Rules in their order, found by the tag, id or class their subject names."""
+
+    def __init__(self, rules: list[Rule]) -> None:
+        self.rules = rules
+        self.by_key: dict[str, list[int]] = {}
+        for at, rule in enumerate(rules):
+            for key in rule.keys:
+                self.by_key.setdefault(key, []).append(at)
+
+    def reaching(self, element: Element) -> list[Rule]:
+        return [self.rules[at] for at in sorted({at for key in element.keys() for at in self.by_key.get(key, ())})]
 
 
 def parse_rml(text: str) -> RmlParser:

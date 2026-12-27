@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The skin look check (docs/en/editing-screens.md#the-skin-look-check).
 
-    skin_look.py [--root DIR] [--list FILE] [--all]
+    skin_look.py [--root DIR] [--list FILE] [--since REF] [--all]
 
 skin_coverage.py asks that every screen has a sheet of its own in every skin. This check goes one level down: for
 every element of every screen document and every skin that is not a base skin, it finds the look (colour, fill,
@@ -9,6 +9,9 @@ frame, font) that reaches the element from the generic layer (the document's own
 and that the skin's own sheets do not restyle. Each such rule of the generic layer, by sheet, selector and skin, is a
 finding; one listed in the list file (with its reason, or `baseline` for debt from before the check) passes. The check
 reads the files only, approximately on purpose: see the guide for the model. --all prints the listed ones too.
+
+A skin also gets the sheets of the skins it extends. That is how a family shares its look, so what it already
+inherits passes; a rule it does not restyle and did not inherit where the branch starts (--since) is a finding.
 """
 
 from __future__ import annotations
@@ -16,19 +19,22 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import tempfile
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
 import skin_coverage
-from skin_look_rules import Element, Matcher, Rule, parse_rcss, parse_rml
+import skin_look_since
+from skin_look_rules import CATEGORIES, PLATE, Element, Matcher, Rule, RuleIndex, parse_rcss, parse_rml
 
 DOC = "docs/en/editing-screens.md#the-skin-look-check"
 UI = Path("packs/ui_classic/ui")
 PACK = Path("packs/ui_classic")
 LIST = Path("checks/skin_look.yaml")
+SINCE = "origin/main"
 BASELINE = "baseline"
 # Classes the engine puts on the elements it touches (PromptMarkup.cpp): a skin rule that needs one still covers.
 ASSUMED_STATES = {".glyph"}
@@ -66,10 +72,13 @@ class States:
     strings: set[str]
     toggled: set[str]
     prefixes: set[str]
+    known: dict[str, bool] = field(default_factory=dict)
 
     def __call__(self, cls: str) -> bool:
-        return cls in self.strings or "." + cls in ASSUMED_STATES or cls.startswith(ENGINE_PREFIXES) or \
-            any(cls.startswith(prefix) for prefix in self.prefixes)
+        if cls not in self.known:
+            self.known[cls] = cls in self.strings or "." + cls in ASSUMED_STATES or \
+                cls.startswith((*ENGINE_PREFIXES, *self.prefixes))
+        return self.known[cls]
 
 
 def ui_states(ui: Path) -> States:
@@ -98,10 +107,10 @@ def load_skins(ui: Path) -> dict[str, Skin]:
 
 
 class Audit:
-    def __init__(self, root: Path, base: set[str]) -> None:
+    def __init__(self, root: Path, base: set[str], states: States | None = None) -> None:
         self.root, self.base = root, base
         self.skins = load_skins(root / UI)
-        self.states = ui_states(root / UI)
+        self.states = states or ui_states(root / UI)
         self.matcher = Matcher(self.states)
         self.cache: dict[Path, list[Rule]] = {}
 
@@ -135,69 +144,140 @@ class Audit:
             options |= skin.layout.get(screen) or {}
         return {f"layout-{option}-{value}" for option, value in options.items()}
 
-    def matches(self, rules: list[Rule], element: Element):
-        keys = element.keys()
-        for rule in rules:
-            found = self.matcher.selector(rule.selector, element) if rule.keys() & keys else None
-            if found and found.ok and found.anchored:
+    def matches(self, rules: RuleIndex, element: Element):
+        for rule in rules.reaching(element):
+            found = self.matcher.selector(rule.selector, element)
+            if found.ok and found.anchored:
                 yield rule, found.states
 
     def hidden(self, elements: list[Element], rules: list[Rule]) -> set[int]:
         """The elements a stateless display: none hides, and their children."""
         hidden: set[int] = set()
-        shown = [rule for rule in rules if rule.display]
-        for order, rule in enumerate(shown):
+        shown = RuleIndex([rule for rule in rules if rule.display])
+        for order, rule in enumerate(shown.rules):
             rule.order = order
         for element in elements:
             best, shown_sometimes = None, False
             for rule, states in self.matches(shown, element):
                 toggled = any(c in self.states.toggled for _, part in rule.selector.parts for c in part.classes)
                 shown_sometimes |= bool(states or toggled) and rule.display != "none"
-                key = (rule.selector.specificity(), rule.order)
+                key = (rule.selector.specificity, rule.order)
                 best = (key, rule.display) if not (states or toggled) and (best is None or key > best[0]) else best
             parent_hidden = element.parent is not None and id(element.parent) in hidden
             if parent_hidden or (best is not None and best[1] == "none" and not shown_sometimes):
                 hidden.add(id(element))
         return hidden
 
-    def leaks(self, element: Element, generic: list[Rule], own: list[Rule]) -> list[Rule]:
+    def leaks(self, element: Element, generic: RuleIndex, own: RuleIndex, cats: set[str]) -> list[Rule]:
         restyled = list(self.matches(own, element))
         found = []
         for rule, states in self.matches(generic, element):
             looks = [cat for cat, value in rule.cats.items()
-                     if not (cat in ("fill", "frame") and TRANSPARENT.match(value))]
+                     if cat in cats and not (cat in ("fill", "frame", PLATE) and TRANSPARENT.match(value))]
             if any(not self.covered(cat, rule, states, restyled) for cat in looks):
                 found.append(rule)
         return found
 
     @staticmethod
     def covered(cat: str, rule: Rule, states: tuple[str, ...], restyled: list[tuple[Rule, tuple[str, ...]]]) -> bool:
-        specificity = rule.selector.specificity()
-        return any(cat in own.cats and own.selector.specificity() >= specificity
+        specificity = rule.selector.specificity
+        return any(cat in own.cats and own.selector.specificity >= specificity
                    and set(own_states) - ASSUMED_STATES <= set(states) for own, own_states in restyled)
 
-    def screen(self, screen: str) -> list[Finding]:
+    def document(self, screen: str) -> tuple[list[Element], list[Path]]:
         document = self.root / UI / screen / "document.rml"
         parsed = parse_rml(document.read_text(encoding="utf-8"))
-        documents = [(document.parent / href).resolve() for href in parsed.links]
-        base = [skin for skin_id in sorted(self.base) if (skin := self.skins.get(skin_id))]
+        return parsed.elements, [(document.parent / href).resolve() for href in parsed.links]
+
+    def base_skins(self) -> list[Skin]:
+        return [skin for skin_id in sorted(self.base) if (skin := self.skins.get(skin_id))]
+
+    def reaching(self, elements: list[Element], screen: str, chain: list[Skin],
+                 sheets: tuple[list[Path], list[Path], list[Path]], cats: set[str]) -> list[Finding]:
+        """What the second list of sheets gives and the third does not restyle; the first only hides elements."""
+        for element in elements:
+            element.extra = {c for skin in chain for c in (skin.classes.get(screen) or {}).get(element.id or "", [])}
+            if element.tag == "body":
+                element.extra |= self.body_classes(chain, screen)
+        below, generic, own = ([rule for path in paths for rule in self.rules(path)] for paths in sheets)
+        hidden = self.hidden(elements, below + generic + own)
+        generic, own = (RuleIndex([rule for rule in rules if rule.cats]) for rules in (generic, own))
+        return [Finding(rule.sheet, rule.selector.text, chain[-1].id, screen, element.name())
+                for element in elements if id(element) not in hidden for rule in self.leaks(element, generic, own, cats)]
+
+    def screen(self, screen: str) -> list[Finding]:
+        elements, documents = self.document(screen)
         findings = []
         for skin_id in sorted(self.looks() - self.base):
             chain = self.chain(skin_id)
             own = self.sheets_of([skin for skin in chain if skin.id not in self.base], screen)
-            generic = [path for path in documents + self.sheets_of(base, screen) if path not in own]
-            for element in parsed.elements:
-                element.extra = {c for skin in chain for c in (skin.classes.get(screen) or {}).get(element.id or "", [])}
-                if element.tag == "body":
-                    element.extra |= self.body_classes(chain, screen)
-            generic_rules = [rule for path in generic for rule in self.rules(path)]
-            own_rules = [rule for path in own for rule in self.rules(path)]
-            hidden = self.hidden(parsed.elements, generic_rules + own_rules)
-            for element in (element for element in parsed.elements if id(element) not in hidden):
-                findings += [Finding(rule.sheet, rule.selector.text, skin_id, screen, element.name())
-                             for rule in self.leaks(element, [r for r in generic_rules if r.cats],
-                                                    [r for r in own_rules if r.cats])]
+            generic = [path for path in documents + self.sheets_of(self.base_skins(), screen) if path not in own]
+            findings += self.reaching(elements, screen, chain, ([], generic, own), set(CATEGORIES))
         return findings
+
+    def parents(self, skin_id: str) -> list[Skin]:
+        return [skin for skin in self.chain(skin_id)[:-1] if skin.id not in self.base]
+
+    def inherited(self, screen: str, skin_id: str) -> list[Finding]:
+        """The same question between a skin and the skins it extends, base skins aside."""
+        own = self.sheets_of([self.skins[skin_id]], screen)
+        generic = [path for path in self.sheets_of(self.parents(skin_id), screen) if path not in own]
+        if not any(self.rules(path) for path in generic):
+            return []
+        elements, documents = self.document(screen)
+        below = documents + self.sheets_of(self.base_skins(), screen)
+        return self.reaching(elements, screen, self.chain(skin_id), (below, generic, own), {*CATEGORIES, PLATE})
+
+    def made_of(self, screen: str, skin_id: str) -> list[object]:
+        """All that decides inherited(): the same in two trees, the same answer."""
+        document = self.root / UI / screen / "document.rml"
+        if not document.is_file():
+            return []
+        chain = self.chain(skin_id)
+        paths = [*self.document(screen)[1], *self.sheets_of(self.base_skins() + chain, screen)]
+        classes = [skin.classes.get(screen) for skin in chain]
+        return [document.read_text(encoding="utf-8"), classes, self.body_classes(chain, screen),
+                [(str(path.relative_to(self.root)), path.read_text(encoding="utf-8")) for path in paths if path.is_file()]]
+
+    def giver(self, sheet: str, skin_id: str, screen: str) -> str:
+        """The nearest skin over this one whose list of sheets has the sheet."""
+        return next((skin.id for skin in reversed(self.parents(skin_id))
+                     if self.root / UI / sheet in self.sheets_of([skin], screen)), skin_id)
+
+    def look_of(self, skin_id: str, screen: str) -> str | None:
+        looks = [skin.layout[screen].get("look") for skin in self.chain(skin_id) if skin.layout.get(screen)]
+        return next((look for look in reversed(looks) if look), None)
+
+
+def newly_inherited(audit: Audit, screens: list[str], since: str) -> tuple[list[Finding], list[str]]:
+    """The findings between each skin and its parents that are new since the branch starts, and a note a skin."""
+    findings, notes = [], []
+    sharing = [skin for skin in sorted(audit.looks() - audit.base)
+               if any(audit.sheets_of(audit.parents(skin), screen) for screen in screens)]
+    base = skin_look_since.merge_base(audit.root, since) if sharing else ""
+    for skin_id in sharing:
+        parent = str(audit.skins[skin_id].extends)
+        start = skin_look_since.start_of(audit.root, base, skin_id, parent)
+        with tempfile.TemporaryDirectory() as folder:
+            skin_look_since.write_tree(audit.root, start, Path(folder))
+            new = compared(audit, Audit(Path(folder).resolve(), audit.base, audit.states), screens, skin_id)
+        findings += new
+        notes.append(f"{skin_id} inherits {len({(f.sheet, f.selector) for f in new})} new rules since {start[:9]}"
+                     + ("" if start == base else f", where it starts to extend {parent}"))
+    return findings, notes
+
+
+def compared(audit: Audit, before: Audit, screens: list[str], skin_id: str) -> list[Finding]:
+    changed = [screen for screen in screens if audit.made_of(screen, skin_id) != before.made_of(screen, skin_id)]
+    new = [finding for screen in changed for finding in audit.inherited(screen, skin_id)]
+    # Most of a rule's old places are on the screens it is on now; the others are read only for a rule still new.
+    for screen in changed + [screen for screen in screens if screen not in changed]:
+        if new and (before.root / UI / screen / "document.rml").is_file():
+            sheets = before.sheets_of(before.parents(skin_id), screen)
+            if any(before.root / UI / finding.sheet in sheets for finding in new):
+                known = {(finding.sheet, finding.selector) for finding in before.inherited(screen, skin_id)}
+                new = [finding for finding in new if (finding.sheet, finding.selector) not in known]
+    return new
 
 
 def read_list(path: Path) -> list[dict]:
@@ -248,12 +328,30 @@ def failure_text(rule: tuple[str, str], findings: list[Finding], where: str) -> 
     ])
 
 
+def inherited_text(audit: Audit, sheet: str, skin: str, findings: list[Finding], where: str) -> str:
+    selectors = sorted({finding.selector for finding in findings})
+    screens = sorted({finding.screen for finding in findings})
+    owner = audit.giver(sheet, skin, screens[0])
+    lent = sheet.split("/")[1] != owner  # another skin's sheet: a look line would take it from that one too
+    shared = [screen for screen in screens if not lent and audit.look_of(owner, screen) in (None, audit.look_of(skin, screen))]
+    return "\n".join([
+        f"error: skin look: ui/{sheet} now also gives its look to {skin}, which gets it from {owner} and does not restyle it:"
+        f" {', '.join(f'`{selector}`' for selector in selectors[:3])}"
+        + (f" and {len(selectors) - 3} more" if len(selectors) > 3 else "") + f" on {places_of(findings)}",
+        *(f"  {screen} needs a look line: `{screen}: {{look: {owner}}}` under layout in ui/skins/{owner}/skin.yaml and"
+          f" another look in ui/skins/{skin}/skin.yaml" for screen in shared),
+        "  " + ("" if lent else f"start the rules with `.layout-look-{owner}`, ") + f"restyle them in {skin}'s own sheet, or, if {skin} should have"
+        f" them, add {{sheet: {sheet}, selector: ..., skins: [{skin}], reason: <why>}} to {where}",
+        f"  see {DOC}",
+    ])
+
+
 def listed_text(rule: tuple[str, str], findings: list[Finding]) -> str:
     skins = ", ".join(sorted({finding.skin for finding in findings}))
     return f"listed: ui/{rule[0]} `{rule[1]}` ({skins}): {places_of(findings)}"
 
 
-def check(root: Path, path: Path, show_all: bool) -> int:
+def check(root: Path, path: Path, show_all: bool, since: str = SINCE) -> int:
     base, _ = skin_coverage.read_list(root / skin_coverage.LIST)
     audit = Audit(root, base)
     entries = read_list(root / path)
@@ -269,25 +367,42 @@ def check(root: Path, path: Path, show_all: bool) -> int:
         index = listed(entries, finding)
         used |= {index} if index is not None else set()
         (unlisted if index is None else known)[(finding.sheet, finding.selector)].append(finding)
+    try:
+        inherited, notes = newly_inherited(audit, screens, since)
+    except skin_look_since.NoHistory as error:
+        print(error)
+        return 1
+    family: dict[tuple[str, str], list[Finding]] = defaultdict(list)
+    for finding in inherited:
+        index = listed(entries, finding)
+        used |= {index} if index is not None else set()
+        if index is None:
+            family[(finding.sheet, finding.skin)].append(finding)
     lines = [failure_text(rule, found, str(path)) for rule, found in sorted(unlisted.items())]
+    lines += [inherited_text(audit, *key, found, str(path)) for key, found in sorted(family.items())]
     lines += [listed_text(rule, found) for rule, found in sorted(known.items())] if show_all else []
     debt = sum(1 for entry in entries if str(entry["reason"]) == BASELINE)
     lines.append(f"skin look: {len(screens)} screens in {len(audit.looks() - set(base))} skins, "
                  f"{len(entries) - debt} rules allowed, {debt} baseline rules still to restyle")
+    lines += [f"skin look: {note}" for note in notes]
     print("\n".join(lines))
-    stale = [f"{entry['sheet']} {entry['selector']}" for index, entry in enumerate(entries) if index not in used]
+    # An entry about a parent skin's sheet is only asked for while its rule is new.
+    lasting = [audit.root / UI / "skins" / skin for skin in set(audit.skins) - audit.base]
+    stale = [f"{entry['sheet']} {entry['selector']}" for index, entry in enumerate(entries) if index not in used
+             and not any((root / UI / entry["sheet"]).is_relative_to(folder) for folder in lasting)]
     if stale:
         print(f"warning: {path}: these rules reach no element unstyled now, remove their entries: {'; '.join(stale)}")
-    return 1 if unlisted else 0
+    return 1 if unlisted or family else 0
 
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--list", type=Path, default=LIST)
+    parser.add_argument("--since", default=SINCE, help="the branch this one starts from (%(default)s)")
     parser.add_argument("--all", action="store_true", help="print the listed findings too")
     args = parser.parse_args(argv)
-    return check(args.root, args.list, args.all)
+    return check(args.root, args.list, args.all, args.since)
 
 
 if __name__ == "__main__":

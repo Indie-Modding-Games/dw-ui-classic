@@ -112,6 +112,12 @@ A look can be scoped to one skin of a family: `ribbon` sets `look: ribbon` in th
 pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `ribbon` that start with
 `.layout-look-ribbon` then stay out of `pixel`; the check reads those options too.
 
+A skin also gets the sheets of the skin it extends, so a stronger rule in `ribbon` changes `pixel`. The check lists the
+rules that `pixel` newly inherits and does not restyle since the merge base with `origin/main` (`--since` names another
+branch), and says which screen needs a `look` line. A skin that starts to extend its parent on the branch is compared
+with the commit that does it. Without that history (a shallow clone) the check fails. An inherited rule that is right
+gets its entry in `checks/skin_look.yaml`, which can go once the rule is in `main`.
+
 ## Checks
 
 The CI (`.github/workflows/ci.yml`) runs on every push and pull request:

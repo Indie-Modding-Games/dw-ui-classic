@@ -16,6 +16,7 @@ allow:
   - {sheet: merit_shop/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
   - {sheet: jukebox/structure.rcss, selector: "*", skins: [original], reason: "measured from the original"}
   - {sheet: item_keeper/structure.rcss, selector: "*", skins: [original, ribbon], reason: "measured from the original"}
+  - {sheet: skins/ribbon/pause_menu/style.rcss, selector: ".menu-calendar", skins: [pixel], reason: "the menu's icons show on its main page only, where the pixel skin draws its own"}
   - {sheet: calendar/structure.rcss, selector: "#screen", skins: [devvago, original, pixel, ribbon], reason: "the ground behind the picture, in a window wider than it"}
   - {sheet: calendar/ground.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the days' slabs: a picture and what is carved on it, the same in every skin"}
   - {sheet: calendar/motion.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the petals, leaves, snow and light of the picture, the same in every skin"}

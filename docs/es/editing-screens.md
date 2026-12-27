@@ -116,6 +116,13 @@ Un look puede quedarse en un solo aspecto de una familia: `ribbon` pone `look: r
 pausa, las páginas del compañero y el combate, y `pixel`, que lo extiende, pone `look: window`. Las reglas de
 `ribbon` que empiezan por `.layout-look-ribbon` no llegan así a `pixel`; la comprobación también lee esas opciones.
 
+Un aspecto recibe también las hojas del que extiende, así que una regla más fuerte en `ribbon` cambia `pixel`. La
+comprobación lista las reglas que `pixel` hereda de nuevo y no reestiliza desde el merge base con `origin/main`
+(`--since` nombra otra rama), y dice qué pantalla necesita una línea `look`. Un aspecto que empieza a extender a su
+padre en la rama se compara con el commit que lo hace. Sin ese historial (un clon superficial) la comprobación falla.
+Una regla heredada que está bien lleva su entrada en `checks/skin_look.yaml`, que se puede quitar cuando la regla ya
+está en `main`.
+
 ## Comprobaciones
 
 El CI (`.github/workflows/ci.yml`) corre en cada push y pull request:
