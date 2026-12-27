@@ -102,7 +102,12 @@ local function draw_weather_like(document, id, kind)
   for _, each in ipairs(weather_kinds) do
     icon:set_class(each, each == kind)
   end
-  document:get(id .. "-name"):set_text(kind ~= "" and t("weather.kind." .. kind) or "")
+  local name, column = document:get(id .. "-name"), document:get(id .. "-column")
+  name:set_text(kind ~= "" and t("weather.kind." .. kind) or "")
+  fit_text.fit(name, nil, function()
+    local _, _, width = column:rect()
+    return width
+  end)
 end
 
 -- The weather the partner likes and the one it dislikes (the weather_effects option, an engine

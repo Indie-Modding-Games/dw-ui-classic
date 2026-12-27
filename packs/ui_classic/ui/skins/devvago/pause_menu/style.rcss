@@ -427,31 +427,31 @@ body.layout-tabs-minimal #panel #player-tab-back { margin-left: auto; margin-rig
    where the classic port ran the original's 36-point words. */
 #panel.on-player .player-line { position: absolute; margin: 0; padding: 0; height: 30dp; line-height: 30dp; font-family: "Pixel Small"; font-size: 26dp; color: #9cbad0; }
 #panel.on-player .player-value { position: absolute; top: 0; float: none; color: #d8f1ff; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; }
-#player-name-line { left: 320dp; top: 10dp; width: 84dp; text-align: right; }
-#panel.on-player #player-name { left: 96dp; top: 0; width: 288dp; white-space: nowrap; text-align: left; }
-#player-level-line { left: 320dp; top: 58dp; width: 84dp; text-align: right; }
-#panel.on-player #player-level, #panel.on-player #player-raised { left: 96dp; top: 0; width: 64dp; text-align: right; }
+#player-name-line { left: 320dp; top: 10dp; width: 128dp; text-align: right; }
+#panel.on-player #player-name { left: 140dp; top: 0; width: 244dp; white-space: nowrap; text-align: left; }
+#player-level-line { left: 320dp; top: 58dp; width: 128dp; text-align: right; }
+#panel.on-player #player-level, #panel.on-player #player-raised { left: 140dp; top: 0; width: 64dp; text-align: right; }
 #panel.on-player #player-rank { position: absolute; display: block; clear: none; left: 240dp; top: 2dp; width: 314dp; margin: 0; text-align: left; white-space: nowrap; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #d8f1ff; }
-#player-raised-line { left: 320dp; top: 104dp; width: 84dp; text-align: right; }
-#player-bits-line { left: 320dp; top: 150dp; width: 84dp; text-align: right; }
-#panel.on-player #player-bits { left: 96dp; top: 0; width: 142dp; text-align: right; }
-#player-time-line { left: 320dp; top: 196dp; width: 84dp; text-align: right; }
-#panel.on-player #player-time { left: 96dp; top: 0; width: 162dp; white-space: nowrap; }
-#player-items-line-label { left: 320dp; top: 248dp; width: 84dp; text-align: right; }
+#player-raised-line { left: 320dp; top: 104dp; width: 128dp; text-align: right; }
+#player-bits-line { left: 320dp; top: 150dp; width: 128dp; text-align: right; }
+#panel.on-player #player-bits { left: 140dp; top: 0; width: 142dp; text-align: right; }
+#player-time-line { left: 320dp; top: 196dp; width: 128dp; text-align: right; }
+#panel.on-player #player-time { left: 140dp; top: 0; width: 162dp; white-space: nowrap; }
+#player-items-line-label { left: 320dp; top: 248dp; width: 84dp; white-space: nowrap; text-align: right; }
 #player-medals-line { left: 494dp; top: 251dp; width: 96dp; }
 #panel.on-player #player-medals { left: 336dp; top: 0; width: 44dp; text-align: right; }
 /* The value boxes, restyled flat like the partner's: a thin #345875 line over a deep fill. */
 .player-inset { position: absolute; height: 32dp; box-sizing: border-box; border: 2dp #345875; background-color: #0a2035; }
-#player-name-box { left: 410dp; top: 9dp; width: 300dp; }
+#player-name-box { left: 454dp; top: 9dp; width: 256dp; }
 /* A name longer than the original's six letters (the engine's long names, up to twelve) widens the box by a letter's
    12 pixels each. */
-#panel.on-player.long-player-name #player-name-box { width: 464dp; }
-#panel.on-player.long-player-name #player-name { width: 452dp; }
-#player-level-box { left: 410dp; top: 57dp; width: 76dp; }
+#panel.on-player.long-player-name #player-name-box { width: 420dp; }
+#panel.on-player.long-player-name #player-name { width: 408dp; }
+#player-level-box { left: 454dp; top: 57dp; width: 76dp; }
 #player-rank-box { left: 554dp; top: 57dp; width: 326dp; }
-#player-raised-box { left: 410dp; top: 103dp; width: 76dp; }
-#player-bits-box { left: 410dp; top: 149dp; width: 150dp; }
-#player-time-box { left: 410dp; top: 195dp; width: 170dp; }
+#player-raised-box { left: 454dp; top: 103dp; width: 76dp; }
+#player-bits-box { left: 454dp; top: 149dp; width: 150dp; }
+#player-time-box { left: 454dp; top: 195dp; width: 170dp; }
 #player-medals-box { left: 824dp; top: 250dp; width: 56dp; }
 #panel.on-player .player-item-box { top: 296dp; width: 50dp; height: 50dp; }
 /* The grid sits centred in its column (318 to the medals' box at 486) so the tools' arrows fit on both sides. */
@@ -987,9 +987,9 @@ body.layout-medals-profile #panel #perks-rule { display: block; }
 
 /* Level, Bits and Time (and the raised level under Level) in boxes of one width, their figures on one right edge;
    the rank moves right to keep its box beside Level (D-95). */
-#player-level-box, #player-raised-box, #player-bits-box, #player-time-box { width: 168dp; }
+#player-level-box, #player-raised-box, #player-bits-box, #player-time-box { width: 124dp; }
 #panel.on-player #player-level, #panel.on-player #player-raised, #panel.on-player #player-bits,
-#panel.on-player #player-time { width: 158dp; text-align: right; }
+#panel.on-player #player-time { width: 114dp; text-align: right; }
 #player-rank-box { left: 590dp; width: 290dp; }
 #panel.on-player #player-rank { left: 276dp; width: 278dp; }
 

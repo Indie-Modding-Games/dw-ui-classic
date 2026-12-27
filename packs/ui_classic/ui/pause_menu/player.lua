@@ -25,6 +25,7 @@ local tab_classes = {
 -- pixels from (19, 25) of the page; the cursor's 24 x 20 frame from (17, 24).
 local card_columns = 11
 local card_slots = 66
+local profile_fields = { "name", "level", "raised", "bits", "time" }
 
 function pause_player.medals_cursor(document)
   local cursor = document:get("medals-cursor")
@@ -384,6 +385,13 @@ function pause_player.refresh_profile(document)
   document:get("player-bits"):set_text(whole(profile.bits))
   for _, field in ipairs({ "raised", "medals" }) do
     document:get("player-" .. field):set_text(whole(profile[field]))
+  end
+  for _, field in ipairs(profile_fields) do
+    local line = document:get("player-" .. field .. "-line")
+    fit_text.fit(document:get("player-" .. field .. "-label"), nil, function()
+      local _, _, width = line:rect()
+      return width
+    end)
   end
   pause_player.draw_tools(document, profile)
   local seconds = profile.seconds
