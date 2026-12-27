@@ -24,6 +24,17 @@
 	display: none;
 }
 
+/* A notice says what went wrong, and with which save: the player needs that line at the title too. */
+#scrim.at-title.notice #file {
+	display: block;
+	line-height: 30dp;
+	margin-bottom: 9dp;
+}
+
+#scrim.at-title.notice #file.hidden {
+	display: none;
+}
+
 #scrim.at-title button {
 	line-height: 30dp;
 }
