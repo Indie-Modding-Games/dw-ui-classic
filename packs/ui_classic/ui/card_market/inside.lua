@@ -166,8 +166,8 @@ function inside.draw_pack(document)
   local prefix = "pack." .. widgets.number("pack.cursor") .. "."
   widgets.header(
     document,
-    t("card_market.pack_title", { pack = widgets.pack_name(pack) }),
-    t("card_market.set." .. pack)
+    widgets.family_name(pack),
+    t("card_market.pack_title", { pack = widgets.pack_name(pack) })
   )
   widgets.choose_class(document:get("hero-light"), "set-", widgets.Sets, pack)
   widgets.pack_picture(document, "hero", pack, "hero")

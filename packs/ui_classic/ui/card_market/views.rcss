@@ -30,7 +30,7 @@
 .info-part { top: 10.7dp; height: 97.3dp; }
 .info-part > div { position: absolute; }
 #info-set { left: 17.3dp; width: 237.3dp; }
-#info-luck { left: 266.7dp; width: 310.7dp; }
+#info-luck { left: 282.7dp; width: 310.7dp; }
 #info-featured { left: 674.7dp; width: 174.7dp; }
 #info-luck, #info-featured { border-left: 1.3dp; border-color: #35557a; }
 #info-featured { border-left-width: 0; }
@@ -50,9 +50,11 @@
 #info-s-text { right: 9.3dp; top: 37.3dp; }
 #info-ss { left: 38.7dp; top: 70.7dp; width: 180dp; height: 14.7dp; }
 #info-ss-text { right: 9.3dp; top: 67.3dp; }
+/* Room to grow, as #top-title (structure.rcss). */
+#info-name, #info-featured-name, #info-featured-kind { margin-right: -400dp; }
 #info-featured-name { left: 0; top: 0; white-space: nowrap; }
 #info-featured-kind { left: 0; top: 26.7dp; }
-#info-featured-sure { left: 0; top: 46.7dp; width: 174.7dp; white-space: normal; }
+#info-featured-sure { left: 0; top: 46.7dp; width: 170dp; white-space: normal; }
 .plain #info-odds { top: 37.3dp; }
 .plain #info-featured { left: 593.3dp; width: 256dp; }
 .plain #info-featured-sure { top: 5.3dp; width: 256dp; }

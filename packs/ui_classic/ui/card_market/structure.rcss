@@ -69,6 +69,8 @@
 #top { left: 16dp; top: 14.7dp; width: 333.3dp; height: 70.7dp; overflow: hidden; }
 #top-title { left: 17.3dp; top: 8.7dp; }
 #top-text { left: 17.3dp; top: 33.3dp; }
+/* Room to grow: a box no wider than its window hides how long its text is, and fit_text squeezes it too little. */
+#top-title, #top-text { margin-right: -400dp; }
 #money { left: 945.3dp; top: 14.7dp; width: 318.7dp; height: 70.7dp; }
 #money-bits { left: 20dp; top: 21.3dp; }
 #money-points { right: 20dp; top: 21.3dp; }

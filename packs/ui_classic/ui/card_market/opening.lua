@@ -167,14 +167,11 @@ function opening.draw_opened(document)
     end
   end
   document:get("gave"):set_class("lucky", widgets.number("luck.ss_at") > 0)
-  widgets.header(
-    document,
-    t("card_market.pack_title", { pack = widgets.pack_name(pack) }),
-    t(
-      "card_market.result.cards",
-      { count = widgets.number("result.cards"), new = widgets.number("result.new") }
-    )
+  local came = t(
+    "card_market.result.cards",
+    { count = widgets.number("result.cards"), new = widgets.number("result.new") }
   )
+  widgets.header(document, widgets.family_name(pack), widgets.pack_name(pack) .. " · " .. came)
   draw_progress(document, pack)
   document:get("gave-side"):set_text(prize_text())
   rack.write_s(document, "gave-left")
