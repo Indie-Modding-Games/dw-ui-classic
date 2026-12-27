@@ -20,12 +20,12 @@
 
 .layout-look-ribbon .nav { border: 2dp transparent; color: #a9cfe0; }
 .layout-look-ribbon .nav.open { background-color: transparent; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
-.layout-look-ribbon .nav-icon { image-color: #33c1e2; }
-.layout-look-ribbon .nav.open .nav-icon, .layout-look-ribbon .nav:focus .nav-icon { image-color: #06263a; }
-.layout-look-ribbon #stage .nav-icon.time { decorator: image(menu-sleep contain); image-color: #ffffff; }
-.layout-look-ribbon #stage .nav-icon.items { decorator: image(menu-item contain); image-color: #ffffff; }
-.layout-look-ribbon #stage .nav-icon.partner { decorator: image(menu-digimon contain); image-color: #ffffff; }
-.layout-look-ribbon #stage .nav-icon.species { image-color: #ffffff; }
+.layout-look-ribbon .tab-icon { image-color: #33c1e2; }
+.layout-look-ribbon .nav.open .tab-icon, .layout-look-ribbon .nav:focus .tab-icon { image-color: #06263a; }
+.layout-look-ribbon #stage .tab-icon.time { decorator: image(menu-sleep contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.items { decorator: image(menu-item contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.partner { decorator: image(menu-digimon contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.species { image-color: #ffffff; }
 
 .layout-look-ribbon #stage .page .card { border: 0 transparent; background-color: transparent; padding: 12dp 16dp 0 16dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box; }
 .layout-look-ribbon .choice { border: 2dp transparent; background-color: transparent; decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }

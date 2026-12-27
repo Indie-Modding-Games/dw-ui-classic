@@ -33,7 +33,7 @@ button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
 #nav { left: 24dp; top: 68dp; width: 256dp; height: 514dp; }
 .nav { position: relative; width: 256dp; height: 52dp; margin-bottom: 4dp; display: flex; align-items: center; text-align: left; }
 #stage .nav.hidden { display: none; }
-.nav-icon { flex: 0 0 auto; width: 36dp; height: 36dp; margin: 0 10dp 0 14dp; }
+.tab-icon { flex: 0 0 auto; width: 36dp; height: 36dp; margin: 0 10dp 0 14dp; }
 .nav-name { flex: 1 1 0; width: 0; height: 24dp; margin-right: 10dp; }
 .nav.open { background-color: #22324a; }
 #rule-nav { margin: 8dp 0 12dp 0; }
@@ -54,7 +54,7 @@ button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
 .less, .more { flex: 0 0 auto; width: 34dp; height: 100%; margin: 0 3dp; }
 .value { flex: 0 0 auto; width: 90dp; height: 24dp; }
 .stepper .value { flex: 1 1 0; width: 0; }
-.switch { flex: 0 0 auto; width: 84dp; height: 28dp; margin-right: 8dp; text-align: center; }
+.switch { flex: 0 0 auto; width: 104dp; height: 28dp; margin-right: 8dp; text-align: center; }
 
 /* Quick: six cards. */
 #page-quick { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: space-between; }
@@ -106,7 +106,7 @@ button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
 #filters #search { flex: 0 0 auto; width: 200dp; margin-right: 0; justify-content: flex-start; }
 .maps #filters #search { width: 420dp; }
 .glass { flex: 0 0 auto; width: 24dp; height: 24dp; margin: 0 6dp 0 8dp; }
-.search-room { flex: 1 1 0; width: 0; height: 24dp; text-align: left; overflow: hidden; }
+.search-room { flex: 1 1 0; width: 0; height: 30dp; line-height: 30dp; text-align: left; overflow: hidden; }
 #stage #cells { left: 0; top: 104dp; width: 844dp; height: 410dp; display: flex; flex-wrap: wrap; align-content: flex-start; }
 .cell { position: relative; width: 162dp; height: 97dp; margin: 0 6.8dp 6dp 0; border: 2dp #3a4a5e; background-color: #1a2331; }
 #stage .cell .picture { position: absolute; left: 50%; top: 7dp; width: 48dp; height: 48dp; margin-left: -24dp; }
@@ -162,15 +162,15 @@ button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
 #keys .prompt { flex: 0 0 auto; margin-right: 28dp; }
 
 /* The pictures of the plain look, from the sheets every skin has. */
-.nav-icon.quick { decorator: image(map-legend contain); }
-.nav-icon.time { decorator: image(map-sun contain); }
-.nav-icon.items { decorator: image(map-shop contain); }
-.nav-icon.partner { decorator: image(online-swords contain); }
-.nav-icon.species { decorator: image(online-egg contain); }
-.nav-icon.maps { decorator: image(map-flag contain); }
-.nav-icon.settings { decorator: image(map-filters contain); }
-.nav-icon.save { decorator: image(map-save contain); }
-.nav-icon.close { decorator: image(map-close contain); }
+.tab-icon.quick { decorator: image(map-legend contain); }
+.tab-icon.time { decorator: image(map-sun contain); }
+.tab-icon.items { decorator: image(map-shop contain); }
+.tab-icon.partner { decorator: image(online-swords contain); }
+.tab-icon.species { decorator: image(online-egg contain); }
+.tab-icon.maps { decorator: image(map-flag contain); }
+.tab-icon.settings { decorator: image(map-filters contain); }
+.tab-icon.save { decorator: image(map-save contain); }
+.tab-icon.close { decorator: image(map-close contain); }
 .less { decorator: image(map-minus scale-none center center); }
 .more { decorator: image(map-plus scale-none center center); }
 .turn.up { decorator: image(mark-up contain); }

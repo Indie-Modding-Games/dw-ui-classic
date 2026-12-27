@@ -16,22 +16,22 @@
 
 .nav { color: #cfd8e2; }
 .nav.open { background-color: #1d3350; color: #f2f0e1; decorator: none; }
-.nav-icon.quick { decorator: image(online-play contain); }
-.nav-icon.time { decorator: image(menu-sleep-icon contain); }
-.nav-icon.items { decorator: image(menu-item-icon contain); }
-.nav-icon.partner { decorator: image(menu-partner-icon contain); }
-.nav-icon.species { decorator: image(menu-praise-icon contain); }
-.nav-icon.maps { decorator: image(touch-map contain); }
-.nav-icon.settings { decorator: image(menu-settings-icon contain); }
-.nav-icon.save { decorator: image(online-check contain); }
-.nav-icon.close { decorator: image(nb-tri-l contain); }
+.tab-icon.quick { decorator: image(online-play contain); }
+.tab-icon.time { decorator: image(menu-sleep-icon contain); }
+.tab-icon.items { decorator: image(menu-item-icon contain); }
+.tab-icon.partner { decorator: image(menu-partner-icon contain); }
+.tab-icon.species { decorator: image(menu-praise-icon contain); }
+.tab-icon.maps { decorator: image(touch-map contain); }
+.tab-icon.settings { decorator: image(menu-settings-icon contain); }
+.tab-icon.save { decorator: image(online-check contain); }
+.tab-icon.close { decorator: image(nb-tri-l contain); }
 
 #stage .page .card { border: 2dp #4a79a8; background-color: #101a29; }
 .choice { border: 2dp #4a79a8; background-color: transparent; decorator: vertical-gradient(#2b3e5a #1c2a3e) padding-box; }
 .row, .day, .cell { border: 2dp #35557a; background-color: #101a29; }
 .choice.on { border-color: #efc63c; background-color: #3a3320; color: #efc63c; decorator: none; }
 .choice.off { color: #7488a0; opacity: 1; decorator: none; }
-.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: transparent; background-color: #3a3320; color: #ffe58a; decorator: ninepatch(nb-ocur-outer, nb-ocur-inner, 1) border-box; }
+.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: transparent; background-color: #3a3320; color: #ffe58a; }
 .nav:focus { border: 2dp transparent; }
 
 .less, .turn.up { decorator: image(nb-arrow-l scale-none center center); }

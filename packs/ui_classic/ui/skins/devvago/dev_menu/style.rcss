@@ -13,13 +13,13 @@
 
 .nav { border: 2dp transparent; color: #a8c7d9; }
 .nav.open { border-color: #397ca4; background-color: #0a2035; color: #ffffff; }
-.nav-icon { image-color: #9fd8ff; }
-.nav-icon.quick { decorator: image(online-play contain); image-color: #ffffff; }
-.nav-icon.time { decorator: image(menu-sleep-icon contain); image-color: #ffffff; }
-.nav-icon.items { decorator: image(menu-item-icon contain); image-color: #ffffff; }
-.nav-icon.partner { decorator: image(menu-partner-icon contain); image-color: #ffffff; }
-.nav-icon.species { image-color: #ffffff; }
-.nav-icon.settings { decorator: image(menu-settings-icon contain); image-color: #ffffff; }
+.tab-icon { image-color: #9fd8ff; }
+.tab-icon.quick { decorator: image(online-play contain); image-color: #ffffff; }
+.tab-icon.time { decorator: image(menu-sleep-icon contain); image-color: #ffffff; }
+.tab-icon.items { decorator: image(menu-item-icon contain); image-color: #ffffff; }
+.tab-icon.partner { decorator: image(menu-partner-icon contain); image-color: #ffffff; }
+.tab-icon.species { image-color: #ffffff; }
+.tab-icon.settings { decorator: image(menu-settings-icon contain); image-color: #ffffff; }
 
 #stage .page .card { border: 2dp #397ca4; background-color: #0a203599; }
 .choice { border: 2dp #397ca4; background-color: #153653; }

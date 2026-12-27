@@ -18,11 +18,11 @@
 .nav, .choice, .row, .day, .cell { border-width: 3dp; }
 .nav { border-color: transparent; color: #b2b2b2; }
 .nav.open { background-color: #1c2830; color: #fff371; }
-.nav-icon { image-color: #90d9fa; }
-.nav-icon.time { decorator: image(menu-sleep contain); image-color: #ffffff; }
-.nav-icon.items { decorator: image(menu-item contain); image-color: #ffffff; }
-.nav-icon.partner { decorator: image(menu-digimon contain); image-color: #ffffff; }
-.nav-icon.species { image-color: #ffffff; }
+.tab-icon { image-color: #90d9fa; }
+.tab-icon.time { decorator: image(menu-sleep contain); image-color: #ffffff; }
+.tab-icon.items { decorator: image(menu-item contain); image-color: #ffffff; }
+.tab-icon.partner { decorator: image(menu-digimon contain); image-color: #ffffff; }
+.tab-icon.species { image-color: #ffffff; }
 
 #stage .page .card { border: 3dp #90d9fa; background-color: #253038; }
 .choice, .row, .day, .cell { border-color: #1a2228 #5a7488 #5a7488 #1a2228; background-color: #3a4a58; }

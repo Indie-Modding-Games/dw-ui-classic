@@ -198,7 +198,7 @@ function dev_calendar.refresh(document)
   document:get("crown-line"):set_class("hidden", not any_closed)
   dev_calendar.look(document, looked > 0 and looked or today)
   document:get("time-ages"):set_class("on", ages)
-  document:get("time-ages-value"):set_text(t(ages and "dev_menu.on" or "dev_menu.off"))
+  dev_facts.write(document, "time-ages-value", t(ages and "dev_menu.on" or "dev_menu.off"))
 end
 
 -- Left and right change the year; the days wrap to the next row.

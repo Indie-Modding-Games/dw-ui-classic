@@ -84,7 +84,12 @@ body #scrim #medal-grid .medal-cell.cursor,
 .cell-cursor,
 .icon-choice:focus,
 .icon-choice.selected:focus,
-#panel #presets .preset:focus {
+#panel #presets .preset:focus,
+#stage.dev-window .choice:focus,
+#stage.dev-window .cell:focus,
+#stage.dev-window .day:focus,
+#stage.dev-window .row:focus,
+#stage.dev-window .nav:focus {
 	decorator: ninepatch(nb-ocur-outer, nb-ocur-inner, 1) border-box;
 }
 
