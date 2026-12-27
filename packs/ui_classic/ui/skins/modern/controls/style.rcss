@@ -16,7 +16,7 @@
 #head { height: 28dp; border-bottom: 1dp #243042; }
 #head .cell { font-size: 14dp; color: #9aa8ba; line-height: 32dp; }
 .row button { border-radius: 6dp; line-height: 32dp; color: #e9eef5; background-color: transparent; }
-.row .reset { font-size: 14dp; color: #9aa8ba; }
+.row button.reset { font-size: 14dp; color: #9aa8ba; }
 .row button:focus { background-color: #f2a93b29; color: #f2a93b; }
 .row .cell.waiting { background-color: #f2a93b; }
 .row .cell.waiting .key { border-color: #1a1f27; color: #1a1f27; }
