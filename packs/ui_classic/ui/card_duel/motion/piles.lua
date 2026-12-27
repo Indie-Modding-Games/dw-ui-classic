@@ -7,6 +7,7 @@ piles = {}
 local Shuffle = { packets = 3, seconds = 0.26, apart = 0.13, rise = 62, tilt = 7 }
 local Return = { seconds = 0.5, apart = 0.07, arc = 22 }
 local MostCopies = 4
+local Appear = 0.01
 
 -- Packets of the deck come out of it and fall back on top. Returns when the last is down.
 function piles.shuffle(document, who, side, at)
@@ -45,7 +46,8 @@ function piles.shuffle(document, who, side, at)
 end
 
 -- Cards go to the top of a side's deck, each with its `face` (none for one nobody saw) and where it
--- leaves `from`, and turn over on their way. Returns when the last is there.
+-- leaves `from`, and turn over on their way. One that `waits` is not seen until it leaves. Returns
+-- when the last is there.
 function piles.to_deck(document, who, side, cards, at)
   local top = places.top(who, "deck", side.deck)
   local ends = at
@@ -55,6 +57,7 @@ function piles.to_deck(document, who, side, cards, at)
     if id then
       local start, goal = loose.over(id, card.from), loose.over(id, top)
       start.turn = card.face and 0 or 180
+      start.opacity = card.waits and 0 or 1
       goal.seconds = Return.seconds
       goal.ease = ease.glide
       goal.arc = Return.arc
@@ -68,7 +71,7 @@ function piles.to_deck(document, who, side, cards, at)
         done = function()
           loose.give_back(document, id)
         end,
-      }, { goal })
+      }, { { seconds = Appear, opacity = 1 }, goal })
       ends = ends + Return.seconds
     end
   end
@@ -100,6 +103,7 @@ function piles.recovered(who, was, count)
     cards[order] = {
       face = order == 1 and was.trash or nil,
       from = places.top(who, "discard", was.discard),
+      waits = true,
     }
   end
   return cards

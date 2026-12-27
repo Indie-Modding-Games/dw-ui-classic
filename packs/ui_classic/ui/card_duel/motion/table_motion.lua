@@ -104,24 +104,36 @@ local function play_creature(document, who, at)
   end
 end
 
-local function play_side(document, who, starts)
+-- A support does its work once it lies there: what it moves between the piles waits. Returns when.
+local function lay_supports(document)
+  local ends = 0
+  for _, who in ipairs(Sides) do
+    if now[who].support and not before[who].support then
+      ends = math.max(ends, travel.play_support(document, before, now, who, 0))
+    end
+  end
+  return ends
+end
+
+local function play_side(document, who, starts, laid)
   local was, is = before[who], now[who]
   local cards, returned = flows.of(before, now, who)
-  if #cards > 0 then
+  if #cards + #returned > 0 then
     table_view.show_discard(document, who, was.trash, was.discard)
   end
-  local ends = travel.throw(document, who, is, cards, 0)
+  local ends = travel.throw(document, who, is, cards, laid)
   if #returned > 0 then
-    ends = math.max(ends, piles.to_deck(document, who, is, returned, 0))
+    if #cards == 0 then
+      travel.uncover_discard(document, who, laid)
+    end
+    ends = math.max(ends, piles.to_deck(document, who, is, returned, laid))
+    effects.count(document, who .. "-deck-count", laid, 0.5, was.deck, is.deck)
     ends = piles.shuffle(document, who, is, ends)
   elseif starts then
     ends = piles.shuffle(document, who, is, starts)
   end
   local at = math.max(0, ends - 0.12)
   play_creature(document, who, at)
-  if is.support and not was.support then
-    travel.play_support(document, before, now, who, at)
-  end
   if is.charged_count > was.charged_count then
     travel.charge(document, before, now, who, at)
   end
@@ -286,9 +298,10 @@ function table_motion.play(document)
   travel.remember()
   hand_fan.draw_rival(document, now.rival.cards, now.rival.back)
   local at, down = 0, 0
+  local laid = lay_supports(document)
   local starts = opening and before.page == "" and open_curtain(document) or nil
   for _, who in ipairs(Sides) do
-    at = math.max(at, play_side(document, who, starts))
+    at = math.max(at, play_side(document, who, starts, laid))
   end
   opening = false
   down = math.max(down, timeline.ends())

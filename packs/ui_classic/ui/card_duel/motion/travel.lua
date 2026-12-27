@@ -93,6 +93,7 @@ function travel.place_creature(document, before, now, who, at)
   })
 end
 
+-- Returns when it lies there, face up.
 function travel.play_support(document, before, now, who, at)
   local id = who .. "-played"
   local from, hidden = travel.origin(before, now, who, now[who].support.id)
@@ -120,6 +121,10 @@ function travel.play_support(document, before, now, who, at)
     steps[2] = { seconds = Support.waits }
     steps[3] = { seconds = Support.turns, ease = ease.glide, arc = 8, turn = 0 }
   end
+  local ends = at
+  for _, step in ipairs(steps) do
+    ends = ends + step.seconds
+  end
   pose.walk(document, id, {
     from = start,
     at = at,
@@ -128,6 +133,7 @@ function travel.play_support(document, before, now, who, at)
       raise(document, who .. "-support", false)
     end,
   }, steps)
+  return ends
 end
 
 function travel.charge(document, before, now, who, at)
@@ -277,6 +283,19 @@ end
 function travel.landed(document, who)
   kept[who .. "-discard"] = nil
   table_view.draw_discard(document, who)
+end
+
+-- The discard shows what is left in it when its cards leave for the deck, `at`.
+function travel.uncover_discard(document, who, at)
+  timeline.add({
+    key = "#discard-" .. who,
+    seconds = at,
+    blocks = true,
+    step = function() end,
+    done = function()
+      travel.landed(document, who)
+    end,
+  })
 end
 
 function travel.reset()
