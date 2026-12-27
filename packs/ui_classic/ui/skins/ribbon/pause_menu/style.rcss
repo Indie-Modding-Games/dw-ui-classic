@@ -767,7 +767,7 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 /* Direction B, "the device": a ribbon at the foot of the screen leaves the field in sight. Cut corners, filled title plates,
    a gold plate with dark text for what is chosen. Type: 33dp for titles and values, 22dp for labels. */
 .layout-look-ribbon #panel.on-main {
-	top: auto; bottom: 20dp; width: 1200dp; height: 262dp; margin-left: -600dp; border-width: 0; background-color: transparent;
+	top: auto; bottom: 20dp; width: 1200dp; height: 326dp; margin-left: -600dp; border-width: 0; background-color: transparent;
 	decorator: ninepatch(rb-win-outer, rb-win-inner, 1) border-box;
 }
 /* On a touch screen the accept and back buttons take the bottom corner: the ribbon stands over them. */
@@ -816,8 +816,8 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .layout-look-ribbon #panel.on-main #vitals-box .menu-vital-fill { height: 12dp; border-width: 0; background-color: transparent; }
 .layout-look-ribbon #panel.on-main #menu-vital-0-fill { decorator: ninepatch(rb-fill-hp-outer, rb-fill-hp-inner, 1) border-box; }
 .layout-look-ribbon #panel.on-main #menu-vital-1-fill { decorator: ninepatch(rb-fill-mp-outer, rb-fill-mp-inner, 1) border-box; }
-/* Six plates in a row (the third row stands over them). */
-.layout-look-ribbon #panel.on-main #page-main { width: 1200dp; height: 262dp; }
+/* Six plates in a row, and a low row under them. */
+.layout-look-ribbon #panel.on-main #page-main { width: 1200dp; height: 326dp; }
 .layout-look-ribbon #panel.on-main #page-main .field-entry {
 	top: 66dp; width: 188dp; height: 176dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box;
 }
@@ -825,21 +825,15 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .layout-look-ribbon #panel.on-main .field-menu-icon {
 	left: 48dp; top: 24dp; width: 92dp; height: 92dp; padding: 0; border-width: 0; box-sizing: border-box;
 }
-.layout-look-ribbon #panel.on-main .menu-fish { height: 92dp; padding: 0; decorator: image(menu-fish contain center center); }
-.layout-look-ribbon #panel.on-main .menu-carer, .layout-look-ribbon #panel.on-main .menu-calendar { height: 80dp; padding: 0; }
-.layout-look-ribbon #panel.on-main .menu-item { decorator: image(menu-item contain center center); }
-.layout-look-ribbon #panel.on-main .menu-digimon { decorator: image(menu-digimon contain center center); }
-.layout-look-ribbon #panel.on-main .menu-player { decorator: image(menu-player contain center center); }
-.layout-look-ribbon #panel.on-main .menu-praise { decorator: image(menu-praise contain center center); }
-.layout-look-ribbon #panel.on-main .menu-scold { decorator: image(menu-scold contain center center); }
-.layout-look-ribbon #panel.on-main .menu-sleep { decorator: image(menu-sleep contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-item { decorator: image(menu-item-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-digimon { decorator: image(menu-digimon-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-player { decorator: image(menu-player-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-active contain center center); }
-.layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-fish { decorator: image(menu-fish-active contain center center); }
+.layout-look-ribbon #panel.on-main .menu-fish, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-fish { height: 44dp; padding: 0; decorator: image(menu-fish-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-carer { height: 44dp; padding: 0; decorator: image(/ui/icons/carer.png contain center center); }
+.layout-look-ribbon #panel.on-main .menu-calendar { height: 44dp; padding: 0; decorator: image(/ui/icons/calendar.png contain center center); }
+.layout-look-ribbon #panel.on-main .menu-item, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-item { decorator: image(menu-item-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-digimon, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-digimon { decorator: image(menu-partner-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-player, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-player { decorator: image(menu-player-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-praise, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-scold, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-icon contain center center); }
+.layout-look-ribbon #panel.on-main .menu-sleep, .layout-look-ribbon #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-icon contain center center); }
 .layout-look-ribbon #panel.on-main .menu-label, .layout-look-ribbon #panel.on-main.use-menu-art .menu-label {
 	left: 6dp; top: 130dp; width: 176dp; height: 33dp; margin: 0; font-size: 22dp; line-height: 33dp; text-transform: none; color: #ffffff;
 	decorator: none;
@@ -862,20 +856,32 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 .layout-look-ribbon #panel.on-main .unavailable .field-menu-icon { opacity: 0.5; }
 .layout-look-ribbon #panel.on-main .unavailable .menu-label { opacity: 1; color: #9db8c6; }
 .layout-look-ribbon #panel.on-main #title-date > * { vertical-align: top; }
-/* Carer, Calendar and Fish stand on low plates over the ribbon, one step up from the six. */
-.layout-look-ribbon #panel.on-main #page-main #open-carer, .layout-look-ribbon #panel.on-main #page-main #open-calendar, .layout-look-ribbon #panel.on-main #page-main #fish {
-	left: 20dp; top: -66dp; width: 230dp; height: 60dp;
+/* Carer, Calendar and Fish share the low row under the six: whichever are there fill its width. */
+.layout-look-ribbon #panel.on-main #page-main #open-carer,
+.layout-look-ribbon #panel.on-main #page-main #open-calendar,
+.layout-look-ribbon #panel.on-main #page-main #fish {
+	left: 20dp; top: 250dp; width: 1158dp; height: 56dp;
 }
-.layout-look-ribbon #panel.on-main #page-main #fish, .layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar { left: 256dp; }
-.layout-look-ribbon #panel.on-main.has-carer #page-main #fish { left: 492dp; }
-.layout-look-ribbon #panel.on-main #open-carer .field-menu-icon, .layout-look-ribbon #panel.on-main #open-calendar .field-menu-icon, .layout-look-ribbon #panel.on-main #fish .field-menu-icon {
-	left: 12dp; top: 8dp; width: 44dp; height: 44dp;
+.layout-look-ribbon #panel.on-main.has-carer #page-main #open-carer, .layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar,
+.layout-look-ribbon #panel.on-main.has-fish #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-fish #page-main #fish { width: 576dp; }
+.layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-fish #page-main #fish { left: 602dp; }
+.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-carer, .layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #fish { width: 382dp; }
+.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-calendar { left: 408dp; }
+.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #fish { left: 796dp; }
+.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon,
+.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-icon,
+.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon {
+	left: 50%; top: 6dp; width: 44dp; height: 44dp; margin-left: -88dp;
 }
-.layout-look-ribbon #panel.on-main #open-carer .menu-label, .layout-look-ribbon #panel.on-main #open-calendar .menu-label, .layout-look-ribbon #panel.on-main #fish .menu-label {
-	left: 64dp; top: 13dp; width: 156dp; text-align: left;
+.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label,
+.layout-look-ribbon #panel.on-main #page-main #open-calendar .menu-label,
+.layout-look-ribbon #panel.on-main #page-main #fish .menu-label {
+	left: 50%; top: 11dp; width: 200dp; margin-left: -32dp; text-align: left;
 }
-.layout-look-ribbon #panel.on-main #open-carer .field-menu-focus, .layout-look-ribbon #panel.on-main #open-calendar .field-menu-focus, .layout-look-ribbon #panel.on-main #fish .field-menu-focus {
-	width: 248dp; height: 78dp;
+.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus,
+.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-focus,
+.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus {
+	right: -9dp; width: auto; height: 74dp;
 }
 /* A 16:10 or 4:3 window: the same ribbon, narrower. */
 @media (max-width: 1060dp) {
@@ -960,19 +966,32 @@ body.layout-look-ribbon #options-hints .arrow-key .glyph-art { image-color: #062
 	.layout-look-ribbon #panel.on-main #page-main #sleep {
 		left: 775dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon,
-	.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-icon,
-	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon {
-		left: 12dp;
+	.layout-look-ribbon #panel.on-main #page-main #open-carer, .layout-look-ribbon #panel.on-main #page-main #open-calendar, .layout-look-ribbon #panel.on-main #page-main #fish {
+		width: 901dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label,
-	.layout-look-ribbon #panel.on-main #page-main #open-calendar .menu-label,
-	.layout-look-ribbon #panel.on-main #page-main #fish .menu-label {
-		width: 156dp;
+	.layout-look-ribbon #panel.on-main.has-carer #page-main #open-carer, .layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar,
+	.layout-look-ribbon #panel.on-main.has-fish #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-fish #page-main #fish {
+		width: 448dp;
 	}
-	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus,
-	.layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-focus,
-	.layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus {
-		width: 248dp;
+	.layout-look-ribbon #panel.on-main.has-carer #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-fish #page-main #fish {
+		left: 473dp;
+	}
+	.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-carer, .layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-calendar, .layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #fish {
+		width: 297dp;
+	}
+	.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #open-calendar {
+		left: 322dp;
+	}
+	.layout-look-ribbon #panel.on-main.has-carer.has-fish #page-main #fish {
+		left: 624dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-icon, .layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-icon, .layout-look-ribbon #panel.on-main #page-main #fish .field-menu-icon {
+		left: 50%;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .menu-label, .layout-look-ribbon #panel.on-main #page-main #open-calendar .menu-label, .layout-look-ribbon #panel.on-main #page-main #fish .menu-label {
+		width: 180dp;
+	}
+	.layout-look-ribbon #panel.on-main #page-main #open-carer .field-menu-focus, .layout-look-ribbon #panel.on-main #page-main #open-calendar .field-menu-focus, .layout-look-ribbon #panel.on-main #page-main #fish .field-menu-focus {
+		width: auto;
 	}
 }

@@ -547,7 +547,8 @@ body {
 
 #field-partner-bubble .need-icon.low_hp { decorator: image(battle-hp contain center 31.25%); }
 #field-partner-bubble .need-icon.low_mp { decorator: image(battle-mp contain center 31.25%); }
-#field-partner-bubble .need-icon.scold { decorator: image(menu-scold scale-none center 31.25%); }
+#field-partner-bubble .need-icon.scold { decorator: image(menu-scold-icon contain center center); }
+#field-need-bubble .nb-icon.scold { decorator: image(menu-scold-icon contain center center); padding: 0; }
 
 /* Each need's first picture, for a frame the rules below do not name. */
 #field-partner-bubble .need-icon.hunger { decorator: image(need-hunger scale-none center 31.25%); }

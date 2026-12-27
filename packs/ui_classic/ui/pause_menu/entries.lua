@@ -1,8 +1,8 @@
 -- The field menu's entries that come and go: Sleep, Praise and Scold greyed while they would be
 -- refused, Carer (the poop cleanup's carer screen, care_achievements) while the cleanup is on and
 -- the player has the poop kit, and Fish while a rod is held. In the original's grid they and
--- Calendar are the third row: Carer, Calendar, Fish (the panel's class "has-carer" moves the other
--- two one place on).
+-- Calendar are the third row: Carer, Calendar, Fish (the panel's classes "has-carer" and
+-- "has-fish" place them).
 
 pause_entries = {}
 
@@ -20,6 +20,7 @@ function pause_entries.mark(document, original)
   document:get("scold"):set_class("unavailable", not state.can_praise())
   local panel = document:get("panel")
   panel:set_class("has-carer", original and carer_shown)
+  panel:set_class("has-fish", original and fishing)
   panel:set_class("many-entries", not original and (carer_shown or fishing))
   document:get("sleep"):set_class("hidden", false)
   document:get("fish"):set_class("hidden", not fishing)

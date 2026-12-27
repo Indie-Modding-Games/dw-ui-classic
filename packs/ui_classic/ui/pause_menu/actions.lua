@@ -208,7 +208,7 @@ function pause_actions.page(document, action)
   return nil
 end
 
--- The ribbon's six commands on one row; up and down go to the plates over them (the third row).
+-- The ribbon's six commands on one row; up and down go to the low row under them (the third row).
 local function ribbon_step(index, count)
   local commands = 6
   if index > commands then

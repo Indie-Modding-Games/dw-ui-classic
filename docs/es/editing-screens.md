@@ -86,7 +86,8 @@ iguales en un aspecto.
 
 Un aspecto dice qué dibujos muestra cada pantalla con la opción de disposición `icons` de su `skin.yaml`: suaves (sin la
 opción), pixel art (`pixel`) o las imágenes del disco (`original`). Los scripts nunca preguntan qué aspecto está puesto.
-Una pantalla nueva que use `disc_art` necesita su línea en los aspectos `disc` y pixel.
+Una pantalla nueva que use `disc_art` necesita su línea en los aspectos `disc` (`original`), `ribbon` (`smooth`) y `pixel`,
+y `pixel` hereda lo que diga `ribbon`.
 
 `disc` es un aspecto oculto sin hojas: guarda las imágenes del disco y la disposición de las pantallas que comparten
 `original`, `ribbon` y `pixel`. El jugador elige `ribbon` con el nombre Moderno; el aspecto con id `modern` es la base

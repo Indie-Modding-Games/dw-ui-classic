@@ -83,7 +83,8 @@ fails when one skin draws it and another does not, and when two orders of a vers
 
 A skin says which drawings each screen shows with the layout option `icons` in its `skin.yaml`: smooth ones (without
 the option), `pixel` art, or the disc's pictures (`original`). Scripts never ask which skin is on. A new screen that
-uses `disc_art` needs its line in the `disc` and the pixel skins.
+uses `disc_art` needs its line in the `disc` (`original`), `ribbon` (`smooth`) and `pixel` skins, and `pixel` inherits what
+`ribbon` says.
 
 `disc` is a hidden skin without sheets: it holds the disc's pictures and the arrangement of the screens that `original`,
 `ribbon` and `pixel` share. The player picks `ribbon` under the name Modern; the skin whose id is `modern` is the plain
