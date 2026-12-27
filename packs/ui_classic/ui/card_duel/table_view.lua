@@ -9,6 +9,7 @@ local TableWidth, TableHeight = 1280, 720
 local Sides = { [0] = "you", [1] = "rival" }
 local Prefixes = { you = "card_duel.side.0", rival = "card_duel.side.1" }
 local Gems = 3
+local AttackNameRoom = 84
 local PileLayers = 10
 local PointsCards = 3
 local BelowCards = 2
@@ -164,7 +165,9 @@ local function draw_attacks(document, who, prefix, id, battle)
     row:set_class("focused", focused)
     row:set_class("chosen", not choosing and chosen == slot)
     row:set_class("passed", not choosing and chosen >= 0 and chosen ~= slot)
-    card_face.fit(document:get(base .. "-name"), card_face.attack_name(id, slot), 11, 14)
+    local name = document:get(base .. "-name")
+    card_face.fit(name, card_face.attack_name(id, slot), 11, 14)
+    fit_text.fit(name, nil, AttackNameRoom, own and "0% 50%" or "100% 50%")
     local value = document:get(base .. "-value")
     local change = number(prefix .. ".attack." .. slot .. ".change")
     value:set_text(tostring(number(prefix .. ".attack." .. slot)))

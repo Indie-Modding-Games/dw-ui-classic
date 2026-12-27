@@ -103,6 +103,7 @@ function on_tick(document, seconds)
   local counts = timeline.counted(seconds)
   timeline.tick(counts)
   turn_view.tick(document, counts)
+  fit_text.tick()
 end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.

@@ -79,25 +79,54 @@ function card_face.deck_owner(id)
   return id >= 0 and pack_text("deck_owner", id) or nil
 end
 
+local FullWidth = 0x2E80
+
+-- The width of a text in letters: a full-width one (kana, hanzi, hangul) takes two.
 local function length(text)
-  return (utf8 and utf8.len(text)) or #text
+  local width = 0
+  for _, code in utf8.codes(text) do
+    width = width + (code >= FullWidth and 2 or 1)
+  end
+  return width
 end
 
--- Sets a text with a fixed width: past `limit` characters it takes the class tight (smaller), and
--- past `most` it breaks at the space nearest its middle and takes the class long (two lines).
+-- Kana that never open a line: the long mark and the small ones.
+local Trailing = "ーッャュョァィゥェォ"
+
+-- Where a text without spaces breaks: before the full-width letter nearest its middle, if any.
+local function wide_break(text)
+  local best, half = nil, length(text) / 2
+  for at, code in utf8.codes(text) do
+    local open = code >= FullWidth and not Trailing:find(utf8.char(code), 1, true)
+    local away = math.abs(length(text:sub(1, at - 1)) - half)
+    if at > 1 and open and (best == nil or away <= best.away) then
+      best = { at = at, away = away }
+    end
+  end
+  return best and best.at
+end
+
+-- Sets a text with a fixed width: past `limit` letters it takes the class tight (smaller), and past
+-- `most` it breaks near its middle and takes the class long (two lines). A tight single word takes
+-- the class word too.
 function card_face.fit(element, text, limit, most)
   local count = length(text)
-  local split = nil
+  local split, rest = nil, nil
   if count > most then
     for at in text:gmatch("() ") do
       if split == nil or math.abs(at - #text / 2) < math.abs(split - #text / 2) then
-        split = at
+        split, rest = at, at + 1
       end
     end
+    if split == nil then
+      split = wide_break(text)
+      rest = split
+    end
   end
-  element:set_text(split and (text:sub(1, split - 1) .. "\n" .. text:sub(split + 1)) or text)
+  element:set_text(split and (text:sub(1, split - 1) .. "\n" .. text:sub(rest)) or text)
   element:set_class("long", split ~= nil)
   element:set_class("tight", split == nil and count > limit)
+  element:set_class("word", split == nil and count > limit and not text:find(" ", 1, true))
 end
 
 -- What a creature's cross attack does besides its damage, by the pack's number, or empty: 2 to 4

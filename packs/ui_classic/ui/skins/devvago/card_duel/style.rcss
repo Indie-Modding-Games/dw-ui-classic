@@ -66,7 +66,8 @@
 #scrim .stage:not(.current) .stage-name.long { display: none; }
 
 /* The big numbers leave the attacks' names less room: the longer ones take two lines. */
-#scrim .attack .attack-name.tight { top: 6dp; width: 78dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight { top: 6dp; width: 84dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight.word { top: 0; width: auto; line-height: 41.3dp; white-space: nowrap; }
 
 /* These letters are wide: the longest answers of the languages need larger boxes. */
 #menu { left: 420dp; width: 440dp; }

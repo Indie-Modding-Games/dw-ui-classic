@@ -65,7 +65,8 @@
 #table .key { border: 0; border-radius: 0; background-color: transparent; color: #f2f0e1; line-height: 18dp; }
 
 /* The big numbers leave the attacks' names less room: the longer ones take two lines. */
-#scrim .attack .attack-name.tight { top: 6dp; width: 78dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight { top: 6dp; width: 84dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight.word { top: 0; width: auto; line-height: 41.3dp; white-space: nowrap; }
 
 /* These letters are wide: the longest answers of the languages need larger boxes. */
 #menu { left: 420dp; width: 440dp; }

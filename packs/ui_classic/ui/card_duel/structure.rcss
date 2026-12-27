@@ -221,14 +221,14 @@
 #rival-attacks .pill { transform: scale(-1, 1); }
 .attack.passed { opacity: 0.45; }
 #table .attack .key { position: absolute; left: -30dp; top: 11dp; margin: 0; }
-.attack-name { position: absolute; left: 45dp; top: 0; width: 100dp; height: 41.3dp; font-size: 14.5dp; font-weight: bold; line-height: 41.3dp; white-space: nowrap; }
+.attack-name { position: absolute; left: 45dp; top: 0; margin-right: -200dp; height: 41.3dp; font-size: 14.5dp; font-weight: bold; line-height: 41.3dp; white-space: nowrap; }
 .attack-name.tight { font-size: 12dp; }
 .attack-name.long { top: 6dp; font-size: 11dp; line-height: 14.5dp; white-space: pre; }
 .cross { position: absolute; color: #b9c6da; font-size: 11dp; white-space: nowrap; }
 /* What the third attack does besides, on a tab of its own under it. */
 .attack .cross { left: 20dp; top: 43dp; width: 160dp; height: 17dp; border-radius: 0 0 8dp 8dp; background-color: #0a0d15f2; line-height: 17dp; text-align: center; }
 .attack-value { position: absolute; right: 14dp; top: 0; width: 48dp; height: 41.3dp; font-size: 20dp; font-weight: bold; line-height: 41.3dp; text-align: right; }
-#rival-attacks .attack-name { left: 55dp; text-align: right; }
+#rival-attacks .attack-name { left: auto; right: 45dp; margin-left: -200dp; margin-right: 0; text-align: right; }
 #rival-attacks .attack-value { left: 14dp; right: auto; text-align: left; }
 
 /* The hand, a fan cut by the window's edge, whose cards motion/hand_fan.lua places. */
