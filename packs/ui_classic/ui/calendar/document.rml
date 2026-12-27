@@ -272,7 +272,7 @@
 			<div class="number">30</div>
 			<div class="letter place-0" id="letter-30-0">D</div><div class="letter place-1" id="letter-30-1">C</div><div class="letter place-2" id="letter-30-2">B</div><div class="letter place-3" id="letter-30-3">A</div><div class="letter place-4" id="letter-30-4">S</div>
 		</div>
-		<div id="chosen"><div class="corner left top"></div><div class="corner right top"></div><div class="corner left bottom"></div><div class="corner right bottom"></div></div>
+		<div id="chosen"><div class="corner across left top"></div><div class="corner down left top"></div><div class="corner across right top"></div><div class="corner down right top"></div><div class="corner across left bottom"></div><div class="corner down left bottom"></div><div class="corner across right bottom"></div><div class="corner down right bottom"></div></div>
 	</div>
 	<div id="drift">
 		<div class="mover in-summer in-autumn in-spring in-winter path-22" style="left: -0.88rem; top: 1.84rem;"><div class="sprite kind-0 size-1 sway-1"></div></div>

@@ -50,8 +50,10 @@
 .day.past .picture, .day.past .lock { image-color: #dbdbdb; }
 .day.past .number { color: #e2dfd2; }
 
-.corner { width: 1.4rem; height: 1.4rem; box-sizing: border-box; }
-.corner.left { left: -0.55rem; border-left-width: 0.3rem; }
-.corner.right { right: -0.55rem; border-right-width: 0.3rem; }
-.corner.top { top: -0.55rem; border-top-width: 0.3rem; }
-.corner.bottom { bottom: -0.55rem; border-bottom-width: 0.3rem; }
+.corner { width: 0.3rem; height: 0.3rem; }
+.corner.across { width: 1.4rem; }
+.corner.down { height: 1.4rem; }
+.corner.left { left: -0.55rem; }
+.corner.right { right: -0.55rem; }
+.corner.top { top: -0.55rem; }
+.corner.bottom { bottom: -0.55rem; }

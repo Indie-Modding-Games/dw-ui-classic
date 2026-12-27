@@ -16,6 +16,9 @@ function writing.put(document, id, text, room)
   if room ~= nil then
     rooms[id] = { text = text, room = room }
     ticks = MeasureTicks
+  elseif rooms[id] ~= nil then
+    rooms[id] = nil
+    element:set_property("transform", "none")
   end
 end
 

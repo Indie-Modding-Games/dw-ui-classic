@@ -36,7 +36,7 @@
 /* On the picture. */
 .number, .riddle { font-effect: outline(2dp #171d33); }
 .letter { font-effect: outline(1dp #171d33); }
-.corner { border-color: #f6e25a; }
+.corner { background-color: #f6e25a; }
 
 #keys .key { border: 2dp #78b8f0; border-radius: 3dp; color: #f6e25a; background-color: #222b4a; decorator: none; }
 #close { border: 2dp #78b8f0; border-radius: 3dp; background-color: #222b4a; }

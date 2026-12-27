@@ -39,7 +39,7 @@
 /* On the picture. */
 .number, .riddle { font-effect: outline(2dp #20262b); }
 .letter { font-effect: outline(1dp #20262b); }
-.corner { border-color: #f8f800; }
+.corner { background-color: #f8f800; }
 
 #keys .key { border: 2dp #90d9fa; border-radius: 0; color: #f6e25a; background-color: #24272a; decorator: none; }
 #close { border: 2dp #90d9fa; border-radius: 0; background-color: #24272a; }

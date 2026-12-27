@@ -25,7 +25,8 @@ local function fit(document)
   end
   local touch = touch_input.active()
   local seen = math.min(width, height * WidestWindow)
-  local unit = math.max(math.min(seen / Width, height / Height), seen / PictureWidth)
+  local across = touch and TouchReach + TouchMargin or Width
+  local unit = math.max(math.min(seen / across, height / Height), seen / PictureWidth)
   local left = (seen / unit - Width) / 2
   if touch then
     left = math.max(0, math.min(Bleed, (seen / unit - TouchReach - TouchMargin) / 2))

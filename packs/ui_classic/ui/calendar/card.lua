@@ -10,11 +10,13 @@ local States = {
   open = "calendar.open",
   closed = "calendar.closed",
   unknown = "calendar.closed",
-  won = "collections.won",
+  won = "calendar.won",
 }
 local NameRoom, StateRoom = 300, 160
 local LabelRoom, ValueRoom = 220, 280
 local AboutRoom, FactRoom = 504, 272
+-- A list of days longer than this many letters takes several lines.
+local LineOfDays = 18
 
 -- How much bigger this plate is for a finger (structure.rcss).
 local TouchSize = 1.17
@@ -64,7 +66,7 @@ local function counted(done, total)
 end
 
 local function result(list, label, won)
-  fact(list, label, t(won and "collections.won" or "collections.not_won"), won and "good" or "")
+  fact(list, label, t(won and "calendar.won" or "collections.not_won"), won and "good" or "")
 end
 
 local function opening(list, about)
@@ -119,6 +121,25 @@ local function draw_facts(document, list)
   end
 end
 
+-- Days in a row are joined: "1–5, 7–11".
+local function written_days(days)
+  local parts, from = {}, 1
+  for at, day in ipairs(days) do
+    if days[at + 1] ~= day + 1 then
+      parts[#parts + 1] = from == at and tostring(day) or days[from] .. "–" .. day
+      from = at + 1
+    end
+  end
+  return table.concat(parts, ", ")
+end
+
+local function draw_days(document, days)
+  local text = written_days(days)
+  local long = utf8.len(text) > LineOfDays
+  document:get("about"):set_class("many-days", long)
+  put(document, "held", text, not long and FactRoom or nil)
+end
+
 local function draw_about(document, day, cup)
   put(document, "about-name", cup.name, AboutRoom)
   local banner = cup.banner ~= ""
@@ -136,7 +157,7 @@ local function draw_about(document, day, cup)
   for _, held in ipairs(days) do
     nearest = math.min(nearest or cups.ahead(held), cups.ahead(held))
   end
-  put(document, "held", table.concat(days, " · "), FactRoom)
+  draw_days(document, days)
   put(document, "next", cups.when(nearest or 0), FactRoom)
   draw_facts(document, facts_of(day, cup))
 end

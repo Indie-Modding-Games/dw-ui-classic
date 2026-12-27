@@ -12,7 +12,7 @@
 	background-color: #000000;
 }
 
-#page { position: absolute; width: 91.6rem; height: 49.85rem; font-size: 1rem; }
+#page { position: absolute; width: 91.6rem; height: 49.85rem; font-family: "Noto Sans"; font-size: 1rem; }
 #page.unfit { visibility: hidden; }
 #page div, #page img { position: absolute; }
 #page span { white-space: nowrap; }
@@ -58,6 +58,11 @@
 #held { left: 9.846em; top: 15em; }
 #next-label { left: 9.846em; top: 16.692em; }
 #next { left: 9.846em; top: 17.846em; }
+/* A class cup's many days take up to three smaller lines. */
+#about.many-days #held { left: 12.8em; top: 18.95em; width: 13.6em; font-size: 1em; line-height: 1.1em; white-space: normal; }
+#about.many-days #held-label { left: 9.846em; top: 13.308em; }
+#about.many-days #next-label { left: 9.846em; top: 17.154em; }
+#about.many-days #next { left: 9.846em; top: 18.231em; }
 .row { left: 1.2em; width: 25.2em; height: 1.9em; }
 .row.slot-0 { top: 26.5em; }
 .row.slot-1 { top: 28.4em; }
