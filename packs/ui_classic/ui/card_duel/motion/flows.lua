@@ -65,10 +65,16 @@ function flows.taken_back(before, now)
   end
 end
 
+-- Whether the support a side had is gone for good.
+local function support_left(before, now, who)
+  local gone = before[who].support and not now[who].support
+  return gone and not (who == "you" and flows.taken_back(before, now))
+end
+
 local function left_table(before, now, who)
   local was, is = before[who], now[who]
   local cards = {}
-  if was.support and not is.support and not (who == "you" and flows.taken_back(before, now)) then
+  if support_left(before, now, who) then
     cards[#cards + 1] = { face = was.support, from = places.of(who, "support") }
   end
   if is.charged_count < was.charged_count then
@@ -89,7 +95,7 @@ end
 local function discard_gain(before, now, who)
   local was, is = before[who], now[who]
   local known = math.max(0, was.charged_count - is.charged_count)
-  if was.support and not is.support then
+  if support_left(before, now, who) then
     known = known + 1
   end
   if was.active and not is.active then
