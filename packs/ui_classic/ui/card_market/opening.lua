@@ -7,7 +7,7 @@ local Common, Rare, Special, Best = 0, 1, 2, 3
 local TearWidth = 310.7
 local FullRow = 5
 
-local function pack_back(pack)
+function opening.back_of(pack)
   for set = 0, widgets.number("album.set.count") - 1 do
     if widgets.text("album.set." .. set .. ".id") == pack then
       return widgets.text("album.set." .. set .. ".back")
@@ -31,7 +31,7 @@ end
 
 -- A fan of cards, the last one larger and higher: face down until they are turned.
 local function draw_backs(document, pack)
-  local count, cursor, back = cards.count(), cards.cursor(), pack_back(pack)
+  local count, cursor, back = cards.count(), cards.cursor(), opening.back_of(pack)
   for slot = 0, count - 1 do
     local place = slot - (count - 1) / 2
     local big = slot == count - 1

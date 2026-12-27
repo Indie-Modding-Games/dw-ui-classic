@@ -25,7 +25,8 @@ function timeline.off()
   return ui.setting("card_motion") == "off"
 end
 
-local function pace()
+-- How long a movement takes of its normal time.
+function timeline.pace()
   return Speeds[ui.setting("card_motion")] or 1
 end
 
@@ -46,7 +47,7 @@ function timeline.add(track)
   if old and old.done then
     old.done()
   end
-  track.pace = pace()
+  track.pace = timeline.pace()
   track.at = track.at or 0
   track.time = 0
   tracks[#tracks + 1] = track

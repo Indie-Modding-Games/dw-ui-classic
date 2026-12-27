@@ -1,8 +1,9 @@
 -- The deck builder (apps/game: card_deck/CardDeckScreen.cpp, CardDeckSettings.cpp). The game
 -- publishes it as the settings card_deck.* and bumps card_deck.revision at each change
 -- (packages/content/packs/ui/contract/card_deck.yaml lists them); the document only draws them:
--- collection.lua the cards owned, picked.lua the chosen one, deck.lua the deck and windows.lua what
--- opens over them. Every button goes to the game as card_deck_action.
+-- collection.lua the cards owned, picked.lua the chosen one, deck.lua the deck, windows.lua what
+-- opens over them and deck_motion.lua how the cards move. Every button goes to the game as
+-- card_deck_action.
 
 local Actions = {
   up = "up",
@@ -71,23 +72,27 @@ end
 
 function on_show(document)
   refresh(document)
+  deck_motion.open(document)
 end
 
 function on_setting(document, name)
   if name == "card_deck.revision" and board.flag("open") then
     refresh(document)
+    deck_motion.follow(document)
   end
 end
 
 function on_language(document)
   refresh(document)
+  deck_motion.rest(document)
 end
 
 function on_device(document)
   refresh(document)
 end
 
-function on_tick(document)
+function on_tick(document, seconds)
+  deck_motion.tick(seconds)
   board.fit(document)
   fit_text.tick()
 end

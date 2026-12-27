@@ -7,6 +7,7 @@ pose = {}
 local Rest = { x = 0, y = 0, angle = 0, scale = 1, turn = 0, opacity = 1 }
 local Fields = { "x", "y", "angle", "scale", "turn", "opacity" }
 local held = {}
+local leans = {}
 
 local function filled(values, base)
   local full = {}
@@ -16,10 +17,11 @@ local function filled(values, base)
   return full
 end
 
-local function transform_of(at)
+local function transform_of(id, at)
   local parts = { string.format("translate(%.2fdp, %.2fdp)", at.x, at.y) }
-  if at.angle ~= 0 then
-    parts[#parts + 1] = string.format("rotate(%.2fdeg)", at.angle)
+  local angle = at.angle + (leans[id] or 0)
+  if angle ~= 0 then
+    parts[#parts + 1] = string.format("rotate(%.2fdeg)", angle)
   end
   -- A turn is flat: the renderer cuts what leaves the table's plane, half of a card in space.
   if at.turn ~= 0 then
@@ -40,7 +42,7 @@ function pose.put(document, id, values)
   local at = filled(values, Rest)
   local element = document:get(id)
   held[id] = at
-  element:set_property("transform", transform_of(at))
+  element:set_property("transform", transform_of(id, at))
   element:set_property("opacity", string.format("%.3f", at.opacity))
   element:set_class("face-away", at.turn > 90)
 end
@@ -51,9 +53,21 @@ function pose.clear(document, id)
   end
   local element = document:get(id)
   held[id] = nil
-  element:remove_property("transform")
+  pose.lean(document, id, leans[id])
   element:remove_property("opacity")
   element:set_class("face-away", false)
+end
+
+-- The angle a thing lies at when nothing moves it, over which its poses go.
+function pose.lean(document, id, angle)
+  leans[id] = angle ~= 0 and angle or nil
+  if held[id] then
+    pose.put(document, id, held[id])
+  elseif leans[id] then
+    document:get(id):set_property("transform", string.format("rotate(%.1fdeg)", angle))
+  else
+    document:get(id):remove_property("transform")
+  end
 end
 
 local function between(from, to, k)

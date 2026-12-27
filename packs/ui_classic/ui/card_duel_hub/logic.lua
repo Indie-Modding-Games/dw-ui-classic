@@ -8,6 +8,7 @@ local Buttons = { "duel", "lesson", "help", "deck", "quit" }
 local Quit = #Buttons
 -- Where up and down go from each button.
 local Across = { 4, 4, 5, 1, 3 }
+local Row = 0.05
 local focus = 1
 
 local function has_cards()
@@ -37,6 +38,22 @@ local function refresh(document)
   document:get("prompt-cancel"):set_prompt("cancel")
 end
 
+-- The hub comes in from its title down.
+local function enter(document)
+  timeline.finish()
+  if timeline.off() then
+    return
+  end
+  card_sounds.open()
+  pose.enter(document, "title", 0.26, { y = -10, opacity = 0 })
+  for place, button in ipairs(Buttons) do
+    if place == Quit or has_cards() then
+      pose.enter(document, button, 0.24, { y = 14, opacity = 0 }, place * Row)
+    end
+  end
+  card_sounds.play("shuffle")
+end
+
 -- Only on showing: taking the focus brings the document to the front, over a duel in play.
 local function focus_button(document)
   document:get(Buttons[focus]):focus()
@@ -56,6 +73,7 @@ function on_show(document)
   focus = first_button()
   refresh(document)
   focus_button(document)
+  enter(document)
 end
 
 function on_setting(document, name)
@@ -73,7 +91,8 @@ function on_device(document)
   refresh(document)
 end
 
-function on_tick(document)
+function on_tick(document, seconds)
+  timeline.tick(timeline.counted(seconds))
   screen_fit.apply(document, document:get("panel"))
 end
 
@@ -81,11 +100,13 @@ local function move(document, step)
   local low = has_cards() and 1 or Quit
   focus = low + (focus - low + step) % (Quit - low + 1)
   focus_button(document)
+  card_sounds.play("tick")
 end
 
 local function cross(document)
   focus = has_cards() and Across[focus] or Quit
   focus_button(document)
+  card_sounds.play("tick")
 end
 
 function on_action(document, action)

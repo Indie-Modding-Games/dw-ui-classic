@@ -195,16 +195,21 @@ files["packs/*/ui/card_duel/**/*.lua"] = {
   },
 }
 
+-- The card hub, whose buttons come in with the duel table's movements.
+files["packs/*/ui/card_duel_hub/*.lua"] = {
+  read_globals = { "card_sounds", "pose", "timeline" },
+}
+
 -- The card pack shop's views (ui/card_market/), which draw through the duel's cards.
 files["packs/*/ui/card_market/*.lua"] = {
-  globals = { "album", "cards", "inside", "opening", "rack", "widgets" },
-  read_globals = { "card_face", "key_cap" },
+  globals = { "album", "cards", "inside", "market_motion", "opening", "rack", "widgets" },
+  read_globals = { "card_face", "card_sounds", "ease", "key_cap", "pose", "timeline" },
 }
 
 -- The deck builder's parts (ui/card_deck/), which draw through the duel's cards.
 files["packs/*/ui/card_deck/*.lua"] = {
-  globals = { "board", "collection", "deck", "picked", "windows" },
-  read_globals = { "card_face", "key_cap" },
+  globals = { "board", "collection", "deck", "deck_motion", "picked", "windows" },
+  read_globals = { "card_face", "card_sounds", "ease", "key_cap", "pose", "timeline" },
 }
 
 files["packs/*/ui/main_menu/*.lua"] = {

@@ -9,6 +9,7 @@ local Labels = 12
 local ReadableWidth = 74
 local shown = 0
 local labels = 0
+local spots = {}
 
 local function prefix_of(slot)
   return "card_market.card." .. slot
@@ -70,11 +71,8 @@ function cards.place(document, slot, left, top, width, look)
   element:set_property("top", dp(top))
   element:set_property("font-size", dp(width / 10))
   element:set_property("z-index", tostring(look.layer or 1))
-  if look.turn and look.turn ~= 0 then
-    element:set_property("transform", string.format("rotate(%.1fdeg)", look.turn))
-  else
-    element:remove_property("transform")
-  end
+  spots[slot] = { left = left, top = top, width = width, turn = look.turn or 0 }
+  pose.lean(document, id, look.turn or 0)
   element:set_class("tiny", width < ReadableWidth)
   element:set_class("classic", cards.is_classic(slot))
   element:set_class("shiny", look.down == nil and cards.flag(slot, "shiny"))
@@ -87,6 +85,31 @@ function cards.place(document, slot, left, top, width, look)
   local badge = widgets.show(document, id .. "-badge", not look.plain)
   widgets.choose_class(badge, "rarity-", widgets.RarityNumbers, rarity)
   shown = math.max(shown, slot + 1)
+end
+
+-- Where a card of the view was put: left, top, width and its angle.
+function cards.spot(slot)
+  return spots[slot]
+end
+
+function cards.is_drawn(slot)
+  return spots[slot] ~= nil
+end
+
+function cards.shown()
+  return shown
+end
+
+function cards.labels()
+  return labels
+end
+
+-- Shows a card's back, or its face again without one.
+function cards.turn(document, slot, back)
+  local element = document:get("card-" .. slot)
+  element:set_class("down", back ~= nil)
+  element:set_class("shiny", back == nil and cards.flag(slot, "shiny"))
+  widgets.choose_class(element, "back-", album.Backs, back)
 end
 
 -- A few words under a card, `kind` one of new, have, spare, shiny, box and sell.
@@ -107,6 +130,7 @@ end
 
 -- Around the drawing of a view: puts away what it did not place.
 function cards.begin()
+  spots = {}
   shown = 0
   labels = 0
 end

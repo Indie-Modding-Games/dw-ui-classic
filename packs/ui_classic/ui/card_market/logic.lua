@@ -3,7 +3,8 @@
 -- each change (packages/content/packs/ui/contract/card_market.yaml lists them); the document only
 -- draws them, one view at a time: rack.lua the packs, stock.lua how many are left, inside.lua a
 -- pack up close and its odds, opening.lua the opening and what it gave, album.lua the spares and
--- the collection. Every button goes to the game as card_market_action.
+-- the collection; market_motion.lua plays how they come and turn. Every button goes to the game as
+-- card_market_action.
 
 local Actions = {
   up = "up",
@@ -85,23 +86,27 @@ end
 
 function on_show(document)
   refresh(document)
+  market_motion.open(document)
 end
 
 function on_setting(document, name)
   if name == "card_market.revision" then
     refresh(document)
+    market_motion.follow(document)
   end
 end
 
 function on_language(document)
   refresh(document)
+  market_motion.rest()
 end
 
 function on_device(document)
   refresh(document)
 end
 
-function on_tick(document)
+function on_tick(document, seconds)
+  market_motion.tick(seconds)
   widgets.fit(document)
   fit_text.tick()
 end

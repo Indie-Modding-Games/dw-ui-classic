@@ -188,6 +188,24 @@ local function play_choices(document)
   end
 end
 
+-- The attacks go out when the battle is over.
+local function put_attacks_away(document)
+  if before.stage ~= "battle" or now.stage == "battle" then
+    return
+  end
+  for _, who in ipairs(Sides) do
+    local id = who .. "-attacks"
+    if before[who].active then
+      document:get(id):set_class("hidden", false)
+      pose.walk(document, id, {
+        done = function()
+          document:get(id):set_class("hidden", now.stage ~= "battle")
+        end,
+      }, { { seconds = 0.18, ease = ease.out, opacity = 0 } })
+    end
+  end
+end
+
 -- The attack a side chose steps towards the other's.
 local function step_choices(document, still)
   for _, who in ipairs(Sides) do
@@ -258,6 +276,7 @@ function table_motion.play(document)
   play_page(document, down)
   step_choices(document)
   play_choices(document)
+  put_attacks_away(document)
 end
 
 -- The page's words, numbers and band go before the next page comes.

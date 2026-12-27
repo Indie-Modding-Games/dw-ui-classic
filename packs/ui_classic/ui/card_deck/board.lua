@@ -5,6 +5,7 @@ board = {}
 
 local StageWidth, StageHeight = 1280, 720
 local Specialties = 5
+local places = {}
 
 function board.setting(name)
   return ui.setting("card_deck." .. name)
@@ -28,7 +29,15 @@ function board.show(document, id, shown)
   return element
 end
 
+-- Where a card was put in its window, and how wide it is.
+function board.place(id)
+  places[id] = places[id] or { left = 0, top = 0, width = 0 }
+  return places[id]
+end
+
 function board.put(document, id, left, top)
+  local at = board.place(id)
+  at.left, at.top = left, top
   local element = document:get(id)
   element:set_property("left", string.format("%.1fdp", left))
   element:set_property("top", string.format("%.1fdp", top))
@@ -104,6 +113,7 @@ end
 function board.card(document, id, name, look)
   local place = document:get(id)
   local card = board.number(name .. ".id")
+  board.place(id).width = look.width
   place:set_class("hidden", false)
   place:set_property("font-size", string.format("%.2fdp", look.width / 10))
   local face = card_face.draw(document, id .. "-card", "card_deck." .. name)
