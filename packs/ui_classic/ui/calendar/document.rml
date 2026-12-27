@@ -4,6 +4,7 @@
 	<link type="text/rcss" href="../common/base.rcss"/>
 	<link type="text/rcss" href="structure.rcss"/>
 	<link type="text/rcss" href="ground.rcss"/>
+	<link type="text/rcss" href="motion.rcss"/>
 	<link type="text/rcss" href="../world_map/hidden.rcss"/>
 	<script src="../common/touch_input.lua"></script>
 	<script src="../common/pad_key.lua"></script>
@@ -13,12 +14,49 @@
 	<script src="slabs.lua"></script>
 	<script src="card.lua"></script>
 	<script src="strips.lua"></script>
+	<script src="life.lua"></script>
 	<script src="logic.lua"></script>
 </head>
 <body>
 <div id="screen">
 <div id="page" class="unfit">
 	<img id="ground"/>
+	<div id="glints">
+		<div class="glint place-0 beat-0"></div>
+		<div class="glint place-1 beat-1 extra"></div>
+		<div class="glint place-2 beat-2"></div>
+		<div class="glint place-3 beat-3 extra"></div>
+		<div class="glint place-4 beat-4"></div>
+		<div class="glint place-5 beat-5 extra"></div>
+		<div class="glint place-6 beat-0"></div>
+		<div class="glint place-7 beat-1 extra"></div>
+		<div class="glint place-8 beat-2"></div>
+		<div class="glint place-9 beat-3 extra"></div>
+		<div class="glint place-10 beat-4"></div>
+		<div class="glint place-11 beat-5 extra"></div>
+		<div class="glint place-12 beat-0"></div>
+		<div class="glint place-13 beat-1 extra"></div>
+		<div class="glint place-14 beat-2"></div>
+		<div class="glint place-15 beat-3 extra"></div>
+		<div class="glint place-16 beat-4"></div>
+		<div class="glint place-17 beat-5 extra"></div>
+		<div class="glint place-18 beat-0"></div>
+		<div class="glint place-19 beat-1 extra"></div>
+		<div class="glint place-20 beat-2"></div>
+		<div class="glint place-21 beat-3 extra"></div>
+		<div class="glint place-22 beat-4"></div>
+		<div class="glint place-23 beat-5 extra"></div>
+		<div class="glint place-24 beat-0"></div>
+		<div class="glint place-25 beat-1 extra"></div>
+		<div class="glint place-26 beat-2"></div>
+		<div class="glint place-27 beat-3 extra"></div>
+		<div class="glint place-28 beat-4"></div>
+		<div class="glint place-29 beat-5 extra"></div>
+		<div class="glint place-30 beat-0"></div>
+		<div class="glint place-31 beat-1 extra"></div>
+		<div class="glint place-32 beat-2"></div>
+		<div class="glint place-33 beat-3 extra"></div>
+	</div>
 	<div id="slabs">
 		<img class="slab column-0 row-0" id="slab-1"/>
 		<img class="slab column-1 row-0" id="slab-2"/>
@@ -235,6 +273,78 @@
 			<div class="letter place-0" id="letter-30-0">D</div><div class="letter place-1" id="letter-30-1">C</div><div class="letter place-2" id="letter-30-2">B</div><div class="letter place-3" id="letter-30-3">A</div><div class="letter place-4" id="letter-30-4">S</div>
 		</div>
 		<div id="chosen"><div class="corner left top"></div><div class="corner right top"></div><div class="corner left bottom"></div><div class="corner right bottom"></div></div>
+	</div>
+	<div id="drift">
+		<div class="mover in-summer in-autumn in-spring in-winter path-22" style="left: -0.88rem; top: 1.84rem;"><div class="sprite kind-0 size-1 sway-1"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-13" style="left: 63.19rem; top: -2.14rem;"><div class="sprite kind-1 size-2 sway-3"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter path-9" style="left: -7rem; top: -2.49rem;"><div class="sprite kind-2 size-0 sway-1"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-21" style="left: 64.48rem; top: 2.3rem;"><div class="sprite kind-0 size-0 sway-1"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter path-18" style="left: 10.97rem; top: 2.31rem;"><div class="sprite kind-1 size-2 sway-1"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-10" style="left: -0.93rem; top: 2.34rem;"><div class="sprite kind-2 size-0 sway-3"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter path-4" style="left: 12.02rem; top: -0.69rem;"><div class="sprite kind-0 size-0 sway-1"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-12" style="left: 8.15rem; top: -0.84rem;"><div class="sprite kind-1 size-2 sway-0"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter path-6" style="left: 44.86rem; top: 1.04rem;"><div class="sprite kind-2 size-0 sway-2"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-3" style="left: 18.27rem; top: -0.97rem;"><div class="sprite kind-0 size-2 sway-2"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter path-23" style="left: -0.58rem; top: -0.14rem;"><div class="sprite kind-1 size-0 sway-0"></div></div>
+		<div class="mover in-summer in-autumn in-spring in-winter extra path-5" style="left: 7.31rem; top: 2.2rem;"><div class="sprite kind-2 size-2 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter path-15" style="left: 72.36rem; top: -2.41rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter extra path-2" style="left: 20.59rem; top: 1.71rem;"><div class="sprite kind-1 size-1 sway-0"></div></div>
+		<div class="mover in-autumn in-spring in-winter path-17" style="left: 57.21rem; top: 0.62rem;"><div class="sprite kind-2 size-0 sway-0"></div></div>
+		<div class="mover in-autumn in-spring in-winter extra path-1" style="left: 62.51rem; top: 2.15rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter path-7" style="left: 35.63rem; top: 1.96rem;"><div class="sprite kind-1 size-1 sway-3"></div></div>
+		<div class="mover in-autumn in-spring in-winter extra path-14" style="left: -9.06rem; top: 1.24rem;"><div class="sprite kind-2 size-1 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter path-0" style="left: -16.95rem; top: 2.23rem;"><div class="sprite kind-0 size-0 sway-1"></div></div>
+		<div class="mover in-autumn in-spring in-winter extra path-16" style="left: 16.65rem; top: 0.55rem;"><div class="sprite kind-1 size-0 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter path-20" style="left: 9.46rem; top: 1.01rem;"><div class="sprite kind-2 size-0 sway-2"></div></div>
+		<div class="mover in-autumn in-spring in-winter extra path-11" style="left: 54.8rem; top: -0.97rem;"><div class="sprite kind-0 size-0 sway-1"></div></div>
+		<div class="mover in-spring in-winter path-8" style="left: 58.69rem; top: -0.95rem;"><div class="sprite kind-1 size-1 sway-1"></div></div>
+		<div class="mover in-spring in-winter extra path-19" style="left: 58.57rem; top: -2.1rem;"><div class="sprite kind-2 size-2 sway-3"></div></div>
+		<div class="mover in-spring in-winter path-22" style="left: -17.48rem; top: 1.2rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-spring in-winter extra path-13" style="left: 29.35rem; top: -0.39rem;"><div class="sprite kind-1 size-0 sway-0"></div></div>
+		<div class="mover in-winter path-9" style="left: 67.58rem; top: -0.83rem;"><div class="sprite kind-2 size-0 sway-1"></div></div>
+		<div class="mover in-winter extra path-21" style="left: 87.43rem; top: 0.32rem;"><div class="sprite kind-0 size-0 sway-3"></div></div>
+		<div class="mover in-winter path-18" style="left: -9.22rem; top: -0.33rem;"><div class="sprite kind-1 size-0 sway-0"></div></div>
+		<div class="mover in-winter extra path-10" style="left: 72.34rem; top: -1.03rem;"><div class="sprite kind-2 size-1 sway-1"></div></div>
+		<div class="mover in-winter path-4" style="left: 86.85rem; top: -0.23rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-winter extra path-12" style="left: 31.93rem; top: -1.04rem;"><div class="sprite kind-1 size-1 sway-1"></div></div>
+		<div class="mover in-winter path-6" style="left: -8.56rem; top: 1.61rem;"><div class="sprite kind-2 size-2 sway-1"></div></div>
+		<div class="mover in-winter extra path-3" style="left: 48.28rem; top: -0rem;"><div class="sprite kind-0 size-1 sway-1"></div></div>
+		<div class="mover in-winter path-23" style="left: -11.15rem; top: -1.14rem;"><div class="sprite kind-1 size-2 sway-2"></div></div>
+		<div class="mover in-winter extra path-5" style="left: -14.03rem; top: 1.48rem;"><div class="sprite kind-2 size-1 sway-0"></div></div>
+		<div class="mover in-winter path-15" style="left: 62.94rem; top: -0.68rem;"><div class="sprite kind-0 size-2 sway-2"></div></div>
+		<div class="mover in-winter extra path-2" style="left: 71.29rem; top: -1.18rem;"><div class="sprite kind-1 size-2 sway-2"></div></div>
+		<div class="mover in-winter path-17" style="left: 84.74rem; top: -0.8rem;"><div class="sprite kind-2 size-0 sway-0"></div></div>
+		<div class="mover in-winter extra path-1" style="left: 31.41rem; top: 1.37rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-winter path-7" style="left: 30.15rem; top: 1.58rem;"><div class="sprite kind-1 size-2 sway-2"></div></div>
+		<div class="mover in-winter extra path-14" style="left: 17.44rem; top: 0.72rem;"><div class="sprite kind-2 size-2 sway-3"></div></div>
+		<div class="mover in-winter path-0" style="left: 17.68rem; top: 1.71rem;"><div class="sprite kind-0 size-2 sway-3"></div></div>
+		<div class="mover in-winter extra path-16" style="left: 86.86rem; top: 2.28rem;"><div class="sprite kind-1 size-2 sway-1"></div></div>
+		<div class="mover in-winter path-20" style="left: 37.49rem; top: -1.67rem;"><div class="sprite kind-2 size-1 sway-3"></div></div>
+		<div class="mover in-winter extra path-11" style="left: 10.26rem; top: -2.11rem;"><div class="sprite kind-0 size-2 sway-3"></div></div>
+		<div class="mover in-winter path-8" style="left: -2.01rem; top: 1.4rem;"><div class="sprite kind-1 size-2 sway-3"></div></div>
+		<div class="mover in-winter extra path-19" style="left: 12.44rem; top: 0.27rem;"><div class="sprite kind-2 size-2 sway-2"></div></div>
+		<div class="mover in-winter path-22" style="left: 58.61rem; top: -2.36rem;"><div class="sprite kind-0 size-0 sway-3"></div></div>
+		<div class="mover in-winter extra path-13" style="left: 47.96rem; top: -1.6rem;"><div class="sprite kind-1 size-2 sway-1"></div></div>
+		<div class="mover in-winter path-9" style="left: 48.71rem; top: -2.29rem;"><div class="sprite kind-2 size-1 sway-1"></div></div>
+		<div class="mover in-winter extra path-21" style="left: -2.69rem; top: 1.96rem;"><div class="sprite kind-0 size-0 sway-2"></div></div>
+		<div class="mover in-winter path-18" style="left: 85.96rem; top: -0.09rem;"><div class="sprite kind-1 size-2 sway-0"></div></div>
+		<div class="mover in-winter extra path-10" style="left: 24.91rem; top: -0.74rem;"><div class="sprite kind-2 size-2 sway-0"></div></div>
+		<div class="mover in-winter path-4" style="left: 44.21rem; top: -1.31rem;"><div class="sprite kind-0 size-1 sway-0"></div></div>
+		<div class="mover in-winter extra path-12" style="left: 17.73rem; top: 2.26rem;"><div class="sprite kind-1 size-1 sway-0"></div></div>
+		<div class="mover in-winter path-6" style="left: 55.12rem; top: 0.24rem;"><div class="sprite kind-2 size-0 sway-2"></div></div>
+		<div class="mover in-winter extra path-3" style="left: -10.52rem; top: 0.23rem;"><div class="sprite kind-0 size-1 sway-2"></div></div>
+		<div class="mover in-winter path-23" style="left: 84.89rem; top: 1.59rem;"><div class="sprite kind-1 size-1 sway-3"></div></div>
+		<div class="mover in-winter extra path-5" style="left: 68.84rem; top: 0.71rem;"><div class="sprite kind-2 size-1 sway-3"></div></div>
+		<div class="mover in-winter path-15" style="left: -5.3rem; top: 0.48rem;"><div class="sprite kind-0 size-2 sway-3"></div></div>
+		<div class="mover in-winter extra path-2" style="left: 84.77rem; top: 2.34rem;"><div class="sprite kind-1 size-2 sway-0"></div></div>
+		<div class="mover in-winter path-17" style="left: 17.8rem; top: 1.97rem;"><div class="sprite kind-2 size-0 sway-3"></div></div>
+		<div class="mover in-winter extra path-1" style="left: -9.08rem; top: 0.33rem;"><div class="sprite kind-0 size-2 sway-1"></div></div>
+		<div class="mover in-winter path-7" style="left: 14.96rem; top: 1.88rem;"><div class="sprite kind-1 size-2 sway-3"></div></div>
+		<div class="mover in-winter extra path-14" style="left: 26.43rem; top: 2.38rem;"><div class="sprite kind-2 size-1 sway-2"></div></div>
+		<div class="mover in-winter path-0" style="left: 31.99rem; top: 1.04rem;"><div class="sprite kind-0 size-1 sway-1"></div></div>
+		<div class="mover in-winter extra path-16" style="left: 44.84rem; top: -1.2rem;"><div class="sprite kind-1 size-1 sway-3"></div></div>
+		<div class="mover in-winter path-20" style="left: 6.74rem; top: -2.4rem;"><div class="sprite kind-2 size-1 sway-3"></div></div>
+		<div class="mover in-winter extra path-11" style="left: 81.71rem; top: -1.78rem;"><div class="sprite kind-0 size-0 sway-0"></div></div>
 	</div>
 	<div id="side">
 		<div id="head" class="plate"><div id="title" class="heading" text-key="calendar.title"></div><div id="date" class="line"></div>
