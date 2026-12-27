@@ -370,14 +370,15 @@ function on_hide(document)
 end
 
 -- The main menu's box, with the season's plate over it and the life panel under it, stays whole in
--- the window: a large interface size makes the window smaller than the skin's box.
+-- the window: a large interface size makes the window smaller than the skin's box. The scrim round
+-- the panel is what shrinks: the panel's own transform hides it while its outline grows.
 local function fit_main(document)
-  local panel = document:get("panel")
+  local scrim = document:get("scrim")
   if state.current ~= "main" then
-    screen_fit.clear(panel)
+    screen_fit.clear(scrim)
     return
   end
-  local left, top, width, height = panel:rect()
+  local left, top, width, height = document:get("panel"):rect()
   local right, bottom = left + width, top + height
   for _, id in ipairs({ "field-season", "vitals-box" }) do
     local part = document:get(id)
@@ -387,7 +388,7 @@ local function fit_main(document)
       right, bottom = math.max(right, x + w), math.max(bottom, y + h)
     end
   end
-  screen_fit.apply_around(document, panel, left, top, right - left, bottom - top)
+  screen_fit.apply_around(document, scrim, left, top, right - left, bottom - top)
 end
 
 function on_tick(document, seconds)
