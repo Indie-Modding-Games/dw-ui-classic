@@ -1125,3 +1125,25 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 
 /* The scold alert in the shared bubble looks: the skin's own drawing, not the disc's small one. */
 #field-need-bubble .nb-icon.scold { decorator: image(menu-scold-icon contain center center); padding: 0; }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: auto;
+	bottom: 24dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: #050c14e0;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	color: #edf8ff;
+}
+
+#field-hints.plate #care-badge { color: #ff9488; }
+#field-hints.plate.under-minigame { display: none; }

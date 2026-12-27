@@ -491,3 +491,21 @@ body {
 #field-partner-bubble-tail {
 	display: none;
 }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: 24dp;
+	bottom: auto;
+	border: 1dp #4f7da8;
+	border-radius: 10dp;
+	background-color: #0d121aeb;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-size: 16dp;
+	line-height: 26dp;
+	color: #e6eef6;
+}
+
+#field-hints.plate #care-badge { color: #ffc05a; }

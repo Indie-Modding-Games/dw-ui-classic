@@ -47,9 +47,10 @@ local function refresh_prompts(document)
   document:get("prompt-menu"):set_prompt("menu")
   document:get("prompt-shop-job-rules"):set_prompt("help")
   document:get("prompt-care"):set_prompt("care")
+  document:get("field-hints"):set_class("plate", not touch_input.active())
 end
 
-local panels = { "minimap", "menu-button", "field-status", "field-dangers", "care-badge" }
+local panels = { "minimap", "field-hints", "field-status", "field-dangers" }
 
 local function refresh_fade(document)
   local opacity = string.format("%.3f", hud.opacity())
@@ -216,6 +217,7 @@ local function draw_field(document)
   local field = hud.field()
   local status = document:get("field-status")
   status:set_class("shown", field.shown)
+  document:get("field-hints"):set_class("shown", field.shown)
   document:get("menu-button"):set_class("shown", field.shown)
   status:set_class("area-liked", field.area == "liked")
   status:set_class("area-disliked", field.area == "disliked")
@@ -230,7 +232,9 @@ local function draw_field(document)
     draw_field_pool(document, index, field.pools[index])
   end
   draw_field_gauges(document, field.gauges)
-  document:get("care-badge"):set_class("shown", field.shown and hud.care_badge())
+  local needs_care = field.shown and hud.care_badge()
+  document:get("care-badge"):set_class("shown", needs_care)
+  document:get("field-hints"):set_class("care", needs_care)
   hud_bubble.pick(document)
 end
 
@@ -385,6 +389,7 @@ end)
 -- own HUD shows, so a skin can clear the field's panels from its strip.
 local function refresh_minigame(document)
   local curling = ui.is_visible("curling_hud")
+  document:get("field-hints"):set_class("under-minigame", curling)
   document:get("menu-button"):set_class("under-minigame", curling)
   document:get("field-status"):set_class("under-minigame", curling)
 end

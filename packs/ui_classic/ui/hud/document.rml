@@ -5,6 +5,7 @@
 	<link type="text/rcss" href="structure.rcss"/>
 	<link type="text/rcss" href="need_bubble.rcss"/>
 	<script src="../common/disc_art.lua"></script>
+	<script src="../common/touch_input.lua"></script>
 	<script src="presenter.lua"></script>
 	<script src="alerts.lua"></script>
 	<script src="bubble.lua"></script>
@@ -13,8 +14,10 @@
 	<script src="view.lua"></script>
 </head>
 <body>
-	<button id="menu-button" onclick="ui.send(commands.OpenMenu)"><span class="key" id="prompt-menu"></span><span text-key="hud.menu"></span></button>
-	<button id="care-badge" onclick="ui.show('care_menu', true)"><span class="key" id="prompt-care"></span><span text-key="hud.care.badge"></span></button>
+	<div id="field-hints">
+		<button id="care-badge" onclick="ui.show('care_menu', true)"><span class="key" id="prompt-care"></span><span text-key="hud.care.badge"></span></button>
+		<button id="menu-button" onclick="ui.send(commands.OpenMenu)"><span class="key" id="prompt-menu"></span><span text-key="hud.menu"></span></button>
+	</div>
 	<div id="fan-date"></div>
 	<div id="minimap" class="size-medium">
 		<div id="minimap-banner"><div id="minimap-name"></div></div>

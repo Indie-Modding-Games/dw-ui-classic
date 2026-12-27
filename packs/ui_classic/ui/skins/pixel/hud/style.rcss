@@ -523,3 +523,22 @@
 
 /* The scold alert: the pointing hand, in every bubble look. */
 #field-need-bubble .nb-icon.scold, #field-partner-bubble .need-icon.scold { decorator: image(need-scold contain center center); padding: 0; }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: auto;
+	bottom: 24dp;
+	border-width: 0;
+	background-color: transparent;
+	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	color: #f2f0e1;
+}
+
+#field-hints.plate #care-badge { color: #ff9488; }

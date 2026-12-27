@@ -1134,3 +1134,22 @@ body {
 }
 
 [data-fan] #fan-date { font-family: original-look; font-weight: normal; font-size: 44dp; color: #ffd84a; }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: auto;
+	bottom: 24dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-size: 22dp;
+	line-height: 28dp;
+	color: #e8f3f8;
+}
+
+#field-hints.plate #care-badge { color: #ff9a8a; }

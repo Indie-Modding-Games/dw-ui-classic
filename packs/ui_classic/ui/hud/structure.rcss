@@ -284,6 +284,58 @@
 	margin-right: 6dp;
 }
 
+/* The care hint over the menu hint on one plate, each skin's own window, but with the touch controls, which keep the two
+   apart. The keys share a width, so the texts start on one line. */
+#field-hints.plate {
+	display: none;
+	position: absolute;
+	left: 30dp;
+	bottom: 24dp;
+	padding: 12dp;
+}
+
+#field-hints.plate.shown {
+	display: block;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	position: static;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	border-width: 0;
+	background-color: transparent;
+	decorator: none;
+	white-space: nowrap;
+}
+
+#field-hints.plate #menu-button,
+#field-hints.plate #care-badge.shown {
+	display: flex;
+}
+
+#field-hints.plate #care-badge.shown + #menu-button {
+	margin-top: 8dp;
+}
+
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover {
+	color: #ffe27a;
+}
+
+#field-hints.plate .key {
+	box-sizing: border-box;
+	min-width: 66dp;
+	margin: 0 12dp 0 0;
+	text-align: center;
+}
+
+[data-ds] #field-hints.plate:not(.care),
+[data-ds] #field-hints.plate #menu-button {
+	display: none;
+}
+
 /* The farm bubble (the option farm_bubble): Meat over the meat farmer while a harvest waits, hanging by the middle of
    its bottom edge from the point the game places it at (hud.farm.x and .y), only while it has the class shown; the
    balloon bobs gently. */
