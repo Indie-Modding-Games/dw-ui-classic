@@ -34,6 +34,9 @@ allow:
   - {sheet: card_market/structure.rcss, selector: ".card.behind .frame", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
   - {sheet: card_market/structure.rcss, selector: ".card.lacking .art", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
   - {sheet: card_market/structure.rcss, selector: ".card.lacking .frame", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: card_market/views.rcss, selector: "#tear-line", skins: [devvago, original, pixel, ribbon], reason: "the light over the pack's own picture where it is torn, the same in every skin like the pack"}
+  - {sheet: card_market/views.rcss, selector: "#tear-done", skins: [devvago, original, pixel, ribbon], reason: "the light over the pack's own picture where it is torn, the same in every skin like the pack"}
+  - {sheet: card_market/views.rcss, selector: ".box.on", skins: [devvago, original, pixel, ribbon], reason: "the S's own colour, the same in every skin like its sign beside it"}
   - {sheet: card_market/views.rcss, selector: ".set-row:not(.whole) .face-down", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
   - {sheet: common/key_caps.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the arrows and the pad's marks drawn on the skin's own key"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}

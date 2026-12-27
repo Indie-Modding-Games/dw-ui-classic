@@ -32,6 +32,18 @@
 .pip { border: 2dp #7a8490; border-radius: 2dp; background-color: #10161d; }
 .pip.on { border-color: #fff371; background-color: #9c8f2c; }
 .pip.due-soon { border-color: #c8c800; }
+#info-luck, #info-featured, .odds-row { border-color: #35557a; }
+.curve-line { background-color: #35557a; }
+.curve-note { background-color: #0b1624e0; }
+.box { border-color: #557ea8; background-color: #0a1220; }
+.pillar { background-color: #33445c; }
+.pillar.rising { background-color: #8a6a20; }
+.pillar.on { background-color: #efb52a; }
+.column { background-color: #58b8ff; }
+.column.rising { background-color: #efc63c; }
+.price.won .price-line { color: #efc63c; }
+.step .step-text { color: #9aa8ba; }
+.step.done .step-text { color: #f2a93b; }
 #board { decorator: image(/ui/skins/original/card_market/board.png repeat); }
 #shelf { border-top: 2dp #d4f2ff; border-radius: 3dp; decorator: vertical-gradient(#6fb0cc #1b3442); }
 .tab { padding: 5dp 14dp 0 14dp; border: 2dp #6a8aa0; border-bottom-width: 0; border-radius: 7dp 7dp 0 0; background-color: #10161de8; color: #a0a0a0; }
