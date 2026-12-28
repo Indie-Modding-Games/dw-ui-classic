@@ -1,0 +1,644 @@
+# The Ribbon look the player can pick: a device's screen over the field. Dark glass windows with cut corners and a cyan
+# line, a light plate behind each title, solid gold behind what is chosen, and the pause menu, the partner and the
+# fight as a ribbon of commands at the foot of the screen. The windows, plates, tabs, key caps and bars are drawn in
+# assets/frames.png; theme.rcss describes the colours.
+#
+# The arrangement of the other screens and the rest of the pictures come from the disc layer (ui/skins/disc/skin.yaml),
+# so without the disc's images this look is left out. The sheets it does not redraw are the original look's. The skin
+# whose id is modern is another thing: the plain hidden base under every look.
+id: ribbon
+name: ui_skin.ribbon
+extends: disc
+theme:
+  - ui/skins/ribbon/theme
+screens:
+  hud:
+    styles: [ui/skins/ribbon/hud/style]
+  pause_menu:
+    styles: [ui/skins/ribbon/pause_menu/style]
+  # The DS panel's home takes this skin's menu icons.
+  digibuddy:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/digibuddy/style]
+  # The Start pause box (utils2.c: createPauseBox).
+  pause_box:
+    styles: [ui/skins/ribbon/pause_box/style]
+  # The cover: the "Press Start" screen, the original's menu and its boxes (main.c: main; main_menu.c).
+  main_menu:
+    styles: [ui/skins/ribbon/main_menu/style]
+  partner_menu:
+    styles: [ui/skins/ribbon/partner_menu/style]
+  battle:
+    styles: [ui/skins/ribbon/battle/style]
+  # The numbers over the partner in the field (entity_text.c: renderEntityText): the battle's digits.
+  field_numbers:
+    styles: [ui/skins/ribbon/battle/style]
+  # The free-exploration picker uses the pause menu's panel and entries.
+  destination_choice:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/destination_choice/style]
+  # The slot list, the save dialog and the sleep menu, too.
+  save_slots:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/save_slots/style]
+  dialog:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/dialog/style]
+  # The new game's rules (hidden content, Ultra → Mega step), too.
+  new_game_rules:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style]
+  # The new game's mode (only with more than one mode), with the rules box.
+  new_game_mode:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style]
+  # The randomizer of a new game (a mode that offers it), with the rules box.
+  new_game_randomizer:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style, ui/skins/original/new_game_randomizer/style]
+  # The box of each start that asks for the look (an addition), with the rules box.
+  skin_picker:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style, ui/skins/ribbon/skin_picker/style]
+  sleep_menu:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/original/sleep_menu/style]
+  # The development menu (F2), too.
+  dev_menu:
+    styles: [ui/skins/ribbon/dev_menu/style]
+  # Online versus: the pause menu's panels, and the fight and the scoreboard with the original's sprites.
+  versus:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/versus/style]
+  item_keeper:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/item_keeper/style]
+  # The menu to pick an item from the bag (discarding one with a full bag): the keeper's boxes and labels.
+  discard_menu:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/discard_menu/style]
+  # The jukebox: the original's boxes and the number and title labels of the list.
+  jukebox:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/jukebox/style]
+  # The medals and cups a pack adds: a sheet of the player pages, as the Medals Chart page.
+  collections:
+    styles: [ui/skins/original/collections/sheet, ui/skins/ribbon/collections/style]
+  # The tournament sign-up: the original's boxes and the choice bar.
+  tournament_schedule:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/tournament_schedule/style]
+  # The cup's bracket: without names or round, like the original in English.
+  tournament_bracket:
+    styles: [ui/skins/original/tournament_bracket/style]
+  # What a cup battle shows: without the presentation's name, like the original in English, the figures and
+  # TIME UP with the sprites of ow-std-match and the time-up box with the original's window.
+  tournament_match:
+    styles: [ui/skins/ribbon/tournament_match/style]
+  # The item trade: the original's boxes.
+  trade_menu:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/trade_menu/style]
+  # The bird transport: the original's boxes and the PLACE and POINT labels.
+  bird_transport:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/bird_transport/style]
+  # The world map (M key, a dwe improvement): the skin's own boxes and colours.
+  calendar:
+    styles: [ui/skins/ribbon/calendar/style]
+  world_map:
+    styles: [ui/skins/ribbon/world_map/style]
+  # The money box that the script opens over the talk: the original's box.
+  money_box:
+    styles: [ui/skins/ribbon/money_box/style]
+  # The card shop: the keeper's boxes and labels, and the card of each rarity.
+  card_shop:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/card_shop/style]
+  # The merit exchange: the boxes, the lists' labels and the card of each rarity.
+  merit_shop:
+    styles: [ui/skins/ribbon/lists/style, ui/skins/ribbon/merit_shop/style]
+  # The shop job's counter and rules (an engine improvement; the original has neither): a window with
+  # yellow titles and the focused row in gold.
+  shop_haggle:
+    styles: [ui/skins/ribbon/shop_haggle/style]
+  shop_job_rules:
+    styles: [ui/skins/ribbon/shop_haggle/style, ui/skins/ribbon/shop_job_rules/style]
+  # The save machine: the original's boxes where the original draws them (main_menu.c: renderMenuBox).
+  save_machine:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/save_machine/style]
+  gym_stats:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/gym_stats/style]
+  # The shop, too, with the original's money box.
+  shop_menu:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/shop_menu/style]
+  # The notice of a floor item or a chest: the story's dialogue box, like the original, with its rows of
+  # 12 pixels and the animated confirm button (tamer.c: renderItemPickupTextbox).
+  field_item_notice:
+    styles: [ui/skins/ribbon/story_textbox/style, ui/skins/ribbon/notice_box/style]
+  # The notice of an award or of the partner's illness, the same (tamer.c: renderAwardSomethingTextbox).
+  award_notice:
+    styles: [ui/skins/ribbon/story_textbox/style, ui/skins/ribbon/notice_box/style]
+  # The story's text boxes: the original's box and its selection bar.
+  story_textbox:
+    styles: [ui/skins/ribbon/story_textbox/style]
+  # The help pages and the stones game's question: the story's dialogue box, like the original;
+  # the recruiting bar (an engine improvement), in an original box.
+  curling_hud:
+    styles: [ui/skins/ribbon/story_textbox/style, ui/skins/ribbon/curling_hud/style]
+  # The lives box of a lost life: the original's box, like the story's.
+  lives_box:
+    styles: [ui/skins/ribbon/story_textbox/style, ui/skins/ribbon/lives_box/style]
+  # The name box of the new game and of the scripts: the pause menu's panel, placed like the original.
+  naming_box:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/naming_box/style]
+  # The bait menu and the fishing notices, too.
+  fishing_bait:
+    styles: [ui/skins/ribbon/pause_menu/style]
+  fishing_notice:
+    styles: [ui/skins/ribbon/pause_menu/style]
+  gym_slots:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/original/gym_slots/style]
+  # The egg box after a death, too.
+  egg_box:
+    styles: [ui/skins/ribbon/egg_box/style]
+  # The save notice (an engine improvement): an original window with the figure and the text.
+  save_indicator:
+    styles: [ui/skins/ribbon/save_indicator/style]
+  # The online screens (multiplayer hub, profile, connecting, room search, room; engine additions): the look's
+  # windows, the font in its two sharp sizes, yellow headings and gold behind the focused row. online/style holds what the five share.
+  online_hub:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/online_hub/style]
+  online_profile:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/online_profile/style]
+  coop_hud:
+    styles: [ui/skins/ribbon/coop_hud/style]
+  coop_battle:
+    styles: [ui/skins/ribbon/coop_battle/style]
+  bug_report:
+    styles: [ui/skins/ribbon/bug_report/style]
+  fishing_hud:
+    styles: [ui/skins/ribbon/fishing_hud/style]
+  coop_trade:
+    styles: [ui/skins/ribbon/coop_trade/style]
+  coop_duel:
+    styles: [ui/skins/ribbon/coop_duel/style]
+  online_status:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/online_status/style]
+  online_rooms:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/online_rooms/style]
+  online_room:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/online_room/style]
+  card_duel_hub:
+    styles: [ui/skins/ribbon/online/style, ui/skins/ribbon/card_duel_hub/style]
+  card_duel:
+    styles: [ui/skins/ribbon/online/style, ui/skins/original/card_duel/style]
+  card_market:
+    styles: [ui/skins/ribbon/card_market/style]
+  card_deck:
+    styles: [ui/skins/ribbon/card_deck/style]
+  # The care menu (key C): the pause menu's box and rows.
+  care_menu:
+    styles: [ui/skins/ribbon/care_menu/style]
+  # The DS panel's settings page: the DS panel's sheets.
+  ds_settings:
+    styles: [ui/skins/ribbon/pause_menu/style]
+  # The carer's achievements: the collections screen's sheet, with the level strip over the list and the card.
+  care_achievements:
+    styles: [ui/skins/original/collections/sheet, ui/skins/ribbon/collections/style, ui/skins/original/care_achievements/sheet,
+      ui/skins/ribbon/care_achievements/style]
+  # The poop cleanup's HUD: the menu hint's box and the status bars.
+  care_hud:
+    styles: [ui/skins/ribbon/care_hud/style]
+  # The evolution notices: the look's boxes and bars.
+  evolution_notice:
+    styles: [ui/skins/ribbon/evolution_notice/style]
+  # The notice without a graphics card: the look's box.
+  software_notice:
+    styles: [ui/skins/ribbon/software_notice/style]
+  # The notice that the game's own UI came back: the look's box.
+  ui_notice:
+    styles: [ui/skins/ribbon/ui_notice/style]
+  screenshot_notice:
+    styles: [ui/skins/ribbon/screenshot_notice/style]
+  touch_layout_editor:
+    styles: [ui/skins/ribbon/touch_layout_editor/style]
+  tamer_look:
+    styles: [ui/skins/ribbon/pause_menu/style, ui/skins/ribbon/new_game_rules/style, ui/skins/ribbon/skin_picker/style, ui/skins/original/tamer_look/style]
+  controls:
+    styles: [ui/skins/ribbon/controls/style]
+  stream_notice:
+    styles: [ui/skins/ribbon/stream_notice/style]
+# The screens it lays out its own way: its rules for them start with .layout-look-ribbon. Its small pictures are our
+# smooth drawings, not the disc's.
+layout:
+  pause_menu: {look: ribbon, icons: smooth}
+  partner_menu: {look: ribbon, icons: smooth}
+  battle: {look: ribbon}
+  field_item_notice: {look: ribbon}
+  hud: {look: ribbon, icons: smooth}
+  story_textbox: {look: ribbon}
+  bird_transport: {look: ribbon, icons: smooth}
+  card_shop: {look: ribbon, icons: smooth}
+  care_achievements: {look: ribbon, icons: smooth}
+  collections: {look: ribbon, icons: smooth}
+  coop_trade: {look: ribbon, icons: smooth}
+  curling_hud: {look: ribbon, icons: smooth}
+  dev_menu: {look: ribbon}
+  discard_menu: {look: ribbon, icons: smooth}
+  item_keeper: {look: ribbon, icons: smooth}
+  jukebox: {look: ribbon, icons: smooth}
+  lives_box: {look: ribbon, icons: smooth}
+  merit_shop: {look: ribbon, icons: smooth}
+  shop_haggle: {look: ribbon, icons: smooth}
+  shop_job_rules: {look: ribbon, icons: smooth}
+  trade_menu: {look: ribbon, icons: smooth}
+  card_market: {look: ribbon}
+  card_deck: {look: ribbon}
+  tournament_schedule: {look: ribbon}
+  coop_duel: {look: ribbon}
+  coop_battle: {look: ribbon}
+  care_menu: {look: ribbon}
+  online_hub: {look: ribbon}
+  online_status: {look: ribbon}
+  online_profile: {look: ribbon}
+  online_room: {look: ribbon}
+  online_rooms: {look: ribbon}
+  award_notice: {look: ribbon}
+  egg_box: {icons: smooth}
+  gym_slots: {icons: smooth}
+  money_box: {icons: smooth}
+sprite_sheets:
+  # The windows, plates, tabs, key caps and bars of this look (theme.rcss), 2 pixels per dp.
+  - name: rb-frames
+    image: ui/skins/ribbon/assets/frames
+    dp_per_pixel: 0.5
+    downscale: smooth
+    sprites:
+      rb-win-outer: [4, 4, 172, 220]
+      rb-win-inner: [66, 66, 48, 96]
+      rb-head-outer: [184, 4, 112, 88]
+      rb-head-inner: [228, 44, 48, 8]
+      rb-card-outer: [304, 4, 80, 96]
+      rb-card-inner: [332, 44, 24, 16]
+      rb-field-outer: [392, 4, 48, 64]
+      rb-field-inner: [404, 28, 24, 16]
+      rb-focus-outer: [448, 4, 116, 140]
+      rb-focus-inner: [494, 54, 24, 40]
+      rb-key-outer: [572, 4, 44, 60]
+      rb-key-inner: [586, 26, 16, 16]
+      rb-tab-outer: [624, 4, 112, 84]
+      rb-tab-inner: [668, 44, 48, 24]
+      rb-tab-on-outer: [744, 4, 112, 84]
+      rb-tab-on-inner: [788, 44, 48, 24]
+      rb-bar-outer: [864, 4, 48, 36]
+      rb-bar-inner: [878, 18, 20, 8]
+      rb-fill-hp-outer: [920, 4, 16, 28]
+      rb-fill-hp-inner: [924, 14, 8, 8]
+      rb-fill-mp-outer: [944, 4, 16, 28]
+      rb-fill-mp-inner: [948, 14, 8, 8]
+      rb-fill-st-outer: [968, 4, 16, 28]
+      rb-fill-st-inner: [972, 14, 8, 8]
+      rb-fill-happy-outer: [992, 4, 16, 28]
+      rb-fill-happy-inner: [996, 14, 8, 8]
+      rb-fill-tired-outer: [4, 232, 16, 28]
+      rb-fill-tired-inner: [8, 242, 8, 8]
+      rb-fill-bad-outer: [28, 232, 16, 28]
+      rb-fill-bad-inner: [32, 242, 8, 8]
+      rb-fill-en-outer: [52, 232, 16, 28]
+      rb-fill-en-inner: [56, 242, 8, 8]
+      rb-slot-outer: [76, 232, 96, 96]
+      rb-slot-inner: [114, 270, 20, 20]
+      rb-line: [180, 232, 64, 6]
+      rb-box-outer: [252, 232, 96, 112]
+      rb-box-inner: [290, 270, 20, 36]
+      rb-row-outer: [356, 232, 48, 64]
+      rb-row-inner: [374, 258, 12, 12]
+      rb-plate-outer: [412, 232, 48, 64]
+      rb-plate-inner: [430, 258, 12, 12]
+  # The small pictures, our smooth drawings (the DevVago look draws the same ones). Each sheet takes the name of the
+  # disc's sheet it replaces.
+  - name: online-icons
+    image: ui/icons/online
+    dp_per_pixel: 0.5
+    sprites:
+      online-egg: [0, 0, 128, 128]
+      online-crown: [128, 0, 128, 128]
+      online-swords: [256, 0, 128, 128]
+      online-dumbbell: [384, 0, 128, 128]
+      online-tree: [512, 0, 128, 128]
+  - name: marks
+    image: ui/icons/arrows
+    dp_per_pixel: 0.5
+    sprites:
+      mark-up: [0, 0, 128, 128]
+      mark-down: [128, 0, 128, 128]
+  - name: status-types-conditions
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-type-1: [672, 0, 72, 72]
+      status-type-2: [744, 0, 72, 72]
+      status-type-3: [816, 0, 72, 72]
+      status-condition-injured: [888, 0, 72, 72]
+      status-condition-hungry: [960, 0, 72, 72]
+      status-condition-sleepy: [1032, 0, 72, 72]
+      status-condition-toilet: [0, 96, 72, 72]
+  - name: status-condition-mood
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-condition-sick: [72, 96, 72, 72]
+      status-condition-sulking: [144, 96, 72, 72]
+  - name: status-condition-fatigue
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-condition-tired: [216, 96, 72, 72]
+  - name: status-lives
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-life-full: [792, 168, 72, 66]
+      status-life-outline: [864, 168, 72, 66]
+  - name: status-meter-icons
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      status-happy: [936, 168, 66, 66]
+      status-sad: [1002, 168, 66, 66]
+      status-virus: [852, 240, 54, 66]
+  - name: ow-face
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      face-happy: [936, 168, 66, 66]
+      face-sad: [1002, 168, 66, 66]
+      face-happy-liked: [1068, 168, 66, 66]
+      face-happy-disliked: [0, 240, 66, 66]
+      face-sad-liked: [66, 240, 66, 66]
+      face-sad-disliked: [132, 240, 66, 66]
+  - name: ow-discipline
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      discipline-high: [198, 240, 66, 66]
+      discipline-low: [264, 240, 66, 66]
+  - name: tech-grid-glyphs-0
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      tech-glyph-0-0: [288, 96, 72, 72]
+      tech-glyph-0-1: [360, 96, 72, 72]
+      tech-glyph-1-0: [432, 96, 72, 72]
+      tech-glyph-1-1: [504, 96, 72, 72]
+      tech-glyph-6-0: [0, 96, 72, 72]
+      tech-glyph-6-1: [0, 168, 72, 72]
+  - name: tech-grid-glyphs-1
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      tech-glyph-2-0: [576, 96, 72, 72]
+      tech-glyph-2-1: [648, 96, 72, 72]
+      tech-glyph-3-0: [720, 96, 72, 72]
+      tech-glyph-3-1: [792, 96, 72, 72]
+      tech-glyph-4-0: [864, 96, 72, 72]
+      tech-glyph-4-1: [936, 96, 72, 72]
+  - name: tech-grid-glyphs-2
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      tech-glyph-5-0: [1008, 96, 72, 72]
+      tech-glyph-5-1: [1080, 96, 72, 72]
+  - name: tech-effects
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      tech-poison: [72, 168, 72, 72]
+      tech-confusion: [144, 168, 72, 72]
+      tech-stun: [216, 168, 72, 72]
+      tech-flatten: [288, 168, 72, 72]
+  - name: ow-stat
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      stat-hp: [330, 240, 66, 66]
+      stat-mp: [396, 240, 66, 66]
+      stat-off: [462, 240, 66, 66]
+      stat-def: [528, 240, 66, 66]
+      stat-speed: [594, 240, 66, 66]
+      stat-brains: [792, 240, 60, 66]
+  - name: ow-battle-icons
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      battle-hp: [660, 240, 66, 66]
+      battle-up-arrow: [360, 168, 72, 72]
+      battle-mp: [726, 240, 66, 66]
+  - name: ow-battle-number-icons
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      number-icon-hp: [906, 240, 48, 48]
+      number-icon-offense: [954, 240, 48, 48]
+      number-icon-defense: [1002, 240, 48, 48]
+      number-icon-mp: [1050, 240, 48, 48]
+      number-icon-speed: [1098, 240, 48, 48]
+  - name: confirm-icon
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      confirm-icon-0: [384, 0, 96, 72]
+      confirm-icon-1: [480, 0, 96, 72]
+      confirm-icon-2: [576, 0, 96, 72]
+  - name: card-rarity
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      card-rarity-0: [432, 168, 72, 72]
+      card-rarity-1: [504, 168, 72, 72]
+      card-rarity-2: [576, 168, 72, 72]
+      card-rarity-3: [648, 168, 72, 72]
+      card-rarity-4: [720, 168, 72, 72]
+  - name: player-items
+    image: ui/skins/devvago/assets/glyphs
+    original_size: [1152, 306]
+    dp_per_pixel: 0.5
+    sprites:
+      player-item-0: [0, 0, 96, 96]
+      player-item-1: [96, 0, 96, 96]
+      player-item-2: [192, 0, 96, 96]
+      player-item-3: [288, 0, 96, 96]
+  - name: ow-command-icons
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      command-1: [1632, 240, 96, 90]
+      command-1-blink: [1728, 240, 96, 90]
+      command-2: [1824, 240, 96, 90]
+      command-2-blink: [0, 336, 96, 90]
+      command-3: [96, 336, 96, 90]
+      command-3-blink: [192, 336, 96, 90]
+      command-4: [288, 336, 96, 90]
+      command-4-blink: [384, 336, 96, 90]
+      command-5: [480, 336, 96, 90]
+      command-5-blink: [576, 336, 96, 90]
+      command-6: [672, 336, 96, 90]
+      command-6-blink: [768, 336, 96, 90]
+      command-7: [864, 336, 96, 90]
+      command-7-blink: [960, 336, 96, 90]
+      special-0: [1056, 336, 96, 90]
+      special-0-blink: [1152, 336, 96, 90]
+      special-1: [1248, 336, 96, 90]
+      special-1-blink: [1344, 336, 96, 90]
+      special-2: [1440, 336, 96, 90]
+      special-2-blink: [1536, 336, 96, 90]
+      special-3: [1632, 336, 96, 90]
+      special-3-blink: [1728, 336, 96, 90]
+      special-4: [1824, 336, 96, 90]
+      special-4-blink: [0, 426, 96, 90]
+      special-5: [96, 426, 96, 90]
+      special-5-blink: [192, 426, 96, 90]
+      special-6: [288, 426, 96, 90]
+      special-6-blink: [384, 426, 96, 90]
+  - name: ow-vs-title
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      vs-pip-won: [1200, 0, 96, 96]
+      vs-pip-lost: [1296, 0, 96, 96]
+  - name: ow-vs-title-disc
+    image: texture/stddat/taisen2
+    palette: 1
+    original_size: [128, 144]
+    dp_per_pixel: 3
+    sprites:
+      vs-mode: [48, 0, 77, 14]
+      vs-flash: [48, 16, 78, 24]
+  - name: ow-bubble
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      need-bubble: [720, 0, 192, 192]
+      need-bubble-left: [720, 0, 78, 192]
+      need-bubble-fill-left: [792, 0, 6, 192]
+      need-bubble-middle-left: [798, 0, 18, 192]
+      need-bubble-middle-right: [816, 0, 18, 192]
+      need-bubble-fill-right: [834, 0, 6, 192]
+      need-bubble-right: [834, 0, 78, 192]
+      need-bubble-burst: [1392, 0, 96, 96]
+  - name: ow-need
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      need-hunger: [1488, 0, 96, 96]
+      need-hunger-1: [1584, 0, 96, 96]
+      need-hunger-2: [1680, 0, 96, 96]
+      need-hunger-3: [1776, 0, 96, 96]
+      need-toilet: [0, 240, 96, 96]
+      need-toilet-1: [96, 240, 96, 96]
+      need-toilet-2: [192, 240, 96, 96]
+      need-injured: [288, 240, 96, 96]
+      need-injured-1: [384, 240, 96, 96]
+      need-injured-2: [480, 240, 96, 96]
+  - name: ow-sleep
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      need-sleep: [648, 426, 48, 48]
+      need-sleep-1: [648, 426, 48, 48]
+      need-sleep-2: [648, 426, 48, 48]
+  - name: ow-sleep-small
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.3333
+    sprites:
+      need-sleep-small: [648, 426, 48, 48]
+      need-sleep-small-1: [648, 426, 48, 48]
+      need-sleep-small-2: [648, 426, 48, 48]
+  - name: ow-tired
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      need-tired: [576, 240, 96, 96]
+      need-tired-1: [672, 240, 96, 96]
+      need-tired-2: [768, 240, 96, 96]
+      need-tired-3: [864, 240, 96, 96]
+      need-sick: [960, 240, 96, 96]
+      need-sick-1: [1056, 240, 96, 96]
+  - name: ow-evolving
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      need-evolving: [552, 426, 96, 48]
+      need-evolving-1: [1152, 240, 96, 96]
+      need-evolving-2: [1248, 240, 96, 96]
+      need-evolving-3: [1344, 240, 96, 96]
+  - name: ow-battle-death-badge-0
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      death-badge-0: [0, 0, 240, 240]
+  - name: ow-battle-death-badge-0-disc
+    image: texture/etcdat/bi_in
+    palette: 13
+    original_size: [256, 64]
+    dp_per_pixel: 3
+    sprites:
+      death-digit-5: [80, 40, 16, 16]
+      death-digit-4: [104, 16, 16, 16]
+      death-digit-3: [88, 16, 16, 16]
+      death-digit-2: [104, 0, 16, 16]
+      death-digit-1: [88, 0, 16, 16]
+  - name: ow-battle-death-badge-1
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      death-badge-1: [240, 0, 240, 240]
+  - name: ow-battle-death-badge-2
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      death-badge-2: [480, 0, 240, 240]
+  - name: ow-battle-anger
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      anger-bubble: [912, 0, 144, 144]
+      anger-mark: [1440, 240, 96, 96]
+      flee-bubble: [1056, 0, 144, 144]
+      flee-mark: [1536, 240, 96, 96]
+  - name: new-field-icons
+    image: ui/skins/devvago/assets/menu_icons
+    original_size: [896, 128]
+    dp_per_pixel: 2.1333333333333333
+    sprites:
+      menu-partner-icon: [0, 0, 128, 128]
+      menu-item-icon: [128, 0, 128, 128]
+      menu-player-icon: [256, 0, 128, 128]
+      menu-praise-icon: [384, 0, 128, 128]
+      menu-scold-icon: [512, 0, 128, 128]
+      menu-settings-icon: [640, 0, 128, 128]
+      menu-sleep-icon: [768, 0, 128, 128]
+  - name: disc-marks
+    image: ui/skins/devvago/assets/marks
+    original_size: [1920, 516]
+    dp_per_pixel: 0.5
+    sprites:
+      tech-help-current: [480, 426, 72, 72]
+  # The old rod, for the menu's Fish.
+  - name: fish-icon
+    image: ui/icons/items
+    dp_per_pixel: 0.5
+    sprites:
+      menu-fish-icon: [384, 672, 96, 96]

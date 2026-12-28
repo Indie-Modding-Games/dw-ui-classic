@@ -9,6 +9,10 @@
 	<script src="../common/pad_key.lua"></script>
 	<script src="../common/key_cap.lua"></script>
 	<script src="../card_duel/card_face.lua"></script>
+	<script src="../card_duel/motion/timeline.lua"></script>
+	<script src="../card_duel/motion/ease.lua"></script>
+	<script src="../card_duel/motion/pose.lua"></script>
+	<script src="../card_duel/motion/card_sounds.lua"></script>
 	<script src="../common/fit_text.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
 	<script src="board.lua"></script>
@@ -16,9 +20,10 @@
 	<script src="picked.lua"></script>
 	<script src="deck.lua"></script>
 	<script src="windows.lua"></script>
+	<script src="deck_motion.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="stage">
 			<!-- The decks, and the cards owned that pass the filters. -->
@@ -101,6 +106,13 @@
 				<div id="fault-old" class="small soft"></div>
 			</div>
 
+			<!-- Copies of the cards on their way into the deck and out of it. -->
+			<div id="flights">
+				<div class="card flight none" id="flight-0"><div class="glow"></div><div class="art" id="flight-0-art"></div><div class="blank" id="flight-0-blank"></div><div class="frame"></div><div class="card-name" id="flight-0-name"></div><div class="card-level" id="flight-0-level"></div><div class="values"><span class="value" id="flight-0-value-0"></span><span class="value" id="flight-0-value-1"></span><span class="value" id="flight-0-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="flight-0-hp"></span></div><div class="kind" id="flight-0-kind"></div></div>
+				<div class="card flight none" id="flight-1"><div class="glow"></div><div class="art" id="flight-1-art"></div><div class="blank" id="flight-1-blank"></div><div class="frame"></div><div class="card-name" id="flight-1-name"></div><div class="card-level" id="flight-1-level"></div><div class="values"><span class="value" id="flight-1-value-0"></span><span class="value" id="flight-1-value-1"></span><span class="value" id="flight-1-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="flight-1-hp"></span></div><div class="kind" id="flight-1-kind"></div></div>
+				<div class="card flight none" id="flight-2"><div class="glow"></div><div class="art" id="flight-2-art"></div><div class="blank" id="flight-2-blank"></div><div class="frame"></div><div class="card-name" id="flight-2-name"></div><div class="card-level" id="flight-2-level"></div><div class="values"><span class="value" id="flight-2-value-0"></span><span class="value" id="flight-2-value-1"></span><span class="value" id="flight-2-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="flight-2-hp"></span></div><div class="kind" id="flight-2-kind"></div></div>
+				<div class="card flight none" id="flight-3"><div class="glow"></div><div class="art" id="flight-3-art"></div><div class="blank" id="flight-3-blank"></div><div class="frame"></div><div class="card-name" id="flight-3-name"></div><div class="card-level" id="flight-3-level"></div><div class="values"><span class="value" id="flight-3-value-0"></span><span class="value" id="flight-3-value-1"></span><span class="value" id="flight-3-value-2"></span></div><div class="plate"><span class="word" text-key="card_duel.hp_word"></span><span class="hp" id="flight-3-hp"></span></div><div class="kind" id="flight-3-kind"></div></div>
+			</div>
 			<div class="note body" id="note"><div class="wide"><span id="note-text"></span></div></div>
 			<div id="veil" onclick="press('cancel')"></div>
 			<div class="window" id="dialog">

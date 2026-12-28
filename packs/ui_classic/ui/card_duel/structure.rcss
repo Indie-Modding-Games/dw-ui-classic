@@ -221,24 +221,21 @@
 #rival-attacks .pill { transform: scale(-1, 1); }
 .attack.passed { opacity: 0.45; }
 #table .attack .key { position: absolute; left: -30dp; top: 11dp; margin: 0; }
-.attack-name { position: absolute; left: 45dp; top: 0; width: 100dp; height: 41.3dp; font-size: 14.5dp; font-weight: bold; line-height: 41.3dp; white-space: nowrap; }
+.attack-name { position: absolute; left: 45dp; top: 0; margin-right: -200dp; height: 41.3dp; font-size: 14.5dp; font-weight: bold; line-height: 41.3dp; white-space: nowrap; }
 .attack-name.tight { font-size: 12dp; }
 .attack-name.long { top: 6dp; font-size: 11dp; line-height: 14.5dp; white-space: pre; }
 .cross { position: absolute; color: #b9c6da; font-size: 11dp; white-space: nowrap; }
 /* What the third attack does besides, on a tab of its own under it. */
 .attack .cross { left: 20dp; top: 43dp; width: 160dp; height: 17dp; border-radius: 0 0 8dp 8dp; background-color: #0a0d15f2; line-height: 17dp; text-align: center; }
 .attack-value { position: absolute; right: 14dp; top: 0; width: 48dp; height: 41.3dp; font-size: 20dp; font-weight: bold; line-height: 41.3dp; text-align: right; }
-#rival-attacks .attack-name { left: 55dp; text-align: right; }
+#rival-attacks .attack-name { left: auto; right: 45dp; margin-left: -200dp; margin-right: 0; text-align: right; }
 #rival-attacks .attack-value { left: 14dp; right: auto; text-align: left; }
 
-/* The hand, a fan cut by the window's edge: the card under the cursor comes up and stands straight. */
-#hand { position: absolute; left: 0; top: 0; font-size: 13.73dp; }
-.hand-card { position: absolute; transform-origin: 50% 120%; transition: top 0.12s cubic-out; }
-.hand-0 { left: 393.3dp; top: 653dp; transform: rotate(-6.3deg); }
-.hand-1 { left: 512dp; top: 644.3dp; transform: rotate(-2.1deg); }
-.hand-2 { left: 630.7dp; top: 644.3dp; transform: rotate(2.1deg); }
-.hand-3 { left: 749.3dp; top: 653dp; transform: rotate(6.3deg); }
-.hand-card.focused { top: 598dp; transform: rotate(0deg); z-index: 3; }
+/* The hand, a fan cut by the window's edge, whose cards motion/hand_fan.lua places. */
+#hand, #rival-hand { position: absolute; left: 0; top: 0; }
+#hand { font-size: 13.73dp; }
+.hand-card { position: absolute; left: 0; top: 0; }
+.hand-card.focused { z-index: 3; }
 .mark {
 	position: absolute;
 	left: 0;
@@ -253,7 +250,7 @@
 	text-align: center;
 }
 
-.rival-back { font-size: 8.53dp; }
+.rival-back { left: 0; top: 0; font-size: 8.53dp; }
 
 /* What the keys do now, and what the other side does. */
 #hint { position: absolute; left: 174.7dp; top: 269dp; box-sizing: border-box; min-width: 180dp; max-width: 250dp; padding: 7dp 10dp 8dp 10dp; border-radius: 7dp; background-color: #080b12d9; }

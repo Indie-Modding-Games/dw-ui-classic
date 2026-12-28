@@ -64,7 +64,7 @@ show a panel that does not belong there. A new screen gets a sheet in every skin
 2. Run `python3 checks/skin_coverage.py` (under a second).
 
 The skins named in `base_skins` (`checks/skin_coverage.yaml`, the modern one) do not count for the skins that extend
-them: their sheets are the layer every look builds on. The pixel skin may take a sheet from the original, which it
+them: their sheets are the layer every look builds on. The pixel skin may take a sheet from `ribbon`, which it
 extends, but no skin takes it from the modern one. The `inherit` list of that file holds the few pairs where the
 generic look is right, each with a reason; it is not a place for debt.
 
@@ -83,7 +83,12 @@ fails when one skin draws it and another does not, and when two orders of a vers
 
 A skin says which drawings each screen shows with the layout option `icons` in its `skin.yaml`: smooth ones (without
 the option), `pixel` art, or the disc's pictures (`original`). Scripts never ask which skin is on. A new screen that
-uses `disc_art` needs its line in the original and the pixel skins.
+uses `disc_art` needs its line in the `disc` (`original`), `ribbon` (`smooth`) and `pixel` skins, and `pixel` inherits what
+`ribbon` says.
+
+`disc` is a hidden skin without sheets: it holds the disc's pictures and the arrangement of the screens that `original`,
+`ribbon` and `pixel` share. The player picks `ribbon` under the name Ribbon; the skin whose id is `modern` is the plain
+base and is not offered.
 
 The disc's sprites a sheet names (`image(stat-hp)`) change in the skin's `skin.yaml` instead: give the drawings a
 sprite sheet with the name of the one they replace (`ow-need`). It replaces the base skin's whole, so it repeats what it
@@ -103,9 +108,15 @@ must be overridden by the skin with a rule as specific or more. A failure names 
 and some of the elements. `checks/skin_look.yaml` lists the generic rules that are right under some skins (an icon,
 the map); entries whose reason is `baseline` are old debt to restyle. `--all` prints the listed findings too.
 
-A look can be scoped to one skin of a family: `original` sets `look: ribbon` in the `layout` of its pause menu, partner
-pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `original` that start with
+A look can be scoped to one skin of a family: `ribbon` sets `look: ribbon` in the `layout` of its pause menu, partner
+pages and fight, and `pixel`, which extends it, sets `look: window`. The rules of `ribbon` that start with
 `.layout-look-ribbon` then stay out of `pixel`; the check reads those options too.
+
+A skin also gets the sheets of the skin it extends, so a stronger rule in `ribbon` changes `pixel`. The check lists the
+rules that `pixel` newly inherits and does not restyle since the merge base with `origin/main` (`--since` names another
+branch), and says which screen needs a `look` line. A skin that starts to extend its parent on the branch is compared
+with the commit that does it. Without that history (a shallow clone) the check fails. An inherited rule that is right
+gets its entry in `checks/skin_look.yaml`, which can go once the rule is in `main`.
 
 ## Checks
 
@@ -115,12 +126,28 @@ The CI (`.github/workflows/ci.yml`) runs on every push and pull request:
   (`stylua.toml`). `checks/lua_tools.sh <folder>` installs the pinned versions.
 - **Skins**: `checks/skin_coverage.py`, `checks/skin_look.py` and their tests
   (`python3 -m unittest discover -s checks/tests`).
-- **Screens**: dw-engine's screen tests on this checkout (`checks/screen_tests.sh`): every screen against the UI
-  contract, the labels that must fit and the type scale, for every skin and language. The `engine` submodule pins
-  the dw-engine they run against; the job builds its test programs (`PRESET=ci packages/tooling/dev.sh build --target
-  dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests` in `engine/`) and runs them with
-  `DWE_UI_PACKS` pointing at a copy of `packs/`. Clone with `git submodule update --init engine` (not `--recursive`: dw-engine pins this
-  repository in turn) to run them locally.
+- **Screens**: `tests/` has the tests of every screen: labels that must fit in every skin, size and language, menus
+  driven with keyboard, pad and pointer, the type scale. They are C++ (doctest) and use dw-engine's test helpers
+  (`packages/engine/ui_rmlui/tests` and `packages/engine/ui/tests` there). dw-engine itself only tests its backend and
+  that every screen opens. `checks/screen_tests.sh` runs them, and dw-engine's contract tests, on this checkout.
+  Every night they run with dw-engine's `main` too, because a text or a rule changed there can break a screen here.
+
+The `engine` submodule pins the dw-engine they are built with. Clone it with `git submodule update --init engine` (not
+`--recursive`: dw-engine pins this repository in turn). To run them locally:
+
+```sh
+mkdir -p engine/build && rsync -a --delete tests/ engine/build/screen-tests/
+git -C engine submodule update --init packages/extractor
+cd engine && export PRESET=ci
+packages/tooling/dev.sh configure -DDWE_SCREEN_TESTS="$PWD/build/screen-tests"
+packages/tooling/dev.sh build --target dwe_ui_screen_tests dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests \
+  dwe_ui_contract_tests
+cd .. && checks/screen_tests.sh
+```
+
+The whole run takes long: `checks/screen_tests.sh engine 1/8` runs the first of eight parts, as each of CI's machines
+does. For one file, run `engine/build/ci/packages/engine/ui_rmlui/dwe_ui_screen_tests --source-file='*HudMinimap*'`
+in the container (`dev.sh shell -c`), with `DWE_UI_PACKS` set to a copy of `packs/` under `engine/build`.
 
 When dw-engine changes the UI contract, bump the `engine` submodule here and dw-engine's `packages/ui_classic` pin
 there.

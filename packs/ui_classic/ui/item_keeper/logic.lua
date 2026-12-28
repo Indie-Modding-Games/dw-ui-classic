@@ -88,6 +88,10 @@ function on_show(document)
   refresh_prompts(document)
 end
 
+function on_tick(document)
+  screen_fit.counter(document, "frame")
+end
+
 function on_setting(document, name)
   if name == "item_keeper.revision" then
     refresh(document)

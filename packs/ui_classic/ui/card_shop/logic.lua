@@ -135,6 +135,7 @@ function on_action(_document, action)
   return true
 end
 
-function on_tick()
+function on_tick(document)
+  screen_fit.counter(document, "frame")
   fit_text.tick()
 end

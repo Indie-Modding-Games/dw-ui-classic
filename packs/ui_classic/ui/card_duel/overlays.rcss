@@ -1,6 +1,7 @@
 /* What covers the card duel's table: the deck, a closer look at a card, a question, the duel's menu and its end. */
 
 #shade { position: absolute; left: -640dp; top: -360dp; width: 2560dp; height: 1440dp; background-color: #040812b8; }
+.leaving { pointer-events: none; }
 .panel { position: absolute; box-sizing: border-box; border: 2dp #d8a94e; border-radius: 13dp; background-color: #0c111cf5; }
 
 #deck-view { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
@@ -42,7 +43,7 @@
 #ask-no { right: 24dp; }
 .answer.focused, .entry.focused { border-color: #ffe27a; background-color: #5a3d0c; }
 
-#menu { left: 480dp; top: 226dp; width: 320dp; height: 252dp; }
+#menu { left: 480dp; top: 196dp; width: 320dp; height: 310dp; }
 #menu-title { margin-top: 16dp; font-size: 22dp; font-weight: bold; line-height: 34dp; text-align: center; }
 .entry { margin: 12dp 24dp 0 24dp; height: 46dp; font-size: 18dp; line-height: 42dp; }
 

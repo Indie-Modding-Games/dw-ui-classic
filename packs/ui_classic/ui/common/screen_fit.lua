@@ -107,6 +107,33 @@ function screen_fit.clear(element)
   write(element, "none")
 end
 
+-- The counters are laid out for a window of at least 960 x 720 dp. In a lower one (a large
+-- interface size) the elements shrink together, from the middle of the window's top edge, to fit.
+local counter_width_dp = 960
+local counter_height_dp = 720
+
+function screen_fit.counter(document, ...)
+  local window_width, window_height = screen_fit.room(document)
+  if window_width <= 0 or window_height <= 0 then
+    return
+  end
+  local scale = math.min(1, window_width / counter_width_dp, window_height / counter_height_dp)
+  local _, _, full_width = document:rect()
+  for _, id in ipairs({ ... }) do
+    local element = document:get(id)
+    if 1 - scale > scale_tolerance then
+      local left, top = element:rect()
+      write(
+        element,
+        string.format("scale(%.4f)", scale),
+        string.format("%.1fdp %.1fdp 0", full_width / 2 - left, -top)
+      )
+    elseif element:attribute(transform_attribute) ~= nil then
+      write(element, "none")
+    end
+  end
+end
+
 -- Keeps the #stage of a screen, laid out for `width` by `height` dp and centred in its #scrim, as
 -- large as the window allows.
 function screen_fit.stage(document, width, height)

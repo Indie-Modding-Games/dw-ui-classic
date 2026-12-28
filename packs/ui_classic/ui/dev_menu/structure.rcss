@@ -1,15 +1,181 @@
-/* How the developer menu behaves whatever the skin: its entries wrap around. The look is the pause menu's (the skins'
-   pause_menu style). */
+/* The developer menu, whatever the skin: one window on a 1280x720 stage with the sections on the left, the chosen
+   one's page on the right, what was just done under it and the keys at its foot. The plain look here is the fallback
+   of a skin without a sheet of its own (ui/skins/<id>/dev_menu/). */
 
-#entry-1 { nav-up: #back; }
-#back { nav-down: #entry-1; }
-#done { white-space: pre-wrap; }
+#scrim { font-family: original-look; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-color: #04070db0; color: #e9eef5; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1200dp; height: 684dp; margin-left: -600dp; margin-top: -342dp; border: 1dp #33445a; background-color: #111823; }
+#stage div, #stage button { box-sizing: border-box; }
+#stage button { padding: 0; }
+#stage > div, .page > div { position: absolute; }
+#stage .hidden { display: none; }
+/* A text is as wide as its words, past its box too, for fit_text.lua to squeeze it into the box. */
+#stage span { display: inline-block; flex: 0 0 auto; white-space: nowrap; }
+#heading, .now, .nav-name, .card-name, .line-name, .tool-name, .row-name, #who-name, #who-about, .about-line, .about-room, #done, #now-chosen, #again-what { display: flex; justify-content: flex-start; }
+.nav-name span, .card-name span, .line-name span, .tool-name span, .row-name span, #who-name span, #who-about span, .about-line span, #done span, #now-chosen span, #again-what span { margin-right: -600dp; }
+.card-value, .line-value { display: flex; justify-content: flex-end; }
+.card-value span, .line-value span { margin-left: -600dp; }
+.value, .cell-name, .switch { display: flex; align-items: center; justify-content: center; }
+.choice > span, .value span, .cell-name span, .switch span { margin: 0 -300dp; }
+#stage, .body { font-size: 18dp; line-height: 24dp; }
+.big, .head { font-size: 24dp; line-height: 30dp; }
+.rule { height: 0; border-top: 2dp #33445a; }
+button, .row { tab-index: auto; focus: auto; nav: none; cursor: pointer; }
+.row { text-align: left; }
 
-/* A list's page and its turns share one row, so a page of eight fits the window in both looks. */
-#pages { display: block; }
-#page, #pages .page-turn {
-	display: inline-block;
-	width: auto;
-	margin-right: 24dp;
-}
-#page.hidden, #pages .page-turn.hidden { display: none; }
+/* The heading: the title and what the game says now. */
+#head { left: 24dp; top: 12dp; width: 1152dp; height: 40dp; display: flex; align-items: center; }
+#heading { flex: 1 1 0; }
+#now { flex: 0 0 auto; display: flex; align-items: center; }
+.now { flex: 0 0 auto; margin-left: 30dp; }
+#rule-top { left: 24dp; top: 56dp; width: 1152dp; }
+
+/* The sections. */
+#nav { left: 24dp; top: 68dp; width: 256dp; height: 514dp; }
+.nav { position: relative; width: 256dp; height: 52dp; margin-bottom: 4dp; display: flex; align-items: center; text-align: left; }
+#stage .nav.hidden { display: none; }
+.tab-icon { flex: 0 0 auto; width: 36dp; height: 36dp; margin: 0 10dp 0 14dp; }
+.nav-name { flex: 1 1 0; width: 0; height: 24dp; margin-right: 10dp; }
+.nav.open { background-color: #22324a; }
+#rule-nav { margin: 8dp 0 12dp 0; }
+
+/* The page. */
+#page { left: 300dp; top: 68dp; width: 876dp; height: 514dp; }
+.page { position: absolute; left: 0; top: 0; width: 876dp; height: 514dp; }
+.buttons { display: flex; width: 100%; }
+.choice { flex: 1 1 0; width: 0; height: 44dp; margin-left: 8dp; display: flex; align-items: center; justify-content: center; border: 2dp #3a4a5e; background-color: #1a2331; }
+.choice:first-child { margin-left: 0; }
+.choice.on { border-color: #f2a93b; color: #f2a93b; }
+.choice.off { opacity: 0.6; }
+.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: #ffffff; background-color: #2a3c58; }
+
+/* A thing with steps at its sides, or on and off. */
+.row { position: relative; display: flex; align-items: center; height: 44dp; border: 2dp #3a4a5e; background-color: #1a2331; }
+.row-name { flex: 1 1 0; width: 0; height: 24dp; margin: 0 10dp 0 14dp; }
+.less, .more { flex: 0 0 auto; width: 34dp; height: 100%; margin: 0 3dp; }
+.value { flex: 0 0 auto; width: 90dp; height: 24dp; }
+.stepper .value { flex: 1 1 0; width: 0; }
+.switch { flex: 0 0 auto; width: 104dp; height: 28dp; margin-right: 8dp; text-align: center; }
+
+/* Quick: six cards. */
+#page-quick { display: flex; flex-wrap: wrap; justify-content: space-between; align-content: space-between; }
+#stage .page .card { position: relative; width: 432dp; height: 164dp; padding: 10dp 14dp 0 14dp; border: 2dp #33445a; }
+.card-head { display: flex; align-items: center; height: 40dp; margin-bottom: 4dp; }
+.card-name { flex: 1 1 0; width: 0; height: 24dp; }
+.card-value { flex: 1 1 0; width: 0; height: 30dp; text-align: right; }
+.card .buttons { margin-bottom: 6dp; }
+#again-what { height: 24dp; margin: 0 0 24dp 0; }
+.face { position: relative; flex: 0 0 auto; width: 40dp; height: 40dp; margin-right: 10dp; }
+.face img { width: 100%; height: 100%; }
+.letter { width: 100%; height: 100%; text-align: center; }
+
+/* The day and the hour. */
+#stage #calendar { left: 0; top: 0; width: 520dp; height: 514dp; }
+#stage #clock-side { left: 544dp; top: 0; width: 332dp; height: 514dp; }
+.line { display: flex; align-items: center; height: 40dp; }
+.line-name { flex: 1 1 0; width: 0; height: 24dp; }
+.line-value { flex: 1 1 0; width: 0; height: 30dp; text-align: right; }
+#year { width: 220dp; height: 40dp; }
+#days { margin-top: 8dp; display: flex; flex-wrap: wrap; width: 520dp; }
+.day { position: relative; width: 82dp; height: 76dp; margin: 0 5.6dp 5dp 0; border: 2dp #3a4a5e; background-color: #1a2331; }
+#day-6, #day-12, #day-18, #day-24, #day-30 { margin-right: 0; }
+.day-number { position: absolute; left: 0; top: 8dp; width: 100%; text-align: center; }
+.day.today { border-color: #f2a93b; }
+.cup-mark { display: none; position: absolute; left: 50%; bottom: 7dp; width: 26dp; height: 26dp; margin-left: -13dp; }
+.day.cup .cup-mark { display: block; background-color: #f2a93b; }
+.day.closed .cup-mark { opacity: 0.4; }
+#day-about { height: 54dp; margin-top: 4dp; }
+.about-line { width: 520dp; height: 24dp; margin-bottom: 4dp; align-items: center; }
+.about-room { flex: 1 1 0; width: 0; height: 24dp; }
+#stage .cup-mark.dim { display: block; position: static; flex: 0 0 auto; width: 20dp; height: 20dp; margin: 0 8dp 0 0; opacity: 0.4; }
+#clock-side .buttons { margin-bottom: 8dp; }
+#clock-side .choice { height: 46dp; }
+#time-ages { width: 332dp; margin-top: 10dp; }
+#time-ages .row-name { margin-top: -5dp; }
+
+/* The lists with pictures. */
+#stage #tools { left: 0; top: 0; width: 876dp; height: 44dp; display: flex; align-items: center; }
+.tool { flex: 0 0 auto; display: flex; align-items: center; margin-right: 24dp; }
+.tool-name { flex: 0 0 auto; width: 90dp; height: 24dp; margin-right: 14dp; }
+#amount { width: 130dp; }
+#money { width: 190dp; }
+#stage .small-choice { flex: 0 0 auto; width: 52dp; }
+#stage .small-choice.wide { width: 120dp; }
+#now-chosen { width: 876dp; height: 24dp; }
+#stage #filters { left: 0; top: 54dp; width: 876dp; height: 40dp; display: flex; align-items: center; }
+#filters .choice { height: 40dp; margin-left: 0; margin-right: 6dp; }
+#filters #search { flex: 0 0 auto; width: 200dp; margin-right: 0; justify-content: flex-start; }
+.maps #filters #search { width: 420dp; }
+.glass { flex: 0 0 auto; width: 24dp; height: 24dp; margin: 0 6dp 0 8dp; }
+.search-room { flex: 1 1 0; width: 0; height: 30dp; line-height: 30dp; text-align: left; overflow: hidden; }
+#stage #cells { left: 0; top: 104dp; width: 844dp; height: 410dp; display: flex; flex-wrap: wrap; align-content: flex-start; }
+.cell { position: relative; width: 162dp; height: 97dp; margin: 0 6.8dp 6dp 0; border: 2dp #3a4a5e; background-color: #1a2331; }
+#stage .cell .picture { position: absolute; left: 50%; top: 7dp; width: 48dp; height: 48dp; margin-left: -24dp; }
+.cell img { width: 100%; height: 100%; }
+.cell .count { position: absolute; right: 8dp; top: 6dp; }
+.cell-name { position: absolute; left: 4dp; bottom: 7dp; width: 150dp; height: 24dp; text-align: center; }
+.cell.now { border-color: #f2a93b; }
+.maps .cell { width: 204dp; height: 132dp; margin-right: 7dp; }
+#stage .maps .cell .picture { left: 4dp; top: 4dp; width: 192dp; height: 90dp; margin-left: 0; overflow: hidden; }
+.maps .cell img { height: 154dp; margin-top: -32dp; }
+.maps .cell-name { bottom: 3dp; width: 192dp; }
+#nothing { width: 844dp; margin-top: 160dp; text-align: center; }
+.rail { width: 24dp; }
+.rail.still { visibility: hidden; }
+#stage #cells-rail { right: 0; top: 104dp; height: 404dp; }
+.turn { position: absolute; left: 0; width: 24dp; height: 24dp; cursor: pointer; }
+.turn.up { top: 0; }
+.turn.down { bottom: 0; }
+.track { position: absolute; left: 8dp; top: 30dp; bottom: 30dp; width: 8dp; background-color: #243042; }
+.thumb { position: absolute; left: 0; width: 8dp; background-color: #f2a93b; }
+
+/* The partner. */
+#stage #who { left: 0; top: 0; width: 876dp; height: 48dp; display: flex; align-items: center; }
+#who-name { flex: 0 0 auto; width: 300dp; margin-right: 18dp; }
+#who-about { flex: 1 1 0; width: 0; height: 24dp; }
+.column { top: 58dp; width: 432dp; }
+#stage #stats { left: 0; }
+#stage #cares { left: 444dp; }
+.slider { width: 432dp; height: 50dp; margin-bottom: 7dp; }
+.slider .row-name { flex: 0 0 auto; width: 118dp; }
+.slider .value { width: 76dp; }
+.parts { flex: 1 1 0; width: 0; height: 100%; display: flex; align-items: center; }
+.part { flex: 1 1 0; width: 0; height: 24dp; border: 1dp #111823; background-color: #050c1a; }
+.part.on { background-color: #5fd36a; }
+#stage #partner-first { left: 0; top: 408dp; width: 876dp; }
+#stage #partner-second { left: 0; top: 462dp; width: 876dp; }
+
+/* The switches. */
+#stage #options { left: 0; top: 0; width: 844dp; height: 514dp; }
+#stage .option { width: 836dp; height: 46dp; margin-bottom: 5dp; }
+.option .value { width: 210dp; }
+.option.toggle .value { width: 90dp; margin: 0 60dp; }
+.option.toggle .less, .option.toggle .more, .option.reset .less, .option.reset .more { display: none; }
+#stage #options-rail { right: 0; top: 0; height: 505dp; }
+
+/* What was done, and the keys. */
+#said { left: 300dp; top: 588dp; width: 876dp; height: 30dp; display: flex; align-items: center; }
+#said.empty { visibility: hidden; }
+#said.failed .said-mark { display: none; }
+.said-mark { flex: 0 0 auto; width: 20dp; height: 20dp; margin-right: 8dp; }
+#done { flex: 1 1 0; width: 0; height: 24dp; }
+#rule-foot { left: 24dp; top: 624dp; width: 1152dp; }
+#keys { left: 24dp; top: 632dp; width: 1152dp; height: 40dp; display: flex; align-items: center; }
+#keys .prompt { flex: 0 0 auto; margin-right: 28dp; }
+
+/* The pictures of the plain look, from the sheets every skin has. */
+.tab-icon.quick { decorator: image(map-legend contain); }
+.tab-icon.time { decorator: image(map-sun contain); }
+.tab-icon.items { decorator: image(map-shop contain); }
+.tab-icon.partner { decorator: image(online-swords contain); }
+.tab-icon.species { decorator: image(online-egg contain); }
+.tab-icon.maps { decorator: image(map-flag contain); }
+.tab-icon.settings { decorator: image(map-filters contain); }
+.tab-icon.save { decorator: image(map-save contain); }
+.tab-icon.close { decorator: image(map-close contain); }
+.less { decorator: image(map-minus scale-none center center); }
+.more { decorator: image(map-plus scale-none center center); }
+.turn.up { decorator: image(mark-up contain); }
+.turn.down { decorator: image(mark-down contain); }
+.day.cup .cup-mark, .cup-mark.dim { background-color: transparent; decorator: image(online-crown contain); }
+.glass { decorator: image(map-search contain); }
+.said-mark { decorator: image(map-visited contain); }

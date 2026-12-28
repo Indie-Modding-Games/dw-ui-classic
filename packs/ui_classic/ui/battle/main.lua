@@ -107,11 +107,15 @@ end
 local function draw_fight(document, state)
   -- A co-op helper gives no orders; its finisher key cheers instead (coop-combat.md).
   local helper = state.helper
+  battle_state.fighters = battle.fighters()
+  battle_state.commands = battle.commands()
+  -- A partner fighting alone takes no orders and no items: no strip, and no keys that do nothing.
+  local alone = battle_state.command_count() == 0 and not state.bag.available and not helper
+  set_class(document, "commands", "hidden", alone)
+  set_class(document, "prompts", "hidden", alone)
   set_class(document, "prompt-choose", "hidden", helper)
   set_class(document, "prompt-command", "hidden", helper)
   set_class(document, "prompt-cheer", "hidden", not helper)
-  battle_state.fighters = battle.fighters()
-  battle_state.commands = battle.commands()
   set_class(
     document,
     "prompt-target",

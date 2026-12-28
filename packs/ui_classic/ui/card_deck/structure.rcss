@@ -73,6 +73,10 @@
 .place .pill span { padding: 0 8dp; border: 1dp #3a4a5e; border-radius: 10dp; background-color: #0b1018; line-height: 18dp; }
 #cards .place .pill { bottom: -24dp; }
 
+/* The copies that fly (deck_motion.lua), each by its middle. */
+#flights { left: 0; top: 0; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.card.flight { left: -5em; top: -6.8em; }
+
 /* The chosen card. */
 #picked { left: 16dp; top: 500dp; width: 684dp; height: 164dp; }
 #chosen { left: 14dp; top: 11dp; }
@@ -124,6 +128,7 @@
 .row .wide { margin-left: 0; }
 
 /* What opens over them. */
+.leaving { pointer-events: none; }
 #veil { left: -2000dp; top: -2000dp; width: 5280dp; height: 4720dp; background-color: #050914a0; z-index: 4; }
 #dialog { left: 440dp; width: 400dp; z-index: 5; }
 #dialog-title { left: 18dp; top: 12dp; }

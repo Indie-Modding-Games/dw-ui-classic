@@ -38,6 +38,7 @@ local smooth = {
   scale = 6,
   items = "/ui/icons/items",
   pictures = "/ui/icons/pictures",
+  own_egg = "96 0 192 192",
   medals = {
     [Ribbon] = { "/ui/icons/medal", "" },
     [Shadow] = { "/ui/icons/medal_locked", "" },
@@ -48,6 +49,7 @@ local pixel = {
   scale = 3,
   items = "/ui/skins/pixel/assets/items?palette=0",
   pictures = "/ui/skins/pixel/assets/pictures?palette=0",
+  own_egg = "0 96 96 96",
   medals = {
     [Ribbon] = { "/ui/skins/pixel/assets/icons?palette=0", "57 144 30 48" },
     [Shadow] = { "/ui/skins/pixel/assets/icons?palette=0", "105 144 30 48" },
@@ -96,6 +98,13 @@ function disc_art.set(image, source, rect, style)
   local own, own_rect = disc_art.of(source, rect, style)
   image:set_attribute("src", own)
   image:set_attribute("rect", own_rect)
+end
+
+-- An egg's own icon: a sheet with the disc's look, pixel art and a smooth drawing.
+function disc_art.set_egg(image, sheet)
+  local set = drawings()
+  image:set_attribute("src", sheet)
+  image:set_attribute("rect", set == nil and "0 0 96 96" or set.own_egg)
 end
 
 -- The ribbons of a grid of medals, and the shadow over each one not won.

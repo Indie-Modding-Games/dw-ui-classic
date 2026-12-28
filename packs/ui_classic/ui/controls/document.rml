@@ -1,0 +1,133 @@
+<rml>
+<head>
+	<title>Controls</title>
+	<link type="text/rcss" href="../common/base.rcss"/>
+	<link type="text/rcss" href="structure.rcss"/>
+	<script src="../common/fit_text.lua"></script>
+	<script src="labels.lua"></script>
+	<script src="logic.lua"></script>
+</head>
+<body>
+	<div id="scrim">
+		<div id="layout-probe"></div>
+		<div id="panel">
+			<h1 id="title" text-key="controls.title"></h1>
+			<div id="page">
+				<div id="groups">
+					<span class="key" id="prompt-group-previous"></span>
+					<button id="group-1" class="group" onclick="show_group(document, 1)"><div id="group-room-1" class="room"><span id="group-text-1"></span></div></button>
+					<button id="group-2" class="group" onclick="show_group(document, 2)"><div id="group-room-2" class="room"><span id="group-text-2"></span></div></button>
+					<button id="group-3" class="group" onclick="show_group(document, 3)"><div id="group-room-3" class="room"><span id="group-text-3"></span></div></button>
+					<button id="group-4" class="group" onclick="show_group(document, 4)"><div id="group-room-4" class="room"><span id="group-text-4"></span></div></button>
+					<button id="group-5" class="group" onclick="show_group(document, 5)"><div id="group-room-5" class="room"><span id="group-text-5"></span></div></button>
+					<button id="group-6" class="group" onclick="show_group(document, 6)"><div id="group-room-6" class="room"><span id="group-text-6"></span></div></button>
+					<button id="group-7" class="group" onclick="show_group(document, 7)"><div id="group-room-7" class="room"><span id="group-text-7"></span></div></button>
+					<button id="group-8" class="group" onclick="show_group(document, 8)"><div id="group-room-8" class="room"><span id="group-text-8"></span></div></button>
+					<span class="key" id="prompt-group-next"></span>
+				</div>
+				<div id="table">
+					<div id="head" class="row">
+						<div class="name"></div>
+						<div class="cell"><div id="keyboard-room" class="room"><span id="keyboard-text" text-key="controls.keyboard"></span></div></div>
+						<div class="cell"><div id="gamepad-room" class="room"><span id="gamepad-text" text-key="controls.gamepad"></span></div></div>
+						<div class="reset"></div>
+					</div>
+					<div id="row-1" class="row">
+						<div id="name-room-1" class="name"><span id="name-1"></span></div>
+						<button id="keyboard-1" class="cell" onclick="change(1, 'keyboard')" onfocus="cell_focus(document, 1, 1)"><div id="kb-room-1" class="room"><div id="kb-caps-1" class="caps"><span id="kb-1-1" class="key"></span><span id="kb-1-2" class="key"></span><span id="kb-1-3" class="key"></span><span id="kb-1-4" class="key"></span><span id="kb-more-1" class="more"></span></div></div></button>
+						<button id="gamepad-1" class="cell" onclick="change(1, 'gamepad')" onfocus="cell_focus(document, 1, 2)"><div id="pad-room-1" class="room"><div id="pad-caps-1" class="caps"><span id="pad-1-1" class="key"></span><span id="pad-1-2" class="key"></span><span id="pad-1-3" class="key"></span><span id="pad-1-4" class="key"></span><span id="pad-more-1" class="more"></span></div></div></button>
+						<button id="reset-1" class="reset" onclick="reset(1)" onfocus="cell_focus(document, 1, 3)"><div id="reset-room-1" class="room"><span id="reset-text-1" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-2" class="row">
+						<div id="name-room-2" class="name"><span id="name-2"></span></div>
+						<button id="keyboard-2" class="cell" onclick="change(2, 'keyboard')" onfocus="cell_focus(document, 2, 1)"><div id="kb-room-2" class="room"><div id="kb-caps-2" class="caps"><span id="kb-2-1" class="key"></span><span id="kb-2-2" class="key"></span><span id="kb-2-3" class="key"></span><span id="kb-2-4" class="key"></span><span id="kb-more-2" class="more"></span></div></div></button>
+						<button id="gamepad-2" class="cell" onclick="change(2, 'gamepad')" onfocus="cell_focus(document, 2, 2)"><div id="pad-room-2" class="room"><div id="pad-caps-2" class="caps"><span id="pad-2-1" class="key"></span><span id="pad-2-2" class="key"></span><span id="pad-2-3" class="key"></span><span id="pad-2-4" class="key"></span><span id="pad-more-2" class="more"></span></div></div></button>
+						<button id="reset-2" class="reset" onclick="reset(2)" onfocus="cell_focus(document, 2, 3)"><div id="reset-room-2" class="room"><span id="reset-text-2" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-3" class="row">
+						<div id="name-room-3" class="name"><span id="name-3"></span></div>
+						<button id="keyboard-3" class="cell" onclick="change(3, 'keyboard')" onfocus="cell_focus(document, 3, 1)"><div id="kb-room-3" class="room"><div id="kb-caps-3" class="caps"><span id="kb-3-1" class="key"></span><span id="kb-3-2" class="key"></span><span id="kb-3-3" class="key"></span><span id="kb-3-4" class="key"></span><span id="kb-more-3" class="more"></span></div></div></button>
+						<button id="gamepad-3" class="cell" onclick="change(3, 'gamepad')" onfocus="cell_focus(document, 3, 2)"><div id="pad-room-3" class="room"><div id="pad-caps-3" class="caps"><span id="pad-3-1" class="key"></span><span id="pad-3-2" class="key"></span><span id="pad-3-3" class="key"></span><span id="pad-3-4" class="key"></span><span id="pad-more-3" class="more"></span></div></div></button>
+						<button id="reset-3" class="reset" onclick="reset(3)" onfocus="cell_focus(document, 3, 3)"><div id="reset-room-3" class="room"><span id="reset-text-3" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-4" class="row">
+						<div id="name-room-4" class="name"><span id="name-4"></span></div>
+						<button id="keyboard-4" class="cell" onclick="change(4, 'keyboard')" onfocus="cell_focus(document, 4, 1)"><div id="kb-room-4" class="room"><div id="kb-caps-4" class="caps"><span id="kb-4-1" class="key"></span><span id="kb-4-2" class="key"></span><span id="kb-4-3" class="key"></span><span id="kb-4-4" class="key"></span><span id="kb-more-4" class="more"></span></div></div></button>
+						<button id="gamepad-4" class="cell" onclick="change(4, 'gamepad')" onfocus="cell_focus(document, 4, 2)"><div id="pad-room-4" class="room"><div id="pad-caps-4" class="caps"><span id="pad-4-1" class="key"></span><span id="pad-4-2" class="key"></span><span id="pad-4-3" class="key"></span><span id="pad-4-4" class="key"></span><span id="pad-more-4" class="more"></span></div></div></button>
+						<button id="reset-4" class="reset" onclick="reset(4)" onfocus="cell_focus(document, 4, 3)"><div id="reset-room-4" class="room"><span id="reset-text-4" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-5" class="row">
+						<div id="name-room-5" class="name"><span id="name-5"></span></div>
+						<button id="keyboard-5" class="cell" onclick="change(5, 'keyboard')" onfocus="cell_focus(document, 5, 1)"><div id="kb-room-5" class="room"><div id="kb-caps-5" class="caps"><span id="kb-5-1" class="key"></span><span id="kb-5-2" class="key"></span><span id="kb-5-3" class="key"></span><span id="kb-5-4" class="key"></span><span id="kb-more-5" class="more"></span></div></div></button>
+						<button id="gamepad-5" class="cell" onclick="change(5, 'gamepad')" onfocus="cell_focus(document, 5, 2)"><div id="pad-room-5" class="room"><div id="pad-caps-5" class="caps"><span id="pad-5-1" class="key"></span><span id="pad-5-2" class="key"></span><span id="pad-5-3" class="key"></span><span id="pad-5-4" class="key"></span><span id="pad-more-5" class="more"></span></div></div></button>
+						<button id="reset-5" class="reset" onclick="reset(5)" onfocus="cell_focus(document, 5, 3)"><div id="reset-room-5" class="room"><span id="reset-text-5" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-6" class="row">
+						<div id="name-room-6" class="name"><span id="name-6"></span></div>
+						<button id="keyboard-6" class="cell" onclick="change(6, 'keyboard')" onfocus="cell_focus(document, 6, 1)"><div id="kb-room-6" class="room"><div id="kb-caps-6" class="caps"><span id="kb-6-1" class="key"></span><span id="kb-6-2" class="key"></span><span id="kb-6-3" class="key"></span><span id="kb-6-4" class="key"></span><span id="kb-more-6" class="more"></span></div></div></button>
+						<button id="gamepad-6" class="cell" onclick="change(6, 'gamepad')" onfocus="cell_focus(document, 6, 2)"><div id="pad-room-6" class="room"><div id="pad-caps-6" class="caps"><span id="pad-6-1" class="key"></span><span id="pad-6-2" class="key"></span><span id="pad-6-3" class="key"></span><span id="pad-6-4" class="key"></span><span id="pad-more-6" class="more"></span></div></div></button>
+						<button id="reset-6" class="reset" onclick="reset(6)" onfocus="cell_focus(document, 6, 3)"><div id="reset-room-6" class="room"><span id="reset-text-6" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-7" class="row">
+						<div id="name-room-7" class="name"><span id="name-7"></span></div>
+						<button id="keyboard-7" class="cell" onclick="change(7, 'keyboard')" onfocus="cell_focus(document, 7, 1)"><div id="kb-room-7" class="room"><div id="kb-caps-7" class="caps"><span id="kb-7-1" class="key"></span><span id="kb-7-2" class="key"></span><span id="kb-7-3" class="key"></span><span id="kb-7-4" class="key"></span><span id="kb-more-7" class="more"></span></div></div></button>
+						<button id="gamepad-7" class="cell" onclick="change(7, 'gamepad')" onfocus="cell_focus(document, 7, 2)"><div id="pad-room-7" class="room"><div id="pad-caps-7" class="caps"><span id="pad-7-1" class="key"></span><span id="pad-7-2" class="key"></span><span id="pad-7-3" class="key"></span><span id="pad-7-4" class="key"></span><span id="pad-more-7" class="more"></span></div></div></button>
+						<button id="reset-7" class="reset" onclick="reset(7)" onfocus="cell_focus(document, 7, 3)"><div id="reset-room-7" class="room"><span id="reset-text-7" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-8" class="row">
+						<div id="name-room-8" class="name"><span id="name-8"></span></div>
+						<button id="keyboard-8" class="cell" onclick="change(8, 'keyboard')" onfocus="cell_focus(document, 8, 1)"><div id="kb-room-8" class="room"><div id="kb-caps-8" class="caps"><span id="kb-8-1" class="key"></span><span id="kb-8-2" class="key"></span><span id="kb-8-3" class="key"></span><span id="kb-8-4" class="key"></span><span id="kb-more-8" class="more"></span></div></div></button>
+						<button id="gamepad-8" class="cell" onclick="change(8, 'gamepad')" onfocus="cell_focus(document, 8, 2)"><div id="pad-room-8" class="room"><div id="pad-caps-8" class="caps"><span id="pad-8-1" class="key"></span><span id="pad-8-2" class="key"></span><span id="pad-8-3" class="key"></span><span id="pad-8-4" class="key"></span><span id="pad-more-8" class="more"></span></div></div></button>
+						<button id="reset-8" class="reset" onclick="reset(8)" onfocus="cell_focus(document, 8, 3)"><div id="reset-room-8" class="room"><span id="reset-text-8" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-9" class="row">
+						<div id="name-room-9" class="name"><span id="name-9"></span></div>
+						<button id="keyboard-9" class="cell" onclick="change(9, 'keyboard')" onfocus="cell_focus(document, 9, 1)"><div id="kb-room-9" class="room"><div id="kb-caps-9" class="caps"><span id="kb-9-1" class="key"></span><span id="kb-9-2" class="key"></span><span id="kb-9-3" class="key"></span><span id="kb-9-4" class="key"></span><span id="kb-more-9" class="more"></span></div></div></button>
+						<button id="gamepad-9" class="cell" onclick="change(9, 'gamepad')" onfocus="cell_focus(document, 9, 2)"><div id="pad-room-9" class="room"><div id="pad-caps-9" class="caps"><span id="pad-9-1" class="key"></span><span id="pad-9-2" class="key"></span><span id="pad-9-3" class="key"></span><span id="pad-9-4" class="key"></span><span id="pad-more-9" class="more"></span></div></div></button>
+						<button id="reset-9" class="reset" onclick="reset(9)" onfocus="cell_focus(document, 9, 3)"><div id="reset-room-9" class="room"><span id="reset-text-9" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-10" class="row">
+						<div id="name-room-10" class="name"><span id="name-10"></span></div>
+						<button id="keyboard-10" class="cell" onclick="change(10, 'keyboard')" onfocus="cell_focus(document, 10, 1)"><div id="kb-room-10" class="room"><div id="kb-caps-10" class="caps"><span id="kb-10-1" class="key"></span><span id="kb-10-2" class="key"></span><span id="kb-10-3" class="key"></span><span id="kb-10-4" class="key"></span><span id="kb-more-10" class="more"></span></div></div></button>
+						<button id="gamepad-10" class="cell" onclick="change(10, 'gamepad')" onfocus="cell_focus(document, 10, 2)"><div id="pad-room-10" class="room"><div id="pad-caps-10" class="caps"><span id="pad-10-1" class="key"></span><span id="pad-10-2" class="key"></span><span id="pad-10-3" class="key"></span><span id="pad-10-4" class="key"></span><span id="pad-more-10" class="more"></span></div></div></button>
+						<button id="reset-10" class="reset" onclick="reset(10)" onfocus="cell_focus(document, 10, 3)"><div id="reset-room-10" class="room"><span id="reset-text-10" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-11" class="row">
+						<div id="name-room-11" class="name"><span id="name-11"></span></div>
+						<button id="keyboard-11" class="cell" onclick="change(11, 'keyboard')" onfocus="cell_focus(document, 11, 1)"><div id="kb-room-11" class="room"><div id="kb-caps-11" class="caps"><span id="kb-11-1" class="key"></span><span id="kb-11-2" class="key"></span><span id="kb-11-3" class="key"></span><span id="kb-11-4" class="key"></span><span id="kb-more-11" class="more"></span></div></div></button>
+						<button id="gamepad-11" class="cell" onclick="change(11, 'gamepad')" onfocus="cell_focus(document, 11, 2)"><div id="pad-room-11" class="room"><div id="pad-caps-11" class="caps"><span id="pad-11-1" class="key"></span><span id="pad-11-2" class="key"></span><span id="pad-11-3" class="key"></span><span id="pad-11-4" class="key"></span><span id="pad-more-11" class="more"></span></div></div></button>
+						<button id="reset-11" class="reset" onclick="reset(11)" onfocus="cell_focus(document, 11, 3)"><div id="reset-room-11" class="room"><span id="reset-text-11" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-12" class="row">
+						<div id="name-room-12" class="name"><span id="name-12"></span></div>
+						<button id="keyboard-12" class="cell" onclick="change(12, 'keyboard')" onfocus="cell_focus(document, 12, 1)"><div id="kb-room-12" class="room"><div id="kb-caps-12" class="caps"><span id="kb-12-1" class="key"></span><span id="kb-12-2" class="key"></span><span id="kb-12-3" class="key"></span><span id="kb-12-4" class="key"></span><span id="kb-more-12" class="more"></span></div></div></button>
+						<button id="gamepad-12" class="cell" onclick="change(12, 'gamepad')" onfocus="cell_focus(document, 12, 2)"><div id="pad-room-12" class="room"><div id="pad-caps-12" class="caps"><span id="pad-12-1" class="key"></span><span id="pad-12-2" class="key"></span><span id="pad-12-3" class="key"></span><span id="pad-12-4" class="key"></span><span id="pad-more-12" class="more"></span></div></div></button>
+						<button id="reset-12" class="reset" onclick="reset(12)" onfocus="cell_focus(document, 12, 3)"><div id="reset-room-12" class="room"><span id="reset-text-12" text-key="touch_layout.reset"></span></div></button>
+					</div>
+					<div id="row-13" class="row">
+						<div id="name-room-13" class="name"><span id="name-13"></span></div>
+						<button id="keyboard-13" class="cell" onclick="change(13, 'keyboard')" onfocus="cell_focus(document, 13, 1)"><div id="kb-room-13" class="room"><div id="kb-caps-13" class="caps"><span id="kb-13-1" class="key"></span><span id="kb-13-2" class="key"></span><span id="kb-13-3" class="key"></span><span id="kb-13-4" class="key"></span><span id="kb-more-13" class="more"></span></div></div></button>
+						<button id="gamepad-13" class="cell" onclick="change(13, 'gamepad')" onfocus="cell_focus(document, 13, 2)"><div id="pad-room-13" class="room"><div id="pad-caps-13" class="caps"><span id="pad-13-1" class="key"></span><span id="pad-13-2" class="key"></span><span id="pad-13-3" class="key"></span><span id="pad-13-4" class="key"></span><span id="pad-more-13" class="more"></span></div></div></button>
+						<button id="reset-13" class="reset" onclick="reset(13)" onfocus="cell_focus(document, 13, 3)"><div id="reset-room-13" class="room"><span id="reset-text-13" text-key="touch_layout.reset"></span></div></button>
+					</div>
+				</div>
+			</div>
+			<div id="notice">
+				<div id="message-room"><p id="message"></p></div>
+				<div id="answers">
+					<button id="answer-yes" class="answer" onclick="answer(document, true)"></button>
+					<button id="answer-no" class="answer" onclick="answer(document, false)"></button>
+				</div>
+			</div>
+			<div id="foot">
+				<button id="reset-all" class="action" onclick="ask_reset_all(document)" onfocus="foot_focus(1)" text-key="pause_menu.options_reset"></button>
+				<button id="back" class="action" onclick="back()" onfocus="foot_focus(2)" text-key="common.back"></button>
+				<div id="prompts">
+					<span class="prompt"><span class="key" id="prompt-confirm"></span><span text-key="controls.open"></span></span>
+					<span class="prompt"><span class="key" id="prompt-cancel"></span><span text-key="common.back"></span></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</rml>

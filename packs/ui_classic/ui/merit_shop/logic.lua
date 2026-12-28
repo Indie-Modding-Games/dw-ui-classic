@@ -98,6 +98,10 @@ function on_show(document)
   refresh(document)
 end
 
+function on_tick(document)
+  screen_fit.counter(document, "frame")
+end
+
 function on_setting(document, name)
   if name == "merit_shop.revision" then
     refresh(document)

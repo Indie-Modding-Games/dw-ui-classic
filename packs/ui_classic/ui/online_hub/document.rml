@@ -8,7 +8,7 @@
 	<script src="../common/online_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<!-- The online adventure's hub, opened from the title menu's multiplayer entry: the co-op rooms (ui/online_rooms) and
 	     the online profile (ui/online_profile), with the profile's name, icon and record on top. The battles between two
 	     players have their own entry in the title menu. Read and asked through the UI API's online namespace. -->

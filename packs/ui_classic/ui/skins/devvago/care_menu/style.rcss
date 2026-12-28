@@ -63,6 +63,8 @@ h1 {
 .row.idle .help { color: #8fb0c6; }
 .row:focus .help, .row.idle:focus .help { color: #d8f1ff; }
 
+#answer { margin: 6dp 12dp 0 12dp; font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; color: #ffe64a; }
+
 #prompts {
 	margin-top: 12dp;
 	padding-top: 6dp;

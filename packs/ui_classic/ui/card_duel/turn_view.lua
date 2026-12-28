@@ -8,23 +8,24 @@ local number = card_face.number
 local Stages = { "prepare", "evolve", "battle" }
 -- The letters of a stage's name that fit beside the others.
 local StageLetters = 10
--- How long each page stays by itself, in seconds; the pages after the last one here wait.
+-- How long each page stays by itself, in seconds, once its movement is over and with no movement
+-- at all.
 local PageSeconds = {
-  stage = 1.1,
-  rival_turn = 1.1,
-  rival_redrew = 1.3,
-  rival_placed = 1.4,
-  rival_charged = 1.3,
-  rival_evolved = 1.6,
-  rival_support = 1.8,
-  you_evolved = 1.4,
-  support_failed = 1.6,
-  strike = 1.6,
-  knockout = 1.8,
-  revived = 1.8,
+  stage = { 0.75, 1.1 },
+  rival_turn = { 0.75, 1.1 },
+  rival_redrew = { 0.5, 1.3 },
+  rival_placed = { 0.7, 1.4 },
+  rival_charged = { 0.7, 1.3 },
+  rival_evolved = { 0.8, 1.6 },
+  rival_support = { 1.1, 1.8 },
+  you_evolved = { 0.6, 1.4 },
+  support_failed = { 1, 1.6 },
+  strike = { 0.75, 1.6 },
+  knockout = { 0.7, 1.8 },
+  revived = { 0.8, 1.8 },
+  over = { 0.9, 1.6 },
 }
--- The most a drawn frame counts: a slow one is followed by many ticks that would eat a page unseen.
-local LongestFrame = 0.1
+local FastReading = 0.6
 -- The button's words by what it does; it skips the page when nothing is to be chosen.
 local ButtonWords = {
   attack = "card_duel.option.attack",
@@ -33,8 +34,7 @@ local ButtonWords = {
   skip = "card_duel.option.skip",
 }
 local waited = 0
-local frame = 0
-local counted = 0
+local leaving = false
 
 local function show(document, id, shown)
   local element = document:get(id)
@@ -126,6 +126,13 @@ local function draw_hint(document, choosing)
   draw_hint_row(document, "redraw", "card_redraw", number("card_duel.can_redraw") == 1)
   draw_hint_row(document, "deck", "confirm", spot == "deck")
   draw_hint_row(document, "look", "card_look", step ~= "attack")
+  draw_hint_row(
+    document,
+    "menu",
+    "cancel",
+    true,
+    step == "evolve_target" and "common.back" or "hud.menu"
+  )
 end
 
 local function draw_stages(document)
@@ -166,7 +173,7 @@ end
 function turn_view.draw(document)
   local kind = note_kind()
   local choosing = number("card_duel.choosing") == 1
-  waited = 0
+  waited, leaving = 0, false
   draw_stages(document)
   draw_band(document, kind)
   draw_notes(document, kind)
@@ -175,21 +182,27 @@ function turn_view.draw(document)
   show(document, "veil", kind ~= "")
 end
 
--- Turns the page by itself once it has been read.
-function turn_view.tick(seconds)
-  local stays = PageSeconds[note_kind()]
-  if stays == nil or covered() or ui.setting("card_duel.view") ~= "duel" then
+local function reading_time(kind)
+  local seconds = PageSeconds[kind]
+  if seconds == nil or timeline.off() then
+    return seconds and seconds[2]
+  end
+  return seconds[1] * (ui.setting("card_motion") == "fast" and FastReading or 1)
+end
+
+-- Turns the page by itself once what moves on it is still and it has been read.
+function turn_view.tick(document, seconds)
+  local stays = reading_time(note_kind())
+  if stays == nil or leaving or timeline.busy() then
+    return
+  elseif covered() or ui.setting("card_duel.view") ~= "duel" then
     return
   end
-  if ui.frames() ~= frame then
-    frame = ui.frames()
-    counted = 0
-  end
-  local counts = math.min(seconds, LongestFrame - counted)
-  counted = counted + counts
-  waited = waited + counts
+  waited = waited + seconds
   if waited >= stays then
-    waited = 0
-    ui.send(commands.CardDuelAction, "next")
+    leaving = true
+    table_motion.leave_page(document, function()
+      ui.send(commands.CardDuelAction, "next")
+    end)
   end
 end

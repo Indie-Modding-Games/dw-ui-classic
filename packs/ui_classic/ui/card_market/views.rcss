@@ -1,13 +1,13 @@
 /* Where the parts of each view of the pack shop go; rack.lua, inside.lua, opening.lua and album.lua fill them. */
 
 /* The light behind an opening. */
-#light, #rays, #sparks, #ring { display: none; }
+#light, #rays { opacity: 0; pointer-events: none; transition: opacity 0.35s cubic-in-out; }
+#sparks, #ring { display: none; }
 #light { left: 40dp; top: -253.3dp; width: 1200dp; height: 1200dp; }
 #rays { left: 40dp; top: -280dp; width: 1200dp; height: 1200dp; }
 #sparks { left: 0; top: 0; width: 1280dp; height: 720dp; }
 #ring { left: 293.3dp; top: -13.3dp; width: 693.3dp; height: 693.3dp; }
-.show-opening #light, .show-opening #rays, .show-opening #sparks, .stage-shown #ring,
-.show-complete #light, .show-complete #rays, .show-complete #sparks { display: block; }
+.show-opening #sparks, .stage-shown #ring, .show-complete #sparks { display: block; }
 
 /* The rack. */
 #rack { left: 16dp; top: 313.3dp; width: 1248dp; height: 226.7dp; }
@@ -30,7 +30,7 @@
 .info-part { top: 10.7dp; height: 97.3dp; }
 .info-part > div { position: absolute; }
 #info-set { left: 17.3dp; width: 237.3dp; }
-#info-luck { left: 266.7dp; width: 310.7dp; }
+#info-luck { left: 282.7dp; width: 310.7dp; }
 #info-featured { left: 674.7dp; width: 174.7dp; }
 #info-luck, #info-featured { border-left: 1.3dp; border-color: #35557a; }
 #info-featured { border-left-width: 0; }
@@ -50,9 +50,11 @@
 #info-s-text { right: 9.3dp; top: 37.3dp; }
 #info-ss { left: 38.7dp; top: 70.7dp; width: 180dp; height: 14.7dp; }
 #info-ss-text { right: 9.3dp; top: 67.3dp; }
+/* Room to grow, as #top-title (structure.rcss). */
+#info-name, #info-featured-name, #info-featured-kind { margin-right: -400dp; }
 #info-featured-name { left: 0; top: 0; white-space: nowrap; }
 #info-featured-kind { left: 0; top: 26.7dp; }
-#info-featured-sure { left: 0; top: 46.7dp; width: 174.7dp; white-space: normal; }
+#info-featured-sure { left: 0; top: 46.7dp; width: 170dp; white-space: normal; }
 .plain #info-odds { top: 37.3dp; }
 .plain #info-featured { left: 593.3dp; width: 256dp; }
 .plain #info-featured-sure { top: 5.3dp; width: 256dp; }
@@ -230,11 +232,11 @@
 #body, #flash, #strip, #tear, #tells, #opening-title, #shown-badge, #shown-left, #shown-right { display: none; }
 .stage-sealed #body, .stage-sealed #tells, .stage-sealed #tear, .stage-torn #body, .stage-torn #flash, .stage-torn #strip,
 .stage-backs #opening-title, .stage-shown #shown-badge, .stage-shown #shown-left, .stage-shown #shown-right { display: block; }
-.stage-torn #body { top: 93.3dp; }
+#body.leaving, #strip.leaving, #flash.leaving { display: block; }
+.stage-torn #body, #body.leaving { top: 93.3dp; }
 
 /* What a purchase gave. */
 /* The panels leave the middle free: the player stands there, at the counter. */
-.show-opened .group { display: none; }
 .group .icon { left: 10dp; top: 6dp; width: 32dp; height: 32dp; margin: 0; }
 .group .group-line { left: 50dp; top: 9dp; height: 26dp; white-space: nowrap; }
 .group .lab { margin-left: 12dp; }

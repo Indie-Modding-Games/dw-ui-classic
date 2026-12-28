@@ -1,6 +1,9 @@
 /* How the shop behaves whatever the skin: the choices and the list wrap around. The look is the pause menu's (the
    skins' pause_menu style). */
 
+/* A lower window shrinks the screen (screen_fit.counter): it is laid out at the design's height first. */
+#scrim { min-height: 720dp; }
+
 /* The money box (createShopBitsBox, renderShopBitsBox): one pixel of the original is 3dp on the 960 x 720dp frame
    centred on a wide screen. Measured on the original: the box from x 8 to 89 and y 22 to 54, the word on the first
    row from x 30 and the money on the second, right-aligned to end at x 67 whatever its digits. */
@@ -9,7 +12,8 @@
 	left: 50%;
 	top: 0;
 	width: 960dp;
-	height: 720dp;
+	height: 100%;
+	min-height: 720dp;
 	margin-left: -480dp;
 }
 
@@ -28,6 +32,7 @@
 }
 
 #bits-box.hidden { display: none; }
+.choice.hidden, .row.hidden { display: none; }
 
 .bits-row {
 	display: block;
@@ -47,7 +52,7 @@
 	position: absolute;
 	z-index: 10;
 	left: 84dp;
-	top: 588dp;
+	bottom: 66dp;
 	width: 792dp;
 	height: 66dp;
 	padding: 9dp 9dp;
@@ -62,6 +67,7 @@
 #description.hidden, #list-description.hidden, #amount-owned.hidden, #amount-after.hidden { display: none; }
 
 /* Shop extras: the focused item's description under the list. */
+#description.listed { display: none; }
 #list-description {
 	display: block;
 	white-space: pre-wrap;

@@ -173,23 +173,55 @@ files["packs/*/ui/collections/*.lua"] = {
   globals = { "collection_medals", "collection_cups" },
 }
 
-files["packs/*/ui/card_duel/*.lua"] = {
-  globals = { "card_face", "panels", "table_view", "turn_view" },
+files["packs/*/ui/card_duel/**/*.lua"] = {
+  globals = {
+    "battle_motion",
+    "board",
+    "card_face",
+    "ease",
+    "effects",
+    "guide_view",
+    "hand_fan",
+    "lesson_view",
+    "loose",
+    "panels",
+    "places",
+    "pose",
+    "table_motion",
+    "table_view",
+    "timeline",
+    "travel",
+    "turn_view",
+  },
+}
+
+-- The card hub, whose buttons come in with the duel table's movements.
+files["packs/*/ui/card_duel_hub/*.lua"] = {
+  read_globals = { "card_sounds", "pose", "timeline" },
 }
 
 -- The card pack shop's views (ui/card_market/), which draw through the duel's cards.
 files["packs/*/ui/card_market/*.lua"] = {
-  globals = { "album", "cards", "inside", "opening", "rack", "widgets" },
-  read_globals = { "card_face", "key_cap" },
+  globals = { "album", "cards", "inside", "market_motion", "opening", "rack", "widgets" },
+  read_globals = { "card_face", "card_sounds", "ease", "key_cap", "pose", "timeline" },
 }
 
 -- The deck builder's parts (ui/card_deck/), which draw through the duel's cards.
 files["packs/*/ui/card_deck/*.lua"] = {
-  globals = { "board", "collection", "deck", "picked", "windows" },
-  read_globals = { "card_face", "key_cap" },
+  globals = { "board", "collection", "deck", "deck_motion", "picked", "windows" },
+  read_globals = { "card_face", "card_sounds", "ease", "key_cap", "pose", "timeline" },
 }
 
 files["packs/*/ui/main_menu/*.lua"] = {
   globals = { "main_menu_language", "main_menu_press", "main_menu_scenery" },
 }
 
+
+-- The developer menu: its pages, the cursor between their controls and what they ask of the game, loaded before the
+-- logic (ui/dev_menu/document.rml).
+files["packs/*/ui/dev_menu/*.lua"] = {
+  globals = {
+    "dev_facts", "dev_cursor", "dev_quick", "dev_calendar", "dev_grid", "dev_values", "refresh_menu", "open_section",
+    "close_menu", "save_now",
+  },
+}

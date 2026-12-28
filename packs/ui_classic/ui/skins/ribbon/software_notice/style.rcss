@@ -1,0 +1,15 @@
+/* The notice that the game draws without a graphics card, in the original look: one of the original's boxes at the top (a darker fill so it reads over any screen),
+   the title in the headings' yellow in the original-look font, the lines in its ink and grey at 22dp. */
+
+#box {
+	padding: 9dp 18dp 12dp 18dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
+	color: #e8f3f8;
+}
+
+#title { font-size: 33dp; line-height: 36dp; color: #ffd84a; }
+#body, #fix { font-size: 22dp; line-height: 27dp; color: #e8f3f8; }
+#fix { color: #a9c4d2; }

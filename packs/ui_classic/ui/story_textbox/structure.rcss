@@ -14,7 +14,7 @@ body {
 #box {
 	position: absolute;
 	left: 50%;
-	top: 486dp;
+	bottom: 57dp;
 	width: 786dp;
 	height: 177dp;
 	margin-left: -390dp;
@@ -28,12 +28,14 @@ body {
 
 #box.sized {
 	top: 50%;
+	bottom: auto;
 }
 
 /* The opening's questions put the speech box at the top, from y 42 to 101 (script_menu.c:
    setupNewGameDialogueBox). */
 #box.top {
 	top: 126dp;
+	bottom: auto;
 }
 
 .row {

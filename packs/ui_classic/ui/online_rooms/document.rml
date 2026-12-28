@@ -9,7 +9,7 @@
 	<script src="../common/online_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<!-- «Search rooms» (apps/game/src/online_rooms.hpp, read through the UI API's online namespace): the public rooms on
 	     the left, the search, the code entry and the room actions on the right, the prompts under them. The whole stage
 	     is one box kept inside the window (common/screen_fit.lua). -->

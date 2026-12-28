@@ -11,6 +11,10 @@
 	<script src="../common/pad_key.lua"></script>
 	<script src="../common/key_cap.lua"></script>
 	<script src="../card_duel/card_face.lua"></script>
+	<script src="../card_duel/motion/timeline.lua"></script>
+	<script src="../card_duel/motion/ease.lua"></script>
+	<script src="../card_duel/motion/pose.lua"></script>
+	<script src="../card_duel/motion/card_sounds.lua"></script>
 	<script src="../common/lists.lua"></script>
 	<script src="../common/fit_text.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
@@ -22,9 +26,10 @@
 	<script src="opening.lua"></script>
 	<script src="album.lua"></script>
 	<script src="rooms.lua"></script>
+	<script src="market_motion.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="stage">
 			<div id="light"></div>

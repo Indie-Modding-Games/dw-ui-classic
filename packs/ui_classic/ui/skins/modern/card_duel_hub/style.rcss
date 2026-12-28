@@ -6,8 +6,8 @@
 #scrim:not(.skin-original) { background-color: #06090de8; }
 
 #scrim:not(.skin-original) #panel {
-	height: 360dp;
-	margin-top: -180dp;
+	height: 380dp;
+	margin-top: -190dp;
 	padding: 20dp 28dp;
 	border: 1dp #263243;
 	border-radius: 12dp;

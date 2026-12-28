@@ -18,8 +18,17 @@ local directions = { up = true, down = true, left = true, right = true }
 
 -- The field menu's entries, whose words are squeezed into the room between their neighbours. A word
 -- wider than its box runs on from the box's left edge, so it is squeezed from there and fills it.
-local field_entries =
-  { "open-items", "open-partner", "open-player", "praise", "scold", "sleep", "fish", "open-carer" }
+local field_entries = {
+  "open-items",
+  "open-partner",
+  "open-player",
+  "praise",
+  "scold",
+  "sleep",
+  "open-carer",
+  "open-calendar",
+  "fish",
+}
 
 local function refresh(document)
   player_page.refresh_medals(document)
@@ -80,7 +89,7 @@ end
 local function first_focus(name)
   local original = state.original_menu()
   if name == "main" and original then
-    return pause_entries.top_row()[1] or "open-items"
+    return "open-items"
   end
   if name == "player" and original then
     return state.player_tools_open and "player-minimap" or "player-tab-" .. state.player_tab
@@ -369,6 +378,28 @@ function on_hide(document)
   ui.report("pause_menu.medal", -1)
 end
 
+-- The main menu's box, with the season's plate over it and the life panel under it, stays whole in
+-- the window: a large interface size makes the window smaller than the skin's box. The scrim round
+-- the panel is what shrinks: the panel's own transform hides it while its outline grows.
+local function fit_main(document)
+  local scrim = document:get("scrim")
+  if state.current ~= "main" then
+    screen_fit.clear(scrim)
+    return
+  end
+  local left, top, width, height = document:get("panel"):rect()
+  local right, bottom = left + width, top + height
+  for _, id in ipairs({ "field-season", "vitals-box" }) do
+    local part = document:get(id)
+    local x, y, w, h = part:rect()
+    if w > 0 and h > 0 and not part:has_class("hidden") then
+      left, top = math.min(left, x), math.min(top, y)
+      right, bottom = math.max(right, x + w), math.max(bottom, y + h)
+    end
+  end
+  screen_fit.apply_around(document, scrim, left, top, right - left, bottom - top)
+end
+
 function on_tick(document, seconds)
   covered.tick(document)
   player_page.send_portraits(document)
@@ -378,6 +409,8 @@ function on_tick(document, seconds)
   panel_enter.tick(document)
   if screen_fit.in_panel(document) then
     screen_fit.apply(document, document:get("panel"), 1)
+  else
+    fit_main(document)
   end
   chart.slide_tick(document, seconds)
   detail.tick(document, seconds)

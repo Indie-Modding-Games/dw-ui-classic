@@ -228,105 +228,60 @@
 	font-effect: shadow(3dp 3dp #050c1a);
 }
 
-/* The minimap (.mm): the disc 180 across (135 small, 236 large) 30 from the right edge, its name in a thin box
-   156 wide at the top, the north mark an ink square with a gold N on the ring, the time in a thin box under it. */
-#minimap {
-	right: 12dp;
-	top: 4dp;
+/* The minimap: the ring is an ink band with the day in it and a light line round, and the plate the same three lines in
+   square. */
+#minimap-frame {
+	decorator:
+		disc-band(9dp 11dp #b6e4f7),
+		day-arc(2dp 7dp 48),
+		disc-band(-0.5dp 12dp #050c1a),
+		minimap-ground(#0b1630f0 #4d7fae #e4f6ff #ffb347d0 0.9 0.75 0.4 0.95);
 }
 
-#minimap.size-small { width: 171dp; }
-#minimap.size-medium { width: 216dp; }
-#minimap.size-large { width: 272dp; }
-
-.size-small #minimap-frame { width: 135dp; height: 135dp; }
-.size-medium #minimap-frame { width: 180dp; height: 180dp; }
-.size-large #minimap-frame { width: 236dp; height: 236dp; }
-
-#minimap-name {
-	display: inline-block;
-	margin: 0 0 2dp 0;
-	min-width: 156dp;
-	max-width: 100%;
-	white-space: normal;
-	text-align: center;
-	padding: 6dp 8dp;
-	box-sizing: border-box;
-	border-width: 0;
-	background-color: transparent;
-	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 30dp;
+#minimap-plate,
+#minimap-exit {
+	padding: 2dp;
+	border: 1dp #050c1a;
+	border-radius: 0;
+	background-color: #b6e4f7;
+	font-family: "Pixel Body";
+	font-size: 15dp;
+	font-weight: normal;
+	line-height: 18dp;
 	color: #f2f0e1;
 }
 
-#minimap-frame {
-	decorator: minimap-disc(original #10203af0 #b6e4f7 #00000000 3dp 0dp);
+#minimap-plate .face,
+#minimap-exit .face {
+	border: 1dp #050c1a;
+	border-radius: 0;
+	background-color: #10203a;
 }
 
-#minimap-north {
-	top: 3dp;
-	width: 28dp;
-	height: 28dp;
-	margin-left: -17dp;
-	border: 3dp #b6e4f7;
-	border-radius: 0;
-	background-color: #050c1a;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 28dp;
+#minimap-plate .face { padding: 1dp 8dp 2dp 8dp; }
+#minimap-exit .face { padding: 1dp 8dp 2dp 5dp; }
+#minimap-exit { color: #efc63c; }
+
+#minimap-day {
+	display: none;
+}
+
+#minimap-clock {
 	color: #efc63c;
 }
 
-#minimap-player { image-color: #efc63c; }
-#minimap-partner { image-color: #b6e4f7; }
-
-#minimap-enemies .enemy {
-	width: 12dp;
-	height: 12dp;
-	margin-left: -6dp;
-	margin-top: -6dp;
-}
-
-#minimap-items .item {
-	width: 12dp;
-	height: 12dp;
-	margin-left: -6dp;
-	margin-top: -6dp;
-}
-
-/* This look draws no dial, so the time stays under the map. */
-#minimap-clock {
-	display: inline-block;
-	margin-top: -2dp;
-	padding: 2dp 12dp;
-	border-width: 0;
-	background-color: transparent;
-	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
-	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 30dp;
-}
-
 #minimap-time {
-	color: #f2f0e1;
+	margin-left: 0;
 }
 
-/* The day-part chip before the time (ui/hud/logic.lua: clock_phase), the concept's icons at the small font's
-   height. */
-#minimap-phase {
-	display: inline-block;
-	width: 26dp;
-	height: 26dp;
-	margin: 2dp 8dp 0 0;
-	vertical-align: top;
-}
+#minimap-north { image-color: #efc63c; }
 
-#minimap-phase.phase-morning { decorator: image(/ui/skins/pixel/assets/icon_sources/icon_morning.png contain); }
-#minimap-phase.phase-day { decorator: image(/ui/skins/pixel/assets/icon_sources/icon_day.png contain); }
-#minimap-phase.phase-late { decorator: image(/ui/skins/pixel/assets/icon_sources/icon_late.png contain); }
-#minimap-phase.phase-night { decorator: image(/ui/skins/pixel/assets/icon_sources/icon_night.png contain); }
+/* With the touch controls: two whole steps of the smaller face, and room for eighteen of its letters in a line. */
+#minimap.touch { width: 282dp; }
+#minimap.touch #minimap-plate { max-width: 276dp; }
+#minimap.touch .face { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
+#minimap.touch #minimap-exit .face { padding-left: 32dp; }
+#minimap.touch #minimap-exit-door { width: 20dp; height: 20dp; margin-top: -10dp; }
 
 /* The menu button (.menu-btn: a thin box 40 from the left, 24 from the bottom, the Tab key cap and "Menu"). */
 #menu-button,
@@ -520,3 +475,27 @@
 /* The tiredness drop's fall kept inside the cream pill: its box spans the pill's inside, so the drop grows at the
    pill's top and lands where the other needs sit (P-39, P-48). */
 #field-partner-bubble.shown .need-icon.tired { top: 12dp; height: 58dp; }
+
+/* The scold alert: the pointing hand, in every bubble look. */
+#field-need-bubble .nb-icon.scold, #field-partner-bubble .need-icon.scold { decorator: image(need-scold contain center center); padding: 0; }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: auto;
+	bottom: 24dp;
+	border-width: 0;
+	background-color: transparent;
+	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	color: #f2f0e1;
+}
+
+#field-hints.plate #care-badge { color: #ff9488; }
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover { color: #ffe27a; }

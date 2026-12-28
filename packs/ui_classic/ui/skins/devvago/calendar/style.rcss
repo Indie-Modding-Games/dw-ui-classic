@@ -1,0 +1,43 @@
+/* The calendar in the devvago look: the digivice's blue panels with their light line, its yellow for titles and for what is
+   chosen. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+#screen { font-weight: normal; color: #eef6ff; }
+
+.plate {
+	border: 2dp #7cc4ff;
+	border-radius: 0;
+	background-color: #0b2444f2;
+	decorator: vertical-gradient(#174a7e #0b2444);
+}
+
+.line { color: #eef6ff; }
+.heading { color: #ffe64a; }
+.line.quiet, #none-note { color: #a3c6ea; }
+.line.good { color: #7be28a; }
+.line.bad { color: #ff8a7a; }
+.line.told { color: #7cc4ff; }
+#rule { background-color: #3f7fb8; }
+
+/* A shut cup's letter, and the open ones' (calendar/slabs.rcss). */
+.grade { color: #8f9ab0; }
+.grade.known.grade-D { color: #5cf0cc; }
+.grade.known.grade-C { color: #a4f55c; }
+.grade.known.grade-B { color: #8cc6ff; }
+.grade.known.grade-A { color: #ff9a80; }
+.grade.known.grade-S { color: #ffdf5a; }
+
+/* The chosen cup, and the one under the pointer. */
+.cup { background-color: transparent; border-radius: 0; }
+.cup:hover { background-color: #1f5a94; }
+.cup.on { background-color: #f6e25a; }
+.cup.on .line, .cup.on .grade, .cup.on .grade.known { color: #0b2444; }
+
+/* On the picture. */
+.number, .riddle { font-effect: outline(2dp #0b2444); }
+.letter { font-effect: outline(1dp #0b2444); }
+.corner { background-color: #ffe64a; }
+
+#keys .key { border: 2dp #7cc4ff; border-radius: 0; color: #f6e25a; background-color: #0b2a4e; decorator: none; }
+#close { border: 2dp #7cc4ff; border-radius: 0; background-color: #0b2a4e; }
+.stroke { background-color: #f6e25a; }

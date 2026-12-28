@@ -20,6 +20,7 @@
 			<button class="row hidden" id="row-7" onclick="act(7)"><span class="need" id="row-7-need"></span><span class="mark" id="row-7-mark"></span><span class="help" id="row-7-help"></span></button>
 			<button class="row hidden" id="row-8" onclick="act(8)"><span class="need" id="row-8-need"></span><span class="mark" id="row-8-mark"></span><span class="help" id="row-8-help"></span></button>
 		</div>
+		<p id="answer" class="hidden"></p>
 		<div id="prompts">
 			<span class="prompt"><span class="key" id="prompt-confirm"></span><span text-key="care_menu.act"></span></span>
 			<span class="prompt"><span class="key" id="prompt-cancel"></span><span text-key="care_menu.back"></span></span>

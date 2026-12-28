@@ -762,119 +762,62 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
-   Deltas of this skin. The round minimap (an engine improvement, on unless turned off; the original has none) keeps
-   the modern skin's layout, everything centred on the disc, in the original's look: the map's name and the time in
-   the original's windows (the original-box border with the corner sprites extracted from the disc, black-filled so
-   they read over any ground, in the original-look font), the ring as the windows' border drawn round (four stripes of
-   one original pixel, 3dp: black, light cyan, dark cyan and black from the inside out), the north mark and the player
-   in the original's text yellow (#fff371) and the partner in the light cyan of its borders. A long name breaks into
-   centred lines between its words; a word longer than the box draws the name smaller. The menu button is a small box with the
-   prompt. */
-
-#minimap {
-	right: 24dp;
-	top: 18dp;
-}
-
-#minimap-name {
-	display: block;
-	margin: 0 0 -3dp 0;
-	text-align: center;
-	padding: 4dp 4dp 2dp 4dp;
-	border: 3dp transparent;
-	border-radius: 0;
-	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
-		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
-	font-family: "Pixel Small";
-	font-weight: normal;
-	background-color: #000000c0;
-	font-size: 26dp;
-	line-height: 27dp;
-	color: #d0d0d0;
-	white-space: normal;
-}
+   Deltas of this skin. The round minimap: a dark band between two cyan lines with the day in it, over the map's own
+   picture, and a blue plate with the name and the time. The menu button is a small box with the prompt. */
 
 #minimap-frame {
-	decorator: minimap-disc(original #000000a8 #90d9fa #00000000 3dp 0dp);
+	decorator:
+		disc-band(9dp 11dp #287c9d),
+		day-arc(4dp 8dp 48),
+		disc-band(1dp 2.6dp #90d9fa),
+		disc-band(-0.5dp 12dp #02080e),
+		minimap-ground(#04101ae8 #3b7796 #c4ecff #ffb347d8 0.85 0.7 0.38 0.95);
 }
 
-/* The north mark on a black badge with the ring's light cyan round it, drawn over the ring as the modern skin's is:
-   bare, the letter's foot lay across the ring's stripes. */
-#minimap-north {
-	top: 2dp;
-	width: 26dp;
-	height: 26dp;
-	margin-left: -13dp;
-	border-radius: 13dp;
-	border: 1dp #90d9fa;
-	background-color: #000000;
-	font-family: "Pixel Small";
-	font-size: 26dp;
+#minimap-plate,
+#minimap-exit {
+	padding: 2dp;
+	border: 1dp #02080e;
+	border-radius: 6dp;
+	background-color: #90d9fa;
+	font-family: "Pixel Body";
+	font-size: 15dp;
 	font-weight: normal;
-	line-height: 27dp;
-	color: #fff371;
+	line-height: 18dp;
+	color: #edf8ff;
 }
 
-#minimap-player { image-color: #fff371; }
-#minimap-partner { image-color: #90d9fa; }
-/* The enemies (the option minimap_enemies): small orange-red dots, the modern skin's size. */
-#minimap-enemies .enemy {
-	width: 10dp;
-	height: 10dp;
-	margin-left: -5dp;
-	margin-top: -5dp;
-	image-color: #ff6a3a;
-}
-/* The items on the ground (the option minimap_items): small light green diamonds, under the enemies. */
-#minimap-items .item {
-	width: 11dp;
-	height: 11dp;
-	margin-left: -5.5dp;
-	margin-top: -5.5dp;
-	image-color: #8dff7a;
-}
-
-#minimap-clock {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	justify-content: center;
-	width: 116dp;
-	margin-top: -6dp;
-	margin-left: auto;
-	margin-right: auto;
-	padding: 2dp 5dp 2dp 2dp;
-	border: 1dp #287c9d;
-	border-radius: 5dp;
+#minimap-plate .face,
+#minimap-exit .face {
+	border: 1dp #02080e;
+	border-radius: 4dp;
 	decorator: vertical-gradient(#102b3d #071522);
-	font-family: "Pixel Small";
-	font-weight: normal;
-	background-color: #071522;
-	font-size: 26dp;
-	line-height: 32dp;
 }
 
-/* The day-part chip the field's clock now lives in, left of the time as one block: the classic
-   dial's two boundaries (the dawn at 6, the dusk at 17) split the day into the short morning and
-   late bands and the long day between them, and the night across (ui/hud/logic.lua: clock_phase).
-   The parts are the skin's own pictures, scaled to the chip. */
-#minimap-phase { display: inline-block; flex: 0 0 auto; width: 34dp; height: 34dp; margin-right: 5dp; }
-#minimap-phase.phase-morning { decorator: image(/ui/skins/devvago/assets/icon_sources/icon_morning contain center center); }
-#minimap-phase.phase-day { decorator: image(/ui/skins/devvago/assets/icon_sources/icon_day contain center center); }
-#minimap-phase.phase-late { decorator: image(/ui/skins/devvago/assets/icon_sources/icon_late contain center center); }
-#minimap-phase.phase-night { decorator: image(/ui/skins/devvago/assets/icon_sources/icon_night contain center center); }
+#minimap-plate .face { padding: 1dp 8dp 2dp 8dp; }
+#minimap-exit .face { padding: 1dp 8dp 2dp 5dp; }
+#minimap-exit { color: #fff371; }
 
-/* Only the time, white, as the box under the dial: the original's field shows no date. */
 #minimap-day {
 	display: none;
 }
 
-#minimap-time {
-	flex: 0 0 auto;
-	margin-left: 0;
-	font-weight: bold;
-	color: #edf8ff;
+#minimap-clock {
+	color: #fff371;
 }
+
+#minimap-time {
+	margin-left: 0;
+}
+
+#minimap-north { image-color: #fff371; }
+
+/* With the touch controls: two whole steps of the smaller face, and room for eighteen of its letters in a line. */
+#minimap.touch { width: 282dp; }
+#minimap.touch #minimap-plate { max-width: 276dp; }
+#minimap.touch .face { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
+#minimap.touch #minimap-exit .face { padding-left: 32dp; }
+#minimap.touch #minimap-exit-door { width: 20dp; height: 20dp; margin-top: -10dp; }
 
 #menu-button {
 	left: 30dp;
@@ -1122,3 +1065,30 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 #menu-button.under-minigame, #field-status.under-minigame #field-gauges, #field-status.under-minigame .field-meter {
 	display: none;
 }
+
+/* The scold alert in the shared bubble looks: the skin's own drawing, not the disc's small one. */
+#field-need-bubble .nb-icon.scold { decorator: image(menu-scold-icon contain center center); padding: 0; }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: auto;
+	bottom: 24dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: #050c14e0;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-family: "Pixel Small";
+	font-size: 26dp;
+	line-height: 30dp;
+	color: #edf8ff;
+}
+
+#field-hints.plate #care-badge { color: #ff9488; }
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover { color: #ffe27a; }
+#field-hints.plate.under-minigame { display: none; }

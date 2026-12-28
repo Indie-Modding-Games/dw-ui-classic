@@ -9,7 +9,7 @@
 	<script src="../common/online_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<!-- The online profile (apps/game/src/online_profile.hpp, read and asked through the UI API's online namespace):
 	     the name the other players see, typed with the keyboard; the icon, picked from a fixed list; how rooms connect
 	     (directly, or through the server's relay only); and the online versus record. It is kept in the game's

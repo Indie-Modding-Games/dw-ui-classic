@@ -1,0 +1,59 @@
+/* The slabs of the arena's floor: a day each, with its emblems, its number and the letters of its classes. The emblems stand
+   on one foot of their cell of the sheet (128 by 108 units); two of them share a slab smaller. */
+
+.column-0 { left: 6.1rem; }
+.column-1 { left: 14.7rem; }
+.column-2 { left: 23.3rem; }
+.column-3 { left: 31.9rem; }
+.column-4 { left: 40.5rem; }
+.column-5 { left: 49.1rem; }
+.row-0 { top: 9.3rem; }
+.row-1 { top: 15.8rem; }
+.row-2 { top: 22.3rem; }
+.row-3 { top: 28.8rem; }
+.row-4 { top: 35.3rem; }
+
+.day { width: 7.5rem; height: 5.9rem; }
+.slab { width: 8.3rem; height: 6.7rem; margin-left: -0.4rem; margin-top: -0.4rem; }
+#today-place, #chosen-light-place, #chosen { width: 7.5rem; height: 5.9rem; pointer-events: none; }
+#today-slab { left: -0.7rem; top: -0.7rem; width: 8.9rem; height: 7.3rem; }
+.light { left: -2rem; top: -2rem; width: 11.5rem; height: 9.9rem; }
+#today-light { image-color: #ffbe3ccc; }
+#chosen-light { image-color: #fffae1; }
+
+.emblem { left: 1.8rem; top: -0.617rem; width: 6.4rem; height: 5.4rem; pointer-events: none; }
+.picture { left: 0; top: 0; width: 100%; height: 100%; }
+.lock { left: 1.85rem; top: 0.05rem; width: 6.4rem; height: 5.4rem; }
+.emblem.pair { width: 3.71rem; height: 3.13rem; top: 1.315rem; }
+.emblem.pair.first { left: 0.985rem; }
+.emblem.pair.second { left: 4.095rem; }
+.emblem.pair .lock { left: 0.5rem; top: -1.1rem; width: 5.335rem; height: 4.5rem; }
+.emblem.pair.second .lock { left: 0.05rem; }
+.riddle { display: block; position: absolute; left: 1.2rem; top: 2.3rem; width: 3rem; font-size: 1.5rem; line-height: 1.2em; text-align: center; color: #ffffff; }
+.emblem.pair .riddle { left: 0.065rem; top: 0.9rem; }
+
+.number { left: 0; top: 0; padding: 0.25rem 0 0 0.55rem; font-size: 1.5rem; line-height: 1.2em; color: #ffffff; pointer-events: none; }
+.letter { top: 4.15rem; width: 1.6rem; font-size: 1.3rem; line-height: 1.2em; text-align: center; color: #c3c9d6; pointer-events: none; }
+.letter.place-0 { left: 0.28rem; }
+.letter.place-1 { left: 1.615rem; }
+.letter.place-2 { left: 2.95rem; }
+.letter.place-3 { left: 4.285rem; }
+.letter.place-4 { left: 5.62rem; }
+
+.known.grade-D { color: #5cf0cc; }
+.known.grade-C { color: #a4f55c; }
+.known.grade-B { color: #8cc6ff; }
+.known.grade-A { color: #ff9a80; }
+.known.grade-S { color: #ffdf5a; }
+
+/* A day gone by. */
+.day.past .picture, .day.past .lock { image-color: #dbdbdb; }
+.day.past .number { color: #e2dfd2; }
+
+.corner { width: 0.3rem; height: 0.3rem; }
+.corner.across { width: 1.4rem; }
+.corner.down { height: 1.4rem; }
+.corner.left { left: -0.55rem; }
+.corner.right { right: -0.55rem; }
+.corner.top { top: -0.55rem; }
+.corner.bottom { bottom: -0.55rem; }

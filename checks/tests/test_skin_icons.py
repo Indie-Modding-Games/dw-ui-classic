@@ -13,11 +13,11 @@ sys.path.insert(0, str(ROOT / "checks"))
 
 import skin_coverage  # noqa: E402
 from skin_look import UI, Audit  # noqa: E402
-from skin_look_rules import Element, RmlParser, Rule, parse_rml  # noqa: E402
+from skin_look_rules import Element, RmlParser, Rule, RuleIndex, parse_rml  # noqa: E402
 
 # (screen, element) -> the skins that rightly draw no picture there, and why.
 WITHOUT_PICTURE = {
-    ("online_room", "div#start-icon.button-icon"): ({"devvago", "modern", "original"}, "only text, like the button beside it"),
+    ("online_room", "div#start-icon.button-icon"): ({"devvago", "modern", "original", "ribbon"}, "only text, like the button beside it"),
 }
 
 # The classes the game gives an order of a versus match: "command-<n>", or "special-<n>" for a technique's type.
@@ -34,13 +34,13 @@ def draws(rule: Rule, states: tuple[str, ...], named: set[str]) -> bool:
     return "(" in rule.cats.get("fill", "") and not named & set(states)
 
 
-def read_screen(audit: Audit, screen: str) -> tuple[RmlParser, dict[str, list[Rule]]]:
+def read_screen(audit: Audit, screen: str) -> tuple[RmlParser, dict[str, RuleIndex]]:
     """The document and, for each skin, the rules of its sheets from the first to the last."""
     path = audit.root / UI / screen / "document.rml"
     parsed = parse_rml(path.read_text(encoding="utf-8"))
     linked = [(path.parent / href).resolve() for href in parsed.links]
-    return parsed, {skin: [rule for sheet in linked + audit.sheets_of(audit.chain(skin), screen)
-                           for rule in audit.rules(sheet)] for skin in audit.skins}
+    return parsed, {skin: RuleIndex([rule for sheet in linked + audit.sheets_of(audit.chain(skin), screen)
+                                     for rule in audit.rules(sheet)]) for skin in sorted(audit.looks())}
 
 
 def undrawn_icons(audit: Audit, screen: str) -> dict[str, set[str]]:
@@ -51,7 +51,7 @@ def undrawn_icons(audit: Audit, screen: str) -> dict[str, set[str]]:
     drawn: dict[int, set[str]] = defaultdict(set)
     hidden: dict[int, set[str]] = defaultdict(set)
     for skin, rules in sheets.items():
-        out = audit.hidden(parsed.elements, rules)
+        out = audit.hidden(parsed.elements, rules.rules)
         for icon in icons:
             if id(icon) in out:
                 hidden[id(icon)].add(skin)
@@ -59,13 +59,13 @@ def undrawn_icons(audit: Audit, screen: str) -> dict[str, set[str]]:
                 drawn[id(icon)].add(skin)
     undrawn: dict[str, set[str]] = defaultdict(set)
     for icon in icons:
-        missing = set(audit.skins) - drawn[id(icon)] - hidden[id(icon)]
+        missing = audit.looks() - drawn[id(icon)] - hidden[id(icon)]
         if drawn[id(icon)] and missing:
             undrawn[icon.name()] |= missing
     return undrawn
 
 
-def order_pictures(audit: Audit, rules: list[Rule], order: Element) -> dict[tuple[str, ...], str]:
+def order_pictures(audit: Audit, rules: RuleIndex, order: Element) -> dict[tuple[str, ...], str]:
     """The picture the rules give an order's box for each icon class, alone and with the class of the blink."""
     return {tuple(sorted(states)): rule.cats["fill"] for rule, states in audit.matches(rules, order)
             if "(" in rule.cats.get("fill", "")}

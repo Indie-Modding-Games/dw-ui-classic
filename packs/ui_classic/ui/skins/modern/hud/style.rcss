@@ -4,129 +4,47 @@ body {
 	pointer-events: none;
 }
 
-/* The round minimap (an engine improvement, apps/docs/modules/engine/ui.md): at the top right, clear of the time and the
-   partner's panel at the bottom left and of the menu's hint at the top left. The map's name on a banner above it, a
-   disc of the map round the player, north-up, with a glowing ring (decorator minimap-disc: ring style, disc fill,
-   ring colour, glow colour, ring width, glow width) and the north mark on the ring, and the day and time under it.
-   #minimap-frame is the disc itself: the markers go in percent of it, the player always in its middle. */
-#minimap {
-	position: absolute;
-	right: 16dp;
-	top: 12dp;
-	text-align: center;
-}
-
-#minimap.size-small { width: 156dp; }
-#minimap.size-medium { width: 196dp; }
-#minimap.size-large { width: 246dp; }
-
-#minimap-name {
-	display: block;
-	margin: 0 6dp -6dp 6dp;
-	padding: 3dp 10dp;
-	border-radius: 8dp;
-	background-color: #0d121ae0;
-	border: 1dp #4f7da8;
-	font-size: 14dp;
-	font-weight: bold;
-	color: #e6eef6;
-	position: relative;
-	z-index: 1;
-}
-
-#minimap-map {
-	position: relative;
-	padding: 18dp;
-}
-
+/* The round minimap (hud/structure.rcss): a thin ring that glows, with the day on it, and a dark plate with the map's
+   name, the day and the time. The ground shows the map's own picture under a tint of its floor. */
 #minimap-frame {
-	position: relative;
-	decorator: minimap-disc(plain #0d121ad8 #8fd8ff #3aa8ff70 3dp 10dp);
+	decorator:
+		disc-band(6.2dp 7.5dp #8fd8ff),
+		day-arc(1.5dp 4.9dp 48),
+		disc-band(-0.5dp 7.5dp #0d121a),
+		minimap-ground(#0d121ae0 #4b7ea6 #d8f0ff #ffc14dd0 0.8 0.65 0.38 0.95),
+		disc-band(6dp 15dp #3aa8ff90 #3aa8ff00),
+		disc-band(-2dp 6dp #3aa8ff00 #3aa8ff90);
 }
 
-.size-small #minimap-frame { width: 120dp; height: 120dp; }
-.size-medium #minimap-frame { width: 160dp; height: 160dp; }
-.size-large #minimap-frame { width: 210dp; height: 210dp; }
-
-/* The north mark sits on the top of the ring. */
-#minimap-north {
-	position: absolute;
-	left: 50%;
-	top: 6dp;
-	width: 20dp;
-	height: 20dp;
-	margin-left: -10dp;
-	border-radius: 10dp;
-	background-color: #0d121a;
-	border: 1dp #8fd8ff;
+/* The plate and the label of the way out are a frame (the element) round a face (.face). */
+#minimap-plate,
+#minimap-exit {
+	border: 1dp #4f7da8;
+	border-radius: 9dp;
+	background-color: #0d121af2;
 	font-size: 14dp;
 	font-weight: bold;
 	line-height: 18dp;
-	color: #8fd8ff;
+	color: #e6eef6;
 }
 
-.marker {
-	position: absolute;
-	width: 18dp;
-	height: 18dp;
-	margin-left: -9dp;
-	margin-top: -9dp;
-}
-
-#minimap-player {
-	image-color: #ffc14d;
-}
-
-#minimap-partner {
-	width: 13dp;
-	height: 13dp;
-	margin-left: -6.5dp;
-	margin-top: -6.5dp;
-	image-color: #5cc8ff;
-}
-
-/* The enemies on the map (the option minimap_enemies): small red-orange dots with a dark outline, under the partner
-   and the player. */
-#minimap-enemies .enemy {
-	width: 10dp;
-	height: 10dp;
-	margin-left: -5dp;
-	margin-top: -5dp;
-	image-color: #ff5a36;
-}
-
-/* The items lying on the ground (the option minimap_items): small light green diamonds with a dark outline, under the
-   enemies. */
-#minimap-items .item {
-	width: 11dp;
-	height: 11dp;
-	margin-left: -5.5dp;
-	margin-top: -5.5dp;
-	image-color: #8dff7a;
-}
-
-/* A partner out of view waits on the rim, dimmed. */
-#minimap-partner.pinned {
-	opacity: 0.6;
-}
+#minimap-plate .face { padding: 5dp 11dp 6dp 11dp; }
+#minimap-exit .face { padding: 4dp 11dp 5dp 7dp; }
+#minimap-exit { color: #ffc14d; }
 
 #minimap-clock {
-	display: inline-block;
-	position: relative;
-	z-index: 1;
-	margin-top: -8dp;
-	padding: 2dp 10dp;
-	border-radius: 9dp;
-	background-color: #0d121ae0;
-	border: 1dp #4f7da8;
-	font-size: 14dp;
-	color: #c9d3de;
+	color: #ffc14d;
 }
 
 #minimap-time {
 	margin-left: 6dp;
-	font-weight: bold;
-	color: #e6eef6;
+}
+
+/* The north mark is a small triangle; the look that writes the letter paints none. */
+#minimap-north {
+	font-size: 0;
+	decorator: image(generated:minimap_north);
+	image-color: #ffc14d;
 }
 
 /* Opens the pause menu with the pointer; the prompt names the key or button that also opens it. */
@@ -491,3 +409,23 @@ body {
 #field-partner-bubble-tail {
 	display: none;
 }
+
+/* The care and menu hints' plate (ui/hud/structure.rcss) as this look's windows. */
+#field-hints.plate {
+	top: 24dp;
+	bottom: auto;
+	border: 1dp #4f7da8;
+	border-radius: 10dp;
+	background-color: #0d121aeb;
+}
+
+#field-hints.plate #care-badge,
+#field-hints.plate #menu-button {
+	font-size: 14dp;
+	line-height: 26dp;
+	color: #e6eef6;
+}
+
+#field-hints.plate #care-badge { color: #ffc05a; }
+#field-hints.plate #menu-button:hover,
+#field-hints.plate #care-badge:hover { color: #ffe27a; }

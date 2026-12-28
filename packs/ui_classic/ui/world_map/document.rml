@@ -17,7 +17,7 @@
 	<script src="map_bars.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body safe-area="left top right bottom">
+<body data-ui-fit="window" safe-area="left top right bottom">
 <div id="screen">
 	<div id="chart">
 		<div class="label" id="label-0"></div>

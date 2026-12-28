@@ -6,7 +6,7 @@
 	<script src="../common/tournament_screen.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="wipe">
 		<div class="column" id="column-0"></div><div class="column" id="column-1"></div>
 		<div class="column" id="column-2"></div><div class="column" id="column-3"></div>

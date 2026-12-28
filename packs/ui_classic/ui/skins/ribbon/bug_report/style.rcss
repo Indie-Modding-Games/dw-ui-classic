@@ -1,0 +1,12 @@
+
+#bug-report-toast {
+	padding: 6dp 15dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-family: original-look;
+	font-size: 22dp;
+	line-height: 28dp;
+	color: #e8f3f8;
+}

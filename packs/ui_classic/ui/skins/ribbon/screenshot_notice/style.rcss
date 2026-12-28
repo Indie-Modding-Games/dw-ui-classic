@@ -1,0 +1,15 @@
+/* The screenshot card in the original look: one of the original's boxes at the top right with the darker fill of its
+   notices, the title in the headings' yellow in the original-look font, the file name in its grey. */
+
+#box {
+	padding: 6dp 15dp 9dp 15dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
+	font-family: original-look;
+	color: #e8f3f8;
+}
+
+#title { font-size: 24dp; line-height: 28dp; color: #ffd84a; font-weight: normal; }
+#file { font-size: 22dp; line-height: 24dp; color: #a9c4d2; }

@@ -66,7 +66,8 @@
 #scrim .stage:not(.current) .stage-name.long { display: none; }
 
 /* The big numbers leave the attacks' names less room: the longer ones take two lines. */
-#scrim .attack .attack-name.tight { top: 6dp; width: 78dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight { top: 6dp; width: 84dp; line-height: 14dp; white-space: normal; }
+#scrim .attack .attack-name.tight.word { top: 0; width: auto; line-height: 41.3dp; white-space: nowrap; }
 
 /* These letters are wide: the longest answers of the languages need larger boxes. */
 #menu { left: 420dp; width: 440dp; }
@@ -75,7 +76,28 @@
 .answer { width: 344dp; }
 
 /* The creatures on the field, whose numbers must read at 1280x720: whole steps of the pixel letters. */
-#scrim .fighter .values { margin-left: 3.6dp; }
-#scrim .fighter .value { width: 24.2dp; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 18dp; }
-#scrim .fighter .value.wide { font-size: 11dp; }
-#scrim .fighter .hp { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 31dp; }
+#scrim .fighter .values, #scrim .of-field .values { margin-left: 3.6dp; }
+#scrim .fighter .value, #scrim .of-field .value { width: 24.2dp; font-family: "Pixel Small"; font-size: 13dp; font-weight: normal; line-height: 18dp; }
+#scrim .fighter .value.wide, #scrim .of-field .value.wide { font-size: 11dp; }
+#scrim .fighter .hp, #scrim .of-field .hp { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 31dp; }
+
+/* The lesson. */
+#scrim .lesson-dark { background-color: #061321b8; }
+#scrim #lesson-ring { border-color: #ffd51e; border-radius: 0; }
+#scrim #lesson-text { font-size: 15dp; line-height: 21dp; }
+#scrim #lesson-foot { font-size: 15dp; }
+#scrim #lesson-ask { color: #ffe64a; font-weight: normal; }
+#scrim #lesson-menu { color: #a8c7d9; }
+#scrim #lesson-step { color: #a8c7d9; font-family: "Pixel Small"; font-size: 13dp; }
+
+/* How to play: the small letters at twice their size, so that a page reads from the sofa. */
+#scrim #guide-title, #scrim #guide-heading { font-size: 30dp; font-weight: normal; }
+#scrim #guide-heading, #scrim .guide-arrow { color: #ffe64a; }
+#scrim .guide-tab, #scrim #guide-text { font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; }
+#scrim .guide-tab { line-height: 44dp; }
+#scrim .guide-word, #scrim .guide-fact, #scrim .guide-power, #scrim .guide-plate, #scrim .guide-stage-name { font-size: 30dp; font-weight: normal; }
+#scrim .guide-label { color: #a8c7d9; font-size: 30dp; font-weight: normal; }
+#scrim .guide-bar { background-color: #ffd51e; }
+#scrim .guide-fact { border-color: #345875; }
+#scrim .guide-plate { background-color: #061321; }
+#scrim #guide-hint { font-size: 15dp; }

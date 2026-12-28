@@ -29,7 +29,7 @@ local function sentences(line)
   return parts
 end
 
--- With the Perks tab the strip holds six tabs: each label is squeezed into its tab.
+-- Each label is squeezed into its tab: a long word, or the six tabs of the strip with Perks.
 local function fit_tab_labels(document)
   for _, name in ipairs(tab_names) do
     local tab = document:get("player-tab-" .. name)
@@ -45,9 +45,7 @@ function pause_perks.refresh(document)
   document:get("panel"):set_class("has-perks", on)
   document:get("player-tab-perks"):set_class("hidden", not on)
   document:get("player-perks"):set_class("hidden", not on)
-  if on then
-    fit_tab_labels(document)
-  end
+  fit_tab_labels(document)
   local level = math.floor(tonumber(ui.setting("player.level")) or 0)
   document:get("perks-level"):set_text(string.format("%d", level))
   for n = 1, highest_level do

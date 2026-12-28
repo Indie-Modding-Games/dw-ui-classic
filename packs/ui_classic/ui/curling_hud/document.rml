@@ -7,7 +7,7 @@
 	<script src="../common/disc_art.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="match">
 		<div id="plates">
 			<img id="opponent-box" src="/map/frzl17/texture4/000?palette=8" rect="24 56 48 32"/>

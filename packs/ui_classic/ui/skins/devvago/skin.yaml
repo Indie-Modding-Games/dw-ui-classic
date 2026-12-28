@@ -56,7 +56,7 @@ screens:
     styles: [pause_menu/style, sleep_menu/style]
   # The development menu (F2), too.
   dev_menu:
-    styles: [pause_menu/style, dev_menu/style]
+    styles: [dev_menu/style]
   # Online versus: the pause menu's panels, and the fight and the scoreboard with the original's sprites.
   versus:
     styles: [pause_menu/style, versus/style]
@@ -92,6 +92,8 @@ screens:
   bird_transport:
     styles: [original_lists/style, bird_transport/style]
   # The world map (M key, a dwe improvement): the skin's own boxes and colours.
+  calendar:
+    styles: [calendar/style]
   world_map:
     styles: [world_map/style]
   # The money box that the script opens over the talk: the original's box.
@@ -205,6 +207,8 @@ screens:
     styles: [touch_layout_editor/style]
   tamer_look:
     styles: [pause_menu/style, new_game_rules/style, skin_picker/style, tamer_look/style]
+  controls:
+    styles: [controls/style]
   stream_notice:
     styles: [stream_notice/style]
 document_classes:
@@ -252,8 +256,6 @@ document_classes:
   versus:
     panel: [skin-original]
   sleep_menu:
-    panel: [skin-original]
-  dev_menu:
     panel: [skin-original]
   gym_stats:
     panel: [skin-original]
@@ -411,6 +413,10 @@ sprite_sheets:
       cd-glow-chosen-inner: [1941, 1875, 12, 12]
       cd-glow-shadow: [12, 1959, 126, 126]
       cd-glow-shadow-inner: [69, 2016, 12, 12]
+      cd-fx-light: [150, 1959, 330, 330]
+      cd-fx-burst: [492, 1959, 330, 330]
+      cd-fx-ring: [834, 1959, 330, 330]
+      cd-fx-dust: [1176, 1959, 330, 330]
   # The six icons of the field menu, measured in FI_INFO of the user's disc.
   - name: ow-field-menu
     image: texture/etcdat/fi_info

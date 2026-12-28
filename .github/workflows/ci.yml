@@ -1,18 +1,25 @@
-# The checks of the classic UI (docs/en/editing-screens.md#checks): its Lua, its skins and, with
-# dw-engine's test programs, its screens.
+# The checks of the classic UI (docs/en/editing-screens.md#checks): its Lua, its skins and its screens
+# (tests/, built with the dw-engine the engine submodule pins). Every night the screens are tested with
+# dw-engine's main too: a text or a rule that changed there can break a screen here.
 name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "30 4 * * *"
   workflow_dispatch:
+    inputs:
+      engine:
+        description: dw-engine branch or commit to test the screens with (empty = the pinned one)
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -43,6 +50,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # skin_look.py compares with the merge base
 
       - name: PyYAML
         run: python3 -c 'import yaml' 2>/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q python3-yaml; }
@@ -58,13 +67,16 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 -B checks/skin_look.py
 
-  # dw-engine's screen tests on this checkout, built from the engine submodule (checks/screen_tests.sh).
-  screens:
-    name: screens
+  # The screen tests and the dw-engine tests that read the UI, built once for the machines below.
+  screens-build:
+    name: screens-build
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 60
+    outputs:
+      engine: ${{ steps.engine.outputs.commit }}
     env:
       PRESET: ci
+      ENGINE: ${{ github.event_name == 'schedule' && 'main' || inputs.engine }}
       GH_TOKEN: ${{ github.token }}
       # The development image's name follows the engine's repository.
       GITHUB_REPOSITORY: Indie-Modding-Games/dw-engine
@@ -72,6 +84,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+
+      - name: The engine
+        id: engine
+        run: |
+          if [[ -n "$ENGINE" ]]; then
+            git -C engine fetch --depth 1 origin "$ENGINE"
+            git -C engine checkout -q FETCH_HEAD
+          fi
+          # Its build needs the extractor; this repository, its other submodule, stays out.
+          git -C engine submodule update --init --depth 1 packages/extractor
+          echo "commit=$(git -C engine rev-parse HEAD)" | tee -a "$GITHUB_OUTPUT"
 
       - name: Cache folders
         run: |
@@ -96,11 +119,68 @@ jobs:
       - name: Build the test programs
         working-directory: engine
         run: |
+          mkdir -p build
+          cp -r ../tests build/screen-tests
           packages/tooling/dev.sh configure \
             -DVCPKG_TARGET_TRIPLET=x64-linux-libcxx-release \
             -DVCPKG_HOST_TRIPLET=x64-linux-libcxx-release \
-            -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DDWE_UNITY=ON
-          packages/tooling/dev.sh build --target dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests
+            -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON -DDWE_UNITY=ON \
+            -DDWE_SCREEN_TESTS="$PWD/build/screen-tests"
+          packages/tooling/dev.sh build --target dwe_ui_screen_tests dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests \
+            dwe_ui_contract_tests
+
+      - name: Format of the tests
+        if: ${{ !cancelled() }}
+        working-directory: engine
+        run: packages/tooling/dev.sh shell -c 'clang-format --dry-run -Werror build/screen-tests/*'
+
+      - name: Pack the tests
+        working-directory: engine
+        run: |
+          mkdir -p build/ci-tests
+          packages/tooling/ci/pack_tests.sh build/ci build/ci-tests "$RUNNER_TEMP/tests.tar.zst"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen-tests
+          path: ${{ runner.temp }}/tests.tar.zst
+          retention-days: 1
+          compression-level: 0
+
+  # The screen tests on this checkout (checks/screen_tests.sh), shared by eight machines.
+  screens:
+    name: screens (${{ matrix.part }})
+    needs: screens-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: Indie-Modding-Games/dw-engine
+      ENGINE: ${{ needs.screens-build.outputs.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: The engine they were built with
+        run: |
+          git -C engine fetch --depth 1 origin "$ENGINE"
+          git -C engine checkout -q "$ENGINE"
+
+      - name: Development image
+        run: engine/packages/tooling/ci/image.sh dev
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: screen-tests
+          path: ${{ runner.temp }}
+
+      - name: Unpack the tests
+        run: tar --zstd -xf "$RUNNER_TEMP/tests.tar.zst" -C engine
 
       - name: Screens
-        run: checks/screen_tests.sh
+        run: checks/screen_tests.sh engine ${{ matrix.part }}/8

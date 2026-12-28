@@ -6,7 +6,7 @@
 	<script src="../common/title_picture.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<!-- The title's logo, for a skin that draws one beside the list (the rules' #picture); hidden otherwise. -->
 		<div id="picture"></div>

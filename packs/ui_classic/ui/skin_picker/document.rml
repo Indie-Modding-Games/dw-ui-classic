@@ -5,7 +5,7 @@
 	<link type="text/rcss" href="structure.rcss"/>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="scrim">
 		<div id="shade"></div>
 		<div id="panel">

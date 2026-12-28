@@ -32,7 +32,7 @@
 
 #panel.on-main {
 	width: 390dp;
-	height: 324dp;
+	height: 441dp;
 	padding: 0;
 	margin-left: -198dp;
 }
@@ -204,7 +204,7 @@
 	top: 0;
 	left: 0;
 	width: 390dp;
-	height: 324dp;
+	height: 441dp;
 	display: block;
 }
 
@@ -272,11 +272,9 @@
 .player-line { color: #fff371; padding: 6dp 12dp; }
 .player-value { color: #d6d6d6; }
 
-/* Field stage: 132 × 110 original pixels (149 with the top row of Fish and Carer).
+/* Field stage: 132 × 110 original pixels (149 with the third row: Carer, Calendar, Fish).
    The six regular icons start at (20,31), (56,31), (91,31), then y=71.
    Coordinates below account for the panel's one-pixel RCSS border. */
-
-#panel.on-main.has-top-row { height: 441dp; }
 
 #panel.on-main #open-items { left: 45dp; top: 81dp; }
 #panel.on-main #open-partner { left: 153dp; top: 81dp; }
@@ -284,15 +282,14 @@
 #panel.on-main #praise { left: 45dp; top: 201dp; }
 #panel.on-main #scold { left: 153dp; top: 201dp; }
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
-#panel.on-main #fish { left: 45dp; top: 81dp; }
-/* Carer: a bag-and-shovel icon beside Fish in the top row or in Fish's place, its name in text. */
-#panel.on-main #open-carer { left: 45dp; top: 81dp; }
-#panel.on-main.has-fishing #open-carer { left: 153dp; }
+/* Carer: a bag-and-shovel icon, its name in text; Calendar likewise. */
+#panel.on-main #open-carer, #panel.on-main #open-calendar { left: 45dp; top: 321dp; }
+#panel.on-main #fish, #panel.on-main.has-carer #open-calendar { left: 153dp; top: 321dp; }
+#panel.on-main.has-carer #fish { left: 258dp; }
 .menu-carer { decorator: image(/ui/icons/carer.png contain center center); }
-#panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
-#panel.on-main.use-menu-art .menu-carer-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
-#panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 201dp; }
-#panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
+.menu-calendar { decorator: image(/ui/icons/calendar.png contain center center); }
+#panel.on-main .menu-carer, #panel.on-main .menu-calendar { height: 48dp; padding-bottom: 18dp; }
+#panel.on-main.use-menu-art .menu-carer-label, #panel.on-main.use-menu-art .menu-calendar-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
 #panel.on-main.use-menu-art .menu-item-label { left: 9dp; width: 72dp; }
 #panel.on-main.use-menu-art .menu-digimon-label { left: 3dp; width: 84dp; }
 #panel.on-main.use-menu-art .menu-player-label { left: 9dp; width: 84dp; }
@@ -427,31 +424,31 @@ body.layout-tabs-minimal #panel #player-tab-back { margin-left: auto; margin-rig
    where the classic port ran the original's 36-point words. */
 #panel.on-player .player-line { position: absolute; margin: 0; padding: 0; height: 30dp; line-height: 30dp; font-family: "Pixel Small"; font-size: 26dp; color: #9cbad0; }
 #panel.on-player .player-value { position: absolute; top: 0; float: none; color: #d8f1ff; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; }
-#player-name-line { left: 320dp; top: 10dp; width: 84dp; text-align: right; }
-#panel.on-player #player-name { left: 96dp; top: 0; width: 288dp; white-space: nowrap; text-align: left; }
-#player-level-line { left: 320dp; top: 58dp; width: 84dp; text-align: right; }
-#panel.on-player #player-level, #panel.on-player #player-raised { left: 96dp; top: 0; width: 64dp; text-align: right; }
+#player-name-line { left: 320dp; top: 10dp; width: 128dp; text-align: right; }
+#panel.on-player #player-name { left: 140dp; top: 0; width: 244dp; white-space: nowrap; text-align: left; }
+#player-level-line { left: 320dp; top: 58dp; width: 128dp; text-align: right; }
+#panel.on-player #player-level, #panel.on-player #player-raised { left: 140dp; top: 0; width: 64dp; text-align: right; }
 #panel.on-player #player-rank { position: absolute; display: block; clear: none; left: 240dp; top: 2dp; width: 314dp; margin: 0; text-align: left; white-space: nowrap; font-family: "Pixel Small"; font-size: 26dp; line-height: 30dp; color: #d8f1ff; }
-#player-raised-line { left: 320dp; top: 104dp; width: 84dp; text-align: right; }
-#player-bits-line { left: 320dp; top: 150dp; width: 84dp; text-align: right; }
-#panel.on-player #player-bits { left: 96dp; top: 0; width: 142dp; text-align: right; }
-#player-time-line { left: 320dp; top: 196dp; width: 84dp; text-align: right; }
-#panel.on-player #player-time { left: 96dp; top: 0; width: 162dp; white-space: nowrap; }
-#player-items-line-label { left: 320dp; top: 248dp; width: 84dp; text-align: right; }
+#player-raised-line { left: 320dp; top: 104dp; width: 128dp; text-align: right; }
+#player-bits-line { left: 320dp; top: 150dp; width: 128dp; text-align: right; }
+#panel.on-player #player-bits { left: 140dp; top: 0; width: 142dp; text-align: right; }
+#player-time-line { left: 320dp; top: 196dp; width: 128dp; text-align: right; }
+#panel.on-player #player-time { left: 140dp; top: 0; width: 162dp; white-space: nowrap; }
+#player-items-line-label { left: 320dp; top: 248dp; width: 84dp; white-space: nowrap; text-align: right; }
 #player-medals-line { left: 494dp; top: 251dp; width: 96dp; }
 #panel.on-player #player-medals { left: 336dp; top: 0; width: 44dp; text-align: right; }
 /* The value boxes, restyled flat like the partner's: a thin #345875 line over a deep fill. */
 .player-inset { position: absolute; height: 32dp; box-sizing: border-box; border: 2dp #345875; background-color: #0a2035; }
-#player-name-box { left: 410dp; top: 9dp; width: 300dp; }
+#player-name-box { left: 454dp; top: 9dp; width: 256dp; }
 /* A name longer than the original's six letters (the engine's long names, up to twelve) widens the box by a letter's
    12 pixels each. */
-#panel.on-player.long-player-name #player-name-box { width: 464dp; }
-#panel.on-player.long-player-name #player-name { width: 452dp; }
-#player-level-box { left: 410dp; top: 57dp; width: 76dp; }
+#panel.on-player.long-player-name #player-name-box { width: 420dp; }
+#panel.on-player.long-player-name #player-name { width: 408dp; }
+#player-level-box { left: 454dp; top: 57dp; width: 76dp; }
 #player-rank-box { left: 554dp; top: 57dp; width: 326dp; }
-#player-raised-box { left: 410dp; top: 103dp; width: 76dp; }
-#player-bits-box { left: 410dp; top: 149dp; width: 150dp; }
-#player-time-box { left: 410dp; top: 195dp; width: 170dp; }
+#player-raised-box { left: 454dp; top: 103dp; width: 76dp; }
+#player-bits-box { left: 454dp; top: 149dp; width: 150dp; }
+#player-time-box { left: 454dp; top: 195dp; width: 170dp; }
 #player-medals-box { left: 824dp; top: 250dp; width: 56dp; }
 #panel.on-player .player-item-box { top: 296dp; width: 50dp; height: 50dp; }
 /* The grid sits centred in its column (318 to the medals' box at 486) so the tools' arrows fit on both sides. */
@@ -905,7 +902,7 @@ body.layout-medals-profile #panel #city-rule { display: block; }
 #panel.on-main #vitals-box {
 	position: absolute;
 	left: 0;
-	top: 330dp;
+	top: 447dp;
 	width: 390dp;
 	height: 96dp;
 	margin: 0;
@@ -916,7 +913,6 @@ body.layout-medals-profile #panel #city-rule { display: block; }
 	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
 		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
-#panel.on-main.has-top-row #vitals-box { top: 447dp; }
 #vitals-box .menu-vital { display: block; position: absolute; left: 18dp; width: 348dp; height: 39dp; }
 #menu-vital-0 { top: 6dp; }
 #menu-vital-1 { top: 45dp; }
@@ -987,9 +983,9 @@ body.layout-medals-profile #panel #perks-rule { display: block; }
 
 /* Level, Bits and Time (and the raised level under Level) in boxes of one width, their figures on one right edge;
    the rank moves right to keep its box beside Level (D-95). */
-#player-level-box, #player-raised-box, #player-bits-box, #player-time-box { width: 168dp; }
+#player-level-box, #player-raised-box, #player-bits-box, #player-time-box { width: 124dp; }
 #panel.on-player #player-level, #panel.on-player #player-raised, #panel.on-player #player-bits,
-#panel.on-player #player-time { width: 158dp; text-align: right; }
+#panel.on-player #player-time { width: 114dp; text-align: right; }
 #player-rank-box { left: 590dp; width: 290dp; }
 #panel.on-player #player-rank { left: 276dp; width: 278dp; }
 

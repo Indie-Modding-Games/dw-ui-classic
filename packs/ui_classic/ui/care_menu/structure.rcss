@@ -27,6 +27,9 @@ h1 { display: block; font-size: 22dp; text-align: center; margin-bottom: 8dp; }
 #empty { display: block; text-align: center; color: #c9d3de; margin: 8dp 0; }
 #empty.hidden { display: none; }
 
+#answer { display: block; margin: 6dp 10dp 0 10dp; font-size: 14dp; color: #ffd84a; }
+#answer.hidden { display: none; }
+
 .row {
 	display: block;
 	width: 100%;

@@ -1,0 +1,80 @@
+/* The developer menu in the Ribbon look: the dark glass window with cut corners, the open section and the title on the
+   light plate, plates for what is pressed and solid gold on the cursor. The looks over this one say another look. */
+
+.layout-look-ribbon #scrim { color: #e8f3f8; font-family: original-look; font-weight: normal; }
+.layout-look-ribbon #stage { border: 0 transparent; background-color: transparent; decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+.layout-look-ribbon #stage, .layout-look-ribbon #stage .original-condensed { font-size: 22dp; }
+.layout-look-ribbon #stage .big, .layout-look-ribbon #stage .head, .layout-look-ribbon #stage .big .original-condensed, .layout-look-ribbon #stage .head .original-condensed { font-size: 33dp; }
+.layout-look-ribbon #stage .line-value, .layout-look-ribbon #stage .line-value .original-condensed { font-size: 22dp; }
+.layout-look-ribbon .rule { border-top: 3dp #33c1e2; }
+.layout-look-ribbon #rule-nav { border-color: #1b5f7d; }
+
+.layout-look-ribbon #head { left: 3dp; top: 3dp; width: 1173dp; height: 50dp; }
+.layout-look-ribbon #heading { flex: 0 0 auto; width: 520dp; height: 50dp; padding: 10dp 0 0 36dp; color: #06263a; decorator: ninepatch(rb-head-outer, rb-head-inner, 1) border-box; }
+.layout-look-ribbon #now { flex: 1 1 0; justify-content: flex-end; }
+.layout-look-ribbon #rule-top { left: 3dp; top: 53dp; width: 1194dp; }
+.layout-look-ribbon .card-value, .layout-look-ribbon .line-value, .layout-look-ribbon #who-name, .layout-look-ribbon #again-what { color: #ffffff; }
+.layout-look-ribbon .now { color: #ffffff; }
+.layout-look-ribbon .card-name, .layout-look-ribbon .line-name, .layout-look-ribbon .tool-name, .layout-look-ribbon .row-name { color: #a9cfe0; }
+.layout-look-ribbon #now-day, .layout-look-ribbon #now-hour { color: #ffd84a; }
+
+.layout-look-ribbon .nav { border: 2dp transparent; color: #a9cfe0; }
+.layout-look-ribbon .nav.open { background-color: transparent; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
+.layout-look-ribbon .tab-icon { image-color: #33c1e2; }
+.layout-look-ribbon .nav.open .tab-icon, .layout-look-ribbon .nav:focus .tab-icon { image-color: #06263a; }
+.layout-look-ribbon #stage .tab-icon.time { decorator: image(menu-sleep-icon contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.items { decorator: image(menu-item-icon contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.partner { decorator: image(menu-partner-icon contain); image-color: #ffffff; }
+.layout-look-ribbon #stage .tab-icon.species { image-color: #ffffff; }
+
+.layout-look-ribbon #stage .page .card { border: 0 transparent; background-color: transparent; padding: 12dp 16dp 0 16dp; decorator: ninepatch(rb-card-outer, rb-card-inner, 1) border-box; }
+.layout-look-ribbon .choice { border: 2dp transparent; background-color: transparent; decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box; }
+.layout-look-ribbon .row, .layout-look-ribbon .day, .layout-look-ribbon .cell { border: 2dp transparent; background-color: transparent; decorator: ninepatch(rb-field-outer, rb-field-inner, 1) border-box; }
+.layout-look-ribbon .choice.on { background-color: transparent; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
+.layout-look-ribbon .choice.off { color: #7f9aa8; }
+.layout-look-ribbon .choice:focus, .layout-look-ribbon .cell:focus, .layout-look-ribbon .day:focus, .layout-look-ribbon .row:focus, .layout-look-ribbon .nav:focus { background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon .row:focus .row-name, .layout-look-ribbon .row:focus .value, .layout-look-ribbon .cell:focus .count { color: #2b1c00; }
+
+.layout-look-ribbon .less, .layout-look-ribbon .more { image-color: #33c1e2; decorator: image(battle-up-arrow scale-none center center); }
+.layout-look-ribbon .less { height: 34dp; transform: rotate(-90deg); }
+.layout-look-ribbon .more { height: 34dp; transform: scaleX(-1) rotate(-90deg); }
+.layout-look-ribbon .row:focus .less, .layout-look-ribbon .row:focus .more { image-color: #2b1c00; }
+.layout-look-ribbon .turn.up, .layout-look-ribbon .turn.down { image-color: #33c1e2; decorator: image(battle-up-arrow scale-none center center); }
+.layout-look-ribbon .turn.down { transform: rotate(180deg); }
+.layout-look-ribbon .value { color: #ffffff; }
+.layout-look-ribbon .count { color: #ffd84a; }
+.layout-look-ribbon #stage .switch, .layout-look-ribbon #stage .option.toggle .value { height: 30dp; border: 3dp #2b7f9f; color: #a9c4d2; background-color: #0c2031; }
+.layout-look-ribbon #stage .toggle.on .switch, .layout-look-ribbon #stage .option.toggle.on .value { border-color: #33c1e2; color: #ffffff; background-color: #1b5f7d; }
+
+.layout-look-ribbon .day.today { color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
+.layout-look-ribbon .day.today:focus { color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon #day-about { color: #a9c4d2; }
+
+.layout-look-ribbon .glass { image-color: #33c1e2; }
+.layout-look-ribbon #search { color: #a9c4d2; decorator: ninepatch(rb-field-outer, rb-field-inner, 1) border-box; }
+.layout-look-ribbon #search.on { color: #ffffff; decorator: ninepatch(rb-field-outer, rb-field-inner, 1) border-box; }
+.layout-look-ribbon #search:focus { color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon #search:focus .glass { image-color: #2b1c00; }
+.layout-look-ribbon #search-caret { color: #ffd84a; }
+.layout-look-ribbon .cell.now { border-color: #33c1e2; }
+.layout-look-ribbon .letter { font-size: 33dp; line-height: 46dp; color: #33c1e2; }
+.layout-look-ribbon .track { background-color: #0c2031; }
+.layout-look-ribbon .thumb { background-color: #33c1e2; }
+
+.layout-look-ribbon .part { border: 1dp #06263a; background-color: #123047; }
+.layout-look-ribbon .part.on { background-color: #33c1e2; }
+.layout-look-ribbon #hp .part.on { background-color: #ff4a4a; }
+.layout-look-ribbon #mp .part.on { background-color: #3f9cff; }
+.layout-look-ribbon #happiness .part.on { background-color: #f078b8; }
+.layout-look-ribbon #tiredness .part.on, .layout-look-ribbon #care .part.on { background-color: #8a62e0; }
+
+.layout-look-ribbon .said-mark { image-color: #7be65a; }
+.layout-look-ribbon #done { color: #7be65a; }
+.layout-look-ribbon #keys { color: #a9c4d2; }
+.layout-look-ribbon #stage .key { height: 28dp; margin-right: 6dp; line-height: 26dp; }
+
+@media (min-resolution: 1.38x) and (max-resolution: 1.39x) {
+	.layout-look-ribbon #stage, .layout-look-ribbon #stage .original-condensed, .layout-look-ribbon #stage .key { font-size: 23.843dp; }
+	.layout-look-ribbon #stage .big, .layout-look-ribbon #stage .head, .layout-look-ribbon #stage .big .original-condensed, .layout-look-ribbon #stage .head .original-condensed, .layout-look-ribbon #stage .letter { font-size: 31.79dp; }
+	.layout-look-ribbon #stage .line-value, .layout-look-ribbon #stage .line-value .original-condensed { font-size: 23.843dp; }
+}

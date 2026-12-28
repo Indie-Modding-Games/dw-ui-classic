@@ -1,0 +1,67 @@
+/* The pack shop in the ribbon look: its cut dark windows with the cyan line, its slots for what can be pressed, solid
+   gold with dark ink for what is chosen, and its light key caps. */
+
+.layout-look-ribbon #scrim { color: #e8f3f8; font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
+.layout-look-ribbon #stage .window { border: 3dp transparent; border-radius: 0; background-color: transparent; decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box; }
+.layout-look-ribbon #stage .rule, .layout-look-ribbon #info-luck, .layout-look-ribbon #info-featured, .layout-look-ribbon .odds-row { border-color: #1b8fb4; }
+.layout-look-ribbon .ink, .layout-look-ribbon .soft { color: #e8f3f8; }
+.layout-look-ribbon .gold, .layout-look-ribbon .head { color: #ffd84a; }
+.layout-look-ribbon .mut { color: #a9c4d2; }
+.layout-look-ribbon .lab { color: #7ce4ff; }
+
+/* The original's font grows by whole steps of its 11 pixels; what is smaller takes the pixel body, and at 1080 and
+   2160 lines the small pixel font, whose larger size is whole there (below). */
+.layout-look-ribbon #stage .head, .layout-look-ribbon #stage .body { font-family: original-look; font-size: 22dp; font-weight: normal; line-height: 24dp; }
+.layout-look-ribbon #stage .big { font-family: original-look; font-size: 44dp; font-weight: normal; line-height: 48dp; }
+.layout-look-ribbon #stage .small { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; line-height: 21dp; }
+.layout-look-ribbon #stage .card { font-family: "Pixel Small"; }
+
+.layout-look-ribbon #stage .choice, .layout-look-ribbon .price, .layout-look-ribbon .show-sell .label {
+	border: 2dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-plate-outer, rb-plate-inner, 1) border-box;
+}
+.layout-look-ribbon #stage .amount .choice-extra { right: 113dp; }
+.layout-look-ribbon #stage .choice.on, .layout-look-ribbon .price.on, .layout-look-ribbon .show-sell .label.on { border-color: transparent; background-color: transparent; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+.layout-look-ribbon #stage .choice.on, .layout-look-ribbon #stage .choice.on div, .layout-look-ribbon #stage .choice.on span, .layout-look-ribbon .price.on, .layout-look-ribbon .price.on div, .layout-look-ribbon .price.on span,
+.layout-look-ribbon .show-sell .label.on, .layout-look-ribbon .show-sell .label.on div, .layout-look-ribbon .show-sell .label.on span { color: #2b1c00; }
+.layout-look-ribbon #stage .choice.off, .layout-look-ribbon #stage .choice.off .body, .layout-look-ribbon #stage .choice.off .small { color: #7f98a6; }
+.layout-look-ribbon #stage .choice.on.off, .layout-look-ribbon #stage .choice.on.off div, .layout-look-ribbon #stage .choice.on.off span { color: #3a2800; }
+.layout-look-ribbon #stage .choice.on.off { image-color: #d0c4ac; }
+
+.layout-look-ribbon .bar { border-color: #1b8fb4; background-color: #0c2031; }
+.layout-look-ribbon .pip, .layout-look-ribbon .box { border: 2dp #1b8fb4; border-radius: 0; background-color: #0c2031; }
+.layout-look-ribbon .pip.on { border-color: #ffe890; background-color: #f5a800; }
+.layout-look-ribbon .pip.due-soon { border-color: #ffd84a; }
+.layout-look-ribbon .curve-line { background-color: #1b8fb4; }
+.layout-look-ribbon .curve-note { background-color: #0c2031e0; }
+.layout-look-ribbon .pillar { background-color: #24506a; }
+.layout-look-ribbon .pillar.rising { background-color: #8a6410; }
+.layout-look-ribbon .pillar.on { background-color: #ffc42a; }
+.layout-look-ribbon .column { background-color: #33c1e2; }
+.layout-look-ribbon .column.rising { background-color: #ffc42a; }
+.layout-look-ribbon .price.won .price-line { color: #ffd84a; }
+.layout-look-ribbon .price.on.won .price-line { color: #2b1c00; }
+.layout-look-ribbon .step .step-text { color: #a9c4d2; }
+.layout-look-ribbon .step.done .step-text { color: #ffd84a; }
+.layout-look-ribbon #board { decorator: vertical-gradient(#123047 #081520); }
+.layout-look-ribbon #shelf { border-top: 2dp #7ce4ff; border-radius: 0; decorator: vertical-gradient(#33c1e2 #0c2031); }
+.layout-look-ribbon .tab { padding: 7dp 18dp 0 18dp; border-width: 0; background-color: transparent; color: #a9c4d2; decorator: ninepatch(rb-tab-outer, rb-tab-inner, 1) border-box; }
+.layout-look-ribbon .tab.on { background-color: transparent; color: #06263a; decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box; }
+.layout-look-ribbon #stage .key { height: 26dp; min-width: 26dp; margin: 0 5dp 0 0; padding: 0 8dp; border-width: 0; background-color: transparent; font-family: "Pixel Body"; font-size: 15dp; line-height: 25dp; }
+.layout-look-ribbon #stage #tabs .key { margin: 0 5dp 8dp 5dp; }
+/* The arrow keys keep the cap under their arrow (../../../common/key_caps.rcss draws them bare). */
+.layout-look-ribbon #stage .key.arrow-left { decorator: image(/ui/card_market/art/arrow_left_ink.png contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-right { decorator: image(/ui/card_market/art/arrow_left_ink.png flip-horizontal contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-up { decorator: image(/ui/card_market/art/arrow_up_ink.png contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-down { decorator: image(/ui/card_market/art/arrow_up_ink.png flip-vertical contain), ninepatch(rb-key-outer, rb-key-inner, 1) border-box; }
+.layout-look-ribbon #stage .key.arrow-left, .layout-look-ribbon #stage .key.arrow-right, .layout-look-ribbon #stage .key.arrow-up, .layout-look-ribbon #stage .key.arrow-down { padding: 0 2dp; }
+.layout-look-ribbon #stage #note { border: 2dp transparent; background-color: transparent; color: #2b1c00; decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box; }
+
+@media (min-resolution: 1.49x) and (max-resolution: 1.51x) {
+	.layout-look-ribbon #stage .small, .layout-look-ribbon #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
+}
+@media (min-resolution: 2.98x) and (max-resolution: 3.02x) {
+	.layout-look-ribbon #stage .small, .layout-look-ribbon #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
+}

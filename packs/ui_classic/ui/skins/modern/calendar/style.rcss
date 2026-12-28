@@ -1,0 +1,43 @@
+/* The calendar in the modern look: rounded panels of the look's dark glass with its hairline, the amber for what is chosen
+   and white titles in bold. */
+
+#screen, #screen span, #screen div { font-family: "Noto Sans"; }
+#screen { font-weight: normal; color: #f3f6fa; }
+
+.plate {
+	border: 1dp #ffffff2e;
+	border-radius: 8dp;
+	background-color: #121922ee;
+	decorator: none;
+}
+
+.line { color: #f3f6fa; }
+.heading { font-weight: bold; color: #ffffff; }
+.line.quiet, #none-note { color: #9fb0c2; }
+.line.good { color: #7be28a; }
+.line.bad { color: #ff8a7a; }
+.line.told { color: #7cc4ff; }
+#rule { background-color: #3a4756; }
+
+/* A shut cup's letter, and the open ones' (calendar/slabs.rcss). */
+.grade { color: #8f9ab0; }
+.grade.known.grade-D { color: #5cf0cc; }
+.grade.known.grade-C { color: #a4f55c; }
+.grade.known.grade-B { color: #8cc6ff; }
+.grade.known.grade-A { color: #ff9a80; }
+.grade.known.grade-S { color: #ffdf5a; }
+
+/* The chosen cup, and the one under the pointer. */
+.cup { background-color: transparent; border-radius: 6dp; }
+.cup:hover { background-color: #263240; }
+.cup.on { background-color: #ffb44d; }
+.cup.on .line, .cup.on .grade, .cup.on .grade.known { color: #1c1406; }
+
+/* On the picture. */
+.number, .riddle { font-weight: bold; font-effect: outline(2dp #10161d); }
+.letter { font-weight: bold; font-effect: outline(1dp #10161d); }
+.corner { background-color: #ffb44d; }
+
+#keys .key { border: 1dp #ffffff40; border-radius: 4dp; color: #ffffff; background-color: #1f2935; decorator: none; }
+#close { border: 1dp #ffffff40; border-radius: 6dp; background-color: #1f2935; }
+.stroke { background-color: #ffffff; }

@@ -1,0 +1,77 @@
+/* The care menu in the original look: the pause menu's window (../pause_menu/style.rcss) over the undimmed field, the
+   heading in yellow over a cyan line, the needs as rows with the chosen one on the gold plate, the explanation in the
+   descriptions' colour, the urgent mark in the warning red and the prompts under a cyan line. */
+
+body {
+	background-color: transparent;
+}
+
+#panel {
+	top: 120dp;
+	transform: translate(-50%, 0);
+	width: 690dp;
+	max-height: 540dp;
+	padding: 6dp 9dp 9dp 9dp;
+	border-radius: 0;
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-size: 33dp;
+	color: #e8f3f8;
+}
+
+h1 {
+	font-size: 33dp;
+	font-weight: normal;
+	text-align: left;
+	color: #ffd84a;
+	margin: 0 0 6dp 0;
+	padding: 0 12dp 3dp 12dp;
+	border-bottom: 3dp #33c1e2;
+}
+
+#empty {
+	text-align: left;
+	margin: 6dp 12dp;
+	color: #a9c4d2;
+	font-size: 22dp;
+}
+
+.row {
+	box-sizing: border-box;
+	padding: 3dp 9dp;
+	margin: 0;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	line-height: 33dp;
+	color: #e8f3f8;
+}
+
+.layout-look-ribbon .row:focus, .layout-look-ribbon .row:hover {
+	border-color: transparent;
+	background-color: transparent;
+	color: #2b1c00;
+	decorator: ninepatch(rb-row-outer, rb-row-inner, 1) border-box;
+}
+
+.row .mark { font-size: 22dp; color: #ff6a50; }
+.row .help { font-size: 22dp; line-height: 24dp; color: #a9c4d2; }
+.row.urgent .need { color: #ffd84a; }
+
+#answer { margin: 6dp 12dp 0 12dp; font-size: 22dp; line-height: 24dp; color: #ffd84a; }
+
+#prompts {
+	margin-top: 12dp;
+	padding-top: 6dp;
+	border-top: 3dp #33c1e2;
+	font-size: 22dp;
+	color: #a9c4d2;
+}
+
+/* The idle needs' explanations brighter over the grass, and the focused row's dark on its gold plate (O-120, O-122). */
+.row.idle .help { color: #a9c4d2; }
+.layout-look-ribbon .row:focus .help, .layout-look-ribbon .row:hover .help, .layout-look-ribbon .row.idle:focus .help,
+.layout-look-ribbon .row.idle:hover .help, .layout-look-ribbon .row.urgent:focus .need,
+.layout-look-ribbon .row.urgent:hover .need { color: #2b1c00; }
+.layout-look-ribbon .row:focus .mark, .layout-look-ribbon .row:hover .mark { color: #a00c04; }

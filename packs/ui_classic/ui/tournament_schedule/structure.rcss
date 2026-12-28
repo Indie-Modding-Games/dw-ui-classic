@@ -19,7 +19,8 @@ body {
 	left: 50%;
 	top: 0;
 	width: 960dp;
-	height: 720dp;
+	height: 100%;
+	min-height: 720dp;
 	margin-left: -480dp;
 	font-size: 33dp;
 	line-height: 39dp;
@@ -41,7 +42,7 @@ body {
 #grid { left: 90dp; top: 174dp; width: 780dp; height: 372dp; }
 
 /* An addition: with cups from packs, the next-tab key that lists them, under the schedule. */
-#pack-cups { left: 90dp; top: 564dp; width: 780dp; height: 60dp; text-align: center; line-height: 54dp; }
+#pack-cups { left: 90dp; bottom: 96dp; width: 780dp; height: 60dp; text-align: center; line-height: 54dp; }
 #pack-cups .key { margin-right: 12dp; line-height: 30dp; vertical-align: middle; }
 #frame.phase-schedule #pack-cups { display: block; }
 #frame.phase-schedule #pack-cups.hidden { display: none; }
@@ -102,7 +103,7 @@ body {
 #frame.phase-question #info, #frame.phase-choice #info { display: block; top: 123dp; }
 
 /* The question and the choice in the story's speech box. */
-#talk { left: 87dp; top: 486dp; width: 786dp; height: 177dp; padding: 6dp 15dp; }
+#talk { left: 87dp; bottom: 57dp; width: 786dp; height: 177dp; padding: 6dp 15dp; }
 #frame.phase-question #talk, #frame.phase-choice #talk { display: block; }
 
 .text-row { display: block; height: 39dp; white-space: pre; }

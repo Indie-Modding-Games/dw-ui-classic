@@ -5,7 +5,7 @@
 	<link type="text/rcss" href="structure.rcss"/>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="gauge">
 		<span id="label" text-key="fishing.tension"></span>
 		<div id="track"><div id="fill"></div></div>

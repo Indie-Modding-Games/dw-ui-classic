@@ -1,0 +1,45 @@
+/* The co-op HUD in the original look: the notice in one of the original's windows (the box border and corners of
+   theme.rcss) with the ink at three times the font's cell, the name tag as a small window at twice the cell. */
+
+.tag,
+#notice {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	color: #e8f3f8;
+}
+
+.tag {
+	padding: 2dp 12dp;
+	font-size: 22dp;
+	line-height: 28dp;
+}
+
+#notice {
+	padding: 12dp 24dp;
+	font-size: 33dp;
+	line-height: 39dp;
+}
+
+.tag .training,
+.tag .trade {
+	font-size: 22dp;
+	line-height: 28dp;
+}
+
+@media (max-width: 560dp) {
+	#notice { font-size: 22dp; line-height: 28dp; }
+}
+.tag .trade { color: #ffd84a; }
+.tag .training, .away-zone { color: #33c1e2; }
+.away-row {
+	padding: 2dp 12dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	font-size: 22dp;
+	line-height: 28dp;
+	color: #e8f3f8;
+}

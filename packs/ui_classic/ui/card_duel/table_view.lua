@@ -7,19 +7,14 @@ table_view = {}
 local number = card_face.number
 local TableWidth, TableHeight = 1280, 720
 local Sides = { [0] = "you", [1] = "rival" }
+local Prefixes = { you = "card_duel.side.0", rival = "card_duel.side.1" }
 local Gems = 3
+local AttackNameRoom = 84
 local PileLayers = 10
-local CardsPerLayer = 3
--- What each layer moves by: the rival's pile has less room above it.
-local LayerShift = { you = { x = -1, y = -3.4 }, rival = { x = -0.6, y = -2 } }
 local PointsCards = 3
 local BelowCards = 2
 local LifeWidth = 158.7
 local LowLife, LastLife = 0.5, 0.25
-local Backs = { "book", "snowflake", "flame", "leaf", "moon", "gear", "sun", "infinity" }
--- The backs of the rival's hand spread over `span`, so a few of them still show round the portrait.
-local RivalHand =
-  { size = 4, left = 597.3, span = 184, step = 96, top = -74.7, rise = -6, turn = 180, fan = -6 }
 
 -- Keeps the table as large as the window allows; the cloth's picture fills what is left over.
 function table_view.fit(document)
@@ -47,42 +42,44 @@ local function show(document, id, shown)
   return element
 end
 
-local function set_back(element, back)
-  for _, name in ipairs(Backs) do
-    element:set_class("back-" .. name, name == back)
-  end
-end
-
 local function dp(value)
   return string.format("%.1fdp", value)
 end
 
 -- A pile of `count` cards: its layers and its top card on them.
 local function draw_pile(document, who, pile, count)
-  local shift = LayerShift[who]
-  local layers = math.min(PileLayers, math.ceil((count - 1) / CardsPerLayer))
+  local layers, x, y = places.layers(who, count)
   for layer = 0, PileLayers - 1 do
     show(document, who .. "-" .. pile .. "-layer-" .. layer, layer < layers)
   end
   local top = show(document, who .. "-" .. pile .. "-top", count > 0)
-  top:set_property("left", dp(math.max(0, layers) * shift.x))
-  top:set_property("top", dp(math.max(0, layers) * shift.y))
+  top:set_property("left", dp(x))
+  top:set_property("top", dp(y))
   document:get(who .. "-" .. pile .. "-count"):set_text(tostring(count))
   return top
 end
 
--- The last cards charged as points, the newest on top.
+-- A side's discard with `face` on top of `count` cards.
+function table_view.show_discard(document, who, face, count)
+  card_face.show(document, who .. "-discard-top", face)
+  draw_pile(document, who, "discard", count)
+end
+
+function table_view.draw_discard(document, who)
+  local prefix = Prefixes[who]
+  local top = card_face.read(prefix .. ".discard_top")
+  table_view.show_discard(document, who, top, number(prefix .. ".discard"))
+end
+
+-- The last cards charged as points, the newest on top: the game counts them from the newest.
 local function draw_points(document, who, prefix)
   local count = number(prefix .. ".points_card.count")
-  local first = math.max(0, count - PointsCards)
+  local shown = math.min(PointsCards, count)
   for place = 0, PointsCards - 1 do
     local card = document:get(who .. "-points-" .. place)
-    if first + place < count then
-      card_face.draw(
-        document,
-        who .. "-points-" .. place,
-        prefix .. ".points_card." .. first + place
-      )
+    if place < shown then
+      local from_newest = shown - 1 - place
+      card_face.draw(document, who .. "-points-" .. place, prefix .. ".points_card." .. from_newest)
     else
       card:set_class("none", true)
     end
@@ -103,7 +100,7 @@ local function draw_duellist(document, side, who, prefix)
   -- Without a portrait the back of the duellist's cards gives its emblem.
   local portrait = ui.setting(prefix .. ".portrait") or ""
   local face = document:get(who .. "-portrait")
-  set_back(face, ui.setting(prefix .. ".back"))
+  card_face.set_back(face, ui.setting(prefix .. ".back"))
   if portrait ~= "" then
     face:set_property("decorator", "image(" .. portrait .. "?downscale=smooth)")
   else
@@ -143,6 +140,7 @@ local function draw_fighter(document, who, prefix, battle)
   local striking = ui.setting("card_duel.note.kind") == "strike"
     and ui.setting("card_duel.note.side") == who
   card:set_class("striking", striking)
+  document:get(who .. "-fighter"):set_class("at-rest", id >= 0 and not timeline.off())
   show(document, who .. "-first", battle and id >= 0 and number(prefix .. ".first") == 1)
   local lost = number(prefix .. ".hp_lost")
   show(document, who .. "-damage", lost > 0):set_text("-" .. lost)
@@ -167,7 +165,9 @@ local function draw_attacks(document, who, prefix, id, battle)
     row:set_class("focused", focused)
     row:set_class("chosen", not choosing and chosen == slot)
     row:set_class("passed", not choosing and chosen >= 0 and chosen ~= slot)
-    card_face.fit(document:get(base .. "-name"), card_face.attack_name(id, slot), 11, 14)
+    local name = document:get(base .. "-name")
+    card_face.fit(name, card_face.attack_name(id, slot), 11, 14)
+    fit_text.fit(name, nil, AttackNameRoom, own and "0% 50%" or "100% 50%")
     local value = document:get(base .. "-value")
     local change = number(prefix .. ".attack." .. slot .. ".change")
     value:set_text(tostring(number(prefix .. ".attack." .. slot)))
@@ -181,12 +181,13 @@ local function draw_attacks(document, who, prefix, id, battle)
 end
 
 local function draw_side(document, side, who, battle)
-  local prefix = "card_duel.side." .. side
+  local prefix = Prefixes[who]
   draw_duellist(document, side, who, prefix)
   local deck = draw_pile(document, who, "deck", number(prefix .. ".deck"))
-  set_back(deck, ui.setting(prefix .. ".back"))
-  card_face.draw(document, who .. "-discard-top", prefix .. ".discard_top")
-  draw_pile(document, who, "discard", number(prefix .. ".discard"))
+  card_face.set_back(deck, ui.setting(prefix .. ".back"))
+  if not travel.keeps(who .. "-discard") then
+    table_view.draw_discard(document, who)
+  end
   draw_points(document, who, prefix)
   local id = draw_fighter(document, who, prefix, battle)
   draw_attacks(document, who, prefix, id, battle)
@@ -196,23 +197,6 @@ local function draw_side(document, side, who, battle)
     local offered = number("card_duel.can_draw_support") == 1
     deck:set_class("playable", offered)
     deck:set_class("focused", offered and ui.setting("card_duel.spot") == "deck")
-  end
-end
-
-local function draw_rival_hand(document)
-  local count = number("card_duel.side.1.hand")
-  local step = math.min(RivalHand.step, RivalHand.span / math.max(1, count - 1))
-  local middle = count == 1 and 1 or (count - 1) / 2
-  for place = 0, RivalHand.size - 1 do
-    local back = show(document, "rival-back-" .. place, place < count)
-    local from_middle = place - middle
-    set_back(back, ui.setting("card_duel.side.1.back"))
-    back:set_property("left", dp(RivalHand.left + from_middle * step))
-    back:set_property("top", dp(RivalHand.top + math.abs(from_middle) * RivalHand.rise))
-    back:set_property(
-      "transform",
-      string.format("rotate(%.1fdeg)", RivalHand.turn + from_middle * RivalHand.fan)
-    )
   end
 end
 
@@ -228,7 +212,7 @@ local function hand_mark(prefix)
 end
 
 function table_view.draw_hand(document)
-  local cursor = ui.setting("card_duel.spot") == "hand" and number("card_duel.spot.slot") or -1
+  local cursor = table_motion.cursor()
   for slot = 0, 3 do
     local prefix = "card_duel.hand." .. slot
     local card = card_face.draw(document, "hand-" .. slot, prefix)
@@ -248,6 +232,5 @@ function table_view.draw(document)
   for side, who in pairs(Sides) do
     draw_side(document, side, who, battle)
   end
-  draw_rival_hand(document)
   table_view.draw_hand(document)
 end

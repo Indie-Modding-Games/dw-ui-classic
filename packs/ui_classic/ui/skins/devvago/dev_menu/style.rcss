@@ -1,4 +1,71 @@
-/* The developer menu: high enough that a full page and its key bar stay inside the frame (D-265), the pager and the
-   Done line indented like the entries (D-262), and wide enough for the longest option in one row. */
-#panel { top: 40dp; width: 660dp; margin-left: -330dp; }
-#pages, #done { padding-left: 12dp; }
+/* The developer menu in the DevVago look: the night-blue window with its thin light line, darker boxes inside, yellow
+   for headings, values and the cursor, and its own field icons. */
+
+#scrim { color: #d8f1ff; font-family: "Pixel Small"; font-weight: normal; }
+#stage { border: 2dp #72c7ff; background-color: #0b1c2df6; decorator: vertical-gradient(#153653 #0a1929) padding-box; }
+.rule { border-top: 2dp #397ca4; }
+#stage, #stage .original-condensed { font-family: "Pixel Body"; font-size: 15dp; font-weight: normal; }
+#stage .big, #stage .head, #stage .big .original-condensed, #stage .head .original-condensed { font-family: "Pixel Body"; font-size: 30dp; }
+
+#heading, .card-value, .line-value, #who-name, #again-what { color: #ffe64a; }
+.now, .card-name, .line-name, .tool-name, .row-name { color: #9fd8ff; }
+#now-day, #now-hour { color: #ffe64a; }
+
+.nav { border: 2dp transparent; color: #a8c7d9; }
+.nav.open { border-color: #397ca4; background-color: #0a2035; color: #ffffff; }
+.tab-icon { image-color: #9fd8ff; }
+.tab-icon.quick { decorator: image(online-play contain); image-color: #ffffff; }
+.tab-icon.time { decorator: image(menu-sleep-icon contain); image-color: #ffffff; }
+.tab-icon.items { decorator: image(menu-item-icon contain); image-color: #ffffff; }
+.tab-icon.partner { decorator: image(menu-partner-icon contain); image-color: #ffffff; }
+.tab-icon.species { image-color: #ffffff; }
+.tab-icon.settings { decorator: image(menu-settings-icon contain); image-color: #ffffff; }
+
+#stage .page .card { border: 2dp #397ca4; background-color: #0a203599; }
+.choice { border: 2dp #397ca4; background-color: #153653; }
+.row, .day, .cell { border: 2dp #2b5f80; background-color: #0a2035; }
+.choice.on { border-color: #72c7ff; background-color: #1f6aa8; color: #ffffff; }
+.choice.off { color: #6d8798; }
+.choice:focus, .cell:focus, .day:focus, .row:focus, .nav:focus { border-color: #ffd51e; background-color: #1d4a70; color: #ffe64a; }
+
+.less, .more { image-color: #4aa8f0; decorator: image(battle-up-arrow scale-none center center); }
+.less { height: 34dp; transform: rotate(-90deg); }
+.more { height: 34dp; transform: scaleX(-1) rotate(-90deg); }
+.turn.up, .turn.down { image-color: #72c7ff; decorator: image(battle-up-arrow scale-none center center); }
+.turn.down { transform: rotate(180deg); }
+.value, .count { color: #ffe64a; }
+.switch, .option.toggle .value { height: 28dp; border: 2dp #397ca4; color: #8aa6b8; background-color: #0b1c2d; }
+.toggle.on .switch, .option.toggle.on .value { border-color: #72c7ff; color: #ffe64a; }
+
+.day.today { border-color: #72c7ff; background-color: #1f6aa8; color: #ffffff; }
+.day.today:focus { border-color: #ffd51e; color: #ffe64a; }
+#day-about { color: #a8c7d9; }
+
+.glass { decorator: image(online-search contain); }
+#search { background-color: #0a1929; color: #8aa6b8; }
+#search.on { color: #ffffff; background-color: #0a1929; }
+#search-caret { color: #ffe64a; }
+.cell.now { border-color: #72c7ff; }
+.letter { font-size: 30dp; line-height: 46dp; color: #72c7ff; }
+.track { background-color: #0a2035; }
+.thumb { background-color: #72c7ff; }
+
+.part { border: 1dp #0a2035; background-color: #1b3a54; }
+.part.on { background-color: #38c0e8; }
+#happiness .part.on, #discipline .part.on { background-color: #f0609a; }
+#tiredness .part.on, #care .part.on { background-color: #e2603d; }
+
+.said-mark { decorator: image(online-check contain); }
+#done { color: #6fe07a; }
+#keys { color: #a8c7d9; }
+#stage .key { height: 28dp; min-width: 26dp; margin-right: 6dp; padding: 0 6dp; font-family: "Pixel Body"; font-size: 1em; line-height: 24dp; }
+
+@media (min-resolution: 1.3x) and (max-resolution: 1.99x) {
+	#stage, #stage .original-condensed, #stage .key { font-family: "Pixel Small"; font-size: 17.333dp; }
+	#stage .big, #stage .head, #stage .letter, #stage .big .original-condensed, #stage .head .original-condensed { font-family: "Pixel Body"; font-size: 20dp; }
+}
+/* 1832x997, the height a window has under a desktop's bars. */
+@media (min-resolution: 1.38x) and (max-resolution: 1.39x) {
+	#stage, #stage .original-condensed, #stage .key { font-size: 18.777dp; }
+	#stage .big, #stage .head, #stage .letter, #stage .big .original-condensed, #stage .head .original-condensed { font-size: 21.666dp; }
+}

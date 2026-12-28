@@ -206,7 +206,7 @@ local function draw_owned(document, shiny)
     widgets.sign(document, "fact-set-sign", set)
     document
       :get("fact-set-name")
-      :set_text(widgets.pack_name(set) .. " · " .. t("card_market.set." .. set))
+      :set_text(widgets.pack_name(set) .. " · " .. widgets.family_name(set))
     widgets.write(document, "fact-set-place", "owned", {
       owned = widgets.number("look.place"),
       total = widgets.number("look.total"),

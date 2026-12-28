@@ -7,7 +7,7 @@
 	<script src="../common/touch_input.lua"></script>
 	<script src="logic.lua"></script>
 </head>
-<body>
+<body data-ui-fit="window">
 	<div id="panel">
 		<p id="title" text-key="naming.title"></p>
 		<p id="whose"></p>

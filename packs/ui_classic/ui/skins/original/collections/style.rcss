@@ -6,37 +6,40 @@
 body #scrim #panel {
 	border: 3dp transparent;
 	border-radius: 0;
-	background-color: transparent;
-	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: #2d3840;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 	font-size: 30dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim #title .collection-tab {
 	font-size: 36dp;
 	font-weight: normal;
-	color: #a9cfe0;
-	decorator: ninepatch(rb-tab-outer, rb-tab-inner, 1) border-box;
+	color: #288ad0;
+	image-color: #646464;
+	decorator: tiled-horizontal(digimon-tab-left-idle, digimon-tab-middle-idle, digimon-tab-right-idle);
 }
 
 body #scrim #title .collection-tab.selected {
-	color: #06263a;
+	color: #243640;
+	image-color: #ffffff;
 	border-width: 0;
-	decorator: ninepatch(rb-tab-on-outer, rb-tab-on-inner, 1) border-box;
+	decorator: tiled-horizontal(digimon-tab-left-active, digimon-tab-middle-active, digimon-tab-right-active);
 }
 
 body #scrim #count {
 	font-size: 30dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim #sheet-title {
 	font-size: 36dp;
-	color: #ffd84a;
+	color: #fff371;
 }
 
-.sheet-rule span { background-color: #04101b; }
-.sheet-rule .light { background-color: #33c1e2; }
+.sheet-rule span { background-color: #020202; }
+.sheet-rule .light { background-color: #90d9fa; }
 
 body #scrim #medal-grid .medal-cell.cursor {
 	decorator: image(medal-cursor scale-none center center);
@@ -48,21 +51,21 @@ body #scrim #medal-grid .medal-cell.locked .medal-picture {
 
 .added-mark {
 	border-radius: 0;
-	background-color: #ffd84a;
+	background-color: #fff371;
 }
 
 body #scrim .detail-title {
-	border: 3dp #04101b;
-	border-right-color: #2b7f9f;
-	border-bottom-color: #2b7f9f;
-	background-color: #123047;
+	border: 3dp #020202;
+	border-right-color: #6987a0;
+	border-bottom-color: #6987a0;
+	background-color: #354b5c;
 	font-size: 30dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim .detail-tag {
 	font-size: 27dp;
-	color: #ffd84a;
+	color: #fff371;
 }
 
 body #scrim .detail-tag.locked {
@@ -71,12 +74,12 @@ body #scrim .detail-tag.locked {
 
 body #scrim .detail-line {
 	font-size: 27dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim .detail-origin {
 	font-size: 24dp;
-	color: #33c1e2;
+	color: #90d9fa;
 }
 
 body #scrim #cup-filter {
@@ -84,26 +87,25 @@ body #scrim #cup-filter {
 }
 
 body #scrim #filter-name {
-	color: #ffd84a;
+	color: #fff371;
 }
 
 body #scrim #cup-list .cup-row {
 	font-size: 27dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
-body.layout-look-ribbon #scrim #cup-list .cup-row.cursor {
-	background-color: #ffd84a;
-	border-top: 3dp #ffeb9a;
-	color: #2b1c00;
+body #scrim #cup-list .cup-row.cursor {
+	background-color: #525a63;
+	border-top: 3dp #b5b5b5;
 }
 
 body #scrim #cup-list .cup-row.added .cup-name {
-	color: #ffd84a;
+	color: #fff371;
 }
 
 .won-star {
-	color: #ffd84a;
+	color: #fff371;
 }
 
 .cup-grade,
@@ -113,7 +115,7 @@ body #scrim #cup-list .cup-row.added .cup-name {
 }
 
 .cup-day {
-	color: #33c1e2;
+	color: #90d9fa;
 }
 
 body #scrim .cup-notice {
@@ -129,7 +131,7 @@ body #scrim #cup-empty {
 
 body #scrim #prompts {
 	font-size: 33dp;
-	color: #e8f3f8;
+	color: #d6d6d6;
 }
 
 body #scrim #prompts .key,
@@ -139,6 +141,7 @@ body #scrim #cup-filter .key {
 	margin-right: 9dp;
 	border-width: 0;
 	font-size: 1em;
+	color: #90a8f8;
 }
 
 body #scrim #prompt-cancel {
@@ -153,23 +156,23 @@ body #scrim .medal-goal {
 	height: 36dp;
 	font-size: 27dp;
 	line-height: 26dp;
-	color: #e8f3f8;
+	color: #d0d0d0;
 }
 
 body #scrim .goal-mark {
 	width: 12dp;
 	height: 12dp;
-	border: 3dp #a9c4d2;
+	border: 3dp #b2b2b2;
 	border-radius: 0dp;
 }
 
 body #scrim .medal-goal.done .goal-mark {
-	border-color: #ffd84a;
-	background-color: #ffd84a;
+	border-color: #fff371;
+	background-color: #fff371;
 }
 
-body #scrim .goal-count { color: #a9c4d2; }
-body #scrim .medal-goal.done .goal-count { color: #ffd84a; }
+body #scrim .goal-count { color: #b2b2b2; }
+body #scrim .medal-goal.done .goal-count { color: #fff371; }
 
 body #scrim .goal-bar {
 	top: 28dp;
@@ -182,10 +185,4 @@ body #scrim .goal-fill {
 	height: 6dp;
 	border-radius: 0dp;
 	background-color: #288ad0;
-}
-
-body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .cup-name,
-body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .cup-day,
-body.layout-look-ribbon #scrim #cup-list .cup-row.cursor .won-star {
-	color: #2b1c00;
 }

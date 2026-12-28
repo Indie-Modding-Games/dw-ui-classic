@@ -9,7 +9,7 @@ local Middle = "50% 50%"
 -- Per view, the element, its room in dp and the edge the squeeze holds it by, the left one without.
 local Views = {
   buy = {
-    { "info-name", 198 },
+    { "info-name", 220 },
     { "info-inside", 116 },
     { "info-missing", 116, Right },
     { "info-last", 88 },
@@ -82,7 +82,7 @@ end
 for amount = 0, 2 do
   table.insert(Views.buy, { "amount-" .. amount .. "-name", amount == 2 and 140 or 210 })
   table.insert(Views.buy, { "amount-" .. amount .. "-wait", 200, Right })
-  table.insert(Views.pack, { "order-" .. amount .. "-name", 170 })
+  table.insert(Views.pack, { "order-" .. amount .. "-name", 156 })
   table.insert(Views.pack, { "order-" .. amount .. "-wait", 255 })
 end
 

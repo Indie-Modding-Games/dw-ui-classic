@@ -1,5 +1,5 @@
 /* pause_menu in the new look (concept area B 161-186, area A 071-088): the main page as a half-filled window with
-   the gold brackets, the «Año / Día» header in gold and cream over a blue line, the concept's icons in the 3 x 2
+   the gold brackets, the «Año / Día» header in gold and cream over a blue line, the concept's icons in the 3 x 3
    grid under small capitals and the gold four-corner cursor (.ocur). */
 
 #player-tabs {
@@ -7,33 +7,38 @@
 	height: 48dp;
 }
 
-/* The main page: a 540 x 330 window with the date over the six entries, three to a row. */
+/* The main page: a 390 x 313 window with the date over three rows of three entries, in the middle of the screen with
+   the partner's HP and MP under it. */
 #panel.on-main {
-	width: 540dp;
-	height: 330dp;
-	margin-left: -273dp;
+	top: 50%;
+	width: 390dp;
+	height: 313dp;
+	margin-top: -181dp;
+	margin-left: -195dp;
+	border-width: 0;
 	decorator: image(nb-brk-tl scale-none left top) border-box, image(nb-brk-br scale-none right bottom) border-box,
 		ninepatch(nb-half-outer, nb-half-inner, 1) border-box;
 }
-#panel.on-main.has-top-row { height: 450dp; }
-#panel.on-main #page-main { width: 540dp; height: 330dp; }
-#panel.on-main #title-date { top: 0; left: 0; width: 540dp; height: 66dp; padding: 0; border-width: 0; line-height: 36dp; color: #efc63c; }
-#panel.on-main #title-date.date-units { padding: 15dp 0 0 24dp; white-space: nowrap; }
+#panel.on-main #page-main { width: 390dp; height: 313dp; }
+#panel.on-main #title-date { top: 0; left: 0; width: 390dp; height: 48dp; padding: 0; border-width: 0; line-height: 22dp; color: #efc63c; }
+#panel.on-main #title-date.date-units { padding: 14dp 0 0 22dp; white-space: nowrap; }
 
 /* The season above the box (the Seasons option, an engine improvement), on a small half-filled plate. */
 #panel.on-main #field-season {
-	top: -46dp;
-	left: 180dp;
-	min-width: 168dp;
-	height: 40dp;
+	top: -38dp;
+	left: 126dp;
+	min-width: 0;
+	width: 138dp;
+	height: 30dp;
 	box-sizing: border-box;
-	padding: 0 12dp;
-	border: 3dp #7cb6e2;
+	padding: 0;
+	border: 2dp #7cb6e2;
 	background-color: #181f2c;
 	decorator: none;
-	font-size: 30dp;
-	line-height: 34dp;
+	font-size: 22dp;
+	line-height: 26dp;
 	letter-spacing: 0;
+	text-align: center;
 	color: #efc63c;
 }
 #panel.on-main #field-season.hidden { display: none; }
@@ -42,28 +47,28 @@
 #field-day-label,
 #field-year-unit,
 #field-day-unit {
-	top: 15dp;
-	font-size: 30dp;
-	line-height: 36dp;
+	top: 14dp;
+	font-size: 22dp;
+	line-height: 22dp;
 	color: #efc63c;
 }
 
 #field-year-digits,
 #field-day-digits {
-	top: 15dp;
-	font-size: 30dp;
-	line-height: 36dp;
+	top: 14dp;
+	font-size: 22dp;
+	line-height: 22dp;
 }
 
-#field-year-label { left: 24dp; }
-#field-year-digits { left: 144dp; }
-#field-day-label { left: 312dp; }
-#field-day-digits { left: 426dp; }
+#field-year-label { left: 22dp; }
+#field-year-digits { left: 74dp; }
+#field-day-label { left: auto; right: 61dp; }
+#field-day-digits { left: auto; right: 22dp; }
 
 /* The date in the body font, cream, instead of the original's digit pictures. */
 .date-digit {
 	width: auto;
-	height: 36dp;
+	height: 22dp;
 	margin-right: 0;
 	color: #f2f0e1;
 	decorator: none;
@@ -80,34 +85,34 @@
 
 /* The blue line between two ink ones. */
 #field-date-separator {
-	width: 522dp;
-	top: 54dp;
+	left: 14dp;
+	width: 362dp;
+	top: 43dp;
 	background-color: #7cb6e2;
 	border-top: 3dp #050c1a;
 	border-bottom: 3dp #050c1a;
 }
 
-/* The entries: the icon 60 across and its name under it in the small font, gold on the focused one. */
+/* The entries: the icon 46 across and its name under it in the small font, gold on the focused one. */
 #panel.on-main #page-main .field-entry,
 #panel.on-main #page-main .field-entry:focus {
-	width: 168dp;
-	height: 114dp;
+	width: 121dp;
+	height: 79dp;
 	decorator: none;
 }
 
-#panel.on-main #open-items, #panel.on-main #praise, #panel.on-main #fish, #panel.on-main #open-carer { left: 12dp; }
-#panel.on-main #open-partner, #panel.on-main #scold, #panel.on-main.has-fishing #open-carer { left: 186dp; }
-#panel.on-main #open-player, #panel.on-main #sleep { left: 360dp; }
-#panel.on-main #open-items, #panel.on-main #open-partner, #panel.on-main #open-player, #panel.on-main #fish, #panel.on-main #open-carer { top: 75dp; }
-#panel.on-main #praise, #panel.on-main #scold, #panel.on-main #sleep,
-#panel.on-main.has-top-row #open-items, #panel.on-main.has-top-row #open-partner, #panel.on-main.has-top-row #open-player { top: 198dp; }
-#panel.on-main.has-top-row #praise, #panel.on-main.has-top-row #scold, #panel.on-main.has-top-row #sleep { top: 321dp; }
+#panel.on-main #open-items, #panel.on-main #praise, #panel.on-main #open-carer, #panel.on-main #open-calendar { left: 13dp; }
+#panel.on-main #open-partner, #panel.on-main #scold, #panel.on-main #fish, #panel.on-main.has-carer #open-calendar { left: 134dp; }
+#panel.on-main #open-player, #panel.on-main #sleep, #panel.on-main.has-carer #fish { left: 255dp; }
+#panel.on-main #open-items, #panel.on-main #open-partner, #panel.on-main #open-player { top: 56dp; }
+#panel.on-main #praise, #panel.on-main #scold, #panel.on-main #sleep { top: 135dp; }
+#panel.on-main #open-carer, #panel.on-main #open-calendar, #panel.on-main #fish { top: 214dp; }
 
 #panel.on-main .field-menu-icon {
-	left: 54dp;
-	top: 9dp;
-	width: 60dp;
-	height: 60dp;
+	left: 38dp;
+	top: 4dp;
+	width: 46dp;
+	height: 46dp;
 	padding: 0;
 	border-width: 0;
 }
@@ -118,19 +123,20 @@
 .menu-praise, #panel.on-main.icon-flash .field-entry:focus .menu-praise { decorator: image(menu-praise-icon contain); }
 .menu-scold, #panel.on-main.icon-flash .field-entry:focus .menu-scold { decorator: image(menu-scold-icon contain); }
 .menu-sleep, #panel.on-main.icon-flash .field-entry:focus .menu-sleep { decorator: image(menu-sleep-icon contain); }
-#panel.on-main .menu-fish { height: 60dp; padding: 0; }
-#panel.on-main .menu-carer { height: 60dp; padding: 0; decorator: image(menu-carer-icon contain); }
+#panel.on-main .menu-fish { height: 46dp; padding: 0; }
+#panel.on-main .menu-carer { height: 46dp; padding: 0; decorator: image(menu-carer-icon contain); }
+#panel.on-main .menu-calendar { height: 46dp; padding: 0; decorator: image(/ui/icons/calendar.png contain); }
 
 #panel.on-main .menu-label, #panel.on-main.use-menu-art .menu-label {
-	top: 82dp;
+	top: 56dp;
 	left: 0;
-	width: 168dp;
-	height: 30dp;
+	width: 121dp;
+	height: 19dp;
 	margin: 0;
 	white-space: nowrap;
 	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 30dp;
+	font-size: 19dp;
+	line-height: 19dp;
 	color: #e4e8ee;
 	decorator: none;
 }
@@ -139,15 +145,15 @@
 	color: #efc63c;
 }
 
-/* The cursor: the gold four corners round the icon (87 x 78) instead of the original's three sprites. */
+/* The cursor: the gold four corners round the icon (64 x 55) instead of the original's three sprites. */
 #panel.on-main .cursor-part {
 	display: none;
 }
 
 #panel.on-main .field-menu-focus {
-	left: 41dp;
-	width: 87dp;
-	height: 78dp;
+	left: 29dp;
+	width: 64dp;
+	height: 55dp;
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -635,54 +641,56 @@
    the bar and the figures. */
 #panel.on-main #vitals-box {
 	left: 0;
-	top: 342dp;
-	width: 546dp;
-	height: 108dp;
-	border: 3dp transparent;
+	top: 319dp;
+	width: 390dp;
+	height: 72dp;
+	margin: 0;
+	padding: 0;
+	border-width: 0;
 	background-color: transparent;
 	decorator: ninepatch(nb-box-outer, nb-box-inner, 1) border-box;
 }
-#panel.on-main.has-top-row #vitals-box { top: 462dp; }
-#vitals-box .menu-vital { left: 18dp; width: 498dp; height: 32dp; }
-#menu-vital-0 { top: 13dp; }
-#menu-vital-1 { top: 51dp; }
+#vitals-box .menu-vital { left: 22dp; width: 346dp; height: 19dp; }
+#menu-vital-0 { top: 15dp; }
+#menu-vital-1 { top: 38dp; }
 #vitals-box .menu-vital-label {
 	left: 0;
 	top: 0;
-	width: 46dp;
-	height: 28dp;
-	border: 2dp #7cb6e2;
+	width: 29dp;
+	height: 16dp;
+	border: 1.5dp #7cb6e2;
 	background-color: #050c1a;
 	decorator: none;
 	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 28dp;
+	font-size: 19dp;
+	line-height: 16dp;
 	text-align: center;
 	color: #8fe08a;
 }
 #vitals-box .mp .menu-vital-label { color: #7cc4ff; }
 #vitals-box .menu-vital-value {
-	left: 338dp;
-	top: 1dp;
-	width: 160dp;
+	left: auto;
+	right: 0;
+	top: 0;
+	width: 94dp;
 	font-family: "Pixel Small";
-	font-size: 26dp;
-	line-height: 30dp;
+	font-size: 19dp;
+	line-height: 19dp;
 	text-align: right;
 	color: #f2f0e1;
 }
 #vitals-box .menu-vital-bar {
-	left: 62dp;
+	left: 40dp;
 	right: auto;
-	top: 7dp;
-	width: 256dp;
-	height: 14dp;
-	padding: 2dp;
-	border: 2dp #557ea8;
+	top: 3dp;
+	width: 202dp;
+	height: 7dp;
+	padding: 1.5dp;
+	border: 1.5dp #557ea8;
 	background-color: #050c1a;
 }
 #vitals-box .menu-vital-fill {
-	height: 14dp;
+	height: 7dp;
 	background-color: transparent;
 	decorator: image(nb-strip-hp fill);
 }

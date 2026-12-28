@@ -1,0 +1,9 @@
+/* The money box in the original look: the original's box (theme.rcss .original-box) and ink. */
+
+body #bits-box {
+	border: 3dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+#bits-box { font-family: original-look; color: #e8f3f8; }

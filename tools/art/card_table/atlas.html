@@ -55,7 +55,15 @@ const halo=(c,s)=>`<div class="halo" style="background:radial-gradient(circle,${
 const gem=(c,s)=>`<div class="gem" style="background:${c?`radial-gradient(circle at 35% 30%,#fff,${s} 40%,${c})`:'#12151d'};box-shadow:0 0 0 3px var(--gold),0 0 0 5px #241806"></div>`;
 const glow=(a,b,w)=>`<div class="glow" style="background:transparent;box-shadow:0 0 0 ${w}px ${a},0 0 calc(18px*var(--soft)) calc(6px*var(--soft)) ${b}"></div>`;
 const suit=(n,creature)=>{const[k,a,b]=SUIT[n];return `<div class="frame" style="--k:${k};--k1:${a};--k2:${b}"><div class="bar"></div>${creature?`<div class="signs">${SIGN.join('')}</div>`:''}<div class="plate"></div></div>`};
+const star=(n,far,near,c)=>`<path d="${[...Array(n*2)].map((_,i)=>{const r=i%2?near:far*(1-((i*37)%5)*.07),a=i*Math.PI/n;return (i?'L':'M')+(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1)}).join('')}Z" fill="${c}"/>`;
+const effect=s=>`<svg width="330" height="330" viewBox="-195 -195 390 390"><defs><radialGradient id="fxl"><stop stop-color="#fffdf0"/><stop offset=".34" stop-color="#ffefb0" stop-opacity=".86"/><stop offset=".68" stop-color="#ffd777" stop-opacity=".34"/><stop offset="1" stop-color="#ffc64a" stop-opacity="0"/></radialGradient><radialGradient id="fxr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="190"><stop offset=".12" stop-color="#fff6cc" stop-opacity=".8"/><stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/></radialGradient><radialGradient id="fxd"><stop stop-color="#efe3c8" stop-opacity=".85"/><stop offset="1" stop-color="#cdbb95" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
+const FX={
+light:spin(12,(i,a)=>`<path d="M-3 0 -${i%2?13:19} -${i%2?150:188} ${i%2?13:19} -${i%2?150:188} 3 0Z" fill="url(#fxr)" transform="rotate(${a})"/>`)+'<circle r="150" fill="url(#fxl)"/>',
+burst:star(11,188,70,'#f0701a')+star(11,158,58,'#ffc23c')+star(11,118,44,'#fffbe6'),
+ring:'<circle r="172" fill="none" stroke="#ffd777" stroke-opacity=".5" stroke-width="16"/><circle r="172" fill="none" stroke="#fffbe6" stroke-width="6"/>',
+dust:[[-128,6,40],[-84,-8,50],[-34,4,44],[30,-4,48],[82,6,52],[130,-2,38]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.62}" fill="url(#fxd)"/>`).join('')};
 const DRAW={
+fx:n=>effect(FX[n]),
 suit:n=>suit(n,true),other:()=>suit('plain',false),back,
 badge,slot:()=>'<svg width="246" height="335"><rect x="3" y="3" width="240" height="329" rx="12" fill="#04080e33" stroke="#000a" stroke-width="5" stroke-dasharray="14 10"/><rect x="3" y="3" width="240" height="329" rx="12" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="14 10"/></svg>',
 layer:()=>'<div class="layer"></div>',

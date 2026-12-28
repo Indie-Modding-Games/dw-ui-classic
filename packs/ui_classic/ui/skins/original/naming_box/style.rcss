@@ -18,7 +18,7 @@ body #panel {
 	margin-left: -435dp;
 	padding: 0;
 	box-sizing: border-box;
-	background-color: #0c2031;
+	background-color: #2d3840;
 }
 
 body #title {
@@ -29,7 +29,7 @@ body #title {
 	padding: 0;
 	border-width: 0;
 	line-height: 39dp;
-	color: #ffd84a;
+	color: #fff371;
 }
 
 body #whose {
@@ -124,8 +124,9 @@ body #name-box {
 	padding: 0;
 	box-sizing: border-box;
 	border: 3dp transparent;
-	background-color: transparent;
-	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: #2d3840;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
 }
 
 body #name {
@@ -156,17 +157,17 @@ body #typing {
 	margin: 0;
 	font-size: 22dp;
 	line-height: 26dp;
-	color: #a9c4d2;
+	color: #b2b2b2;
 }
 
 body #panel.touch .button {
-	border: 3dp #33c1e2;
+	border: 3dp #90d9fa;
 	border-radius: 0;
-	background-color: #0c2031f0;
-	color: #e8f3f8;
+	background-color: #2d3840f0;
+	color: #d0d0d0;
 }
 body #name-box.touch {
-	border: 3dp #33c1e2;
+	border: 3dp #90d9fa;
 	border-radius: 0;
-	background-color: #0c2031f0;
+	background-color: #2d3840f0;
 }

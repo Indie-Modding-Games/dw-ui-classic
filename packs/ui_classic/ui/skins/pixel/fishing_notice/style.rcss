@@ -3,7 +3,8 @@
    The «Aceptar» button stays focused for the confirm key but takes no room. */
 
 #panel {
-	top: 486dp;
+	top: auto;
+	bottom: 57dp;
 	width: 786dp;
 	height: 177dp;
 	margin-left: -390dp;

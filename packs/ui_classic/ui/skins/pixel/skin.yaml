@@ -1,7 +1,7 @@
-# The pixel look: the original's layout (extends original) redrawn in the UI concept's look: navy windows with a
+# The pixel look: the original's layout (extends ribbon, which keeps it) redrawn in the UI concept's look: navy windows with a
 # double light-blue line and gold corner brackets, pixel fonts, the gold ▶ cursor with a gold outline on the focused
 # row, key caps for the prompts, the concept's icons and a brandless title (the island with its halo and the
-# «PROJECT FOLDER» plate). The layout and the sprites it keeps come from the original skin, so like that one it needs
+# «PROJECT FOLDER» plate). The layout and the sprites it keeps come from the disc layer, so like the original it needs
 # the images that dwx extract takes from the user's disc: without them it is left out and the game starts with the
 # fallback skin (ui/ui_skin.yaml: fallback).
 #
@@ -9,7 +9,7 @@
 # concept's design system (apps/docs/architecture/ui.md, «The Pixel art skin (id `pixel`)»).
 id: pixel
 name: ui_skin.pixel
-extends: original
+extends: ribbon
 # Yellow arrow with a black rim, as the designer drew it (hotspot at the tip); packages/tooling/make_cursor.py redraws it.
 cursor: cursor
 cursor_hotspot: [1, 1]
@@ -37,7 +37,7 @@ screens:
   destination_choice:
     styles: [panel/style, destination_choice/style]
   dev_menu:
-    styles: [panel/style]
+    styles: [dev_menu/style]
   dialog:
     styles: [panel/style, dialog/style]
   # The DS panel's settings page: the DS panel's sheets.
@@ -160,18 +160,23 @@ screens:
     styles: [touch_layout_editor/style]
   tamer_look:
     styles: [panel/style, skin_picker/style, tamer_look/style]
+  controls:
+    styles: [panel/style, controls/style]
   stream_notice:
     styles: [stream_notice/style]
   versus:
     styles: [panel/style, versus/style]
+  calendar:
+    styles: [calendar/style]
   world_map:
     styles: [world_map/style]
-# The original's layouts (extends original), but the concept draws the title, the slot list and the rules over its
+# The original's layouts, but the concept draws the title, the slot list and the rules over its
 # own 4:3 picture: no widescreen title picture; and the save machine keeps its heading over the save question.
 layout:
   world_map: {look: pixel}
   main_menu: {picture: modern}
   save_slots: {picture: modern, list: rows}
+  new_game_mode: {picture: modern}
   new_game_rules: {picture: modern}
   save_machine: {heading: always}
   # Several needs at once share one pill; the vitals keep their window under the menu; the
@@ -189,6 +194,7 @@ layout:
   collections: {look: window, icons: pixel}
   coop_trade: {look: window, icons: pixel}
   curling_hud: {look: window, icons: pixel}
+  dev_menu: {look: window, icons: pixel}
   discard_menu: {look: window, icons: pixel}
   egg_box: {icons: pixel}
   gym_slots: {icons: pixel}
@@ -200,6 +206,8 @@ layout:
   shop_haggle: {look: window, icons: pixel}
   shop_job_rules: {look: window, icons: pixel}
   trade_menu: {look: window, icons: pixel}
+  card_market: {look: window}
+  card_deck: {look: window}
   tournament_schedule: {look: window}
   coop_duel: {look: window}
   coop_battle: {look: window}
@@ -275,6 +283,10 @@ sprite_sheets:
       cd-glow-chosen-inner: [1941, 1875, 12, 12]
       cd-glow-shadow: [12, 1959, 126, 126]
       cd-glow-shadow-inner: [69, 2016, 12, 12]
+      cd-fx-light: [150, 1959, 330, 330]
+      cd-fx-burst: [492, 1959, 330, 330]
+      cd-fx-ring: [834, 1959, 330, 330]
+      cd-fx-dust: [1176, 1959, 330, 330]
   # Frames, cursor, key caps, tabs and bar fills of the design system, 2 pixels per dp (made from the
   # concept's theme.css values; see the skin's page in apps/docs/architecture/ui.md).
   - name: nb-frames
@@ -356,6 +368,12 @@ sprite_sheets:
       menu-scold-icon: [512, 0, 128, 128]
       menu-settings-icon: [640, 0, 128, 128]
       menu-sleep-icon: [768, 0, 128, 128]
+  # The pointing hand of the bubble's scold alert: the menu's drawing without the scolded ball, which a bubble shows too small.
+  - name: nb-scold
+    image: ui/skins/pixel/assets/scold
+    dp_per_pixel: 0.5
+    sprites:
+      need-scold: [0, 0, 100, 72]
   # The skin's icons in pixel art, a texel per dp: the online ones, the arrows, the weather, the field's need meters and
   # danger alert, the touch panel's, the carer's bag, the medals and the hearts (common/disc_art.lua).
   - name: px-icons

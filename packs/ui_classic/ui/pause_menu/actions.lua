@@ -208,7 +208,7 @@ function pause_actions.page(document, action)
   return nil
 end
 
--- The ribbon's six commands on one row; up and down go to the plates over them (fish, the carer).
+-- The ribbon's six commands on one row; up and down go to the low row under them (the third row).
 local function ribbon_step(index, count)
   local commands = 6
   if index > commands then
@@ -240,7 +240,7 @@ end
 -- The original look's main page: the arrows walk its grid of entries.
 function pause_actions.grid(document, action)
   local grid = { "open-items", "open-partner", "open-player", "praise", "scold", "sleep" }
-  for _, id in ipairs(pause_entries.top_row()) do
+  for _, id in ipairs(pause_entries.third_row()) do
     grid[#grid + 1] = id
   end
   for index, id in ipairs(grid) do

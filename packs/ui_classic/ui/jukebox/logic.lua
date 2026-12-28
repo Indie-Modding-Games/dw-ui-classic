@@ -27,7 +27,7 @@ local function draw_list(document)
     document
       :get("row-" .. row)
       :set_class("playing", shown and not not ui.setting(prefix .. "playing"))
-    if ui.layout("look") then
+    if ui.layout("titles") == "fit" then
       fit_text.fit(document:get("name-" .. row), nil, NameRoom)
     end
   end
@@ -67,7 +67,8 @@ function on_show(document)
   refresh(document)
 end
 
-function on_tick()
+function on_tick(document)
+  screen_fit.counter(document, "frame")
   fit_text.tick()
 end
 

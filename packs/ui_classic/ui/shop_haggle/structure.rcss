@@ -436,6 +436,6 @@ img.row-face {
 	color: #707888;
 }
 
-.hidden, .haggle-offer.hidden, #haggle-face.hidden, #haggle-species-icon.hidden, #haggle-item-icon.hidden {
+.hidden, .haggle-offer.hidden, #haggle-no-offers.hidden, #haggle-face.hidden, #haggle-species-icon.hidden, #haggle-item-icon.hidden {
 	display: none;
 }

@@ -206,6 +206,26 @@ pause_options.display_entries = {
       skin_choice.change(step)
     end,
   },
+  -- The controls page (ui/controls), in a box of its own over this one.
+  {
+    id = "controls",
+    tab = "interface",
+    label = "controls.title",
+    help = "controls.help",
+    kind = "info",
+    tag = false,
+    value = function()
+      return true
+    end,
+    text = function()
+      return t("controls.open")
+    end,
+    change = function(_step, sideways)
+      if not sideways then
+        ui.send(commands.ControlsOpen)
+      end
+    end,
+  },
   -- The refresh rate asked of the screen (Android): 60, 120 or the system's own choice.
   {
     id = "refresh-rate",
@@ -360,7 +380,15 @@ function pause_options.value(entry)
   return game_options.value(entry)
 end
 
+-- Whether Reduce motion keeps the cards still, whatever this row holds.
+function pause_options.stilled(entry)
+  return entry.setting == "card_motion" and options.get("reduced_motion") == true
+end
+
 function pause_options.text(entry)
+  if pause_options.stilled(entry) then
+    return t("pause_menu.card_motion.off")
+  end
   if entry.text ~= nil then
     return entry.text()
   end
@@ -374,11 +402,11 @@ end
 -- Asks the game for the entry's value step away; clamp for left and right (and the arrows), which
 -- stop a number at its ends, while confirming wraps it round (game_options.change).
 function pause_options.change(entry, step, clamp)
-  if pause_options.locked(entry) then
+  if pause_options.locked(entry) or pause_options.stilled(entry) then
     return
   end
   if entry.change ~= nil then
-    entry.change(step)
+    entry.change(step, clamp)
   else
     game_options.change(entry, step, clamp)
   end

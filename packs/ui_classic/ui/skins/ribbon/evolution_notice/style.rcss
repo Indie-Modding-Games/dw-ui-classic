@@ -1,0 +1,32 @@
+/* The evolution notices in the original look: each in a window of the skin, the hold's bar as the status page's, the
+   life warning in the warning red. */
+
+#cancel,
+#life {
+	width: 690dp;
+	padding: 9dp 18dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+	background-color: transparent;
+	font-size: 33dp;
+	line-height: 36dp;
+	color: #e8f3f8;
+}
+
+#life { color: #e03028; }
+
+#cancel-bar {
+	height: 9dp;
+	margin-top: 6dp;
+	border-radius: 0;
+	border: 3dp #04101b;
+	border-right-color: #2b7f9f;
+	border-bottom-color: #2b7f9f;
+	background-color: #123047;
+}
+
+#cancel-fill { height: 9dp; border-radius: 0; background-color: #32c8c8; }
+
+/* The new form's stage: a tag in the original-look font with the chart box's colours of that stage (theme.rcss). */
+#stage-badge { padding: 3dp 18dp; border-width: 3dp; border-radius: 0; font-size: 33dp; font-weight: normal; line-height: 36dp; }

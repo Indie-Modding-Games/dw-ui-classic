@@ -99,6 +99,11 @@ function widgets.pack_name(id)
   return t("card_market.pack." .. id)
 end
 
+-- The family a pack belongs to, the name it goes by.
+function widgets.family_name(id)
+  return t("card_market.set." .. id)
+end
+
 -- The id of the chosen pack.
 function widgets.chosen_pack()
   return widgets.text("pack." .. widgets.number("pack.cursor") .. ".id")

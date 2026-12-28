@@ -114,13 +114,16 @@ local function draw_descriptions(document)
   local current = phase()
   local described = number("shop.described")
   local boxed = current == "description" and described >= 0
-  document:get("description"):set_class("hidden", not boxed)
-  document:get("panel"):set_class("described", boxed)
-  document:get("description-text"):set_text(boxed and description(described) or "")
   local listed = extras() and (current == "list" or current == "description")
   local text = listed and description(focused_row) or ""
   document:get("list-description"):set_class("hidden", text == "")
   document:get("list-description"):set_text(text)
+  -- A skin may show the list's description in the box at the window's foot instead ("listed").
+  local box = document:get("description")
+  box:set_class("hidden", not boxed and text == "")
+  box:set_class("listed", not boxed and text ~= "")
+  document:get("panel"):set_class("described", boxed)
+  document:get("description-text"):set_text(boxed and description(described) or text)
 end
 
 -- A row as one text (row-N-text) and again split into the name part and the price part from the
@@ -314,7 +317,8 @@ function on_device(document)
   refresh_prompts(document)
 end
 
-function on_tick()
+function on_tick(document)
+  screen_fit.counter(document, "frame", "panel")
   fit_text.tick()
 end
 

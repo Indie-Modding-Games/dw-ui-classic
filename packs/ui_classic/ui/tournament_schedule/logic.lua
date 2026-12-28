@@ -84,6 +84,10 @@ function on_device(document)
   document:get("pack-cups-key"):set_prompt("tab_next", true)
 end
 
+function on_tick(document)
+  screen_fit.counter(document, "frame")
+end
+
 function on_setting(document, name)
   if name == "tournament_schedule.revision" then
     refresh(document)

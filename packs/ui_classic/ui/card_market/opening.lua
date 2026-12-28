@@ -6,8 +6,9 @@ opening = {}
 local Common, Rare, Special, Best = 0, 1, 2, 3
 local TearWidth = 310.7
 local FullRow = 5
+local GroupOf = { [Best] = 0, [Special] = 1, [Rare] = 2, [Common] = 3 }
 
-local function pack_back(pack)
+function opening.back_of(pack)
   for set = 0, widgets.number("album.set.count") - 1 do
     if widgets.text("album.set." .. set .. ".id") == pack then
       return widgets.text("album.set." .. set .. ".back")
@@ -31,7 +32,7 @@ end
 
 -- A fan of cards, the last one larger and higher: face down until they are turned.
 local function draw_backs(document, pack)
-  local count, cursor, back = cards.count(), cards.cursor(), pack_back(pack)
+  local count, cursor, back = cards.count(), cards.cursor(), opening.back_of(pack)
   for slot = 0, count - 1 do
     local place = slot - (count - 1) / 2
     local big = slot == count - 1
@@ -166,15 +167,15 @@ function opening.draw_opened(document)
       cards.label(document, left, top - 34, width, "have", t("card_market.tag.shiny"))
     end
   end
+  for _, group in pairs(GroupOf) do
+    widgets.show(document, "group-" .. group, false)
+  end
   document:get("gave"):set_class("lucky", widgets.number("luck.ss_at") > 0)
-  widgets.header(
-    document,
-    t("card_market.pack_title", { pack = widgets.pack_name(pack) }),
-    t(
-      "card_market.result.cards",
-      { count = widgets.number("result.cards"), new = widgets.number("result.new") }
-    )
+  local came = t(
+    "card_market.result.cards",
+    { count = widgets.number("result.cards"), new = widgets.number("result.new") }
   )
+  widgets.header(document, widgets.family_name(pack), widgets.pack_name(pack) .. " · " .. came)
   draw_progress(document, pack)
   document:get("gave-side"):set_text(prize_text())
   rack.write_s(document, "gave-left")
@@ -221,8 +222,6 @@ local function haul_places(has_best)
     [Common] = { left = 32, top = 447, width = 52, room = 1216, row = 99, step = 0 },
   }
 end
-
-local GroupOf = { [Best] = 0, [Special] = 1, [Rare] = 2, [Common] = 3 }
 
 local function draw_group(document, rarity, slots, place)
   local group = GroupOf[rarity]

@@ -1,0 +1,113 @@
+/* The world map in the original look (the original has none): its windows (theme.rcss .original-box), nearly opaque over
+   the drawn island, its yellow for titles and for what is chosen, and its light cyan lines. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+#screen {
+	font-size: 17dp;
+	font-weight: normal;
+	color: #f2f2ea;
+}
+
+#edge {
+	border: 7dp #2a2d31;
+	border-radius: 0;
+	decorator: none;
+}
+
+#edge-line { border: 2dp #33c1e2; }
+
+.box {
+	color: #f2f2ea;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+.plate {
+	color: #f2f2ea;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+.label {
+	font-weight: normal;
+	color: #ffffff;
+	font-effect: outline(2dp #20262b);
+}
+
+.crumb, .turn { color: #b6bcbf; }
+.crumb.on, #card-name, #route-name, .plate-name { font-weight: normal; color: #f8f800; }
+#clock-time { color: #f8f800; }
+#clock-sky { image-color: #ffd84a; }
+.plate-note { color: #f2f2ea; }
+
+#screen .key { border: 2dp #33c1e2; color: #ffd84a; background-color: #0a1826; }
+
+/* The window's own lines are 12dp thick. */
+#screen .box, #screen .plate { padding: 12dp 16dp; }
+#screen #levels, #screen #hints, #screen #tools { height: 52dp; padding: 0 16dp; box-sizing: border-box; }
+
+#screen .key { decorator: none; font-family: "Pixel Body"; font-weight: normal; }
+#screen .key .icon { image-color: #f8f800; }
+.level { color: #b6bcbf; background-color: transparent; border-radius: 0; }
+.tool, .filter, .result, .letter, .way, .mate { background-color: transparent; border-radius: 0; }
+.act {
+	border: 2dp #33c1e2;
+	border-radius: 0;
+	color: #f2f2ea;
+	background-color: #0a1826;
+}
+
+/* What is chosen, or under the pointer. */
+.level.on, .level:hover,
+.tool.on, .tool:hover,
+.filter.on, .filter.focus, .filter:hover,
+.result.focus, .result:hover,
+.letter.focus, .letter:hover,
+.way:hover, .mate.picked, .mate:hover, .act:hover {
+	color: #0a1826;
+	background-color: #ffd84a;
+}
+.filter.focus { background-color: #f8f800; }
+
+.icon { image-color: #f2f2ea; }
+.tool.on > .icon, .tool:hover > .icon,
+.filter.on > .icon, .filter.focus > .icon, .filter:hover > .icon, .way:hover > .icon { image-color: #0a1826; }
+.service > .icon { image-color: #f8f800; }
+#route > .flag, #goal > .flag { image-color: #ff7a5c; }
+
+.side, .count, #card-note, #card-count, #ways-title, #card-bird, #search-text.prompt { color: #b6bcbf; }
+.on > .count, .focus > .count, .filter:hover > .count,
+.focus > .side, .result:hover > .side, .way:hover > .side { color: #0a1826; }
+
+#search-line { border: 2dp #33c1e2; border-radius: 0; background-color: #0a1826; }
+#card-bar { background-color: #15181a; border-radius: 0; }
+#card-fill { background-color: #ffd84a; }
+
+.badge { border: 1dp #ffffff50; background-color: #20262b; }
+.badge .icon { image-color: #ffffff; }
+.badge.found { border-color: #0a1826; background-color: #ffd84a; }
+.badge.found .icon { image-color: #0a1826; }
+
+.pin { image-color: #ffd84a; }
+.friend .pin { image-color: #7fe0a0; }
+.friend.picked .pin { image-color: #ffd84a; }
+.friend.fighting .pin { image-color: #ff7a5c; }
+.face, .mate-face { border: 1dp #20262b; background-color: #0a1826; }
+.mate-face { border: 2dp #7fe0a0; }
+#me-dot { image-color: #ffd84a; }
+.letter, .mate-letter { color: #ffffff; }
+
+.line, .dash { border-color: #2a2620; background-color: #f6e9bd; }
+.drop { border-color: #2a2620; background-color: #e4f6ff; }
+.door { background-color: #f6e9bd; }
+.door .icon { image-color: #2a2620; }
+.dot { background-color: #20262b; }
+.dot .icon, .dot .core { image-color: #ffffff; background-color: #ffffff; }
+.dot .icon { background-color: transparent; }
+.dot.next { background-color: #ffd84a; }
+.dot.unvisited .core { background-color: #8d99ab; }
