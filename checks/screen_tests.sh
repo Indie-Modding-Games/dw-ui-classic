@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# dw-engine's tests of the screens, run on this checkout: every screen against the UI contract, the
-# labels that must fit and the type scale, in every skin and language.
+# The tests of the screens on this checkout: tests/ (every screen in every skin, size and language, the menus with
+# keyboard, pad and pointer) and dw-engine's own tests that read a UI (its contract, that every screen opens).
 #   checks/screen_tests.sh [dw-engine checkout] [part/parts]
-# Without arguments: the engine submodule and every test. 2/4 runs the second of four parts (ci.yml's machines).
-# The checkout holds a CI build of the test programs (PRESET=ci dev.sh build --target dwe_ui_tests
-# dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests). The tests read this checkout's packs through DWE_UI_PACKS,
-# copied under the engine's build folder because its development container only mounts the engine.
+# Without arguments: the engine submodule and every test. 2/8 runs the second of eight parts (ci.yml's machines).
+# The checkout holds a CI build of the test programs (docs/en/editing-screens.md#checks). The tests read this
+# checkout's packs through DWE_UI_PACKS, copied under the engine's build folder because its development container only
+# mounts the engine.
 set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 engine="$(cd "${1:-$repo/engine}" && pwd)"
@@ -18,28 +18,24 @@ rm -rf "$packs"
 mkdir -p "$packs"
 cp -r "$repo/packs/." "$packs/"
 
-rmlui_files="*ScreenLabelFitTests.cpp,*MenuLabelFitTests.cpp,*HudLabelFitTests.cpp,*hud_fit_tests.cpp"
-rmlui_files+=",*PagedListFitTests.cpp,*MapBarFitTests.cpp,*long_names_tests.cpp,*type_scale_tests.cpp,*literal_text_tests.cpp"
-rmlui_files+=",*ShippedSkinFilesTests.cpp,*SkinCatalogTests.cpp,*BattleNumbersTests.cpp"
-rmlui_files+=",*BattleOpeningTests.cpp"
 ui_files="*ui_addon_tests.cpp,*ui_contract_tests.cpp"
 game_files="*game_documents_tests.cpp,*ui_contract_tests.cpp,*world_map_tests.cpp"
 game_files+=",*UiInterfaceRulesTests.cpp,*ScreenContractTests.cpp"
 contract_files="*CommandConstantsTests.cpp"
 
-# The label tests take the longest, so they go in many small slices: the machines share the list and each
-# runs as many at once as it has processors.
-slices=48
+# The screens take the longest, so they go in many small slices: the machines share the list and each runs as many at
+# once as it has processors.
+slices=128
 tasks="$build/screen-tasks"
 rm -rf "$tasks"
 mkdir -p "$tasks"
 {
   echo "ui '$build/packages/engine/ui/dwe_ui_tests' --source-file='$ui_files'"
   echo "game '$build/apps/game/dwe_game_tests' --source-file='$game_files'"
+  echo "opening '$build/packages/engine/ui_rmlui/dwe_ui_rmlui_tests' --source-file='*SkinCatalogTests.cpp'"
   echo "contract '$build/packages/ui_contract/dwe_ui_contract_tests' --source-file='$contract_files'"
   for ((slice = 1; slice <= slices; slice++)); do
-    echo "labels-$slice '$build/packages/engine/ui_rmlui/dwe_ui_rmlui_tests' --source-file='$rmlui_files'" \
-      "--dwe-shard=$slice/$slices"
+    echo "screens-$slice '$build/packages/engine/ui_rmlui/dwe_ui_screen_tests' --dwe-shard=$slice/$slices"
   done
 } | awk -v part="$part" -v parts="$parts" 'NR % parts == part % parts' >"$tasks/list"
 

@@ -1,6 +1,6 @@
 # What the looks that keep the original's arrangement share (original, ribbon and, through it, pixel): the pictures that
 # dwx extract pulls from the user's disc and enlarges x4 with the ui_original recipe
-# (packages/content/enhance/ui_original.recipe.yaml), and how each screen is laid out. It styles nothing and is not
+# (dwx/enhance/ui_original.recipe.yaml in dw-extractor), and how each screen is laid out. It styles nothing and is not
 # offered to the player. Without those images it is left out with every look over it, and the game starts with the
 # fallback one (ui/ui_skin.yaml: fallback).
 id: disc

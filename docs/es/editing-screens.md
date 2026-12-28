@@ -131,13 +131,30 @@ El CI (`.github/workflows/ci.yml`) corre en cada push y pull request:
   (`stylua.toml`). `checks/lua_tools.sh <carpeta>` instala las versiones fijadas.
 - **Aspectos**: `checks/skin_coverage.py`, `checks/skin_look.py` y sus tests
   (`python3 -m unittest discover -s checks/tests`).
-- **Pantallas**: los tests de pantallas de dw-engine sobre este checkout (`checks/screen_tests.sh`): cada pantalla
-  contra el contrato de la interfaz, los textos que tienen que caber y la escala tipográfica, para cada aspecto e
-  idioma. El submódulo `engine` fija el dw-engine contra el que corren; un job compila sus programas de tests
-  (`PRESET=ci packages/tooling/dev.sh build --target dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests dwe_ui_contract_tests` en `engine/`)
-  y cuatro máquinas se reparten los tests (`checks/screen_tests.sh engine 1/4` corre la primera parte), con `DWE_UI_PACKS`
-  apuntando a una copia de `packs/`. Clona con `git submodule update --init engine`
-  (no `--recursive`: dw-engine fija a su vez este repositorio) para correrlos en local.
+- **Pantallas**: `tests/` tiene los tests de cada pantalla: textos que tienen que caber en cada skin, tamaño e idioma,
+  menús manejados con teclado, mando y puntero, la escala tipográfica. Son C++ (doctest) y usan los ayudantes de
+  tests de dw-engine (allí, `packages/engine/ui_rmlui/tests` y `packages/engine/ui/tests`). dw-engine solo prueba su
+  backend y que cada pantalla abra. `checks/screen_tests.sh` los corre sobre este checkout, junto con los tests del
+  contrato de dw-engine. Cada noche corren también con el `main` de dw-engine, porque un texto o una regla que
+  cambia allí puede romper una pantalla aquí.
+
+El submódulo `engine` fija el dw-engine con el que se compilan. Clónalo con `git submodule update --init engine` (no
+`--recursive`: dw-engine fija a su vez este repositorio). Para correrlos en local:
+
+```sh
+mkdir -p engine/build && rsync -a --delete tests/ engine/build/screen-tests/
+git -C engine submodule update --init packages/extractor
+cd engine && export PRESET=ci
+packages/tooling/dev.sh configure -DDWE_SCREEN_TESTS="$PWD/build/screen-tests"
+packages/tooling/dev.sh build --target dwe_ui_screen_tests dwe_ui_tests dwe_ui_rmlui_tests dwe_game_tests \
+  dwe_ui_contract_tests
+cd .. && checks/screen_tests.sh
+```
+
+Todo junto tarda mucho: `checks/screen_tests.sh engine 1/8` corre la primera de ocho partes, como cada máquina del
+CI. Para un solo archivo, corre `engine/build/ci/packages/engine/ui_rmlui/dwe_ui_screen_tests
+--source-file='*HudMinimap*'` en el contenedor (`dev.sh shell -c`), con `DWE_UI_PACKS` apuntando a una copia de
+`packs/` dentro de `engine/build`.
 
 Cuando dw-engine cambia el contrato de la interfaz, sube aquí el submódulo `engine` y allí el pin
 `packages/ui_classic` de dw-engine.
