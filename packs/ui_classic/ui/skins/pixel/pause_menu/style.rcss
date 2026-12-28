@@ -60,8 +60,14 @@
 	line-height: 22dp;
 }
 
-#field-year-label { left: 22dp; }
-#field-year-digits { left: 74dp; }
+#title-date:not(.date-units) #field-year-label,
+#title-date:not(.date-units) #field-year-digits {
+	position: static;
+	display: inline-block;
+	margin-top: 14dp;
+}
+
+#title-date:not(.date-units) #field-year-label { margin-left: 22dp; margin-right: 9dp; }
 #field-day-label { left: auto; right: 61dp; }
 #field-day-digits { left: auto; right: 22dp; }
 

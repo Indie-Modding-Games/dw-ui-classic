@@ -52,7 +52,7 @@ void checkGroup(Ui& ui, std::string_view part, std::string_view label, std::stri
     CHECK(ui.elementText("pause_menu", prefix + "-label") == label);
     const auto before = shownRect(ui, prefix + "-label");
     REQUIRE(before.has_value());
-    CHECK(before->left < digits->left);
+    CHECK(before->right < digits->left);
   }
   if (!unit.empty()) {
     CHECK(ui.elementText("pause_menu", prefix + "-unit") == unit);
