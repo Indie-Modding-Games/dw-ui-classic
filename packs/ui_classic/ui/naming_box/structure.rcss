@@ -28,6 +28,7 @@ body #panel {
 .button { display: block; height: 30dp; line-height: 30dp; margin: 0 0 30dp 0; text-align: center; }
 #grid { float: left; }
 #prompts { clear: both; }
+#prompts .prompt.hidden { display: none; }
 #name-box {
 	position: absolute;
 	left: 50%;

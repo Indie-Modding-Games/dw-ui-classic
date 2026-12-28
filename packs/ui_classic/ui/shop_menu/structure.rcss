@@ -32,6 +32,7 @@
 }
 
 #bits-box.hidden { display: none; }
+.choice.hidden, .row.hidden { display: none; }
 
 .bits-row {
 	display: block;
