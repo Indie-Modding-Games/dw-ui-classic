@@ -276,6 +276,13 @@
 
 #minimap-north { image-color: #efc63c; }
 
+/* With the touch controls: two whole steps of the smaller face, and room for eighteen of its letters in a line. */
+#minimap.touch { width: 282dp; }
+#minimap.touch #minimap-plate { max-width: 276dp; }
+#minimap.touch .face { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
+#minimap.touch #minimap-exit .face { padding-left: 32dp; }
+#minimap.touch #minimap-exit-door { width: 20dp; height: 20dp; margin-top: -10dp; }
+
 /* The menu button (.menu-btn: a thin box 40 from the left, 24 from the bottom, the Tab key cap and "Menu"). */
 #menu-button,
 #menu-button:hover,

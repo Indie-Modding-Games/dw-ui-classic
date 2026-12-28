@@ -812,6 +812,13 @@ body #shop-job-rules:focus { border-color: #ffd51e; background-color: #153653; c
 
 #minimap-north { image-color: #fff371; }
 
+/* With the touch controls: two whole steps of the smaller face, and room for eighteen of its letters in a line. */
+#minimap.touch { width: 282dp; }
+#minimap.touch #minimap-plate { max-width: 276dp; }
+#minimap.touch .face { font-family: "Pixel Small"; font-size: 26dp; line-height: 28dp; }
+#minimap.touch #minimap-exit .face { padding-left: 32dp; }
+#minimap.touch #minimap-exit-door { width: 20dp; height: 20dp; margin-top: -10dp; }
+
 #menu-button {
 	left: 30dp;
 	top: auto;
