@@ -13,7 +13,7 @@
 }
 
 #page { position: absolute; width: 91.6rem; height: 49.85rem; font-family: "Noto Sans"; font-size: 1rem; }
-#page.unfit { visibility: hidden; }
+#page.unfit { display: none; }
 #page div, #page img { position: absolute; }
 #page span { white-space: nowrap; }
 
