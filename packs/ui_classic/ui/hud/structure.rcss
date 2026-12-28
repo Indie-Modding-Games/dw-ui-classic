@@ -40,6 +40,8 @@
 	text-align: center;
 }
 
+#minimap.hidden { display: none; }
+
 #minimap.size-small { width: 192dp; }
 #minimap.size-medium { width: 200dp; }
 #minimap.size-large { width: 236dp; }
