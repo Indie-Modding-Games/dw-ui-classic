@@ -344,4 +344,30 @@ TEST_CASE("the original skin's chart opens on the partner and names one it has n
   CHECK_FALSE(chart.ui->elementHasClass("pause_menu", "player-chart", "partner-outside"));
 }
 
+// The species an expansion adds take the chart past two hundred cells (242 with the largest one).
+TEST_CASE("the original skin's chart draws the last species of a large expansion") {
+  constexpr int Species = 300;
+  ChartPage chart;
+  publishSmallChart(*chart.ui, Species);
+  for (int i = 10; i < Species; ++i) {
+    const std::string base = std::format("player.chart.{}.", i);
+    chart.ui->setSetting(base + "x", 141.0);
+    chart.ui->setSetting(base + "y", 43.0);
+    chart.ui->setSetting(base + "u", 0.0);
+    chart.ui->setSetting(base + "v", 0.0);
+    chart.ui->setSetting(base + "index", static_cast<double>(i));
+    chart.ui->setSetting(base + "id", std::format("new{}", i));
+    chart.ui->setSetting(base + "level", 4.0);
+    chart.ui->setSetting(base + "source", std::string{"texture/etcdat/sboy?palette=0"});
+  }
+  chart.ui->setSetting("player.chart.raised", std::string{});
+  chart.ui->setSetting("player.chart.partner", static_cast<double>(Species - 1));
+
+  chart.open();
+  CHECK(chart.ui->elementHasClass("pause_menu", "chart-partner-note", "hidden"));
+  CHECK(chart.ui->elementShown("pause_menu", "chart-icon-299"));
+  chart.press(input::keys::Return);
+  CHECK(chart.focused() == "chart-cell-299");
+}
+
 } // namespace dwe::ui::skintest

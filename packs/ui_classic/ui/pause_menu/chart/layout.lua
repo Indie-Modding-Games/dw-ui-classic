@@ -20,8 +20,9 @@ pause_chart_layout = {
   -- up a page to show the next.
   page_height = 564,
   -- The chart's cells: the original's 61, and the ones a ruleset's patches add (the hidden
-  -- content, every species as a partner: 113 with both).
-  cell_count = 128,
+  -- content, every species as a partner: 113 with both) and the installed species' (242 with the
+  -- largest expansion). document.rml has a button for each.
+  cell_count = 320,
   boxes = {
     { columns = { 30 }, rows = rows_from(43, 4, 38) },
     { columns = { 67 }, rows = rows_from(43, 4, 38) },
