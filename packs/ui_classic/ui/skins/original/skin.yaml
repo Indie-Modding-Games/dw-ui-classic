@@ -90,6 +90,8 @@ screens:
   # The world map (M key, a dwe improvement): the skin's own boxes and colours.
   calendar:
     styles: [ui/skins/original/calendar/style]
+  notebook:
+    styles: [ui/skins/original/notebook/style]
   world_map:
     styles: [ui/skins/original/world_map/style]
   # The money box that the script opens over the talk: the original's box.

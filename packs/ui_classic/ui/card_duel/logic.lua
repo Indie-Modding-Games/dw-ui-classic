@@ -2,7 +2,8 @@
 -- publishes the duel, or a deck, as the settings card_duel.* and bumps card_duel.revision once per
 -- change (apps/docs/modules/game/card_duel.md lists them); the document only draws them.
 -- table_view.lua draws the table, turn_view.lua the course of the turn, lesson_view.lua the lesson,
--- guide_view.lua How to play, panels.lua what else covers them and motion/ what moves. Every button
+-- guide_view.lua How to play, panels.lua what else covers them, motion/ what moves and living/ the
+-- table under it all, which moves too. Every button
 -- goes to the game as card_duel_action.
 
 local Actions = {
@@ -88,6 +89,7 @@ function on_show(document)
   ui.report("card_duel.fingers", "own")
   card_sounds.open()
   table_motion.open()
+  living_table.open()
   covers.open()
   refresh(document)
   if ui.setting("card_duel.view") == "duel" then
@@ -113,6 +115,7 @@ function on_tick(document, seconds)
   table_view.fit(document)
   local counts = timeline.counted(seconds)
   timeline.tick(counts)
+  living_table.tick(counts)
   turn_view.tick(document, counts)
   fit_text.tick()
 end

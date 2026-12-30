@@ -1,0 +1,14 @@
+/* The notebook in the pixel look: the skin's thin navy box and its yellow, on the keys at its foot. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+.plate {
+	border: 0dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(nb-thin-outer, nb-thin-inner, 1) border-box;
+}
+
+.says { color: #f4f4ee; }
+#keys .key { border: 2dp #78b8f0; border-radius: 3dp; color: #f6e25a; background-color: #222b4a; decorator: none; }
+#close { border: 2dp #78b8f0; border-radius: 3dp; background-color: #222b4a; }
+.stroke { background-color: #f6e25a; }

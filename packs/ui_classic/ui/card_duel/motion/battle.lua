@@ -76,6 +76,7 @@ function battle_motion.evolve(document, before, now, who)
   local starts = join(document, before, now, who, spot)
   local turned = starts + Evolve.gathers + Evolve.turns
   card_sounds.play("evolve", starts + Evolve.gathers * 0.5)
+  living_table.answer("evolve", who, starts + Evolve.gathers * 0.5)
   effects.play(document, "light", starts, spot.x, spot.y, {
     seconds = turned - starts + Evolve.opens + 0.5,
     rise = 0.45,
@@ -243,6 +244,7 @@ function battle_motion.strike(document, before, now, who, at)
     return
   end
   card_sounds.play("hit", hit)
+  living_table.answer("hit", struck, hit)
   effects.play(document, "burst", hit - 0.02, Contact.x + 46 * towards, Contact.y, {
     seconds = 0.42,
     rise = 0.2,
@@ -283,6 +285,7 @@ function battle_motion.fall(document, now, who, at)
   local id = who .. "-active"
   local away = who == "you" and -1 or 1
   card_sounds.play("knockout", at)
+  living_table.answer("knockout", who, at)
   effects.cover(document, id, "shadow", at, { { 0.3, FallenShade } }, true)
   pose.walk(document, who .. "-life", { at = at, keep = true }, { { seconds = 0.25, opacity = 0 } })
   with_forms(document, who, side, {
@@ -343,6 +346,7 @@ function battle_motion.rise(document, now, who)
     { seconds = 0.2, ease = ease.both, y = 0, scale = 1 },
   })
   card_sounds.play("evolve", 0.24)
+  living_table.answer("evolve", who, 0.24)
   card_sounds.play("place", 0.68)
   effects.cover(document, id, "light", 0.3, { { 0.2, 0.7 }, { 0.4, 0 } })
   effects.play(document, "light", 0.3, spot.x, spot.y, {

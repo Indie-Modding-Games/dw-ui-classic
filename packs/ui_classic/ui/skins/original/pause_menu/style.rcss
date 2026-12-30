@@ -283,7 +283,7 @@
 .player-line { color: #fff371; padding: 6dp 12dp; }
 .player-value { color: #d6d6d6; }
 
-/* Field stage: 132 × 110 original pixels (149 with the third row: Carer, Calendar, Fish).
+/* Field stage: 132 × 110 original pixels (149 with the third row: Carer, Calendar, Notebook, Fish).
    The six regular icons start at (20,31), (56,31), (91,31), then y=71.
    Coordinates below account for the panel's one-pixel RCSS border. */
 
@@ -295,14 +295,19 @@
 #panel.on-main #sleep { left: 258dp; top: 201dp; }
 /* Carer (the poop cleanup's carer screen): the poop kit's own bag-and-shovel icon at three times its pixels and its
    name in text, which the original's label sheet never had. */
-#panel.on-main #open-carer, #panel.on-main #open-calendar { left: 45dp; top: 321dp; }
-#panel.on-main #fish, #panel.on-main.has-carer #open-calendar { left: 153dp; top: 321dp; }
-#panel.on-main.has-carer #fish { left: 258dp; }
+#panel.on-main #page-main .third-at-1 { left: 45dp; top: 321dp; }
+#panel.on-main #page-main .third-at-2 { left: 153dp; top: 321dp; }
+#panel.on-main #page-main .third-at-3 { left: 258dp; top: 321dp; }
+#panel.on-main #page-main .third-of-4.third-at-1 { left: 24dp; }
+#panel.on-main #page-main .third-of-4.third-at-2 { left: 111dp; }
+#panel.on-main #page-main .third-of-4.third-at-3 { left: 198dp; }
+#panel.on-main #page-main .third-of-4.third-at-4 { left: 285dp; top: 321dp; }
 .menu-carer { decorator: image(/ui/items/poop_kit.png contain center center); }
 .menu-calendar { decorator: image(/ui/icons/calendar_small.png contain center center); }
+.menu-notebook { decorator: image(/ui/icons/notebook_small.png contain center center); }
 #panel.on-main .menu-carer { height: 48dp; padding-bottom: 18dp; }
-#panel.on-main .menu-calendar { height: 54dp; padding-bottom: 12dp; }
-#panel.on-main.use-menu-art .menu-carer-label, #panel.on-main.use-menu-art .menu-calendar-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
+#panel.on-main .menu-calendar, #panel.on-main .menu-notebook { height: 54dp; padding-bottom: 12dp; }
+#panel.on-main.use-menu-art .menu-carer-label, #panel.on-main.use-menu-art .menu-calendar-label, #panel.on-main.use-menu-art .menu-notebook-label { left: -6dp; width: 96dp; color: #d6d6d6; decorator: none; }
 #panel.on-main.use-menu-art .menu-item-label { left: 9dp; width: 72dp; }
 #panel.on-main.use-menu-art .menu-digimon-label { left: 3dp; width: 84dp; }
 #panel.on-main.use-menu-art .menu-player-label { left: 9dp; width: 84dp; }

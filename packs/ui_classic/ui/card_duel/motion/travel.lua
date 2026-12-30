@@ -84,6 +84,7 @@ function travel.place_creature(document, before, now, who, at)
   })
   card_sounds.play("slide", at)
   card_sounds.play("place", at + Play.seconds + Play.lands * 0.5)
+  living_table.answer("place", who, at + Play.seconds + Play.lands * 0.5)
   local spot = places.of(who, "field")
   effects.play(document, "dust", at + Play.seconds + Play.lands * 0.6, spot.x, spot.y + 100, {
     seconds = 0.5,
@@ -181,6 +182,9 @@ end
 -- The hand's new cards come from the deck; the one of the slot `back`, if any, from the place it
 -- was taken back from.
 function travel.draw_hand(document, slots, side, at, back)
+  if #slots > 0 then
+    living_table.answer("draw", "you", at)
+  end
   for order, slot in ipairs(slots) do
     local id = "hand-" .. slot
     local start = hand_fan.over(places.top("you", "deck", side.deck))
@@ -209,6 +213,7 @@ function travel.draw_hand(document, slots, side, at, back)
 end
 
 function travel.draw_rival(document, first, side, at)
+  living_table.answer("draw", "rival", at)
   local count = side.cards
   for place = first, count - 1 do
     local goal = hand_fan.rival_over(hand_fan.rival_place(place, count))

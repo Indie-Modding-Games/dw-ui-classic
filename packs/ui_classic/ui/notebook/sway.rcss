@@ -1,0 +1,35 @@
+/* What moves by itself: the photos that sway and the dust in the light. The class "life" is off with reduced motion and
+   "lean" keeps half of the dust (logic.lua). The rest moves from motion.lua. */
+
+#pencil { width: 2.6rem; height: 22.15rem; decorator: image(/ui/notebook/art/pencil.webp?downscale=smooth fill); transform-origin: 50% 0; }
+
+@keyframes notebook-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.7deg); } }
+.life.board .slot .swing { animation: 5s sine-in-out infinite alternate notebook-sway; }
+.life.board .place-1 .swing, .life.board .place-4 .swing { animation: 5.8s sine-in-out infinite alternate notebook-sway; }
+.life.board .place-2 .swing, .life.board .place-3 .swing { animation: 6.6s sine-in-out infinite alternate notebook-sway; }
+
+@keyframes notebook-news { from { transform: scale(0.85); } to { transform: scale(1.15); } }
+.life .news { animation: 0.8s sine-in-out infinite alternate notebook-news; }
+
+#dust { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+.life #dust { display: block; }
+@keyframes notebook-mote {
+	0% { transform: translate(0, 0); opacity: 0; }
+	30% { opacity: 0.5; }
+	70% { opacity: 0.35; }
+	100% { transform: translate(6rem, -8rem); opacity: 0; }
+}
+.mote { position: absolute; width: 0.25rem; height: 0.25rem; border-radius: 0.15rem; background-color: #ffe9bd; opacity: 0; animation: 11s sine-in-out infinite notebook-mote; }
+.life.lean .mote.extra { display: none; }
+.mote-0 { left: 11%; top: 20%; }
+.mote-1 { left: 48%; top: 73%; animation: 13s 1.7s sine-in-out infinite notebook-mote; }
+.mote-2 { left: 85%; top: 36%; animation: 15s 3.4s sine-in-out infinite notebook-mote; }
+.mote-3 { left: 21%; top: 89%; animation: 9s 5.1s sine-in-out infinite notebook-mote; }
+.mote-4 { left: 58%; top: 52%; animation: 11s 6.8s sine-in-out infinite notebook-mote; }
+.mote-5 { left: 95%; top: 15%; animation: 13s 8.5s sine-in-out infinite notebook-mote; }
+.mote-6 { left: 32%; top: 68%; animation: 15s 0.8s sine-in-out infinite notebook-mote; }
+.mote-7 { left: 69%; top: 31%; animation: 9s 2.6s sine-in-out infinite notebook-mote; }
+.mote-8 { left: 5%; top: 84%; animation: 12s 4.2s sine-in-out infinite notebook-mote; }
+.mote-9 { left: 42%; top: 47%; animation: 14s 6s sine-in-out infinite notebook-mote; }
+.mote-10 { left: 79%; top: 10%; animation: 10s 7.7s sine-in-out infinite notebook-mote; }
+.mote-11 { left: 15%; top: 63%; animation: 12s 9.4s sine-in-out infinite notebook-mote; }

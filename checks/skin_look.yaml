@@ -25,6 +25,12 @@ allow:
   - {sheet: calendar/structure.rcss, selector: "#screen", skins: [devvago, original, pixel, ribbon], reason: "the ground behind the picture, in a window wider than it"}
   - {sheet: calendar/ground.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the days' slabs: a picture and what is carved on it, the same in every skin"}
   - {sheet: calendar/motion.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the petals, leaves, snow and light of the picture, the same in every skin"}
+  - {sheet: notebook/structure.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the notebook is a drawn thing, ink on paper, the same in every skin; the keys at its foot are the skin's"}
+  - {sheet: notebook/book.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the notebook is a drawn thing, ink on paper, the same in every skin; the keys at its foot are the skin's"}
+  - {sheet: notebook/board.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the notebook is a drawn thing, ink on paper, the same in every skin; the keys at its foot are the skin's"}
+  - {sheet: notebook/map.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the notebook is a drawn thing, ink on paper, the same in every skin; the keys at its foot are the skin's"}
+  - {sheet: notebook/sway.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the notebook is a drawn thing, ink on paper, the same in every skin; the keys at its foot are the skin's"}
+  - {sheet: skins/ribbon/pause_menu/style.rcss, selector: ".menu-notebook", skins: [pixel], reason: "the menu's icons show on its main page only, where the pixel skin draws its own"}
   - {sheet: card_deck/signs.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the colours of the types, the attacks' signs and the bar, the same in every skin"}
   - {sheet: card_deck/structure.rcss, selector: "#scrim", skins: [devvago, original, pixel, ribbon], reason: "darkens the screen behind the builder"}
   - {sheet: card_deck/structure.rcss, selector: "#veil", skins: [devvago, original, pixel, ribbon], reason: "darkens the builder behind its windows"}

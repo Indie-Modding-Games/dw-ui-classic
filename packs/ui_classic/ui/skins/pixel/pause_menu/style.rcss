@@ -107,12 +107,18 @@
 	decorator: none;
 }
 
-#panel.on-main #open-items, #panel.on-main #praise, #panel.on-main #open-carer, #panel.on-main #open-calendar { left: 13dp; }
-#panel.on-main #open-partner, #panel.on-main #scold, #panel.on-main #fish, #panel.on-main.has-carer #open-calendar { left: 134dp; }
-#panel.on-main #open-player, #panel.on-main #sleep, #panel.on-main.has-carer #fish { left: 255dp; }
+#panel.on-main #open-items, #panel.on-main #praise { left: 13dp; }
+#panel.on-main #open-partner, #panel.on-main #scold { left: 134dp; }
+#panel.on-main #open-player, #panel.on-main #sleep { left: 255dp; }
 #panel.on-main #open-items, #panel.on-main #open-partner, #panel.on-main #open-player { top: 56dp; }
 #panel.on-main #praise, #panel.on-main #scold, #panel.on-main #sleep { top: 135dp; }
-#panel.on-main #open-carer, #panel.on-main #open-calendar, #panel.on-main #fish { top: 214dp; }
+#panel.on-main #page-main .third-at-1 { left: 13dp; top: 214dp; }
+#panel.on-main #page-main .third-at-2 { left: 134dp; top: 214dp; }
+#panel.on-main #page-main .third-at-3 { left: 255dp; top: 214dp; }
+#panel.on-main #page-main .third-of-4 { margin-left: -15dp; }
+#panel.on-main #page-main .third-of-4.third-at-2 { left: 104dp; }
+#panel.on-main #page-main .third-of-4.third-at-3 { left: 195dp; }
+#panel.on-main #page-main .third-of-4.third-at-4 { left: 286dp; top: 214dp; }
 
 #panel.on-main .field-menu-icon {
 	left: 38dp;
@@ -132,6 +138,7 @@
 #panel.on-main .menu-fish { height: 46dp; padding: 0; }
 #panel.on-main .menu-carer { height: 46dp; padding: 0; decorator: image(menu-carer-icon contain); }
 #panel.on-main .menu-calendar { height: 46dp; padding: 0; decorator: image(/ui/icons/calendar.png contain); }
+#panel.on-main .menu-notebook { height: 46dp; padding: 0; decorator: image(/ui/icons/notebook.png contain); }
 
 #panel.on-main .menu-label, #panel.on-main.use-menu-art .menu-label {
 	top: 56dp;

@@ -90,6 +90,8 @@ screens:
   # The world map (M key, a dwe improvement): the skin's own boxes and colours.
   calendar:
     styles: [ui/skins/ribbon/calendar/style]
+  notebook:
+    styles: [ui/skins/ribbon/notebook/style]
   world_map:
     styles: [ui/skins/ribbon/world_map/style]
   # The money box that the script opens over the talk: the original's box.

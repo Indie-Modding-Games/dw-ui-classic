@@ -1,0 +1,18 @@
+/* The notebook in the original look (the original has none): its windows and its yellow, on the keys at its foot. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+.plate {
+	box-sizing: content-box;
+	margin-top: -3dp;
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: #2d3840e8;
+	decorator: original-box(3dp) border-box, image(box-tl scale-none left top) border-box, image(box-tr scale-none right top) border-box,
+		image(box-bl scale-none left bottom) border-box, image(box-br scale-none right bottom) border-box;
+}
+
+.says { color: #f2f2ea; }
+#keys .key { border: 2dp #90d9fa; border-radius: 0; color: #f6e25a; background-color: #24272a; decorator: none; }
+#close { border: 2dp #90d9fa; border-radius: 0; background-color: #24272a; }
+.stroke { background-color: #f6e25a; }

@@ -36,7 +36,7 @@ struct Tab {
   std::span<const std::string_view> rows;
 };
 // The item icons' row (item-art) comes third in the skins that have them drawn twice (tabsIn).
-inline constexpr std::array<std::string_view, 39> GameRows{"style",
+inline constexpr std::array<std::string_view, 40> GameRows{"style",
                                                            "map-art",
                                                            "island-nature",
                                                            "weather-effects",
@@ -49,6 +49,7 @@ inline constexpr std::array<std::string_view, 39> GameRows{"style",
                                                            "walk-control",
                                                            "autosave",
                                                            "minimap-items",
+                                                           "notebook-hints",
                                                            "evolution-requirements",
                                                            "canonical-stages",
                                                            "status-extras",
@@ -82,21 +83,21 @@ inline constexpr std::array<std::string_view, 18> GraphicsRows{
     "shadows",         "weather",       "seasons"};
 inline constexpr std::array<std::string_view, 3> SoundRows{"music-volume", "effects-volume",
                                                            "nature-volume"};
-inline constexpr std::array<std::string_view, 17> InterfaceRows{
+inline constexpr std::array<std::string_view, 18> InterfaceRows{
     "ui-skin",          "controls",     "ui-scale",        "language",      "text-font",
     "translated-signs", "show-minimap", "minimap-enemies", "digital-time",  "need-bubble-style",
     "need-meters",      "danger-alert", "damage-arrows",   "favorite-food", "reduce-flashes",
-    "reduced-motion",   "card-motion"};
+    "reduced-motion",   "card-motion",  "notebook-style"};
 inline const std::array<Tab, 4> Tabs{{{.id = "game", .rows = GameRows},
                                       {.id = "graphics", .rows = GraphicsRows},
                                       {.id = "sound", .rows = SoundRows},
                                       {.id = "interface", .rows = InterfaceRows}}};
 // The original skin adds its font row after the original-look text's.
-inline constexpr std::array<std::string_view, 18> OriginalInterfaceRows{
+inline constexpr std::array<std::string_view, 19> OriginalInterfaceRows{
     "ui-skin",           "controls",         "ui-scale",     "language",        "text-font",
     "original-font",     "translated-signs", "show-minimap", "minimap-enemies", "digital-time",
     "need-bubble-style", "need-meters",      "danger-alert", "damage-arrows",   "favorite-food",
-    "reduce-flashes",    "reduced-motion",   "card-motion"};
+    "reduce-flashes",    "reduced-motion",   "card-motion",  "notebook-style"};
 // The game's rows with the item icons' one in its place.
 inline constexpr auto RenewedIconGameRows = [] {
   constexpr std::size_t Place = 2;
