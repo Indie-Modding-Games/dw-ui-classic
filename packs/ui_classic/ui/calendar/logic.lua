@@ -138,6 +138,8 @@ end
 function on_tick(document)
   fit(document)
   if view.unit ~= nil then
+    -- A slow machine lays out once in many ticks: measured for as long as the page is open.
+    writing.measure()
     writing.tick(document, view.unit)
   end
 end
