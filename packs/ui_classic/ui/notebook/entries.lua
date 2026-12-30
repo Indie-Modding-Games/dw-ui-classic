@@ -13,7 +13,7 @@ local Kinds = {
 local MapLeft, MapTop, MapWidth, MapHeight = 72, 193, 1258, 785
 local ApartAcross, ApartDown = 232, 196
 local EdgeAcross, EdgeDown = 116, 84
-local LabelRooms = { book = 258, board = 268, map = 222 }
+local LabelRooms = { book = 240, board = 268, map = 222 }
 
 function entries.picture(entry, kind)
   return entry.drawing .. "_" .. kind .. ".webp?downscale=smooth"

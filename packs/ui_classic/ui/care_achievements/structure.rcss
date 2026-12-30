@@ -102,8 +102,8 @@ body {
 
 .ach-name {
 	flex: 1;
+	min-width: 0;
 	white-space: nowrap;
-	overflow: hidden;
 }
 
 #scrim #ach-list .ach-row.locked .ach-name {
@@ -146,6 +146,15 @@ body {
 	width: auto;
 	height: 8dp;
 	margin: 2dp 0 10dp 0;
+}
+
+/* The state and how far it is share a line, and break only when they do not fit. */
+#detail-standing {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
 }
 
 #ach-empty {

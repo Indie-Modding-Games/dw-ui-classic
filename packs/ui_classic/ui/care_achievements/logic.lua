@@ -116,7 +116,9 @@ local function fill_row(document, row, list)
   element:set_class("held", entry.held)
   element:set_class("locked", not (entry.held or entry.info))
   set_mark(document, "ach-ribbon-" .. row, "ach-shadow-" .. row, entry.held)
-  document:get("ach-name-" .. row):set_text(entry.name or t(entry.name_key))
+  local text = document:get("ach-text-" .. row)
+  text:set_text(entry.name or t(entry.name_key))
+  fit_text.fit(document:get("ach-name-" .. row), { text })
   document:get("ach-count-" .. row):set_text(row_count(entry))
   set_bar(document, "ach-bar-" .. row, "ach-fill-" .. row, entry, not entry.held)
 end
@@ -236,6 +238,10 @@ end
 function on_show(document)
   draw_medals(document)
   show_section(document, "carer")
+end
+
+function on_tick()
+  fit_text.tick()
 end
 
 function on_setting(document, name)
