@@ -740,6 +740,26 @@
                     <button id="city-cell-61" class="city-cell hidden" onclick="city_pick(document, 61)"><img id="city-icon-61" class="city-icon"/></button>
                     <button id="city-cell-62" class="city-cell hidden" onclick="city_pick(document, 62)"><img id="city-icon-62" class="city-icon"/></button>
                     <button id="city-cell-63" class="city-cell hidden" onclick="city_pick(document, 63)"><img id="city-icon-63" class="city-icon"/></button>
+                    <button id="city-cell-64" class="city-cell hidden" onclick="city_pick(document, 64)"><img id="city-icon-64" class="city-icon"/></button>
+                    <button id="city-cell-65" class="city-cell hidden" onclick="city_pick(document, 65)"><img id="city-icon-65" class="city-icon"/></button>
+                    <button id="city-cell-66" class="city-cell hidden" onclick="city_pick(document, 66)"><img id="city-icon-66" class="city-icon"/></button>
+                    <button id="city-cell-67" class="city-cell hidden" onclick="city_pick(document, 67)"><img id="city-icon-67" class="city-icon"/></button>
+                    <button id="city-cell-68" class="city-cell hidden" onclick="city_pick(document, 68)"><img id="city-icon-68" class="city-icon"/></button>
+                    <button id="city-cell-69" class="city-cell hidden" onclick="city_pick(document, 69)"><img id="city-icon-69" class="city-icon"/></button>
+                    <button id="city-cell-70" class="city-cell hidden" onclick="city_pick(document, 70)"><img id="city-icon-70" class="city-icon"/></button>
+                    <button id="city-cell-71" class="city-cell hidden" onclick="city_pick(document, 71)"><img id="city-icon-71" class="city-icon"/></button>
+                    <button id="city-cell-72" class="city-cell hidden" onclick="city_pick(document, 72)"><img id="city-icon-72" class="city-icon"/></button>
+                    <button id="city-cell-73" class="city-cell hidden" onclick="city_pick(document, 73)"><img id="city-icon-73" class="city-icon"/></button>
+                    <button id="city-cell-74" class="city-cell hidden" onclick="city_pick(document, 74)"><img id="city-icon-74" class="city-icon"/></button>
+                    <button id="city-cell-75" class="city-cell hidden" onclick="city_pick(document, 75)"><img id="city-icon-75" class="city-icon"/></button>
+                    <button id="city-cell-76" class="city-cell hidden" onclick="city_pick(document, 76)"><img id="city-icon-76" class="city-icon"/></button>
+                    <button id="city-cell-77" class="city-cell hidden" onclick="city_pick(document, 77)"><img id="city-icon-77" class="city-icon"/></button>
+                    <button id="city-cell-78" class="city-cell hidden" onclick="city_pick(document, 78)"><img id="city-icon-78" class="city-icon"/></button>
+                    <button id="city-cell-79" class="city-cell hidden" onclick="city_pick(document, 79)"><img id="city-icon-79" class="city-icon"/></button>
+                    <button id="city-cell-80" class="city-cell hidden" onclick="city_pick(document, 80)"><img id="city-icon-80" class="city-icon"/></button>
+                    <button id="city-cell-81" class="city-cell hidden" onclick="city_pick(document, 81)"><img id="city-icon-81" class="city-icon"/></button>
+                    <button id="city-cell-82" class="city-cell hidden" onclick="city_pick(document, 82)"><img id="city-icon-82" class="city-icon"/></button>
+                    <button id="city-cell-83" class="city-cell hidden" onclick="city_pick(document, 83)"><img id="city-icon-83" class="city-icon"/></button>
                   </div>
                   <div id="city-cursor" class="hidden"></div>
                   <div id="city-footer">
