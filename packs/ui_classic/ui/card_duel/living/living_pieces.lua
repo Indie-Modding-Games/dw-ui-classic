@@ -6,6 +6,11 @@ living_pieces = {}
 local Dp = 1280 / 1920
 local OpacitySteps = 64
 
+-- A step too small to be seen is not worth writing.
+local function fine(value, steps)
+  return math.floor(value * steps + 0.5) / steps
+end
+
 -- The part of the atlas goes as a share of what is left over: it holds at any size of the window.
 local function share(corner, size, whole)
   return string.format("%.5f%%", whole > size and 100 * corner / (whole - size) or 0)
@@ -50,18 +55,33 @@ function living_pieces.put(piece, to)
   local row = piece.row
   local scale = row.scale or 1
   local size = Dp / scale
-  local transform = string.format(
-    "translate(%.2fdp, %.2fdp) rotate(%.2fdeg) skewX(%.2fdeg) scale(%.4f, %.4f) rotate(%.2fdeg)",
-    piece.x + (to.x or 0) - row[8] * scale,
-    piece.y + (to.y or 0) - row[9] * scale,
-    to.angle or 0,
-    to.lean or 0,
-    size * (to.wide or 1),
-    size * (to.high or 1),
-    to.first or 0
-  )
-  if transform ~= piece.transform then
-    piece.transform = transform
-    piece.element:set_property("transform", transform)
+  local x = fine(piece.x + (to.x or 0) - row[8] * scale, 20)
+  local y = fine(piece.y + (to.y or 0) - row[9] * scale, 20)
+  local angle, lean = fine(to.angle or 0, 20), fine(to.lean or 0, 20)
+  local wide, high = fine(size * (to.wide or 1), 1000), fine(size * (to.high or 1), 1000)
+  if
+    x == piece.at_x
+    and y == piece.at_y
+    and angle == piece.angle
+    and lean == piece.lean
+    and wide == piece.wide
+    and high == piece.high
+  then
+    return
   end
+  piece.at_x, piece.at_y, piece.angle, piece.lean, piece.wide, piece.high =
+    x, y, angle, lean, wide, high
+  piece.element:set_property(
+    "transform",
+    string.format(
+      "translate(%.2fdp, %.2fdp) rotate(%.2fdeg) skewX(%.2fdeg) scale(%.4f, %.4f) rotate(%.2fdeg)",
+      x,
+      y,
+      angle,
+      lean,
+      wide,
+      high,
+      to.first or 0
+    )
+  )
 end

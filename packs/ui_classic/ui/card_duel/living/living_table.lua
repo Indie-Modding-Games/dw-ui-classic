@@ -164,6 +164,20 @@ function living_table.touch_ground(column, row)
   end
 end
 
+-- Moving a piece is the dearest part of the table, so after a first time for all a piece moves
+-- every second time, what only sways every third, and every sixth while nothing pushes it.
+local function move_pieces()
+  local all = scene.turn == nil
+  scene.turn = ((scene.turn or -1) + 1) % 6
+  for place, piece in ipairs(scene.pieces) do
+    local kind = piece.kind
+    local every = kind and kind.move == "sway" and (piece.calm and 6 or 3) or 2
+    if kind and (all or (place + scene.turn) % every == 0) then
+      living_moves[kind.move](piece, kind, clock, scene)
+    end
+  end
+end
+
 function living_table.tick(seconds)
   if not scene then
     return
@@ -172,10 +186,6 @@ function living_table.tick(seconds)
   clock = clock + step
   living_events.forget(clock)
   scene.flow = scene.flow + step * living_lights.pace(clock)
-  for _, piece in ipairs(scene.pieces) do
-    if piece.kind then
-      living_moves[piece.kind.move](piece, piece.kind, clock, scene)
-    end
-  end
+  move_pieces()
   living_specks.tick(scene, clock)
 end

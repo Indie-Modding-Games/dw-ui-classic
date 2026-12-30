@@ -11,6 +11,10 @@ living_moves = {
 
 local Turn = 2 * math.pi
 
+local function swing(size, phase)
+  return size and size * math.sin(phase) or 0
+end
+
 local function starts(now)
   return math.min(1, now * 2)
 end
@@ -40,13 +44,14 @@ function living_moves.sway(piece, kind, now)
   local begun, dice = starts(now), piece.dice
   local phase = Turn * now / (kind.period or 4)
     + (kind.wave and -piece.x / kind.wave or dice[1] * 3)
-  local angle = begun * (kind.turn or 0) * math.sin(phase)
-  local x = begun * (kind.x or 0) * math.sin(phase * 0.8 + dice[2] * 3)
-  local y = begun * (kind.y or 0) * math.sin(phase * 1.2 + dice[3] * 3)
-  local lean, squash = 0, begun * (kind.breath or 0) * math.sin(phase * 1.1)
+  local angle = begun * swing(kind.turn, phase)
+  local x = begun * swing(kind.x, phase * 0.8 + dice[2] * 3)
+  local y = begun * swing(kind.y, phase * 1.2 + dice[3] * 3)
+  local lean, squash = 0, begun * swing(kind.breath, phase * 1.1)
   if kind.spin then
     angle = angle + kind.spin * (now - 1 + math.exp(-now))
   end
+  angle = angle + (piece.kept or 0)
   living_events.feel(piece, now, function(_, age, strength, dx, dy)
     local pulse = strength * shake(age, kind.speed or 9, 0.5)
     local away = strength * rise(age, 0.12, 0.7)
@@ -58,6 +63,8 @@ function living_moves.sway(piece, kind, now)
     y = y + dy * away * (kind.push or 0) + hop(age / 0.42, strength * (kind.jump or 0))
     lean = lean - dx * away * (kind.bend or 0)
     squash = squash + pulse * (kind.squash or 0)
+  end, kind.whirl and function(_, strength)
+    return strength * kind.whirl
   end)
   local dim = 0
   if kind.blink then
@@ -106,18 +113,21 @@ end
 -- it and pushes it away.
 local Fright = { hit = 1.3, win = 1.4, evolve = 1.1, touch = 1.5, knockout = 0.4 }
 local OtherFright = 0.25
+local Sent = 2.4
 
 function living_moves.fly(piece, kind, now)
   local row = piece.row
   local flown = math.max(0, now - 0.3 - (0.25 * row.number) % 1.1)
-  local phase = Turn * (flown - 1.2 * (1 - math.exp(-flown / 1.2))) / row.period
+  local phase = Turn * (flown - 1.2 * (1 - math.exp(-flown / 1.2))) / row.period + (piece.kept or 0)
   local hurry, x, y = 0, 0, 0
   living_events.feel(piece, now, function(event, age, strength, dx, dy)
     local fright = strength * (Fright[event.kind] or OtherFright)
-    phase = phase + fright * 2.4 * (1 - math.exp(-age / 0.9))
+    phase = phase + fright * Sent * (1 - math.exp(-age / 0.9))
     hurry = hurry + fright * rise(age, 0.1, 0.9)
     local away = fright * kind.push * rise(age, 0.35, 0.8)
     x, y = x + dx * away, y + dy * away
+  end, function(event, strength)
+    return strength * (Fright[event.kind] or OtherFright) * Sent
   end)
   hurry = math.min(1, hurry)
   local nose_x, nose_y = math.cos(row.head), -math.sin(row.head)

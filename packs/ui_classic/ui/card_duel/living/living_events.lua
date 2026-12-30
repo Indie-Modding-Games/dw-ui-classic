@@ -19,6 +19,8 @@ local Middle = { x = 640, y = 330 }
 local PushesApart = 0.2
 local OtherSide = 0.4
 local Lasts = 9
+local Moves = 2
+local Over = 5.5
 local live = {}
 
 function living_events.clear()
@@ -69,8 +71,11 @@ local function felt_by(event, piece)
   }
 end
 
--- Calls `each(event, age, strength, dx, dy)` for every push a piece feels now.
-function living_events.feel(piece, now, each)
+-- Calls `each(event, age, strength, dx, dy)` for every push a piece feels now. When it is over the
+-- piece keeps what it was sent on for good: `keeps(event, strength)` says how much. A piece that
+-- nothing pushes is calm.
+function living_events.feel(piece, now, each, keeps)
+  piece.calm = true
   for _, event in ipairs(live) do
     local felt = event.felt[piece]
     if felt == nil then
@@ -78,11 +83,19 @@ function living_events.feel(piece, now, each)
       event.felt[piece] = felt
     end
     if felt.strength > 0.01 then
+      local first = now - event.at - felt.late
       for push = 0, felt.pushes - 1 do
-        local age = now - event.at - felt.late - push * PushesApart
+        local age = first - push * PushesApart
         if age > 0 then
           each(event, age, felt.strength, felt.dx, felt.dy)
+          piece.calm = piece.calm and age > Moves
         end
+      end
+      if first > Over then
+        if keeps then
+          piece.kept = (piece.kept or 0) + felt.pushes * keeps(event, felt.strength)
+        end
+        felt.strength = 0
       end
     end
   end
