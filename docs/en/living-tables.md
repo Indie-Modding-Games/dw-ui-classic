@@ -5,7 +5,9 @@ stays whole at the bottom; the moving pieces lie over it and at rest they look l
 when the cards' movement is off, for a table without a scene, and when a pack brings the picture without its atlas.
 
 - `ui/card_duel/living/tables/<table>.lua`: the scene of a table. `document.rml` loads each one.
-- `duel/table/<table>_living.webp`, beside the table's picture: its atlas, at most 4096 pixels a side.
+- `duel/table/<table>_scene_<n>.webp`, beside the table's picture: the sheets of its atlas, about 768x576 each. A sheet
+  is read and decoded between two frames, so a big one would stop the duel as it opens. They load one at a time while the
+  picture stands in, and the scene appears once all are there.
 - `ui/card_duel/living/`: the player, the same for every table. Nothing in it knows a table by name.
 
 ## A scene
@@ -14,8 +16,8 @@ Positions are pixels of the 1920x1080 picture for the pieces, and 1280x720 for l
 
 | Field | What it holds |
 |---|---|
-| `atlas`, `width`, `height` | the atlas' file and size |
-| `pieces` | `{ kind, atlas x, atlas y, width, height, x, y, turn x, turn y, ... }`, drawn in this order. The turning point counts from the piece's corner |
+| `atlas`, `sheets` | the start of the sheets' file name, and the width and height of each |
+| `pieces` | `{ kind, sheet x, sheet y, width, height, x, y, turn x, turn y, sheet, ... }`, drawn in this order. The turning point counts from the piece's corner |
 | `kinds` | how each kind of piece moves: `move` names a function of `living_moves.lua`, the rest are its numbers. A kind without a row stays still (`ground`) |
 | `lamps` | where a finger finds each lamp |
 | `specks` | the small pictures of the air, as rows of `pieces` |
@@ -24,7 +26,7 @@ Positions are pixels of the 1920x1080 picture for the pieces, and 1280x720 for l
 A piece may also have `scale` (its picture is smaller than what it covers), `side` (`you`, `rival`, `both`), `lamp` (its
 number), `up` (light that a lamp adds, or takes away), `angle` (its part of a ring) and `frame` (its moment of a surface).
 
-`asleep = true` lets the finger through. A corner in the atlas is a multiple of 8, with 6 empty pixels between two
+`asleep = true` lets the finger through. A corner in a sheet is a multiple of 8, with 6 empty pixels between two
 pieces, so a smaller window shows no line of a neighbour.
 
 ## Moves

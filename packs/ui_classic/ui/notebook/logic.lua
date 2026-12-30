@@ -39,7 +39,6 @@ local function fit(document)
   page:set_property("top", string.format("%.2fdp", (height - Height * unit) / 2))
   page:set_class("unfit", false)
   document:get("close"):set_property("margin-right", string.format("%.1fpx", cut_out))
-  writing.measure()
   -- The table goes on past the page.
   local cover = math.max(width / Width, height / Height)
   if view.design == "board" then
@@ -209,6 +208,8 @@ end
 function on_tick(document, seconds)
   fit(document)
   if detail.unit ~= nil then
+    -- A slow machine lays out once in many ticks: measured for as long as the page is open.
+    writing.measure()
     writing.tick(document, detail.unit)
     detail.tick(document)
   end

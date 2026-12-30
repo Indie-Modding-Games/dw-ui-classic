@@ -5,5 +5,7 @@
 .piece, .speck { position: absolute; left: 0; top: 0; }
 .lamp-spot { position: absolute; width: 64dp; height: 64dp; }
 .piece.none, .speck.none, .lamp-spot.none { display: none; }
+#living-sheet { position: absolute; left: 0; top: 0; width: 2dp; height: 2dp; pointer-events: none; }
+#living.loading .piece, #living.loading .speck, #living.loading .lamp-spot { display: none; }
 .piece.asleep, .speck { pointer-events: none; }
 .ground-cell { position: absolute; width: 80dp; height: 80dp; }

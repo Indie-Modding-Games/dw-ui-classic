@@ -1,7 +1,8 @@
 -- The table under the cards moves and answers what happens on it. A table's scene
 -- (living/tables/<table>.lua) lists its pieces and how each kind moves. They lie over the table's
 -- own picture, which stays whole: with the cards' movement off, for a table without a scene and
--- when its atlas is not there, that picture is all there is.
+-- when its atlas is not there, that picture is all there is. It also stands in while the sheets of
+-- the atlas load, one at a time, so that no frame waits for all of them.
 
 living_table = {}
 living_tables = {}
@@ -14,6 +15,7 @@ local TouchFeels = 85
 local Cell = 80
 local Middle = 332
 local Dp = 1280 / 1920
+local SheetsApart = 3
 local scene, shown = nil, nil
 local clock, touched_at = 0, 0
 
@@ -26,6 +28,7 @@ local function clear(document)
   end
   living_specks.clear(document)
   living_events.clear()
+  document:get("living"):set_class("loading", false)
 end
 
 local function by_name(rows)
@@ -68,12 +71,30 @@ local function add_piece(document, place, row, kind)
   end
 end
 
+-- A sheet loads when something shows it for the first time. Each has its own drawn frame. The tick
+-- that shows the scene must also move all its pieces: until then only its ground has a place.
+local function load_sheets()
+  scene.loading = scene.loading + 1
+  local sheet = scene.loading // SheetsApart
+  if scene.loading % SheetsApart ~= 0 then
+    return
+  end
+  if sheet <= #scene.sheets then
+    living_pieces.show_sheet(scene.loader, scene, sheet)
+  else
+    scene.loading = nil
+    scene.root:set_class("loading", false)
+  end
+end
+
 local function build(document, name, folder)
   local data = living_tables[name]
   scene = {
     path = folder .. data.atlas,
-    width = data.width,
-    height = data.height,
+    sheets = data.sheets,
+    loader = document:get("living-sheet"),
+    root = document:get("living"),
+    loading = 0,
     airs = data.airs or {},
     lamps = data.lamps or {},
     specks = by_name(data.specks),
@@ -93,6 +114,7 @@ local function build(document, name, folder)
     spot:set_property("top", lamp[2] - LampSpot / 2 .. "dp")
     spot:set_class("none", false)
   end
+  scene.root:set_class("loading", true)
 end
 
 -- A new document has nothing on it yet.
@@ -115,7 +137,7 @@ function living_table.show(document, path)
 end
 
 local function add(kind, who, touched)
-  if scene then
+  if scene and not scene.loading then
     living_specks.answer(scene, living_events.add(kind, who, clock, touched))
   end
 end
@@ -183,13 +205,20 @@ function living_table.tick(seconds)
   if not scene then
     return
   end
+  local drawn = ui.frames() ~= scene.frame
+  scene.frame = ui.frames()
+  if scene.loading and drawn then
+    load_sheets()
+  end
+  if scene.loading then
+    return
+  end
   local step = seconds / timeline.pace()
   clock = clock + step
   living_events.forget(clock)
   scene.flow = scene.flow + step * living_lights.pace(clock)
   scene.turn, scene.gone = (scene.turn + 1) % 6, scene.gone + 1
-  if ui.frames() ~= scene.frame then
-    scene.frame = ui.frames()
+  if drawn then
     move_pieces(scene.gone)
     living_specks.tick(scene, clock, scene.gone)
     scene.gone = 0

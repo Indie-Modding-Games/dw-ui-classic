@@ -18,7 +18,7 @@
 #goal-title, #name, #progress, #place { transform-origin: 0 50%; }
 
 /* What the goal asks for besides its entries: a box, with a tick once it is so. */
-.need { display: none; font-size: 1.5rem; line-height: 1.5em; color: #6a5138; }
+.need { display: none; width: 40rem; font-size: 1.5rem; line-height: 1.5em; color: #6a5138; }
 .need.shown { display: block; }
 .box { left: 0; top: 0.5rem; width: 1.3rem; height: 1.3rem; border: 0.15rem #8a6a45; border-radius: 0.2rem; box-sizing: border-box; }
 .tick { display: none; left: 0.45rem; top: 0.1rem; width: 0.6rem; height: 1.3rem; border-width: 0 0.25rem 0.25rem 0; border-color: #1f6b3f; box-sizing: border-box; transform: rotate(38deg); }

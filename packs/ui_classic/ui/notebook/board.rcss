@@ -23,7 +23,7 @@
 .board #goal-photo { display: block; left: 37.25rem; top: 5rem; width: 21.5rem; height: 23.5rem; }
 .board #goal-photo .paper { left: -1.5rem; top: -1.5rem; width: 24.5rem; height: 26.5rem; decorator: image(/ui/notebook/art/photo_big.webp?downscale=smooth fill); }
 #goal-picture { left: 1.3rem; top: 1.3rem; width: 18.9rem; height: 16.3rem; overflow: hidden; background-color: #1b2430; }
-#goal-name { left: -4.25rem; top: 17.9rem; width: 30rem; text-align: center; font-size: 1.8rem; line-height: 1.2em; }
+#goal-name { left: -14.25rem; top: 17.9rem; width: 50rem; text-align: center; font-size: 1.8rem; line-height: 1.2em; }
 #goal-count { left: -4.25rem; top: 20.1rem; width: 30rem; text-align: center; font-size: 1.5rem; line-height: 1.5em; color: #6a5138; }
 .board.needs #goal-picture { height: 12.2rem; }
 .board.needs #goal-name { top: 13.7rem; }

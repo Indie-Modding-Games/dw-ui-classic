@@ -31,6 +31,11 @@ function entries.kind(design, level)
   return Kinds[design][level]
 end
 
+-- A photo fills its frame; a pencil drawing shows whole.
+local function fit(design, level)
+  return design == "board" and level > 1 and "cover" or "contain"
+end
+
 local function clamp(value, low, high)
   return math.max(low, math.min(high, value))
 end
@@ -75,11 +80,7 @@ local function draw_slot(document, design, slot, entry, chosen, fresh)
   element:set_class("fresh", fresh)
   local kind = entries.kind(design, level)
   local picture = document:get("picture-" .. slot)
-  entries.show(
-    picture,
-    kind and entries.picture(entry, kind),
-    design == "board" and "cover" or "contain"
-  )
+  entries.show(picture, kind and entries.picture(entry, kind), fit(design, level))
   entries.show(document:get("was-" .. slot), nil)
   local label = level > 0 and notebook.name_of(entry) or ""
   writing.put(document, "label-" .. slot, label, LabelRooms[design])
@@ -115,9 +116,12 @@ end
 function entries.reveal(document, design, slot, entry, before)
   local was = entries.kind(design, before)
   local now = entries.kind(design, entry.level)
-  local fit = design == "board" and "cover" or "contain"
   if was ~= now then
-    entries.show(document:get("was-" .. slot), was and entries.picture(entry, was), fit)
+    entries.show(
+      document:get("was-" .. slot),
+      was and entries.picture(entry, was),
+      fit(design, before)
+    )
     motion.fade(document:get("picture-" .. slot), 0.5, 0.9)
   end
   if entry.level == notebook.Done and design ~= "map" then

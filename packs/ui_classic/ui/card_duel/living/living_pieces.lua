@@ -1,4 +1,4 @@
--- A picture of a living table's atlas on an element of the document: which part of the atlas it
+-- A picture of a living table's atlas on an element of the document: which part of which sheet it
 -- shows and where it is drawn. The numbers of a row are pixels of the 1920x1080 picture:
 
 living_pieces = {}
@@ -16,9 +16,19 @@ local function share(corner, size, whole)
   return string.format("%.5f%%", whole > size and 100 * corner / (whole - size) or 0)
 end
 
+local function picture(scene, sheet)
+  return string.format("%s_%d.webp?downscale=smooth", scene.path, sheet)
+end
+
+-- Shows the empty corner of a sheet, only to have it loaded.
+function living_pieces.show_sheet(element, scene, sheet)
+  element:set_property("decorator", "image(" .. picture(scene, sheet) .. " none scale-none 0% 0%)")
+end
+
 function living_pieces.dress(element, scene, row)
-  local _, x, y, width, height, _, _, turn_x, turn_y = table.unpack(row)
+  local _, x, y, width, height, _, _, turn_x, turn_y, number = table.unpack(row)
   local scale = row.scale or 1
+  local sheet = scene.sheets[number]
   element:set_property("width", width .. "dp")
   element:set_property("height", height .. "dp")
   element:set_property(
@@ -28,10 +38,10 @@ function living_pieces.dress(element, scene, row)
   element:set_property(
     "decorator",
     string.format(
-      "image(%s?downscale=smooth none scale-none %s %s)",
-      scene.path,
-      share(x, width, scene.width),
-      share(y, height, scene.height)
+      "image(%s none scale-none %s %s)",
+      picture(scene, number),
+      share(x, width, sheet[1]),
+      share(y, height, sheet[2])
     )
   )
 end
