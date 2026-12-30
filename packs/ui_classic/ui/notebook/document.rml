@@ -1,0 +1,173 @@
+<rml>
+<head>
+	<title>Notebook</title>
+	<link type="text/rcss" href="../common/base.rcss"/>
+	<link type="text/rcss" href="structure.rcss"/>
+	<link type="text/rcss" href="book.rcss"/>
+	<link type="text/rcss" href="board.rcss"/>
+	<link type="text/rcss" href="map.rcss"/>
+	<link type="text/rcss" href="sway.rcss"/>
+	<script src="../common/touch_input.lua"></script>
+	<script src="../common/pad_key.lua"></script>
+	<script src="../common/key_pair.lua"></script>
+	<script src="../calendar/writing.lua"></script>
+	<script src="state.lua"></script>
+	<script src="motion.lua"></script>
+	<script src="entries.lua"></script>
+	<script src="detail.lua"></script>
+	<script src="designs.lua"></script>
+	<script src="logic.lua"></script>
+</head>
+<body>
+<div id="screen">
+	<div id="desk"></div>
+	<div id="page" class="unfit">
+		<div id="left-page"></div>
+		<div id="right-page"></div>
+		<div id="chart"><div id="chart-frame"></div><div id="chart-map"></div></div>
+		<div id="card"></div>
+		<div id="list">
+			<div id="goal-title" class="heading"></div>
+			<div id="progress"></div>
+			<div class="need need-0" id="need-0"><div class="box"></div><div class="tick"></div><div class="need-label" id="need-label-0"></div></div>
+			<div class="need need-1" id="need-1"><div class="box"></div><div class="tick"></div><div class="need-label" id="need-label-1"></div></div>
+			<div id="meter"><div id="meter-fill"></div></div>
+			<div id="goal-photo">
+				<div class="paper"></div>
+				<div id="goal-picture"></div>
+				<div id="goal-name" class="heading"></div>
+				<div id="goal-count"></div>
+			</div>
+			<div class="slot place-0" id="slot-0" onclick="pick(document, 0)">
+				<div class="swing" id="swing-0">
+					<div class="paper"></div>
+					<div class="picture" id="was-0"></div>
+					<div class="picture" id="picture-0"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-0"></div>
+					<div class="stamp" id="stamp-0"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div class="slot place-1" id="slot-1" onclick="pick(document, 1)">
+				<div class="swing" id="swing-1">
+					<div class="paper"></div>
+					<div class="picture" id="was-1"></div>
+					<div class="picture" id="picture-1"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-1"></div>
+					<div class="stamp" id="stamp-1"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div class="slot place-2" id="slot-2" onclick="pick(document, 2)">
+				<div class="swing" id="swing-2">
+					<div class="paper"></div>
+					<div class="picture" id="was-2"></div>
+					<div class="picture" id="picture-2"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-2"></div>
+					<div class="stamp" id="stamp-2"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div class="slot place-3" id="slot-3" onclick="pick(document, 3)">
+				<div class="swing" id="swing-3">
+					<div class="paper"></div>
+					<div class="picture" id="was-3"></div>
+					<div class="picture" id="picture-3"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-3"></div>
+					<div class="stamp" id="stamp-3"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div class="slot place-4" id="slot-4" onclick="pick(document, 4)">
+				<div class="swing" id="swing-4">
+					<div class="paper"></div>
+					<div class="picture" id="was-4"></div>
+					<div class="picture" id="picture-4"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-4"></div>
+					<div class="stamp" id="stamp-4"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div class="slot place-5" id="slot-5" onclick="pick(document, 5)">
+				<div class="swing" id="swing-5">
+					<div class="paper"></div>
+					<div class="picture" id="was-5"></div>
+					<div class="picture" id="picture-5"></div>
+					<div class="mark"></div>
+					<div class="ask">?</div>
+					<div class="label" id="label-5"></div>
+					<div class="stamp" id="stamp-5"></div>
+					<div class="news"></div>
+				</div>
+			</div>
+			<div id="yarn-back"></div>
+			<div id="yarn-front"></div>
+		</div>
+		<div id="detail">
+			<div id="scene"></div>
+			<div class="tape" id="tape-0"></div>
+			<div class="tape" id="tape-1"></div>
+			<div id="was-drawing"></div>
+			<div id="drawing"></div>
+			<div id="nobody">?</div>
+			<div id="name" class="heading"></div>
+			<div id="place"></div>
+			<div id="notes">
+				<div class="note" id="note-1"><div class="number">1</div><div class="words" id="words-1"></div></div>
+				<div class="note" id="note-2"><div class="number">2</div><div class="words" id="words-2"></div></div>
+				<div class="note" id="note-3"><div class="number">3</div><div class="words" id="words-3"></div></div>
+			</div>
+			<div class="stamp" id="seal"></div>
+		</div>
+		<div id="ribbons">
+			<div class="ribbon tint-0" id="ribbon-0" onclick="open_goal(0)"><div class="ribbon-icon" id="ribbon-icon-0"></div></div>
+			<div class="ribbon tint-1" id="ribbon-1" onclick="open_goal(1)"><div class="ribbon-icon" id="ribbon-icon-1"></div></div>
+			<div class="ribbon tint-2" id="ribbon-2" onclick="open_goal(2)"><div class="ribbon-icon" id="ribbon-icon-2"></div></div>
+			<div class="ribbon tint-3" id="ribbon-3" onclick="open_goal(3)"><div class="ribbon-icon" id="ribbon-icon-3"></div></div>
+			<div class="ribbon tint-4" id="ribbon-4" onclick="open_goal(4)"><div class="ribbon-icon" id="ribbon-icon-4"></div></div>
+			<div class="ribbon tint-5" id="ribbon-5" onclick="open_goal(5)"><div class="ribbon-icon" id="ribbon-icon-5"></div></div>
+			<div class="ribbon tint-6" id="ribbon-6" onclick="open_goal(6)"><div class="ribbon-icon" id="ribbon-icon-6"></div></div>
+			<div class="ribbon tint-7" id="ribbon-7" onclick="open_goal(7)"><div class="ribbon-icon" id="ribbon-icon-7"></div></div>
+		</div>
+		<div id="leaf-back"><div class="shade" id="shade-back"></div></div>
+		<div id="leaf-front"><div class="shade" id="shade-front"></div></div>
+		<div id="cover"></div>
+		<div id="roll-left"></div>
+		<div id="roll-right"></div>
+		<div id="pencil"></div>
+	</div>
+	<div id="dust">
+		<div class="mote mote-0"></div>
+		<div class="mote mote-1 extra"></div>
+		<div class="mote mote-2"></div>
+		<div class="mote mote-3 extra"></div>
+		<div class="mote mote-4"></div>
+		<div class="mote mote-5 extra"></div>
+		<div class="mote mote-6"></div>
+		<div class="mote mote-7 extra"></div>
+		<div class="mote mote-8"></div>
+		<div class="mote mote-9 extra"></div>
+		<div class="mote mote-10"></div>
+		<div class="mote mote-11 extra"></div>
+	</div>
+	<div id="foot">
+		<div id="keys" class="plate"><div id="hints">
+			<span class="hint" id="hint-first" onclick="turn_goal(1)"><span class="key" id="key-previous"></span><span class="key" id="key-next"></span><span class="says" id="says-goal"></span></span>
+			<span class="hint pads"><span class="key" id="key-up"></span><span class="key" id="key-left"></span><span class="key" id="key-down"></span><span class="key" id="key-right"></span><span class="says" text-key="notebook.key_entry"></span></span>
+			<span class="hint last" id="hint-last" onclick="close_notebook()"><span class="key" id="key-back"></span><span class="says" text-key="notebook.back"></span></span>
+		</div></div>
+	</div>
+	<div id="close" onclick="close_notebook()"><span class="stroke rise"></span><span class="stroke fall"></span></div>
+</div>
+</body>
+</rml>

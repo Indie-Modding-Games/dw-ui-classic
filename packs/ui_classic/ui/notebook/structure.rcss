@@ -1,0 +1,96 @@
+/* The island notebook: one page of 1920 by 1080 units, 20 of them 1rem (logic.lua), in three designs: book.rcss,
+   board.rcss and map.rcss say where each one puts the same elements. */
+
+#screen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background-color: #1c130d; }
+#desk, #page, #dust, #foot { position: absolute; }
+#page { width: 96rem; height: 54rem; font-size: 1rem; color: #35271a; }
+#page.unfit { display: none; }
+#page div { position: absolute; }
+#list, #detail, #ribbons { left: 0; top: 0; width: 96rem; height: 54rem; pointer-events: none; }
+#left-page, #right-page, #chart, #card, #goal-photo, #yarn-back, #yarn-front { display: none; pointer-events: none; }
+#leaf-back, #leaf-front, #cover, #roll-left, #roll-right, #pencil { display: none; pointer-events: none; }
+#page .moving { display: block; }
+
+#goal-title, #name, #goal-name { font-weight: bold; white-space: nowrap; }
+#progress, #place, #goal-count, .label { white-space: nowrap; }
+#goal-title, #name { font-size: 2.6rem; line-height: 1.2em; }
+#progress, #place { font-size: 1.6rem; line-height: 1.5em; color: #6a5138; }
+#goal-title, #name, #progress, #place { transform-origin: 0 50%; }
+
+/* What the goal asks for besides its entries: a box, with a tick once it is so. */
+.need { display: none; font-size: 1.5rem; line-height: 1.5em; color: #6a5138; }
+.need.shown { display: block; }
+.box { left: 0; top: 0.5rem; width: 1.3rem; height: 1.3rem; border: 0.15rem #8a6a45; border-radius: 0.2rem; box-sizing: border-box; }
+.tick { display: none; left: 0.45rem; top: 0.1rem; width: 0.6rem; height: 1.3rem; border-width: 0 0.25rem 0.25rem 0; border-color: #1f6b3f; box-sizing: border-box; transform: rotate(38deg); }
+.need-label { left: 2rem; top: 0; white-space: nowrap; transform-origin: 0 50%; }
+.met .tick { display: block; }
+.met .need-label { color: #1f6b3f; }
+
+.slot { pointer-events: auto; }
+.swing, .paper, .mark { left: 0; top: 0; width: 100%; height: 100%; }
+.paper, .mark, .ask, .stamp, .news, .picture { pointer-events: none; }
+.mark, .news, .slot .stamp { display: none; }
+.slot.done .stamp { display: block; }
+.slot.fresh .news { display: block; }
+.picture { opacity: 1; }
+.ask, #nobody { display: none; font-weight: bold; text-align: center; color: #a08a6b; }
+.slot.nothing .ask, .nothing #nobody { display: block; }
+.label { width: 100%; font-size: 1.5rem; line-height: 1.5em; text-align: center; }
+.news { width: 1.3rem; height: 1.3rem; border-radius: 0.65rem; border: 0.15rem #fff4d8; box-sizing: border-box; background-color: #d8482c; }
+
+.stamp {
+	box-sizing: border-box;
+	border: 0.15rem #1f6b3f;
+	border-radius: 0.3rem;
+	padding: 0 0.6rem;
+	font-size: 1.5rem;
+	line-height: 1.9rem;
+	font-weight: bold;
+	text-align: center;
+	white-space: nowrap;
+	color: #1f6b3f;
+	background-color: #efe6cdc0;
+	transform: rotate(-4deg);
+}
+
+#seal { display: none; font-size: 2.2rem; line-height: 2.9rem; border-width: 0.2rem; transform: rotate(-7deg); }
+.finished #seal { display: block; }
+.tape { display: none; width: 6rem; height: 1.9rem; background-color: #e6d28fd0; }
+.placed .tape, .placed #scene { display: block; }
+#scene { display: none; }
+#tape-0 { transform: rotate(-4deg); }
+#tape-1 { transform: rotate(7deg); }
+
+#page .note { position: relative; display: none; margin-bottom: 0.7rem; }
+#page .note.told, #page .note.ask-more { display: block; }
+.number { left: 0; top: 0; width: 2rem; font-size: 1em; line-height: 1.2em; font-weight: bold; color: #c2561f; }
+#page .words { position: relative; margin-left: 2.3rem; font-size: 1em; line-height: 1.2em; }
+.note.ask-more .number { color: #7d6a52; }
+
+/* The keys at the foot, and the way out under a finger. */
+#foot { left: 0; bottom: 0; width: 100%; height: 2.8rem; pointer-events: none; }
+#keys { position: absolute; box-sizing: border-box; left: 50%; bottom: 0.4rem; height: 2.5rem; padding: 0 1.1rem; margin-left: -24rem; width: 48rem; pointer-events: auto; }
+#hints { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; white-space: nowrap; }
+.hint { display: flex; flex-shrink: 0; align-items: center; margin-right: 1em; }
+.hint.last { margin-right: 0; }
+.says { margin-left: 0.3em; }
+#keys .key {
+	display: inline-block;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	min-width: 1.25em;
+	height: 1.3em;
+	margin-right: 0.12em;
+	padding: 0 0.18em;
+	line-height: 1.15em;
+	text-align: center;
+}
+#keys .key .glyph-char { display: none; }
+#keys .key .glyph-art { display: inline-block; width: 1.05em; height: 1.05em; }
+#keys .key.key-art { width: 1.6em; }
+#close { display: none; position: absolute; right: 1.2rem; top: 1.2rem; width: 4.2rem; height: 4.2rem; }
+.stroke { display: block; position: absolute; left: 20%; top: 46%; width: 60%; height: 8%; }
+.stroke.rise { transform: rotate(-45deg); }
+.stroke.fall { transform: rotate(45deg); }
+.touch #close { display: block; }
+.touch .pads, .touch #hint-last, .touch .key { display: none; }

@@ -200,6 +200,8 @@ screens:
   # The world map: the menus' scrim, the panel's hairlines and inks.
   calendar:
     styles: [ui/skins/modern/calendar/style]
+  notebook:
+    styles: [ui/skins/modern/notebook/style]
   world_map:
     styles: [ui/skins/modern/world_map/style]
 # How the screens that share a document and script with the original look are laid out: the scripts read these

@@ -1,0 +1,61 @@
+/* The notebook as a book: the goal's entries on the left page and the chosen one on the right. */
+
+.book #left-page { display: block; left: 0; top: 0; width: 48rem; height: 54rem; decorator: image(/ui/notebook/art/page_left.webp?downscale=smooth fill); }
+.book #right-page { display: block; left: 48rem; top: 0; width: 48rem; height: 54rem; decorator: image(/ui/notebook/art/page_right.webp?downscale=smooth fill); }
+.book #goal-title { left: 8.25rem; top: 4.4rem; }
+.book #progress { left: 8.4rem; top: 7.6rem; }
+.book #meter { left: 8.4rem; top: 10.4rem; width: 37rem; height: 0.9rem; border: 0.1rem #8a6a45; border-radius: 0.2rem; box-sizing: border-box; }
+.book #meter-fill { left: 0.1rem; top: 0.1rem; height: 0.5rem; background-color: #cc6a2a; }
+.book .need { left: 8.5rem; }
+.book .need-0 { top: 9.8rem; }
+.book .need-1 { top: 11.7rem; }
+.book.needs #meter { top: 14.4rem; }
+
+.book .slot { width: 13.1rem; height: 15.6rem; }
+.book .place-0, .book .place-3 { left: 7.25rem; }
+.book .place-1, .book .place-4 { left: 20.85rem; }
+.book .place-2, .book .place-5 { left: 34.45rem; }
+.book .place-0, .book .place-1, .book .place-2 { top: 12.5rem; }
+.book .place-3, .book .place-4, .book .place-5 { top: 29.2rem; }
+.book.needs .place-0, .book.needs .place-1, .book.needs .place-2 { top: 15.8rem; }
+.book.needs .place-3, .book.needs .place-4, .book.needs .place-5 { top: 31.7rem; }
+.book .paper { display: none; }
+.book .picture { left: 1.35rem; top: 0.7rem; width: 10.4rem; height: 10.4rem; }
+.book .mark { left: 0.5rem; top: -0.15rem; width: 12.1rem; height: 12.1rem; border: 0.2rem #d0572a; border-radius: 6.05rem; box-sizing: border-box; }
+.book .slot.chosen .mark { display: block; }
+.book .ask { left: 0; top: 1.8rem; width: 100%; font-size: 6.5rem; line-height: 7.5rem; }
+.book .label { left: -8.45rem; top: 11.8rem; width: 30rem; }
+.book .slot.nothing .label { left: 2.05rem; top: 13.5rem; width: 9rem; height: 0.15rem; background-color: #a08a6b; }
+.book .slot .stamp { left: 1rem; top: 13.9rem; width: 11.1rem; }
+.book .news { left: 10.7rem; top: 0.6rem; }
+
+.book #name { left: 51.5rem; top: 4.4rem; }
+.book #place { left: 51.65rem; top: 7.4rem; }
+.book #scene { left: 50.5rem; top: 10.5rem; width: 38.5rem; height: 21.5rem; }
+.book #drawing, .book #was-drawing { left: 54.5rem; top: 11.1rem; width: 30.5rem; height: 21.5rem; }
+.book #nobody { left: 51.5rem; top: 13rem; width: 37rem; font-size: 15rem; line-height: 17rem; }
+.book #tape-0 { left: 51.7rem; top: 10.3rem; }
+.book #tape-1 { left: 81.1rem; top: 10.5rem; }
+.book #notes { left: 51.75rem; top: 33.8rem; width: 36.75rem; font-size: 1.75rem; }
+.book #seal { left: 69.5rem; top: 28.3rem; width: 18.5rem; }
+
+/* A ribbon for each goal, the open one's longer. */
+.ribbon { display: none; pointer-events: auto; border-radius: 0 0.4rem 0.4rem 0; }
+.book .ribbon.shown { display: block; left: 91.8rem; width: 3.1rem; height: 4.6rem; }
+.book .ribbon.open { width: 4.2rem; }
+.ribbon-icon { right: 0.3rem; top: 1.05rem; width: 2.5rem; height: 2.5rem; }
+.ribbon.tint-0 { top: 6.5rem; background-color: #b5472f; }
+.ribbon.tint-1 { top: 11.8rem; background-color: #3f7a86; }
+.ribbon.tint-2 { top: 17.1rem; background-color: #7a8a3a; }
+.ribbon.tint-3 { top: 22.4rem; background-color: #8a5a9a; }
+.ribbon.tint-4 { top: 27.7rem; background-color: #c08a2c; }
+.ribbon.tint-5 { top: 33rem; background-color: #46699c; }
+.ribbon.tint-6 { top: 38.3rem; background-color: #9a4a63; }
+.ribbon.tint-7 { top: 43.6rem; background-color: #5c7a5a; }
+
+/* The leaf that turns, one side at a time, and the cover. */
+.book #leaf-front { left: 48rem; top: 0; width: 48rem; height: 54rem; transform-origin: 0 50%; decorator: image(/ui/notebook/art/page_right.webp?downscale=smooth fill); }
+.book #leaf-back { left: 0; top: 0; width: 48rem; height: 54rem; transform-origin: 100% 50%; decorator: image(/ui/notebook/art/page_left.webp?downscale=smooth fill); }
+.book #cover { left: 48rem; top: 0; width: 48rem; height: 54rem; transform-origin: 0 50%; decorator: image(/ui/notebook/art/cover.webp?downscale=smooth fill); }
+.shade { left: 0; top: 3.6rem; width: 43rem; height: 46.8rem; background-color: #1c1208; opacity: 0; }
+#leaf-back .shade { left: 6.3rem; width: 41.7rem; }

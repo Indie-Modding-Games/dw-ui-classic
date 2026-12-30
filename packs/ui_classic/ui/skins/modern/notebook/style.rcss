@@ -1,0 +1,15 @@
+/* The notebook in the modern look: its dark glass and its hairline, on the keys at the foot. */
+
+#screen, #screen span, #screen div { font-family: "Noto Sans"; }
+
+.plate {
+	border: 1dp #ffffff2e;
+	border-radius: 8dp;
+	background-color: #121922ee;
+	decorator: none;
+}
+
+.says { color: #f3f6fa; }
+#keys .key { border: 1dp #ffffff40; border-radius: 4dp; color: #ffffff; background-color: #1f2935; decorator: none; }
+#close { border: 1dp #ffffff40; border-radius: 6dp; background-color: #1f2935; }
+.stroke { background-color: #ffffff; }

@@ -1,0 +1,44 @@
+/* The notebook as a cork board: a photo for each entry, tied with yarn to the goal's in the middle. */
+
+.board #meter, .board #goal-title, .board #progress, .board .tape, .board #scene, .board #drawing, .board #was-drawing, .board #nobody { display: none; }
+.board .slot { width: 14.75rem; height: 17.05rem; }
+.board .paper { decorator: image(/ui/notebook/art/photo.webp?downscale=smooth fill); left: -1.5rem; top: -1.7rem; width: 17.75rem; height: 20.5rem; }
+.board .swing { transform-origin: 50% 0.85rem; }
+.board .place-0 { left: 5.1rem; top: 6.5rem; transform: rotate(-3deg); }
+.board .place-1 { left: 20.9rem; top: 9.5rem; transform: rotate(3deg); }
+.board .place-2 { left: 5.9rem; top: 30rem; transform: rotate(4deg); }
+.board .place-3 { left: 60.4rem; top: 9.5rem; transform: rotate(-4deg); }
+.board .place-4 { left: 76.1rem; top: 6.5rem; transform: rotate(3deg); }
+.board .place-5 { left: 75.4rem; top: 30rem; transform: rotate(-3deg); }
+.board .picture { left: 1.1rem; top: 1.2rem; width: 12.55rem; height: 11.55rem; background-color: #1b2430; }
+.board .slot.pencil .picture { background-color: #e6dcc4; }
+.board .mark { left: 0.8rem; top: 0.9rem; width: 13.15rem; height: 12.15rem; border: 0.3rem #f0a928; box-sizing: border-box; }
+.board .slot.chosen .mark { display: block; }
+.board .ask { left: 1.1rem; top: 3rem; width: 12.55rem; font-size: 7rem; line-height: 8rem; color: #f4efe0; }
+.board .label { left: -7.65rem; top: 13.5rem; width: 30rem; font-size: 1.6rem; }
+.board .slot.nothing .label { left: 2.85rem; top: 14.8rem; width: 9rem; height: 0.15rem; background-color: #a08a6b; }
+.board .slot .stamp { right: -0.3rem; top: 11.3rem; }
+.board .news { left: 13.1rem; top: 0; }
+
+.board #goal-photo { display: block; left: 37.25rem; top: 5rem; width: 21.5rem; height: 23.5rem; }
+.board #goal-photo .paper { left: -1.5rem; top: -1.5rem; width: 24.5rem; height: 26.5rem; decorator: image(/ui/notebook/art/photo_big.webp?downscale=smooth fill); }
+#goal-picture { left: 1.3rem; top: 1.3rem; width: 18.9rem; height: 16.3rem; overflow: hidden; background-color: #1b2430; }
+#goal-name { left: -4.25rem; top: 17.9rem; width: 30rem; text-align: center; font-size: 1.8rem; line-height: 1.2em; }
+#goal-count { left: -4.25rem; top: 20.1rem; width: 30rem; text-align: center; font-size: 1.5rem; line-height: 1.5em; color: #6a5138; }
+.board.needs #goal-picture { height: 12.2rem; }
+.board.needs #goal-name { top: 13.7rem; }
+.board.needs #goal-count { top: 15.7rem; }
+.board .need { left: 39.5rem; z-index: 3; }
+.board .need-0 { top: 22.8rem; }
+.board .need-1 { top: 24.7rem; }
+
+.board #yarn-back, .board #yarn-front { display: block; left: 0; top: 0; width: 96rem; height: 54rem; }
+.board #yarn-back { z-index: 2; decorator: image(/ui/notebook/art/yarn_back.webp?downscale=smooth fill); }
+.board #yarn-front { z-index: 4; decorator: image(/ui/notebook/art/yarn_front.webp?downscale=smooth fill); }
+.board .place-1, .board .place-3 { z-index: 3; }
+
+.board #name { left: 29rem; top: 32.2rem; font-size: 2.3rem; }
+.board #place { left: 29.1rem; top: 34.7rem; font-size: 1.5rem; }
+.board #notes { left: 29.1rem; top: 37.3rem; width: 38.5rem; font-size: 1.55rem; }
+.board .note { margin-bottom: 0.4rem; }
+.board #seal { left: 53.9rem; top: 30rem; width: 15.8rem; font-size: 1.9rem; line-height: 2.5rem; }

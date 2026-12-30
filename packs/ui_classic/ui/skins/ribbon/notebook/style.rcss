@@ -1,0 +1,14 @@
+/* The notebook in the ribbon look: its cut box and its amber, on the keys at its foot. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+.plate {
+	border: 0dp transparent;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
+
+.says { color: #f2f2ea; }
+#keys .key { border: 2dp #33c1e2; border-radius: 0; color: #ffd84a; background-color: #0a1826; decorator: none; }
+#close { border: 2dp #33c1e2; border-radius: 0; background-color: #0a1826; }
+.stroke { background-color: #ffd84a; }

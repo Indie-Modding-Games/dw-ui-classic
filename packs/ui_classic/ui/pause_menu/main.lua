@@ -27,6 +27,7 @@ local field_entries = {
   "sleep",
   "open-carer",
   "open-calendar",
+  "open-notebook",
   "fish",
 }
 

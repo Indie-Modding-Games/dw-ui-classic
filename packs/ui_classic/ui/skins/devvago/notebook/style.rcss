@@ -1,0 +1,14 @@
+/* The notebook in the devvago look: the digivice's blue panel with its light line, on the keys at its foot. */
+
+#screen, #screen span, #screen div { font-family: "Pixel Body"; }
+
+.plate {
+	border: 2dp #7cc4ff;
+	background-color: #0b2444f2;
+	decorator: vertical-gradient(#174a7e #0b2444);
+}
+
+.says { color: #eef6ff; }
+#keys .key { border: 2dp #7cc4ff; border-radius: 0; color: #f6e25a; background-color: #0b2a4e; decorator: none; }
+#close { border: 2dp #7cc4ff; border-radius: 0; background-color: #0b2a4e; }
+.stroke { background-color: #f6e25a; }
