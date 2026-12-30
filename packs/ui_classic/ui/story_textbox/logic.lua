@@ -10,6 +10,9 @@ local max_color = 10
 local column_dp = 36
 local row_dp = 39
 local padding_dp = 30
+-- The speech box holds four rows; a longer page (a speaker's name over four lines) makes it taller.
+local speech_rows = 4
+local speech_height_dp = 177
 -- The box's growth as it opens, kept for the ticks that fit it in the window again.
 local opening_scale = 1
 
@@ -18,7 +21,8 @@ local function place_box(element, box)
   element:set_class("sized", sized)
   if not sized then
     element:set_property("width", "786dp")
-    element:set_property("height", "177dp")
+    local extra = math.max(#box.rows - speech_rows, 0)
+    element:set_property("height", string.format("%ddp", speech_height_dp + extra * row_dp))
     -- setupDialogueBox: x -130 from the centre, 262 wide (structure.rcss).
     element:set_property("margin-left", "-390dp")
     element:set_property("margin-top", "0dp")

@@ -687,6 +687,10 @@
 #panel.on-player .city-cell.level-5 { border-color: #d29669; border-right-color: #78411e; border-bottom-color: #78411e; background-color: #af642d; }
 .city-icon { position: absolute; left: 0; top: 0; width: 64dp; height: 64dp; pointer-events: none; }
 #city-cursor { position: absolute; width: 76dp; height: 76dp; border: 3dp #ffdc3c; box-sizing: border-box; pointer-events: none; }
+/* A city of more than 60: 14 to a row, the icon at three times its size. */
+#panel.on-player.city-many .city-cell, #panel.on-player.city-many .city-cell:focus { width: 60dp; height: 60dp; margin: 0 2dp 2dp 0; }
+#panel.city-many .city-icon { left: 3dp; top: 3dp; width: 48dp; height: 48dp; }
+#panel.city-many #city-cursor { width: 66dp; height: 66dp; }
 #city-name-box { left: 12dp; top: 456dp; width: 870dp; height: 45dp; }
 #city-name { left: 30dp; top: 462dp; width: 600dp; color: #d6d6d6; }
 #city-points { left: 708dp; top: 462dp; width: 156dp; text-align: right; color: #3cff3c; }

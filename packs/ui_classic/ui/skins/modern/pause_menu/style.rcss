@@ -572,6 +572,8 @@
 #panel:not(.on-player) #city-residents { position: absolute; right: 0; top: 0; width: 64dp; text-align: right; font-weight: bold; }
 #panel:not(.on-player) #city-rule, #panel:not(.on-player) #city-cursor, #panel:not(.on-player) #city-name-box, #panel:not(.on-player) #city-prompts { display: none; }
 #panel:not(.on-player) #city-grid { width: 720dp; padding-top: 6dp; border-top: 1dp #2e3a4a; }
+#panel.player-city.city-many:not(.on-player) { width: 846dp; }
+#panel.city-many:not(.on-player) #city-grid { width: 840dp; }
 #panel:not(.on-player) .city-cell, #panel:not(.on-player) .city-cell:focus { float: left; position: relative; width: 56dp; height: 56dp; margin: 0 4dp 4dp 0; padding: 0; border: 2dp transparent; border-radius: 6dp; box-sizing: border-box; background-color: #2a3442; }
 #panel:not(.on-player) .city-cell.level-3 { background-color: #1d4f7a; }
 #panel:not(.on-player) .city-cell.level-4 { background-color: #1f6b3e; }

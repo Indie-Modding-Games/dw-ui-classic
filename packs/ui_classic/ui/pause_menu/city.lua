@@ -16,17 +16,23 @@ pause_city = {
 }
 
 local city = pause_city
-local city_slots = 64
--- Both looks lay the grid out 12 to a row (style.rcss). The original look's cells are 73dp apart
--- from (10, 84) of the page, and its cursor is a frame 3dp outside the selected one.
-local city_columns = 12
+local city_slots = 84
+-- Every look lays the grid out 12 to a row, five rows at most; a city with more residents has 14
+-- smaller cells to a row (the panel's class "city-many", style.rcss). The original look's cells are
+-- this far apart from (10, 84) of the page, and its cursor is a frame 3dp outside the selected one.
+local city_few = { columns = 12, pitch = 73 }
+local city_many = { columns = 14, pitch = 62 }
+local city_few_slots = 60
 local city_original_left = 10
 local city_original_top = 84
-local city_original_pitch = 73
 local city_cursor_outside = 3
 -- A missing resident's icon: the same image in its grey tone (packages/engine/ui
 -- image_reference.hpp).
 local city_grey_tone = "tone=grey"
+
+local function city_grid()
+  return #city.cells > city_few_slots and city_many or city_few
+end
 
 local function city_footer(document)
   local cell = city.cells[city.index + 1]
@@ -52,16 +58,14 @@ function pause_city.cursor(document)
   local cursor = document:get("city-cursor")
   cursor:set_class("hidden", not shown)
   if shown then
-    local column = index % city_columns
-    local row = math.floor(index / city_columns)
+    local grid = city_grid()
+    local column = index % grid.columns
+    local row = math.floor(index / grid.columns)
     cursor:set_property(
       "left",
-      (city_original_left + column * city_original_pitch - city_cursor_outside) .. "dp"
+      (city_original_left + column * grid.pitch - city_cursor_outside) .. "dp"
     )
-    cursor:set_property(
-      "top",
-      (city_original_top + row * city_original_pitch - city_cursor_outside) .. "dp"
-    )
+    cursor:set_property("top", (city_original_top + row * grid.pitch - city_cursor_outside) .. "dp")
   end
   city_footer(document)
 end
@@ -191,6 +195,7 @@ function pause_city.refresh(document)
       joined = joined + draw_cell(document, button, i, lists_of, base)
     end
   end
+  document:get("panel"):set_class("city-many", city_grid() == city_many)
   document:get("city-prosperity"):set_text(tostring(player.city().prosperity))
   document:get("city-residents"):set_text(string.format("%d/%d", joined, #city.cells))
   if city.index >= #city.cells then
@@ -212,7 +217,7 @@ end
 -- Left and right stop at the row's ends, up at the first row; down from a full row onto a shorter
 -- last one lands on its last cell.
 function pause_city.move(document, action)
-  local columns = city_columns
+  local columns = city_grid().columns
   local count = #city.cells
   local index = city.index
   local column = index % columns
