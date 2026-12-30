@@ -140,6 +140,7 @@ local function play_side(document, who, starts, laid)
   effects.count(document, who .. "-points-count", at + 0.2, 0.4, was.points, is.points)
   if is.wins > was.wins then
     card_sounds.play("win")
+    living_table.answer("win", who)
   end
   for gem = was.wins, is.wins - 1 do
     pose.walk(document, who .. "-gem-" .. gem, { from = { scale = 0.3 } }, {
@@ -177,6 +178,7 @@ local function play_page(document, at)
   elseif page == "support_failed" then
     battle_motion.fizzle(document, side, at)
   elseif page == "stage" or page == "rival_turn" then
+    living_table.answer("turn", page == "stage" and side or "rival", at)
     pose.enter(document, "band", 0.26, { x = -46, opacity = 0 }, at)
     pose.enter(document, "band-title", 0.34, { x = -40, opacity = 0 }, at + 0.05)
     pose.enter(document, "band-text", 0.34, { x = -40, opacity = 0 }, at + 0.12)

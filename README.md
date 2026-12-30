@@ -9,6 +9,8 @@ its screen tests (`tests/`).
 
 - [Editing screens](docs/en/editing-screens.md) ([español](docs/es/editing-screens.md)): where things are, previewing
   a change in the game, the one-variant-per-skin rule and the checks.
+- [Living tables](docs/en/living-tables.md) ([español](docs/es/living-tables.md)): the scenes that move the card duel's
+  tables.
 
 ## License
 

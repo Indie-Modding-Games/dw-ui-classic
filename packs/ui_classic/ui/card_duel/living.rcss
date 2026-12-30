@@ -1,0 +1,9 @@
+/* The living table (living/): the pieces of a table's atlas and what flies over them, between the table's picture and the
+   cards. The scripts give each one its size, its part of the atlas and its place. */
+
+#living { position: absolute; left: 0; top: 0; width: 1280dp; height: 720dp; }
+.piece, .speck { position: absolute; left: 0; top: 0; }
+.lamp-spot { position: absolute; width: 64dp; height: 64dp; }
+.piece.none, .speck.none, .lamp-spot.none { display: none; }
+.piece.asleep, .speck { pointer-events: none; }
+.ground-cell { position: absolute; width: 80dp; height: 80dp; }

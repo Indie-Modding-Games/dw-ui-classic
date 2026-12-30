@@ -34,6 +34,7 @@ function table_view.draw_cloth(document)
   local picture = "image(" .. path .. "?downscale=smooth cover center center)"
   document:get("cloth"):set_property("decorator", picture)
   document:get("scrim"):set_property("decorator", picture)
+  living_table.show(document, path)
 end
 
 local function show(document, id, shown)
