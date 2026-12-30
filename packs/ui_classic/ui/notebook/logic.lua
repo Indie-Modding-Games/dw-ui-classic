@@ -25,7 +25,8 @@ local function fit(document)
   if width <= 0 or height <= 0 then
     return
   end
-  local key = string.format("%d %d", width, height)
+  local cut_out = ui.setting("safe_area.right") or 0
+  local key = string.format("%d %d %.1f", width, height, cut_out)
   if fitted == key then
     return
   end
@@ -37,6 +38,7 @@ local function fit(document)
   page:set_property("left", string.format("%.2fdp", (width - Width * unit) / 2))
   page:set_property("top", string.format("%.2fdp", (height - Height * unit) / 2))
   page:set_class("unfit", false)
+  document:get("close"):set_property("margin-right", string.format("%.1fpx", cut_out))
   writing.measure()
   -- The table goes on past the page.
   local cover = math.max(width / Width, height / Height)
