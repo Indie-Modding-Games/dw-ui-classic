@@ -8,7 +8,6 @@ local RingEdge, PileEdge, FingerEdge = 140, 88, 10
 local Dp = 1280 / 1920
 local free, flying, waiting, due = {}, {}, {}, {}
 local dice = 1
-local turn = 0
 
 -- The same table always answers the same way: a picture of it can be compared with another.
 local function random(low, high)
@@ -149,8 +148,7 @@ local function draw(speck, age)
 end
 
 -- They move every second time, but for the waves, which run.
-function living_specks.tick(scene, now)
-  turn = 1 - turn
+function living_specks.tick(scene, now, gone)
   idle(scene, now)
   for place = #waiting, 1, -1 do
     if waiting[place].at <= now then
@@ -161,7 +159,7 @@ function living_specks.tick(scene, now)
     local speck = flying[place]
     local age = now - speck.begins
     if age < speck.life then
-      if speck.air.speed or (place + turn) % 2 == 0 then
+      if speck.air.speed or (place + scene.turn) % 2 < gone then
         draw(speck, age)
       end
     else
