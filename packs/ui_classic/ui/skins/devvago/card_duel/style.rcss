@@ -101,3 +101,4 @@
 #scrim .guide-fact { border-color: #345875; }
 #scrim .guide-plate { background-color: #061321; }
 #scrim #guide-hint { font-size: 15dp; }
+#scrim.touch #lesson-menu, #scrim.touch #lesson.reading #lesson-ask, #scrim.touch .turn, #scrim.touch .close { border: 2dp #345875; border-radius: 0; background-color: #0a2035; }

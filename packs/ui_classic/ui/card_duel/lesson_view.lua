@@ -17,6 +17,12 @@ local Zones = {
   attacks = { 160, 252, 262, 152, box = { 160, 420 } },
   clash = { 416, 196, 448, 264, box = { 400, 476 } },
 }
+-- The ones that are larger on a touch screen.
+local TouchZones = {
+  hand = { 344, 566, 592, 200, box = { 400, 356 } },
+  piles = { 12, 532, 232, 188, box = { 262, 500 } },
+  attacks = { 122, 232, 288, 210, box = { 122, 458 } },
+}
 local Middle = { 400, 290 }
 -- The key and the words of what the player has to do.
 local Asks = {
@@ -72,7 +78,8 @@ function lesson_view.draw(document)
   document:get("lesson"):set_class("none", line == "")
   document:get("scrim"):set_class("teaching", line ~= "")
   if line ~= "" then
-    local zone = Zones[ui.setting("card_duel.lesson.zone") or ""]
+    local name = ui.setting("card_duel.lesson.zone") or ""
+    local zone = touch_input.active() and TouchZones[name] or Zones[name]
     local asks = Asks[ui.setting("card_duel.lesson.do") or "read"] or Asks.read
     document:get("lesson"):set_class("reading", asks == Asks.read)
     draw_dark(document, zone)

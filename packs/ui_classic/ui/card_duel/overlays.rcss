@@ -34,6 +34,7 @@
 .prompts { position: absolute; padding: 5dp 11dp; border-radius: 6dp; background-color: #080b12d9; font-size: 14dp; line-height: 24dp; white-space: nowrap; }
 #info-hint { left: 553dp; top: 566dp; }
 #info-turn { margin-right: 14dp; }
+.turn { display: none; }
 
 #ask { left: 410dp; top: 254dp; width: 460dp; height: 190dp; }
 #ask-text { position: absolute; left: 24dp; top: 26dp; width: 408dp; font-size: 20dp; font-weight: bold; line-height: 28dp; text-align: center; }

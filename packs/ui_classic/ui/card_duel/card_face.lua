@@ -81,6 +81,8 @@ end
 
 local FullWidth = 0x2E80
 
+local TouchNameLetters = 12
+
 -- The width of a text in letters: a full-width one (kana, hanzi, hangul) takes two.
 local function length(text)
   local width = 0
@@ -222,7 +224,12 @@ function card_face.show(document, element_id, face)
   element:set_class("kind-evolve", face.kind == "evolve")
   card_face.mark_specialty(element, creature and face.specialty or -1)
   draw_picture(document, element_id, face)
-  card_face.fit(document:get(element_id .. "-name"), card_face.name(face.id), 18, 24)
+  local tag, name = document:get(element_id .. "-name"), card_face.name(face.id)
+  card_face.fit(tag, name, 18, 24)
+  -- The touch look's larger letters: a small name in one line, or in two when it has words.
+  local small = length(name) > TouchNameLetters
+  tag:set_class("small", small)
+  tag:set_class("two-lines", small and name:find(" ", 1, true) ~= nil)
   if not creature then
     document:get(element_id .. "-level"):set_text("")
     document:get(element_id .. "-kind"):set_text(t("card_duel.kind." .. face.kind))

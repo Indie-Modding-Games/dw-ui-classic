@@ -25,6 +25,7 @@ local function first_button()
 end
 
 local function refresh(document)
+  document:get("panel"):set_class(touch_input.layout_class, touch_input.active())
   local mode = ui.setting("entry.mode") or ""
   document:get("title"):set_text(mode ~= "" and t("modes." .. mode .. "_name") or "")
   local cards = has_cards()

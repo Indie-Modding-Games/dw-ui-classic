@@ -8,6 +8,7 @@ allow:
   - {sheet: hud/structure.rcss, selector: "#minimap-player", skins: [devvago, original, pixel, ribbon], reason: the marks have the same shape and colour in every skin}
   - {sheet: hud/structure.rcss, selector: "#minimap-sun", skins: [devvago, pixel], reason: the marks have the same shape and colour in every skin}
   - {sheet: skins/modern/theme.rcss, selector: ".original-look.original-dialogue", skins: [original, ribbon], reason: "the original theme sets the dialogue font again for every screen"}
+  - {sheet: card_duel/touch.rcss, selector: "#scrim.touch #next:not(.off) #next-text", skins: [devvago, original, pixel, ribbon], reason: "the dark edge that reads on the amber button, the same picture in every skin"}
   - {sheet: common/base.rcss, selector: ".box-outline", skins: [original, ribbon], reason: "the original's opening outline (ui.c: renderUIBoxAnim)"}
   - {sheet: hud/need_bubble.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the shared need bubble styles (need_bubble_style): one look in every skin"}
   - {sheet: story_textbox/structure.rcss, selector: "*", skins: [original, ribbon], reason: "the original's text colours (font.c TEXT_COLORS)"}

@@ -78,3 +78,8 @@
 
 .hidden { display: none; }
 .hub-button.disabled { opacity: 0.45; }
+
+/* A finger needs taller buttons and has no keys to read about. */
+#panel.touch #prompts { display: none; }
+#panel.touch #buttons { bottom: 20dp; }
+#scrim #panel.touch .hub-button { padding-top: 16dp; padding-bottom: 16dp; }

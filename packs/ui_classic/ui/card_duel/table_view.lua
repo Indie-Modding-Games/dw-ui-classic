@@ -13,6 +13,7 @@ local AttackNameRoom = 84
 local PileLayers = 10
 local PointsCards = 3
 local BelowCards = 2
+local HintRows = { "play", "charge", "redraw", "deck", "look", "menu" }
 local LifeWidth = 158.7
 local LowLife, LastLife = 0.5, 0.25
 
@@ -47,6 +48,14 @@ local function dp(value)
   return string.format("%.1fdp", value)
 end
 
+-- The deck's label ends where the discard's begins.
+local function fit_deck_tag(document, who)
+  local tag = document:get(who .. "-deck-tag")
+  fit_text.fit(tag, nil, function()
+    return document:get(who .. "-discard-tag"):rect() - tag:rect() - 3
+  end)
+end
+
 -- A pile of `count` cards: its layers and its top card on them.
 local function draw_pile(document, who, pile, count)
   local layers, x, y = places.layers(who, count)
@@ -57,6 +66,9 @@ local function draw_pile(document, who, pile, count)
   top:set_property("left", dp(x))
   top:set_property("top", dp(y))
   document:get(who .. "-" .. pile .. "-count"):set_text(tostring(count))
+  if pile == "deck" then
+    fit_deck_tag(document, who)
+  end
   return top
 end
 
@@ -227,7 +239,18 @@ function table_view.draw_hand(document)
   end
 end
 
+-- On a touch screen the letters and the rows are larger, and what can be done now looks like the
+-- buttons it is.
+local function draw_touch(document)
+  local touch = touch_input.active()
+  document:get("scrim"):set_class(touch_input.layout_class, touch)
+  for _, name in ipairs(HintRows) do
+    document:get("hint-" .. name):set_class("entry", touch)
+  end
+end
+
 function table_view.draw(document)
+  draw_touch(document)
   table_view.draw_cloth(document)
   local battle = ui.setting("card_duel.stage") == "battle"
   for side, who in pairs(Sides) do

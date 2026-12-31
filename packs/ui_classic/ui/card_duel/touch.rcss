@@ -1,0 +1,87 @@
+/* The card duel's table on a touch screen (the class touch on #scrim, table_view.lua): letters that read at a phone's
+   size and rows large enough for a finger. What a small card says is left out, since a press shows the card large. */
+
+#scrim.touch #hint .key, #scrim.touch .attacks .key, #scrim.touch #next-hint .key { display: none; }
+#scrim.touch #lesson-foot .key, #scrim.touch .prompts .key { display: none; }
+
+/* Labels. */
+#scrim.touch .tag { height: 26dp; font-size: 20dp; line-height: 26dp; }
+#scrim.touch .count { font-size: 20dp; }
+#scrim.touch .deck-name { height: 24dp; font-size: 20dp; line-height: 24dp; }
+#scrim.touch .points .word { font-size: 14dp; }
+#scrim.touch .empty { font-size: 20dp; }
+#scrim.touch .first { left: -22dp; top: -50dp; width: 208dp; height: 26dp; font-size: 18dp; line-height: 26dp; }
+#scrim.touch #rival-first { top: 238dp; }
+#scrim.touch .mark { font-size: 16dp; line-height: 20dp; }
+#scrim.touch #rival-deck-tag { left: 1016dp; }
+#scrim.touch #rival-discard-tag { left: 1120dp; }
+#scrim.touch #rival-points-tag { top: 204dp; }
+#scrim.touch #you-deck-tag { left: 20dp; top: 690dp; }
+#scrim.touch #you-discard-tag { left: 124dp; top: 690dp; }
+#scrim.touch #you-who { left: 254dp; top: 634dp; }
+#scrim.touch .support .tag { left: -24dp; width: 134dp; height: 24dp; font-size: 18dp; line-height: 24dp; }
+
+/* Cards. */
+#scrim.touch .pile .card-name, #scrim.touch .points-card .card-name, #scrim.touch .support .card-name { display: none; }
+#scrim.touch .pile .card-level, #scrim.touch .points-card .card-level, #scrim.touch .support .card-level { display: none; }
+#scrim.touch .pile .value, #scrim.touch .points-card .value, #scrim.touch .support .value { display: none; }
+#scrim.touch .pile .plate, #scrim.touch .points-card .plate, #scrim.touch .support .plate { display: none; }
+#scrim.touch .pile .kind, #scrim.touch .points-card .kind, #scrim.touch .support .kind { display: none; }
+#scrim.touch .hand-card .card-name, #scrim.touch .fighter .card-name { left: 0.8em; top: 0.28em; width: 7.7em; height: 1.9em; font-size: 1em; line-height: 1.6em; }
+#scrim.touch .hand-card .card-name.small, #scrim.touch .fighter .card-name.small { left: 1em; top: 0.35em; width: 9.6em; height: 2.4em; font-size: 0.8em; line-height: 2em; }
+#scrim.touch .hand-card .card-name.two-lines, #scrim.touch .fighter .card-name.two-lines { top: 0.2em; line-height: 1.2em; white-space: normal; }
+#scrim.touch .hand-card .card-name.long, #scrim.touch .fighter .card-name.long { top: 0.2em; line-height: 1.2em; white-space: pre; }
+#scrim.touch .hand-card .card-level, #scrim.touch .fighter .card-level { right: 0.7em; top: 0.28em; font-size: 1em; line-height: 1.6em; }
+
+/* The attacks: the whole panel larger, with the names on two lines when they need them. */
+#scrim.touch .attacks { transform: scale(1.35); }
+#scrim.touch #you-attacks { transform-origin: 64% 50%; }
+#scrim.touch #rival-attacks { transform-origin: 36% 50%; }
+#scrim.touch .attack .attack-name, #scrim.touch .attack .attack-name.tight { top: 0; width: auto; font-size: 15dp; line-height: 41.3dp; white-space: nowrap; }
+#scrim.touch .attack .attack-name.long { top: 2dp; line-height: 18dp; white-space: pre; }
+#scrim.touch .attack .cross { left: 4dp; width: 192dp; height: 21dp; font-size: 16dp; line-height: 21dp; }
+
+/* What can be done now, as buttons. */
+#scrim.touch #hint { left: 130dp; top: 60dp; width: 280dp; max-width: 280dp; padding: 8dp 12dp 12dp 12dp; }
+#scrim.touch #hint.over-attacks { left: 20dp; top: auto; bottom: 490dp; width: 390dp; max-width: 390dp; }
+#scrim.touch #hint-title { font-size: 20dp; line-height: 28dp; }
+#scrim.touch .hint-row { height: 56dp; margin: 8dp 0 0 0; padding: 0 12dp; font-size: 20dp; line-height: 52dp; text-align: center; }
+#scrim.touch .over-attacks #hint-look { display: inline-block; width: 222dp; margin-right: 12dp; padding: 0 4dp; }
+#scrim.touch .over-attacks #hint-menu { display: inline-block; width: 132dp; padding: 0 4dp; }
+#scrim.touch .over-attacks .hint-row.hidden { display: none; }
+#scrim.touch .hint-text { display: inline-block; }
+#scrim.touch .note { width: 290dp; padding: 9dp 13dp; font-size: 20dp; line-height: 26dp; }
+#scrim.touch #rival-note { left: 870dp; }
+#scrim.touch #rival-note.under-attacks { top: 462dp; }
+#scrim.touch #you-note { left: 120dp; top: auto; bottom: 490dp; }
+
+/* The stages, with the name of the one that is on. */
+#scrim.touch .stage { top: 540dp; }
+#scrim.touch .stage .stage-name { display: none; }
+#scrim.touch .stage.current .stage-name { display: inline-block; margin: 33dp -40dp 0 -40dp; font-size: 20dp; line-height: 24dp; }
+#scrim.touch #next { top: 602dp; }
+#scrim.touch #next-hint { top: 685dp; font-size: 20dp; line-height: 28dp; }
+#scrim.touch #next:not(.off) #next-text { font-effect: outline(2dp #4a2a06); }
+
+/* What covers the table. */
+#scrim.touch #ask { top: 244dp; height: 216dp; }
+#scrim.touch .answer { height: 68dp; font-size: 22dp; line-height: 64dp; }
+#scrim.touch #menu { top: 150dp; height: auto; padding-bottom: 20dp; }
+#scrim.touch #menu .entry { height: 64dp; margin-top: 14dp; font-size: 22dp; line-height: 60dp; }
+#scrim.touch #end { height: 150dp; }
+#scrim.touch #end-hint { font-size: 20dp; line-height: 30dp; }
+#scrim.touch #deck-count, #scrim.touch .prompts { font-size: 20dp; line-height: 30dp; }
+#scrim.touch .fact-label, #scrim.touch #info-support, #scrim.touch .info-attack .cross { font-size: 18dp; }
+#scrim.touch #info-kind, #scrim.touch .info-attack .attack-name, #scrim.touch #info-text { font-size: 20dp; }
+#scrim.touch #info-text { line-height: 26dp; }
+#scrim.touch #lesson-text, #scrim.touch #lesson-foot { font-size: 20dp; }
+#scrim.touch #lesson-text { line-height: 27dp; }
+#scrim.touch #lesson-step { font-size: 18dp; }
+#scrim.touch #lesson-foot { height: 56dp; line-height: 56dp; }
+#scrim.touch #lesson-menu, #scrim.touch #lesson.reading #lesson-ask, #scrim.touch .turn, #scrim.touch .close {
+  display: inline-block; box-sizing: border-box; height: 56dp; padding: 0 20dp; border: 2dp #57627a; border-radius: 9dp;
+  background-color: #141a28; line-height: 52dp;
+}
+#scrim.touch .prompts { padding: 0; background-color: transparent; border-width: 0; line-height: 56dp; }
+#scrim.touch #info-count { margin: 0 14dp; }
+#scrim.touch #guide-hint { font-size: 18dp; }

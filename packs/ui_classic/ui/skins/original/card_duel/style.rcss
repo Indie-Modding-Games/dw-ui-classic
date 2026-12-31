@@ -85,3 +85,4 @@
 #scrim .guide-bar { background-color: #a0a000; }
 #scrim .guide-fact { border-color: #3a4652; }
 #scrim .guide-plate { background-color: #0e1318; }
+#scrim.touch #lesson-menu, #scrim.touch #lesson.reading #lesson-ask, #scrim.touch .turn, #scrim.touch .close { border: 3dp #3a4652; border-radius: 0; background-color: #1d262e; line-height: 50dp; }
