@@ -7,7 +7,7 @@
 living_table = {}
 living_tables = {}
 
-local Slots = 200
+local Slots = 202
 local LampSpots = 24
 local LampSpot = 64
 local TouchApart = 1
@@ -28,6 +28,7 @@ local function clear(document)
   end
   living_specks.clear(document)
   living_events.clear()
+  living_figures.clear()
   document:get("living"):set_class("loading", false)
 end
 
@@ -79,6 +80,9 @@ local function load_sheets()
   if scene.loading % SheetsApart ~= 0 then
     return
   end
+  if sheet == #scene.sheets then
+    living_figures.ready()
+  end
   if sheet <= #scene.sheets then
     living_pieces.show_sheet(scene.loader, scene, sheet)
   else
@@ -105,8 +109,16 @@ local function build(document, name, folder)
     turn = 0,
     gone = 6,
   }
-  for place, row in ipairs(data.pieces) do
-    add_piece(document, place, row, data.kinds[row[1]])
+  for _, row in ipairs(data.pieces) do
+    if living_figures.wants(row) then
+      local figure = living_figures.of(row)
+      add_piece(
+        document,
+        #scene.pieces + 1,
+        figure or row,
+        not figure and data.kinds[row[1]] or nil
+      )
+    end
   end
   for number, lamp in ipairs(scene.lamps) do
     local spot = document:get("lamp-" .. number - 1)
@@ -122,9 +134,19 @@ function living_table.open()
   scene, shown = nil, nil
 end
 
+local function table_of(path)
+  return path:match("^(.*/)([%w_]+)%.?%w*$")
+end
+
+-- The dark, blurred picture beside the table whose picture is `path`, in a window wider than it.
+function living_table.sides(path)
+  local _, name = table_of(path)
+  return living_tables[name] and "/ui/card_duel/living/sides/" .. name .. ".webp"
+end
+
 -- Shows the scene of the table whose picture is `path`, or none.
 function living_table.show(document, path)
-  local folder, name = path:match("^(.*/)([%w_]+)%.?%w*$")
+  local folder, name = table_of(path)
   local wanted = name and living_tables[name] and not timeline.off() and path or ""
   if wanted == shown then
     return
@@ -147,6 +169,7 @@ function living_table.answer(kind, who, at)
   if not scene then
     return
   end
+  living_figures.answer(kind, who, at or 0)
   timeline.add({
     key = "#table-" .. kind .. who,
     at = at or 0,
@@ -162,6 +185,7 @@ end
 local function touch(touched)
   if clock - touched_at >= TouchApart then
     touched_at = clock
+    living_figures.touch(touched)
     add("touch", touched.y > Middle and "you" or "rival", touched)
   end
 end

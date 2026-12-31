@@ -1,7 +1,7 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.lava = {
   atlas = "lava_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 328 } },
+  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 328 }, { 504, 376 } },
   kinds = {
     flame = {
       move = "flame",
@@ -626,6 +626,8 @@ living_tables.lava = {
     },
     { "ring", 344, 120, 88, 61, 1156, 592, 88, 61, 5, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 560, 8, 60, 85, 1250, 504, 60, 85, 5, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 325, 329, 0, 217, 0, 0, 6, side = "you" },
+    { "behind", 328, 0, 159, 375, 1761, 231, 0, 0, 6, side = "rival" },
     { "figure", 496, 224, 134, 209, 1786, 320, 67, 207, 2, side = "rival" },
     { "figure", 496, 8, 167, 226, 0, 319, 82.5, 223, 1, side = "you" },
   },

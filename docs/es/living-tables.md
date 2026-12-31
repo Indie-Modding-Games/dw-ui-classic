@@ -42,3 +42,22 @@ una ventana más pequeña no muestra una línea de la vecina.
 
 Los sucesos son `place`, `draw`, `shuffle`, `turn`, `hit`, `evolve`, `knockout`, `win` y `touch` (`living_events.lua`):
 cada uno empieza en un punto, corre hacia afuera y se debilita.
+
+## Criaturas vivas
+
+Con un paquete de cartas que las tenga, las dos piezas `figure` son modelos que el juego dibuja en vivo, con la luz de
+su mesa y una sombra. `living_figures.lua` pone la imagen del juego (`card_duel.side.<n>.figure`) donde iría la pieza
+pintada, en el mismo lugar del orden, y le cuenta al juego lo que le pasa a cada lado y cuándo se ve. Qué gestos
+responden lo decide el juego (`duel/figure_acts`). La pieza pintada se queda cuando el juego no da imagen: la opción
+apagada, una criatura sin modelo o una mesa que el paquete no describe.
+
+Una fila `behind`, justo antes de las figuras, tiene lo que la criatura pintada y su sombra tapan de la mesa, para su
+lado (`side`). Solo se dibuja con una criatura viva, que se aparta de ahí.
+
+Un ataque espera 0,3 s a que la criatura viva tome impulso antes de que golpee su carta, y el golpe que termina el duelo
+ya se cuenta como victoria, para que se vea a quien gana antes de que el cuadro del final tape la mesa.
+
+## A los lados de la mesa
+
+En una ventana más ancha que 16:9, los lados muestran `living/sides/<table>.webp`: la imagen de la mesa, pequeña,
+desenfocada y oscura. Una mesa sin escena muestra ahí su propia imagen.

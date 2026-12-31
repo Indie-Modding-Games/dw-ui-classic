@@ -1,7 +1,7 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.piramide = {
   atlas = "piramide_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 496 }, { 416, 328 } },
+  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 496 }, { 416, 328 }, { 648, 464 } },
   kinds = {
     flame = {
       move = "flame",
@@ -516,6 +516,8 @@ living_tables.piramide = {
     },
     { "ring", 624, 504, 89, 61, 1156, 591, 89, 61, 3, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 696, 312, 62, 87, 1246, 503, 62, 87, 3, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 380, 460, 0, 141, 0, 0, 6, side = "you" },
+    { "behind", 384, 0, 246, 377, 1674, 226, 0, 0, 6, side = "rival" },
     { "figure", 8, 8, 178, 231, 2, 333, 88.5, 228, 1, side = "you" },
     { "figure", 392, 232, 175, 191, 1716, 372, 86.5, 189, 1, side = "rival" },
     { "flame", 416, 560, 7, 10, 953, 327, 3, 9, 2, lamp = 6, side = "both" },

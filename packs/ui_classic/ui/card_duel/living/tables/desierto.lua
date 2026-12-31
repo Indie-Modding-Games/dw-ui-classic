@@ -12,6 +12,7 @@ living_tables.desierto = {
     { 760, 568 },
     { 768, 576 },
     { 744, 192 },
+    { 600, 440 },
   },
   kinds = {
     rock = { move = "sway", jump = 6, kick = 10, speed = 13, reach = 44, asleep = true },
@@ -444,6 +445,8 @@ living_tables.desierto = {
     },
     { "ring", 496, 296, 91, 60, 1156, 593, 91, 60, 9, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 496, 288, 61, 87, 1248, 503, 61, 87, 5, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 382, 440, 0, 157, 0, 0, 11, side = "you" },
+    { "behind", 384, 0, 195, 373, 1725, 228, 0, 0, 11, side = "rival" },
     { "figure", 392, 336, 178, 230, 0, 331, 88.5, 228, 3, side = "you" },
     { "figure", 512, 272, 151, 232, 1749, 338, 74.5, 230, 1, side = "rival" },
   },

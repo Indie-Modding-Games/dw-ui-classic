@@ -41,3 +41,22 @@ pieces, so a smaller window shows no line of a neighbour.
 
 The events are `place`, `draw`, `shuffle`, `turn`, `hit`, `evolve`, `knockout`, `win` and `touch`
 (`living_events.lua`): each starts at a point, runs outwards and gets weaker.
+
+## Live creatures
+
+With a card pack that has them, the two `figure` pieces are models the game draws live, with the light of their table
+and a shadow. `living_figures.lua` puts the game's picture (`card_duel.side.<n>.figure`) where the painted piece would
+be, in the same place of the order, and tells the game what happens to each side with the time it is shown. Which
+gestures answer it is the game's (`duel/figure_acts`). The painted piece stays when the game gives no picture: the
+option off, a creature without a model or a table the pack does not describe.
+
+A `behind` row, just before the figures, has what the painted creature and its shadow hide of the table, for its
+`side`. It is drawn only with a live creature, which moves away from there.
+
+An attack waits 0.3 s for the live creature to wind up before its card strikes, and the knockout that ends the duel is
+already told as the win, so the winner is seen before the box of the end covers the table.
+
+## Beside the table
+
+In a window wider than 16:9 the sides show `living/sides/<table>.webp`: the table's picture, small, blurred and dark. A
+table without a scene shows its own picture there.

@@ -16,7 +16,7 @@ local BelowCards = 2
 local LifeWidth = 158.7
 local LowLife, LastLife = 0.5, 0.25
 
--- Keeps the table as large as the window allows; the cloth's picture fills what is left over.
+-- Keeps the table as large as the window allows; a dark picture of it fills what is left over.
 function table_view.fit(document)
   local width, height = screen_fit.room(document:get("scrim"))
   local scale = math.min(width / TableWidth, height / TableHeight)
@@ -31,9 +31,9 @@ end
 function table_view.draw_cloth(document)
   local path = ui.setting("card_duel.table") or ""
   path = path ~= "" and path or "/ui/card_duel/table.png"
-  local picture = "image(" .. path .. "?downscale=smooth cover center center)"
-  document:get("cloth"):set_property("decorator", picture)
-  document:get("scrim"):set_property("decorator", picture)
+  local cover = "image(%s?downscale=smooth cover center center)"
+  document:get("cloth"):set_property("decorator", cover:format(path))
+  document:get("scrim"):set_property("decorator", cover:format(living_table.sides(path) or path))
   living_table.show(document, path)
 end
 
