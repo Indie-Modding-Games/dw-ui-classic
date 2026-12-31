@@ -1,7 +1,15 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.cielo = {
   atlas = "cielo_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 760, 576 }, { 760, 576 }, { 752, 168 } },
+  sheets = {
+    { 768, 576 },
+    { 768, 576 },
+    { 768, 576 },
+    { 760, 576 },
+    { 760, 576 },
+    { 752, 168 },
+    { 512, 336 },
+  },
   kinds = {
     bird = { move = "fly", push = 46, flap = 0.24, beats = 2.3 },
     banner = { move = "flag", tip = 1.7, height = 60, period = 2.8, kick = 6, reach = 100 },
@@ -555,6 +563,8 @@ living_tables.cielo = {
     { "banner", 592, 200, 89, 162, 113, 77, 52.4, 6.2, 4 },
     { "banner", 680, 8, 55, 156, 1865, 745, 48.9, 6.6, 1 },
     { "banner", 496, 368, 98, 161, 90, 864, 49.1, 7, 4 },
+    { "behind", 0, 0, 284, 335, 0, 298, 0, 0, 7, side = "you" },
+    { "behind", 288, 0, 211, 301, 1709, 304, 0, 0, 7, side = "rival" },
     { "figure", 496, 280, 177, 230, 1, 332, 88, 228, 1, side = "you" },
     { "figure", 496, 8, 158, 259, 1762, 316, 79, 257, 1, side = "rival" },
     { "feather", 752, 536, 7, 6, 237, 58, 3, 2.5, 1 },

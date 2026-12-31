@@ -1,7 +1,7 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.hielo = {
   atlas = "hielo_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 768, 392 } },
+  sheets = { { 768, 576 }, { 768, 576 }, { 768, 392 }, { 600, 568 } },
   kinds = {
     fish = { move = "fly", push = 30, flap = 0.06, beats = 1.3, asleep = true },
     fir = {
@@ -641,6 +641,8 @@ living_tables.hielo = {
     },
     { "ring", 248, 248, 90, 60, 1156, 593, 90, 60, 3, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 152, 8, 60, 87, 1250, 503, 60, 87, 3, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 320, 454, 0, 148, 0, 0, 4, side = "you" },
+    { "behind", 328, 0, 264, 566, 1656, 195, 0, 0, 4, side = "rival" },
     { "figure", 240, 8, 178, 232, 0, 329, 88, 230, 1, side = "you" },
     { "figure", 8, 8, 224, 257, 1696, 324, 112.5, 254, 1, side = "rival" },
   },

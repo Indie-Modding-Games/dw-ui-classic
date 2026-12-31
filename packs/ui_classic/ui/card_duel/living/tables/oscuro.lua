@@ -1,7 +1,15 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.oscuro = {
   atlas = "oscuro_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 760, 576 }, { 768, 568 }, { 768, 576 }, { 760, 408 } },
+  sheets = {
+    { 768, 576 },
+    { 768, 576 },
+    { 760, 576 },
+    { 768, 568 },
+    { 768, 576 },
+    { 760, 408 },
+    { 544, 384 },
+  },
   kinds = {
     tree = { move = "sway", asleep = true, turn = 0.3, period = 5.5, kick = 1, reach = 120 },
     banner = { move = "flag", tip = 1.6, height = 86, period = 2.6, kick = 5, reach = 110 },
@@ -560,6 +568,8 @@ living_tables.oscuro = {
     },
     { "ring", 8, 280, 87, 59, 1156, 593, 87, 59, 6, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 496, 392, 60, 84, 1250, 503, 60, 84, 5, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 348, 377, 0, 214, 0, 0, 7, side = "you" },
+    { "behind", 352, 0, 180, 318, 1740, 273, 0, 0, 7, side = "rival" },
     { "figure", 496, 168, 152, 143, 1748, 365, 75.5, 140, 3, side = "rival" },
     { "figure", 544, 288, 178, 233, 0, 329, 88, 230, 1, side = "you" },
     {

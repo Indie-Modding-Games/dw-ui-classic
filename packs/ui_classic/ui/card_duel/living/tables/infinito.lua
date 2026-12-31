@@ -1,7 +1,15 @@
 -- Written by a tool from the table's drawing: docs/en/living-tables.md.
 living_tables.infinito = {
   atlas = "infinito_scene",
-  sheets = { { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 576 }, { 768, 568 } },
+  sheets = {
+    { 768, 576 },
+    { 768, 576 },
+    { 768, 576 },
+    { 768, 576 },
+    { 768, 576 },
+    { 768, 568 },
+    { 504, 384 },
+  },
   kinds = {
     cube = {
       move = "sway",
@@ -519,6 +527,8 @@ living_tables.infinito = {
     },
     { "ring", 592, 80, 88, 60, 1156, 594, 88, 60, 6, scale = 0.5, side = "rival", angle = 5.236 },
     { "ring", 496, 448, 59, 85, 1250, 504, 59, 85, 5, scale = 0.5, side = "rival", angle = 5.76 },
+    { "behind", 0, 0, 320, 340, 0, 224, 0, 0, 7, side = "you" },
+    { "behind", 328, 0, 167, 379, 1753, 217, 0, 0, 7, side = "rival" },
     { "figure", 496, 240, 146, 225, 1774, 310, 73.5, 223, 1, side = "rival" },
     { "figure", 496, 8, 167, 226, 0, 319, 82.5, 224, 1, side = "you" },
   },

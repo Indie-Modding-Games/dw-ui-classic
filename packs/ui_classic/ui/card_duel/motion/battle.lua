@@ -217,7 +217,7 @@ function battle_motion.strike(document, before, now, who, at)
   local struck = who == "you" and "rival" or "you"
   local mended = mend(document, before[struck], now[struck], struck, at)
   local waits = mended > at
-  at = mended
+  at = mended + (now[struck].hp_lost > 0 and living_figures.windup() or 0)
   local towards = who == "you" and 1 or -1
   local hit = at + Clash.back + Clash.lunge
   local fighter = document:get(who .. "-fighter")

@@ -184,6 +184,7 @@ files["packs/*/ui/card_duel/**/*.lua"] = {
     "hand_fan",
     "lesson_view",
     "living_events",
+    "living_figures",
     "living_lights",
     "living_moves",
     "living_pieces",

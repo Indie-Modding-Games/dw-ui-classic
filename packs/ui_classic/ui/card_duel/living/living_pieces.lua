@@ -28,13 +28,17 @@ end
 function living_pieces.dress(element, scene, row)
   local _, x, y, width, height, _, _, turn_x, turn_y, number = table.unpack(row)
   local scale = row.scale or 1
-  local sheet = scene.sheets[number]
   element:set_property("width", width .. "dp")
   element:set_property("height", height .. "dp")
   element:set_property(
     "transform-origin",
     string.format("%.2fdp %.2fdp", turn_x * scale, turn_y * scale)
   )
+  if row.texture then
+    element:set_property("decorator", "image(/" .. row.texture .. " fill)")
+    return
+  end
+  local sheet = scene.sheets[number]
   element:set_property(
     "decorator",
     string.format(
