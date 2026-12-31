@@ -32,6 +32,12 @@
 	#notice { font-size: 22dp; line-height: 28dp; }
 }
 .tag .trade { color: #ffd84a; }
+.tag .trade.pressable {
+	border: 3dp transparent;
+	border-radius: 0;
+	background-color: transparent;
+	decorator: ninepatch(rb-box-outer, rb-box-inner, 1) border-box;
+}
 .tag .training, .away-zone { color: #33c1e2; }
 .away-row {
 	padding: 2dp 12dp;

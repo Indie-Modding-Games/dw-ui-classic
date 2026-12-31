@@ -103,7 +103,12 @@ local function refresh(document)
 end
 
 function on_show(document)
+  game_taps.draw_steps(document)
   refresh(document)
+end
+
+function on_device(document)
+  game_taps.draw_steps(document)
 end
 
 function on_tick(document)
@@ -118,6 +123,41 @@ end
 
 function on_language(document)
   refresh(document)
+end
+
+local ListPhases = { list = true }
+local ChoicePhases = { choice = true }
+
+local function phase_in(phases)
+  return phases[ui.setting("trade.phase")] == true
+end
+
+function row_tap(row)
+  if phase_in(ListPhases) then
+    game_taps.row(commands.TradeAction, "trade", row)
+  end
+end
+
+function list_wheel(event)
+  event:stop()
+  if phase_in(ListPhases) then
+    game_taps.wheel(commands.TradeAction, "trade", Rows, event)
+  end
+end
+
+function answer_tap(answer)
+  if phase_in(ChoicePhases) then
+    game_taps.answer(commands.TradeAction, "trade.choice", answer)
+  end
+end
+
+function amount_step(step)
+  ui.send(commands.TradeAction, step > 0 and "right" or "left")
+end
+
+function amount_wheel(event)
+  event:stop()
+  amount_step(event.wheel > 0 and -1 or 1)
 end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.

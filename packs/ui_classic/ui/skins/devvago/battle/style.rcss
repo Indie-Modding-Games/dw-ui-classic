@@ -1942,3 +1942,12 @@ body #command-row.bar .command.flee, body #command-row.bar .command.flee.blink {
 	border: 2dp #d8f1ff;
 	background-color: #1d5c88f0;
 }
+
+/* A short window has no room for the foes' list over the commands: the target alone, then none. */
+@media (max-height: 640dp) {
+	#fight.folder .fighter.enemy:not(.targeted) { display: none; }
+}
+
+@media (max-height: 520dp) {
+	#fight.folder #enemies { display: none; }
+}

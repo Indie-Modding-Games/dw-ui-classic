@@ -116,7 +116,12 @@ local function refresh(document)
 end
 
 function on_show(document)
+  game_taps.draw_steps(document)
   refresh(document)
+end
+
+function on_device(document)
+  game_taps.draw_steps(document)
 end
 
 function on_setting(document, name)
@@ -127,6 +132,50 @@ end
 
 function on_language(document)
   refresh(document)
+end
+
+local ListPhases = { list = true, summary = true }
+
+local function phase_in(phases)
+  return phases[ui.setting("card_shop.phase")] == true
+end
+
+function row_tap(row)
+  if phase_in(ListPhases) then
+    game_taps.row(commands.CardShopAction, "card_shop", row, game_menu.number("card_shop.top"))
+  end
+end
+
+function list_wheel(event)
+  event:stop()
+  if phase_in(ListPhases) then
+    game_taps.wheel(
+      commands.CardShopAction,
+      "card_shop",
+      Rows,
+      event,
+      game_menu.number("card_shop.top")
+    )
+  end
+end
+
+function side_tap(side)
+  if phase_in({ confirm = true }) then
+    game_taps.side(commands.CardShopAction, side)
+  end
+end
+
+function amount_step(step)
+  local up, down = "right", "left"
+  if phase_in({ amount = true }) then
+    up, down = "up", "down"
+  end
+  ui.send(commands.CardShopAction, step > 0 and up or down)
+end
+
+function amount_wheel(event)
+  event:stop()
+  amount_step(event.wheel > 0 and -1 or 1)
 end
 
 -- Every button is the game's: the document neither moves a focus nor closes by itself.

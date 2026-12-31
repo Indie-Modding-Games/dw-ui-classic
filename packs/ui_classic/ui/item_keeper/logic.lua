@@ -107,6 +107,40 @@ function on_device(document)
   refresh_prompts(document)
 end
 
+-- Takes the cursor to one of the two windows: whether they are the ones to move in now.
+local function to_side(side)
+  if ui.setting("item_keeper.phase") ~= "windows" then
+    return false
+  end
+  local shown = number("item_keeper.side") == 0 and "kept" or "bag"
+  if side ~= shown then
+    ui.send(commands.ItemKeeperAction, side == "kept" and "left" or "right")
+  end
+  return true
+end
+
+-- A tap only chooses: the buttons say how many of the item to move.
+function row_tap(side, row)
+  if to_side(side) then
+    local list = "item_keeper." .. side
+    game_taps.move(commands.ItemKeeperAction, list, row, game_menu.number(list .. ".top"))
+  end
+end
+
+function list_wheel(side, event)
+  event:stop()
+  if to_side(side) then
+    local list = "item_keeper." .. side
+    game_taps.wheel(commands.ItemKeeperAction, list, Rows, event, game_menu.number(list .. ".top"))
+  end
+end
+
+function answer_tap(answer)
+  if ui.setting("item_keeper.phase") == "choice" then
+    game_taps.answer(commands.ItemKeeperAction, "item_keeper.choice", answer)
+  end
+end
+
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
 function on_action(_document, action)
   ui.send(commands.ItemKeeperAction, action)

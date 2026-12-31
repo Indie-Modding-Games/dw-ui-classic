@@ -76,6 +76,31 @@ function on_device(document)
   refresh_prompts(document)
 end
 
+local ListPhases = { list = true }
+
+local function phase_in(phases)
+  return phases[ui.setting("discard.phase")] == true
+end
+
+function row_tap(row)
+  if phase_in(ListPhases) then
+    game_taps.row(commands.DiscardAction, "discard", row, game_menu.number("discard.top"))
+  end
+end
+
+function list_wheel(event)
+  event:stop()
+  if phase_in(ListPhases) then
+    game_taps.wheel(commands.DiscardAction, "discard", Rows, event, game_menu.number("discard.top"))
+  end
+end
+
+function side_tap(side)
+  if phase_in({ confirm = true }) then
+    game_taps.side(commands.DiscardAction, side)
+  end
+end
+
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
 function on_action(_document, action)
   ui.send(commands.DiscardAction, action)
