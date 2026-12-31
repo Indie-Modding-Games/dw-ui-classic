@@ -10,6 +10,8 @@ local Fan = {
   top = 643.2,
   step = 128.2,
   straight_step = 118.67,
+  -- On a touch screen no card covers the name of the next one.
+  touch_step = 143,
   drop = 4.35,
   angle = 4.2,
   chosen = 598,
@@ -52,6 +54,9 @@ local function spot(hand, slot, cursor)
   local from_middle = rank(hand, slot)
   local chosen = slot == cursor
   local step = chosen and Fan.straight_step or Fan.step
+  if touch_input.active() then
+    step = Fan.touch_step
+  end
   local top = chosen and Fan.chosen or Fan.top + Fan.drop * from_middle ^ 2
   if slot == pointed and not chosen then
     top = top - Fan.pointed

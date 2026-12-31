@@ -10,9 +10,11 @@
 	<link type="text/rcss" href="living.rcss"/>
 	<link type="text/rcss" href="lesson.rcss"/>
 	<link type="text/rcss" href="guide.rcss"/>
+	<link type="text/rcss" href="touch.rcss"/>
 	<script src="../common/key_pair.lua"></script>
 	<script src="../common/fit_text.lua"></script>
 	<script src="../common/screen_fit.lua"></script>
+	<script src="../common/touch_input.lua"></script>
 	<script src="card_face.lua"></script>
 	<script src="motion/timeline.lua"></script>
 	<script src="motion/card_sounds.lua"></script>
@@ -232,7 +234,7 @@
 					<div id="info-attacks"><div class="info-attack" id="info-attack-0"><div class="sign sign-0"></div><div class="attack-name" id="info-attack-0-name"></div><div class="cross" id="info-attack-0-cross"></div><div class="attack-value" id="info-attack-0-value"></div></div><div class="info-attack" id="info-attack-1"><div class="sign sign-1"></div><div class="attack-name" id="info-attack-1-name"></div><div class="cross" id="info-attack-1-cross"></div><div class="attack-value" id="info-attack-1-value"></div></div><div class="info-attack" id="info-attack-2"><div class="sign sign-2"></div><div class="attack-name" id="info-attack-2-name"></div><div class="cross" id="info-attack-2-cross"></div><div class="attack-value" id="info-attack-2-value"></div></div></div>
 					<div id="info-support" text-key="card_duel.option.support"></div><div id="info-text"></div>
 				</div>
-				<div id="info-hint" class="prompts"><span id="info-turn"><span class="key" id="info-left-key"></span><span class="key" id="info-right-key"></span><span id="info-count"></span></span><span class="key" id="info-close-key"></span><span text-key="card_duel.prompt.close"></span></div>
+				<div id="info-hint" class="prompts"><span id="info-turn"><span class="turn" id="info-previous" onclick="turn_card(event, 'left')">&lt;</span><span class="key" id="info-left-key"></span><span class="key" id="info-right-key"></span><span id="info-count"></span><span class="turn" id="info-next" onclick="turn_card(event, 'right')">&gt;</span></span><span class="key" id="info-close-key"></span><span class="close" text-key="card_duel.prompt.close"></span></div>
 			</div>
 			<!-- How to play: a page on the right, with what it speaks of drawn with the table's own pieces. -->
 			<div id="guide" class="panel hidden">
@@ -269,7 +271,7 @@
 				</div>
 				<div id="guide-heading"></div>
 				<div id="guide-text"></div>
-				<div id="guide-hint" class="prompts"><span class="key" id="guide-up-key"></span><span class="key" id="guide-down-key"></span><span id="guide-count"></span><span class="key" id="guide-close-key"></span><span onclick="press('cancel')" text-key="card_duel.prompt.close"></span></div>
+				<div id="guide-hint" class="prompts"><span class="key" id="guide-up-key"></span><span class="key" id="guide-down-key"></span><span id="guide-count"></span><span class="key" id="guide-close-key"></span><span class="close" onclick="press('cancel')" text-key="card_duel.prompt.close"></span></div>
 			</div>
 			<div id="ask" class="panel"><div id="ask-text"></div><div class="answer" id="ask-yes" onclick="press('yes')"></div><div class="answer" id="ask-no" onclick="press('no')"></div></div>
 			<div id="menu" class="panel"><div id="menu-title" text-key="card_duel.title"></div><div class="entry" id="menu-0" onclick="press('entry:0')" text-key="card_duel.leave.no"></div><div class="entry" id="menu-1" onclick="press('entry:1')" text-key="card_duel.menu.cards"></div><div class="entry" id="menu-3" onclick="press('entry:3')" text-key="card_duel.guide.title"></div><div class="entry" id="menu-2" onclick="press('entry:2')" text-key="card_duel.leave.yes"></div></div>

@@ -44,6 +44,12 @@ function press(action)
   end
 end
 
+-- A press anywhere puts the large card away, but for these two.
+function turn_card(event, way)
+  event:stop()
+  press(way)
+end
+
 local menu_asked = false
 
 -- The menu's words are on the lesson's box, whose own press comes right after and is not one.
