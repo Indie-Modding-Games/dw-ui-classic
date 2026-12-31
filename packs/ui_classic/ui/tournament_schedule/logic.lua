@@ -98,6 +98,25 @@ function on_language(document)
   refresh(document)
 end
 
+function cell_tap(column, row)
+  if text("tournament_schedule.phase") ~= "schedule" then
+    return
+  end
+  local command = commands.TournamentScheduleAction
+  local there = game_taps.to(command, "tournament_schedule.column", column, "left", "right")
+  there = game_taps.to(command, "tournament_schedule.row", row, "up", "down") and there
+  if there then
+    ui.send(command, "confirm")
+  end
+end
+
+-- The speaker is on the first row and the answers under it.
+function answer_tap(row)
+  if text("tournament_schedule.phase") == "choice" and (row == 1 or row == 2) then
+    game_taps.answer(commands.TournamentScheduleAction, "tournament_schedule.talk_cursor", row)
+  end
+end
+
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
 function on_action(_document, action)
   ui.send(commands.TournamentScheduleAction, action)

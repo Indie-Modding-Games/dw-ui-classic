@@ -1,6 +1,6 @@
 /* The co-op game's own HUD (apps/game/src/coop_hud.hpp): the other player's name over their head, and a notice at the
-   top of the screen. This is the plain look; each skin restyles it (skins/<skin>/coop_hud/style.rcss). It takes no
-   input. Over the field and the title, under the interface's own notice (ui_notice). */
+   top of the screen. This is the plain look; each skin restyles it (skins/<skin>/coop_hud/style.rcss). Only the
+   trade hint takes input. Over the field and the title, under the interface's own notice (ui_notice). */
 body {
 	width: 100%;
 	height: 100%;
@@ -26,6 +26,17 @@ body {
 	font-size: 13dp;
 	color: #ffd479;
 	text-align: center;
+	pointer-events: auto;
+}
+
+/* Under a finger the hint is a button. */
+.tag .trade.pressable {
+	margin: 4dp 0;
+	padding: 26dp 32dp;
+	border-width: 2dp;
+	border-color: #ffffff80;
+	border-radius: 8dp;
+	background-color: #1a1f27e0;
 }
 
 /* The line that says the player trains at the gym (#365). */

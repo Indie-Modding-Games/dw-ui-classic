@@ -1,0 +1,21 @@
+/* The buttons beside an amount box that take one less or one more with a finger
+   (common/game_taps.lua). */
+#amount-steps {
+	position: absolute;
+	left: 100%;
+	top: 0;
+	width: 84dp;
+	margin-left: 9dp;
+}
+
+#amount-steps.hidden { display: none; }
+
+#amount-steps .amount-step {
+	height: 84dp;
+	margin-bottom: 12dp;
+	box-sizing: border-box;
+	background-color: #000000e0;
+	font-size: 60dp;
+	line-height: 78dp;
+	text-align: center;
+}

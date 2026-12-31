@@ -59,7 +59,14 @@ local function draw_one_tag(document, id, prefix)
   local hint = ui.setting(prefix .. "trade") == true
   trade:set_class("hidden", not hint)
   if hint then
-    trade:set_prompt_text(t("coop_trade.hint", { key = "{prompt:trade}" }), false)
+    -- Under a finger the hint is the button itself, without a control's name.
+    local touch = touch_input.active()
+    trade:set_class("pressable", touch)
+    if touch then
+      trade:set_text((string.gsub(t("coop_trade.hint", { key = "" }), "^%s+", "")))
+    else
+      trade:set_prompt_text(t("coop_trade.hint", { key = "{prompt:trade}" }), false)
+    end
   end
 end
 
@@ -187,6 +194,14 @@ function on_setting(document, name)
   elseif name == "coop_hud.away.revision" then
     draw_away(document)
   end
+end
+
+function ask_trade()
+  ui.send(commands.CoopTradeAsk)
+end
+
+function on_device(document)
+  draw_tag(document)
 end
 
 function on_language(document)

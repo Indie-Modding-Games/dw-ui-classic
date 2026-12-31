@@ -32,6 +32,12 @@
 	#notice { padding: 8dp 14dp; font-size: 26dp; line-height: 28dp; }
 }
 .tag .trade { color: #ffe64a; }
+.tag .trade.pressable {
+	border: 2dp #72c7ff;
+	border-radius: 0;
+	background-color: #0b1c2df0;
+	decorator: vertical-gradient(#153653 #0a1929);
+}
 .tag .training, .away-zone { color: #72c7ff; }
 .away-row {
 	padding: 2dp 12dp;

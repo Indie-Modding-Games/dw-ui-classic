@@ -50,6 +50,7 @@ allow:
   - {sheet: card_market/views.rcss, selector: "#tear-done", skins: [devvago, original, pixel, ribbon], reason: "the light over the pack's own picture where it is torn, the same in every skin like the pack"}
   - {sheet: card_market/views.rcss, selector: ".box.on", skins: [devvago, original, pixel, ribbon], reason: "the S's own colour, the same in every skin like its sign beside it"}
   - {sheet: card_market/views.rcss, selector: ".set-row:not(.whole) .face-down", skins: [devvago, original, pixel, ribbon], reason: "fades what the player does not have yet"}
+  - {sheet: common/amount_steps.rcss, selector: "#amount-steps .amount-step", skins: [devvago, original, pixel, ribbon], reason: "a big sign for a finger; the box and the font are each skin's own"}
   - {sheet: common/key_caps.rcss, selector: "*", skins: [devvago, original, pixel, ribbon], reason: "the arrows and the pad's marks drawn on the skin's own key"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-east .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}
   - {sheet: common/base.rcss, selector: ".family-positions.face-north .glyph-art", skins: [devvago, original, pixel, ribbon], reason: "the key glyph's picture, the same in every skin"}

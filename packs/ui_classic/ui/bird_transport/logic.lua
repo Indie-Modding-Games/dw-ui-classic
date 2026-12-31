@@ -69,6 +69,32 @@ function on_language(document)
   refresh(document)
 end
 
+local ListPhases = { list = true }
+local ChoicePhases = { choice = true }
+
+local function phase_in(phases)
+  return phases[ui.setting("bird.phase")] == true
+end
+
+function row_tap(row)
+  if phase_in(ListPhases) then
+    game_taps.row(commands.BirdAction, "bird", row)
+  end
+end
+
+function list_wheel(event)
+  event:stop()
+  if phase_in(ListPhases) then
+    game_taps.wheel(commands.BirdAction, "bird", Rows, event)
+  end
+end
+
+function answer_tap(answer)
+  if phase_in(ChoicePhases) then
+    game_taps.answer(commands.BirdAction, "bird.choice", answer)
+  end
+end
+
 -- Every button is the game's: the document neither moves a focus nor closes by itself.
 function on_action(_document, action)
   ui.send(commands.BirdAction, action)
