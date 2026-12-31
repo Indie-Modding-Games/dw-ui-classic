@@ -29,7 +29,7 @@ struct Case {
 
 class TapScreen {
 public:
-  explicit TapScreen(const Case &at) : at_{at}, screen_{at.document} {
+  explicit TapScreen(const Case& at) : at_{at}, screen_{at.document} {
     set("phase", std::string{at.phase});
     set("total", 9.0);
     set("held", 9.0);
@@ -38,8 +38,7 @@ public:
   }
 
   void set(std::string_view name, UiValue value) {
-    screen_.ui->setSetting(std::string{at_.settings} + "." + std::string{name},
-                           std::move(value));
+    screen_.ui->setSetting(std::string{at_.settings} + "." + std::string{name}, std::move(value));
   }
 
   void draw() {
@@ -59,10 +58,8 @@ public:
   Actions wheel(std::string_view element, float turn) {
     const auto at = screen_.ui->elementCenter(at_.document, element);
     REQUIRE_MESSAGE(at.has_value(), element);
-    std::ignore =
-        screen_.ui->handleEvent(platform::MouseMoved{.x = at->x, .y = at->y});
-    std::ignore = screen_.ui->handleEvent(
-        platform::MouseWheelMoved{.x = 0.0F, .y = turn});
+    std::ignore = screen_.ui->handleEvent(platform::MouseMoved{.x = at->x, .y = at->y});
+    std::ignore = screen_.ui->handleEvent(platform::MouseWheelMoved{.x = 0.0F, .y = turn});
     screen_.frames();
     return sent();
   }
@@ -74,17 +71,14 @@ public:
     const auto at = screen_.ui->elementCenter(at_.document, element);
     REQUIRE_MESSAGE(at.has_value(), element);
     const auto button = [&](bool down) {
-      std::ignore = screen_.ui->handleEvent(platform::MouseButtonChanged{
-          .button = platform::MouseButton::Left, .down = down});
+      std::ignore = screen_.ui->handleEvent(
+          platform::MouseButtonChanged{.button = platform::MouseButton::Left, .down = down});
     };
-    std::ignore =
-        screen_.ui->handleEvent(platform::MouseMoved{.x = at->x, .y = at->y});
+    std::ignore = screen_.ui->handleEvent(platform::MouseMoved{.x = at->x, .y = at->y});
     button(true);
     for (int step = 1; step <= Steps; ++step) {
-      const float moved =
-          dp * static_cast<float>(step) / static_cast<float>(Steps);
-      std::ignore = screen_.ui->handleEvent(
-          platform::MouseMoved{.x = at->x, .y = at->y + moved});
+      const float moved = dp * static_cast<float>(step) / static_cast<float>(Steps);
+      std::ignore = screen_.ui->handleEvent(platform::MouseMoved{.x = at->x, .y = at->y + moved});
       screen_.frames(1);
     }
     screen_.frames(20);
@@ -93,12 +87,12 @@ public:
     return sent();
   }
 
-  Screen &screen() { return screen_; }
+  Screen& screen() { return screen_; }
 
 private:
   Actions sent() {
     Actions actions;
-    for (const UiCommand &command : screen_.ui->takeCommands()) {
+    for (const UiCommand& command : screen_.ui->takeCommands()) {
       if (command.name == at_.command) {
         actions.push_back(std::get<std::string>(command.value));
       }
@@ -120,9 +114,8 @@ constexpr std::array Lists{
     Case{"trade_menu", "trade", "trade_action", "list"},
 };
 
-TEST_CASE(
-    "a tap on a row of a game list chooses it and a second one picks it") {
-  for (const Case &at : Lists) {
+TEST_CASE("a tap on a row of a game list chooses it and a second one picks it") {
+  for (const Case& at : Lists) {
     CAPTURE(at.document);
     TapScreen list{at};
     list.set("list", std::string{"items"});
@@ -179,8 +172,7 @@ TEST_CASE("a tap on a game menu's yes or no picks it") {
 }
 
 TEST_CASE("the item keeper's two windows answer to a tap") {
-  TapScreen keeper{
-      {"item_keeper", "item_keeper", "item_keeper_action", "windows"}};
+  TapScreen keeper{{"item_keeper", "item_keeper", "item_keeper_action", "windows"}};
   keeper.set("side", 0.0);
   for (const std::string side : {"kept", "bag"}) {
     keeper.set(side + ".total", 9.0);
@@ -194,14 +186,13 @@ TEST_CASE("the item keeper's two windows answer to a tap") {
   CHECK(keeper.tap("kept-row-0").empty());
 }
 
-TEST_CASE(
-    "the buttons beside an amount box show for a finger and move the amount") {
+TEST_CASE("the buttons beside an amount box show for a finger and move the amount") {
   constexpr std::array Boxes{
       Case{"trade_menu", "trade", "trade_action", "amount"},
       Case{"merit_shop", "merit_shop", "merit_shop_action", "item_amount"},
       Case{"card_shop", "card_shop", "card_shop_action", "packs"},
   };
-  for (const Case &at : Boxes) {
+  for (const Case& at : Boxes) {
     CAPTURE(at.document);
     TapScreen box{at};
     box.draw();
@@ -221,10 +212,9 @@ TEST_CASE("the wheel moves a card's amount by one") {
   CHECK(cards.wheel("amount-value", 1.0F) == Actions{"up"});
 }
 
-TEST_CASE(
-    "the tournament calendar answers to a tap on a day and on an answer") {
-  TapScreen cups{{"tournament_schedule", "tournament_schedule",
-                  "tournament_schedule_action", "schedule"}};
+TEST_CASE("the tournament calendar answers to a tap on a day and on an answer") {
+  TapScreen cups{
+      {"tournament_schedule", "tournament_schedule", "tournament_schedule_action", "schedule"}};
   cups.set("column", 1.0);
   cups.set("row", 1.0);
   cups.draw();
