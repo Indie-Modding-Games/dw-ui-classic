@@ -91,6 +91,16 @@ body {
 	display: none;
 }
 
+/* Unseen it keeps its place: the text of its row leaves it free from the start (logic.lua). */
+#box #prompt.hidden {
+	display: block;
+	visibility: hidden;
+}
+
+#box #prompt.glyph-none {
+	display: none;
+}
+
 @keyframes prompt-icon-breathe {
 	from { opacity: 1; }
 	to { opacity: 0.55; }
