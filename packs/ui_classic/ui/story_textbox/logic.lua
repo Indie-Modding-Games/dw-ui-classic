@@ -88,6 +88,27 @@ local function wide_bar_rows(box)
   return rows
 end
 
+-- The room a row of the speech box leaves the waiting button, when that stands on the row's right
+-- end: its text is squeezed before it instead of going on under it. It is so from the page's first
+-- drawing, button or not, and the line does not move when the button comes.
+local prompt_gap_dp = 6
+
+local function room_of(document, element)
+  local left, top, width, height = element:rect()
+  local right = left + width
+  -- The original look's button is its drawings, set to the left of an element with no width.
+  for _, id in ipairs({ "prompt", "prompt-frame-0" }) do
+    local part = document:get(id)
+    if part:valid() then
+      local x, y, part_width, part_height = part:rect()
+      if part_width > 0 and y + 1 < top + height and y + part_height > top + 1 and x > left then
+        right = math.min(right, x - prompt_gap_dp * element:pixel_ratio())
+      end
+    end
+  end
+  return right - left
+end
+
 local function fill_rows(document, box)
   local count = #box.rows
   local cursor_row = box.cursor_row
@@ -121,7 +142,9 @@ local function fill_rows(document, box)
       end
     end
     -- A row a long name made wider than the box is squeezed into it (common/fit_text.lua).
-    fit_text.fit(element, spans)
+    fit_text.fit(element, spans, box.kind ~= "sized" and function()
+      return room_of(document, element)
+    end or nil)
   end
 end
 
